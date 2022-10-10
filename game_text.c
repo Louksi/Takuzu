@@ -1,0 +1,92 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdbool.h>
+#include "game.h"
+#include "game_aux.h"
+
+//I/O functions:
+
+void display_errors(cgame g){
+    for(uint i = 0; i< DEFAULT_SIZE; i++){
+        for(uint j = 0; j< DEFAULT_SIZE; j++){
+            if(game_has_error(g, i ,j))
+                printf("Error at Square (%u,%u)\n", i,j);
+        }
+    }
+}
+
+void display_help(void){
+    printf("> action: help\n");
+    printf("- press \'w <i> <j>\' to put a zero/white at square (i,j)\n");
+    printf("- press \'b <i> <j>\' to put a one/black at square (i,j)\n");
+    printf("- press \'e <i> <j>\' to empty square (i,j)\n");
+    printf("- press \'r\' to restart\n");
+    printf("- press \'q\' to quit\n");
+}
+
+//main loop
+int main(void){
+
+    char commandName;
+    uint i, j;
+    square toPlace;
+    bool isCommandValid = false;
+    game g = game_default();
+
+    while (!game_is_over(g)){
+
+        game_print(g);
+        display_errors(g);
+
+        printf("> ? [h for help]\n");
+        scanf(" %c", &commandName);
+
+        if(commandName == 'h')
+            display_help();
+        else if(commandName == 'r'){
+            game_restart(g);
+            printf("> action: restart\n");
+        }
+        else if(commandName == 'q'){
+            printf("> action: quit\n");
+            printf("> shame >:(\n");
+            game_delete(g);
+            return EXIT_SUCCESS;
+        }
+        else {
+            if(commandName == 'w'){
+                toPlace = S_ZERO;
+                isCommandValid = true;
+            }
+            else if(commandName == 'b'){
+                toPlace = S_ONE;
+                isCommandValid = true;
+            }
+            else if(commandName == 'e'){
+                toPlace = S_EMPTY;
+                isCommandValid = true;
+            }
+            if(isCommandValid)
+                isCommandValid = (scanf("%u %u", &i, &j)==2);
+
+
+            if(isCommandValid){
+                if(game_check_move(g, i, j, toPlace)){
+                game_set_square(g, i, j, toPlace);
+                printf("> action: Play move \'%c\' into square (%u,%u)\n", commandName, i, j);
+                }
+                else
+                    printf("> Error: illegal move, try again :) [h for help]\n");
+            }
+            else
+                printf("> Error: wrong command format, try again :) [h for help]\n");
+
+            isCommandValid = false;
+        }
+    }
+    game_print(g);
+    printf("> Congratulation !\n");
+    game_delete(g);
+
+    return EXIT_SUCCESS;
+}
