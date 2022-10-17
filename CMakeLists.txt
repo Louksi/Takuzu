@@ -9,7 +9,9 @@ set(CMAKE_C_FLAGS "-std=c99 -g -Wall")
 
 add_executable(game_text game_text.c)
 add_executable(game_test_pgodbert game_test_pgodbert.c)
+add_executable(game_test_gtardiou game_test_gtardiou.c)
 
 target_link_libraries(game_text game -L.)
 
 add_test(test_pgodbert_dummy ./game_test_pgodbert dummy)
+add_test(test_gtardiou_dummy ./game_test_gtardiou dummy)
