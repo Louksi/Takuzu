@@ -4,9 +4,12 @@
 ## Team
 
 this project is carried by the following team-members :
--[Gabriel Tardiou](https://gitlab.emi.u-bordeaux.fr/gtardiou)
--[Kimia Senichault](https://gitlab.emi.u-bordeaux.fr/ksenichault)
--[Paul Godbert](https://gitlab.emi.u-bordeaux.fr/pgodbert)
+
+- [Gabriel Tardiou](https://gitlab.emi.u-bordeaux.fr/gtardiou)
+
+- [Kimia Senichault](https://gitlab.emi.u-bordeaux.fr/ksenichault)
+
+- [Paul Godbert](https://gitlab.emi.u-bordeaux.fr/pgodbert)
 ## Getting started
 
 To make it easy for you to get started with GitLab, here's a list of recommended next steps.
