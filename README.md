@@ -11,27 +11,27 @@
 __Pol:__
 
 
-- [ ] game_new      <sub>game.h</sub>
-- [ ] game_new_empty        <sub>game.h</sub>
-- [ ] game_copy     <sub>game.h</sub>
-- [ ] game_equal        <sub>game.h</sub>
-- [ ] game_delete       <sub>game.h</sub>
-- [ ] game_set_square       <sub>game.h</sub>
-- [ ] game_get_square       <sub>game.h</sub>
+- [ ] game_new      <sup>game.h</sup>
+- [ ] game_new_empty        <sup>game.h</sup>
+- [ ] game_copy     <sup>game.h</sup>
+- [ ] game_equal        <sup>game.h</sup>
+- [ ] game_delete       <sup>game.h</sup>
+- [ ] game_set_square       <sup>game.h</sup>
+- [ ] game_get_square       <sup>game.h</sup>
 
 __Gabbyy:__
-- [ ] game_get_number       <sub>game.h</sub>
-- [ ] game_get_next_square      <sub>game.h</sub>
-- [ ] game_get_next_number      <sub>game.h</sub>
-- [ ] game_is_empty     <sub>game.h</sub>
-- [ ] game_is_immutable     <sub>game.h</sub>
-- [ ] game_has_error        <sub>game.h</sub>
-- [ ] game_check_move       <sub>game.h</sub>
+- [ ] game_get_number       <sup>game.h</sup>
+- [ ] game_get_next_square      <sup>game.h</sup>
+- [ ] game_get_next_number      <sup>game.h</sup>
+- [ ] game_is_empty     <sup>game.h</sup>
+- [ ] game_is_immutable     <sup>game.h</sup>
+- [ ] game_has_error        <sup>game.h</sup>
+- [ ] game_check_move       <sup>game.h</sup>
 
 __Kimia:__
-- [ ] game_play_move        <sub>game.h</sub>
-- [ ] game_is_over      <sub>game.h</sub>
-- [ ] game_restart      <sub>game.h</sub>
-- [ ] game_print        <sub>game_aux.h</sub>
-- [ ] game_default      <sub>game_aux.h</sub>
-- [ ] game_default_solution     <sub>game_aux.h</sub>
+- [ ] game_play_move        <sup>game.h</sup>
+- [ ] game_is_over      <sup>game.h</sup>
+- [ ] game_restart      <sup>game.h</sup>
+- [ ] game_print        <sup>game_aux.h</sup>
+- [ ] game_default      <sup>game_aux.h</sup>
+- [ ] game_default_solution     <sup>game_aux.h</sup>
