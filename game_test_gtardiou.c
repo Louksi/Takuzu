@@ -171,19 +171,20 @@ int main(int argc, char *argv[])
   fprintf(stderr, "=> Start test \"%s\"\n", argv[1]);
 
   bool ok= false;
+  /*
   uint test0= 0;
   uint test3= 3;
   uint test99= DEFAULT_SIZE+1;
   enum UP;
   square S_ONE;
-
+*/
 
 
   if (strcmp("dummy", argv[1]) == 0){
     ok= test_dummy();
   }
 
-
+/*
   else if (test_get_number(test0)== true){
     ok= test_get_number(test0);
   }
@@ -256,7 +257,7 @@ int main(int argc, char *argv[])
     ok= test_check_move(test3, S_ONE);
   }
 
-
+*/
 
   else{
     fprintf(stderr, "Error: test \"%s\" not found!\n", argv[1]);
