@@ -1,6 +1,7 @@
 # TAKUZU GAME - group: 04f
 
-_ Co-ownen by __Godbert Paul__, __Senichault Kimia__, __Tardiou Gabriel__. Enjoy~ !_
+ _Co-ownen by __Godbert Paul__, __Senichault Kimia__, __Tardiou Gabriel__. Enjoy~ !_
+
 
 
 
@@ -9,17 +10,27 @@ _ Co-ownen by __Godbert Paul__, __Senichault Kimia__, __Tardiou Gabriel__. Enjoy
 
 __Pol:__
     - [ ] game_new      <sub>game.h</sub>
+
     - [ ] game_new_empty        <sub>game.h</sub>
+
     - [ ] game_copy     <sub>game.h</sub>
+
     - [ ] game_equal        <sub>game.h</sub>
+
     - [ ] game_delete       <sub>game.h</sub>
+
     - [ ] game_set_square       <sub>game.h</sub>
+
     - [ ] game_get_square       <sub>game.h</sub>
+
 
 __Gabbyy:__
     - [ ] game_get_number       <sub>game.h</sub>
+
     - [ ] game_get_next_square      <sub>game.h</sub>
+
     - [ ] game_get_next_number      <sub>game.h</sub>
+    
     - [ ] game_is_empty     <sub>game.h</sub>
     - [ ] game_is_immutable     <sub>game.h</sub>
     - [ ] game_has_error        <sub>game.h</sub>
