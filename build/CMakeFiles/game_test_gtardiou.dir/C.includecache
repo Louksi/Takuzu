@@ -1,0 +1,16 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+/net/cremi/ksenichault/Bureau/L2/projet_techno/takuzu-04f/game_test_gtardiou.c
+stdlib.h
+-
+stdio.h
+-
+stdbool.h
+-
+

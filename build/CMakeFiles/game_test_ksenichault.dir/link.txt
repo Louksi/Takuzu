@@ -1,0 +1,1 @@
+/usr/bin/cc -std=c99 -g -Wall -rdynamic CMakeFiles/game_test_ksenichault.dir/game_test_ksenichault.c.o -o game_test_ksenichault 
