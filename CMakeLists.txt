@@ -3,18 +3,18 @@ cmake_minimum_required(VERSION 2.6)
 project(game_text C)
 
 set(CMAKE_VERBOSE_MAKEFILE on)
-include(CTest)
-enable_testing()
+#include(CTest)
+#enable_testing()
 
 set(CMAKE_C_FLAGS "-std=c99 -g -Wall")
 
 add_executable(game_text game_text.c)
-add_executable(game_test_pgodbert game_test_pgodbert.c)
-add_executable(game_test_gtardiou game_test_gtardiou.c)
-add_executable(game_test_ksenichault game_test_ksenichault.c)
+#add_executable(game_test_pgodbert game_test_pgodbert.c)
+#add_executable(game_test_gtardiou game_test_gtardiou.c)
+#add_executable(game_test_ksenichault game_test_ksenichault.c)
 
 target_link_libraries(game_text game -L.)
 
-add_test(test_pgodbert_dummy ./game_test_pgodbert dummy)
-add_test(test_gtardiou_dummy ./game_test_gtardiou dummy)
-add_test(test_ksenichault_dummy ./game_test_ksenichault dummy)
+#add_test(test_pgodbert_dummy ./game_test_pgodbert dummy)
+#add_test(test_gtardiou_dummy ./game_test_gtardiou dummy)
+#add_test(test_ksenichault_dummy ./game_test_ksenichault dummy)
