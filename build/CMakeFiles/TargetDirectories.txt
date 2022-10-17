@@ -1,3 +1,0 @@
-/net/cremi/ksenichault/Bureau/L2/projet_techno/takuzu-04f/CMakeFiles/rebuild_cache.dir
-/net/cremi/ksenichault/Bureau/L2/projet_techno/takuzu-04f/CMakeFiles/game_text.dir
-/net/cremi/ksenichault/Bureau/L2/projet_techno/takuzu-04f/CMakeFiles/edit_cache.dir
