@@ -1,1 +1,0 @@
-/usr/bin/cc -std=c99 -g -Wall -rdynamic CMakeFiles/game_test_pgodbert.dir/game_test_pgodbert.c.o -o game_test_pgodbert 
