@@ -23,6 +23,22 @@ int test_dummy()
     return true;
 }
 
+/*
+game_new *TODO
+
+game_new_empty *TODO
+
+game_copy *TODO
+
+game_equal *TODO
+
+game_delete *TODO
+
+game_set_square *TODO
+
+game_get_square *TODO
+*/
+
 /* ********** USAGE ********** */
 
 void usage(int argc, char *argv[])
