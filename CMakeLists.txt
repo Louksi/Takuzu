@@ -2,6 +2,7 @@ cmake_minimum_required(VERSION 2.6)
 
 project(game_text C)
 
+set(CMAKE_VERBOSE_MAKEFILE on)
 include(CTest)
 enable_testing()
 
