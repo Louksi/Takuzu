@@ -1,6 +1,6 @@
 # TAKUZU GAME - group: 04f
 
- _Co-ownen by __Godbert Paul__, __Senichault Kimia__, __Tardiou Gabriel__. Enjoy~ !_
+ _Co-ownen by __[Godbert Paul](https://gitlab.emi.u-bordeaux.fr/pgodbert)__, __[Senichault Kimia](https://gitlab.emi.u-bordeaux.fr/ksenichault)__, __[Tardiou Gabriel](https://gitlab.emi.u-bordeaux.fr/gtardiou)__. Enjoy~ !_
 
 
 
