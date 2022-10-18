@@ -7,7 +7,7 @@ include(CTest)
 enable_testing()
 
 set(CMAKE_C_FLAGS "-std=c99 -g -Wall")
-
+link_directories(${CMAKE_SOURCE_DIR})
 add_executable(game_text game_text.c)
 add_executable(game_test_pgodbert game_test_pgodbert.c)
 add_executable(game_test_gtardiou game_test_gtardiou.c)
