@@ -4,6 +4,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "game.h"
+
 /* ********** ASSERT ********** */
 
 #define ASSERT(expr)                                                                  \
@@ -18,15 +20,18 @@
 
 /* *********** DUMMY TEST *********** */
 
-int test_dummy()
+bool test_dummy()
 {
     return true;
 }
 
+
+
+/* ************ ToDo List *********** */ 
 /*
 game_new *TODO
 
-game_new_empty *TODO
+game_new_empty *DONE
 
 game_copy *TODO
 
@@ -38,6 +43,31 @@ game_set_square *TODO
 
 game_get_square *TODO
 */
+/* ********* game_new ******** */
+
+bool test_game_new()
+{
+    //TODO : init the array, pass it as an argument of the function and check if the ame has been created
+    return true;
+}
+
+bool test_game_new_empty()
+{
+    game gtest = game_new_empty();
+    ASSERT(gtest);
+
+    for(int i=0; i<DEFAULT_SIZE; i++)
+    {
+        for(int j=0; j<DEFAULT_SIZE; j++)
+        {
+            if(!game_is_empty(gtest, i,j))
+                return false;
+        }   
+    }
+
+    return true;
+}
+
 
 /* ********** USAGE ********** */
 
@@ -61,6 +91,11 @@ int main(int argc, char *argv[])
   if (strcmp("dummy", argv[1]) == 0)
     ok = test_dummy();
 
+  else if (strcmp("game_new", argv[1]) == 0)
+    ok = test_game_new();
+
+  else if (strcmp("game_new_empty", argv[1]) == 0)
+    ok = test_game_new_empty();
   else
   {
     fprintf(stderr, "Error: test \"%s\" not found!\n", argv[1]);
