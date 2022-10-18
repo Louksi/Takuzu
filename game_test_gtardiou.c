@@ -25,7 +25,7 @@
 /* ********** TEST DUMMY ********** */
 
 bool test_dummy(){
-    return 0;
+    return 1;
 }
 
 /*

@@ -144,6 +144,19 @@ depend:
 .PHONY : depend
 
 #=============================================================================
+# Target rules for targets named game_test_gtardiou
+
+# Build rule for target.
+game_test_gtardiou: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 game_test_gtardiou
+.PHONY : game_test_gtardiou
+
+# fast build rule for target.
+game_test_gtardiou/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/game_test_gtardiou.dir/build.make CMakeFiles/game_test_gtardiou.dir/build
+.PHONY : game_test_gtardiou/fast
+
+#=============================================================================
 # Target rules for targets named game_test_pgodbert
 
 # Build rule for target.
@@ -337,6 +350,19 @@ Continuous: cmake_check_build_system
 Continuous/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Continuous.dir/build.make CMakeFiles/Continuous.dir/build
 .PHONY : Continuous/fast
+
+#=============================================================================
+# Target rules for targets named game_test_ksenichault
+
+# Build rule for target.
+game_test_ksenichault: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 game_test_ksenichault
+.PHONY : game_test_ksenichault
+
+# fast build rule for target.
+game_test_ksenichault/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/game_test_ksenichault.dir/build.make CMakeFiles/game_test_ksenichault.dir/build
+.PHONY : game_test_ksenichault/fast
 
 #=============================================================================
 # Target rules for targets named Experimental
@@ -533,6 +559,60 @@ ExperimentalBuild/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ExperimentalBuild.dir/build.make CMakeFiles/ExperimentalBuild.dir/build
 .PHONY : ExperimentalBuild/fast
 
+game_test_gtardiou.o: game_test_gtardiou.c.o
+
+.PHONY : game_test_gtardiou.o
+
+# target to build an object file
+game_test_gtardiou.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/game_test_gtardiou.dir/build.make CMakeFiles/game_test_gtardiou.dir/game_test_gtardiou.c.o
+.PHONY : game_test_gtardiou.c.o
+
+game_test_gtardiou.i: game_test_gtardiou.c.i
+
+.PHONY : game_test_gtardiou.i
+
+# target to preprocess a source file
+game_test_gtardiou.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/game_test_gtardiou.dir/build.make CMakeFiles/game_test_gtardiou.dir/game_test_gtardiou.c.i
+.PHONY : game_test_gtardiou.c.i
+
+game_test_gtardiou.s: game_test_gtardiou.c.s
+
+.PHONY : game_test_gtardiou.s
+
+# target to generate assembly for a file
+game_test_gtardiou.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/game_test_gtardiou.dir/build.make CMakeFiles/game_test_gtardiou.dir/game_test_gtardiou.c.s
+.PHONY : game_test_gtardiou.c.s
+
+game_test_ksenichault.o: game_test_ksenichault.c.o
+
+.PHONY : game_test_ksenichault.o
+
+# target to build an object file
+game_test_ksenichault.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/game_test_ksenichault.dir/build.make CMakeFiles/game_test_ksenichault.dir/game_test_ksenichault.c.o
+.PHONY : game_test_ksenichault.c.o
+
+game_test_ksenichault.i: game_test_ksenichault.c.i
+
+.PHONY : game_test_ksenichault.i
+
+# target to preprocess a source file
+game_test_ksenichault.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/game_test_ksenichault.dir/build.make CMakeFiles/game_test_ksenichault.dir/game_test_ksenichault.c.i
+.PHONY : game_test_ksenichault.c.i
+
+game_test_ksenichault.s: game_test_ksenichault.c.s
+
+.PHONY : game_test_ksenichault.s
+
+# target to generate assembly for a file
+game_test_ksenichault.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/game_test_ksenichault.dir/build.make CMakeFiles/game_test_ksenichault.dir/game_test_ksenichault.c.s
+.PHONY : game_test_ksenichault.c.s
+
 game_test_pgodbert.o: game_test_pgodbert.c.o
 
 .PHONY : game_test_pgodbert.o
@@ -624,8 +704,16 @@ help:
 	@echo "... NightlySubmit"
 	@echo "... NightlyTest"
 	@echo "... NightlyUpdate"
+	@echo "... game_test_gtardiou"
+	@echo "... game_test_ksenichault"
 	@echo "... game_test_pgodbert"
 	@echo "... game_text"
+	@echo "... game_test_gtardiou.o"
+	@echo "... game_test_gtardiou.i"
+	@echo "... game_test_gtardiou.s"
+	@echo "... game_test_ksenichault.o"
+	@echo "... game_test_ksenichault.i"
+	@echo "... game_test_ksenichault.s"
 	@echo "... game_test_pgodbert.o"
 	@echo "... game_test_pgodbert.i"
 	@echo "... game_test_pgodbert.s"

@@ -75,8 +75,10 @@ CMAKE_BINARY_DIR = /net/cremi/pgodbert/espaces/travail/PT2/takuzu-04f
 # Directory level rules for the build root directory
 
 # The main recursive "all" target.
+all: CMakeFiles/game_test_gtardiou.dir/all
 all: CMakeFiles/game_test_pgodbert.dir/all
 all: CMakeFiles/game_text.dir/all
+all: CMakeFiles/game_test_ksenichault.dir/all
 
 .PHONY : all
 
@@ -86,6 +88,7 @@ preinstall:
 .PHONY : preinstall
 
 # The main recursive "clean" target.
+clean: CMakeFiles/game_test_gtardiou.dir/clean
 clean: CMakeFiles/game_test_pgodbert.dir/clean
 clean: CMakeFiles/game_text.dir/clean
 clean: CMakeFiles/ContinuousSubmit.dir/clean
@@ -101,6 +104,7 @@ clean: CMakeFiles/NightlyBuild.dir/clean
 clean: CMakeFiles/ExperimentalUpdate.dir/clean
 clean: CMakeFiles/ContinuousBuild.dir/clean
 clean: CMakeFiles/Continuous.dir/clean
+clean: CMakeFiles/game_test_ksenichault.dir/clean
 clean: CMakeFiles/Experimental.dir/clean
 clean: CMakeFiles/ExperimentalConfigure.dir/clean
 clean: CMakeFiles/NightlyTest.dir/clean
@@ -120,13 +124,40 @@ clean: CMakeFiles/ExperimentalBuild.dir/clean
 .PHONY : clean
 
 #=============================================================================
+# Target rules for target CMakeFiles/game_test_gtardiou.dir
+
+# All Build rule for target.
+CMakeFiles/game_test_gtardiou.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/game_test_gtardiou.dir/build.make CMakeFiles/game_test_gtardiou.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/game_test_gtardiou.dir/build.make CMakeFiles/game_test_gtardiou.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/net/cremi/pgodbert/espaces/travail/PT2/takuzu-04f/CMakeFiles --progress-num=1,2 "Built target game_test_gtardiou"
+.PHONY : CMakeFiles/game_test_gtardiou.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/game_test_gtardiou.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /net/cremi/pgodbert/espaces/travail/PT2/takuzu-04f/CMakeFiles 2
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/game_test_gtardiou.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /net/cremi/pgodbert/espaces/travail/PT2/takuzu-04f/CMakeFiles 0
+.PHONY : CMakeFiles/game_test_gtardiou.dir/rule
+
+# Convenience name for target.
+game_test_gtardiou: CMakeFiles/game_test_gtardiou.dir/rule
+
+.PHONY : game_test_gtardiou
+
+# clean rule for target.
+CMakeFiles/game_test_gtardiou.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/game_test_gtardiou.dir/build.make CMakeFiles/game_test_gtardiou.dir/clean
+.PHONY : CMakeFiles/game_test_gtardiou.dir/clean
+
+#=============================================================================
 # Target rules for target CMakeFiles/game_test_pgodbert.dir
 
 # All Build rule for target.
 CMakeFiles/game_test_pgodbert.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/game_test_pgodbert.dir/build.make CMakeFiles/game_test_pgodbert.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/game_test_pgodbert.dir/build.make CMakeFiles/game_test_pgodbert.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/net/cremi/pgodbert/espaces/travail/PT2/takuzu-04f/CMakeFiles --progress-num=1,2 "Built target game_test_pgodbert"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/net/cremi/pgodbert/espaces/travail/PT2/takuzu-04f/CMakeFiles --progress-num=5,6 "Built target game_test_pgodbert"
 .PHONY : CMakeFiles/game_test_pgodbert.dir/all
 
 # Build rule for subdir invocation for target.
@@ -153,7 +184,7 @@ CMakeFiles/game_test_pgodbert.dir/clean:
 CMakeFiles/game_text.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/game_text.dir/build.make CMakeFiles/game_text.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/game_text.dir/build.make CMakeFiles/game_text.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/net/cremi/pgodbert/espaces/travail/PT2/takuzu-04f/CMakeFiles --progress-num=3,4 "Built target game_text"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/net/cremi/pgodbert/espaces/travail/PT2/takuzu-04f/CMakeFiles --progress-num=7,8 "Built target game_text"
 .PHONY : CMakeFiles/game_text.dir/all
 
 # Build rule for subdir invocation for target.
@@ -523,6 +554,33 @@ Continuous: CMakeFiles/Continuous.dir/rule
 CMakeFiles/Continuous.dir/clean:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Continuous.dir/build.make CMakeFiles/Continuous.dir/clean
 .PHONY : CMakeFiles/Continuous.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/game_test_ksenichault.dir
+
+# All Build rule for target.
+CMakeFiles/game_test_ksenichault.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/game_test_ksenichault.dir/build.make CMakeFiles/game_test_ksenichault.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/game_test_ksenichault.dir/build.make CMakeFiles/game_test_ksenichault.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/net/cremi/pgodbert/espaces/travail/PT2/takuzu-04f/CMakeFiles --progress-num=3,4 "Built target game_test_ksenichault"
+.PHONY : CMakeFiles/game_test_ksenichault.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/game_test_ksenichault.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /net/cremi/pgodbert/espaces/travail/PT2/takuzu-04f/CMakeFiles 2
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/game_test_ksenichault.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /net/cremi/pgodbert/espaces/travail/PT2/takuzu-04f/CMakeFiles 0
+.PHONY : CMakeFiles/game_test_ksenichault.dir/rule
+
+# Convenience name for target.
+game_test_ksenichault: CMakeFiles/game_test_ksenichault.dir/rule
+
+.PHONY : game_test_ksenichault
+
+# clean rule for target.
+CMakeFiles/game_test_ksenichault.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/game_test_ksenichault.dir/build.make CMakeFiles/game_test_ksenichault.dir/clean
+.PHONY : CMakeFiles/game_test_ksenichault.dir/clean
 
 #=============================================================================
 # Target rules for target CMakeFiles/Experimental.dir

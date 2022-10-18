@@ -1,37 +1,54 @@
-Start testing: Oct 18 10:47 CEST
+Start testing: Oct 18 21:46 CEST
 ----------------------------------------------------------
-1/2 Testing: test_pgodbert_game_new
-1/2 Test: test_pgodbert_game_new
-Command: "/net/cremi/pgodbert/espaces/travail/PT2/takuzu-04f/game_test_pgodbert" "game_new"
+1/3 Testing: test_pgodbert_dummy
+1/3 Test: test_pgodbert_dummy
+Command: "/net/cremi/pgodbert/espaces/travail/PT2/takuzu-04f/game_test_pgodbert" "dummy"
 Directory: /net/cremi/pgodbert/espaces/travail/PT2/takuzu-04f
-"test_pgodbert_game_new" start time: Oct 18 10:47 CEST
+"test_pgodbert_dummy" start time: Oct 18 21:46 CEST
 Output:
 ----------------------------------------------------------
-=> Start test "game_new"
-Test "game_new" finished: SUCCESS
+=> Start test "dummy"
+Test "dummy" finished: SUCCESS
 <end of output>
 Test time =   0.01 sec
 ----------------------------------------------------------
 Test Passed.
-"test_pgodbert_game_new" end time: Oct 18 10:47 CEST
-"test_pgodbert_game_new" time elapsed: 00:00:00
+"test_pgodbert_dummy" end time: Oct 18 21:46 CEST
+"test_pgodbert_dummy" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-2/2 Testing: test_pgodbert_game_new_empty
-2/2 Test: test_pgodbert_game_new_empty
-Command: "/net/cremi/pgodbert/espaces/travail/PT2/takuzu-04f/game_test_pgodbert" "game_new_empty"
+2/3 Testing: test_gtardiou_dummy
+2/3 Test: test_gtardiou_dummy
+Command: "/net/cremi/pgodbert/espaces/travail/PT2/takuzu-04f/game_test_gtardiou" "dummy"
 Directory: /net/cremi/pgodbert/espaces/travail/PT2/takuzu-04f
-"test_pgodbert_game_new_empty" start time: Oct 18 10:47 CEST
+"test_gtardiou_dummy" start time: Oct 18 21:46 CEST
 Output:
 ----------------------------------------------------------
-=> Start test "game_new_empty"
-Test "game_new_empty" finished: SUCCESS
+=> Start test "dummy"
+Test "dummy" finished: SUCCESS
 <end of output>
 Test time =   0.00 sec
 ----------------------------------------------------------
 Test Passed.
-"test_pgodbert_game_new_empty" end time: Oct 18 10:47 CEST
-"test_pgodbert_game_new_empty" time elapsed: 00:00:00
+"test_gtardiou_dummy" end time: Oct 18 21:46 CEST
+"test_gtardiou_dummy" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Oct 18 10:47 CEST
+3/3 Testing: test_ksenichault_dummy
+3/3 Test: test_ksenichault_dummy
+Command: "/net/cremi/pgodbert/espaces/travail/PT2/takuzu-04f/game_test_ksenichault" "dummy"
+Directory: /net/cremi/pgodbert/espaces/travail/PT2/takuzu-04f
+"test_ksenichault_dummy" start time: Oct 18 21:46 CEST
+Output:
+----------------------------------------------------------
+=> Start test "dummy"
+Test "dummy" finished: SUCCESS
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_ksenichault_dummy" end time: Oct 18 21:46 CEST
+"test_ksenichault_dummy" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Oct 18 21:46 CEST

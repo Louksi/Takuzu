@@ -1,0 +1,22 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+/net/cremi/pgodbert/espaces/travail/PT2/takuzu-04f/game.h
+stdbool.h
+-
+
+/net/cremi/pgodbert/espaces/travail/PT2/takuzu-04f/game_test_gtardiou.c
+stdlib.h
+-
+stdio.h
+-
+stdbool.h
+-
+game.h
+/net/cremi/pgodbert/espaces/travail/PT2/takuzu-04f/game.h
+
