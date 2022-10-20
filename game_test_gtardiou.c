@@ -1,6 +1,7 @@
 # include <stdlib.h>
 # include <stdio.h>
 # include <stdbool.h>
+#include <string.h>
 
 # include "game.h"
 
@@ -59,7 +60,7 @@ bool test_get_number(uint coord){
 }
 
 
-/* ********** TEST GET NEXT SQUARE ********** 
+// ********** TEST GET NEXT SQUARE ********** 
 bool test_get_next_square(uint coord, direction dir){
   game gtest= game_default();
   ASSERT(gtest);
@@ -74,7 +75,7 @@ bool test_get_next_square(uint coord, direction dir){
 }
 
 
-/* ********** TEST GET NEXT NUMBER ********** 
+// ********** TEST GET NEXT NUMBER ********** 
 bool test_get_next_number(uint coord, direction dir){
   game gtest= game_default();
   ASSERT(gtest);
@@ -89,7 +90,7 @@ bool test_get_next_number(uint coord, direction dir){
 }
 
 
-/* ********** TEST IS EMPTY ********** 
+// ********** TEST IS EMPTY ********** 
 bool test_is_empty(uint coord){
   game gtest= game_default();
   ASSERT(gtest);
@@ -104,7 +105,7 @@ bool test_is_empty(uint coord){
 }
 
 
-/* ********** TEST IS IMMUTABLE ********** 
+// ********** TEST IS IMMUTABLE ********** 
 bool test_is_immutable(uint coord){
   game gtest= game_default();
   ASSERT(gtest);
@@ -119,13 +120,13 @@ bool test_is_immutable(uint coord){
 }
 
 
-/* ********** TEST HAS ERROR ********** 
+// ********** TEST HAS ERROR ********** 
 bool test_has_error(uint coord){
   game gtest= game_default();
   ASSERT(gtest);
   
   int answr= game_has_error(gtest, coord, coord);
-  if (answr!= 0 /* || answr== error code //){
+  if (answr!= 0 // || answr== error code //){
     return false;
   }
   else{
@@ -134,7 +135,7 @@ bool test_has_error(uint coord){
 }
 
 
-/* ********** TEST CHECK MOVE ********** 
+// ********** TEST CHECK MOVE ********** 
 bool test_check_move(uint coord, square svalue){
   game gtest= game_default();
   ASSERT(gtest);
@@ -151,7 +152,7 @@ bool test_check_move(uint coord, square svalue){
 
 
 
-/* ********** USAGE ********** */
+// ********** USAGE ********** */
 
 void usage(int argc, char *argv[]){
   fprintf(stderr, "Usage: %s <testname> [<...>]\n", argv[0]);
