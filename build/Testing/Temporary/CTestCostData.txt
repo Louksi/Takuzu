@@ -1,0 +1,8 @@
+test_pgodbert_dummy 7 0.000495118
+test_pgodbert_game_new_empty 6 0.000435026
+test_pgodbert_game_copy 6 0.000503249
+test_pgodbert_game_equal 6 0.000460929
+test_pgodbert_game_delete 0 0
+test_gtardiou_dummy 9 0.000399408
+test_ksenichault_dummy 7 0.000404137
+---

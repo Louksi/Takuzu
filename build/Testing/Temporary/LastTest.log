@@ -1,0 +1,54 @@
+Start testing: Oct 21 00:19 CEST
+----------------------------------------------------------
+1/3 Testing: test_pgodbert_dummy
+1/3 Test: test_pgodbert_dummy
+Command: "/net/cremi/pgodbert/espaces/travail/PT2/takuzu-04f/build/game_test_pgodbert" "dummy"
+Directory: /net/cremi/pgodbert/espaces/travail/PT2/takuzu-04f/build
+"test_pgodbert_dummy" start time: Oct 21 00:19 CEST
+Output:
+----------------------------------------------------------
+=> Start test "dummy"
+Test "dummy" finished: SUCCESS
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_pgodbert_dummy" end time: Oct 21 00:19 CEST
+"test_pgodbert_dummy" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/3 Testing: test_gtardiou_dummy
+2/3 Test: test_gtardiou_dummy
+Command: "/net/cremi/pgodbert/espaces/travail/PT2/takuzu-04f/build/game_test_gtardiou" "dummy"
+Directory: /net/cremi/pgodbert/espaces/travail/PT2/takuzu-04f/build
+"test_gtardiou_dummy" start time: Oct 21 00:19 CEST
+Output:
+----------------------------------------------------------
+=> Start test "dummy"
+Test "dummy" finished: SUCCESS
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_gtardiou_dummy" end time: Oct 21 00:19 CEST
+"test_gtardiou_dummy" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/3 Testing: test_ksenichault_dummy
+3/3 Test: test_ksenichault_dummy
+Command: "/net/cremi/pgodbert/espaces/travail/PT2/takuzu-04f/build/game_test_ksenichault" "dummy"
+Directory: /net/cremi/pgodbert/espaces/travail/PT2/takuzu-04f/build
+"test_ksenichault_dummy" start time: Oct 21 00:19 CEST
+Output:
+----------------------------------------------------------
+=> Start test "dummy"
+Test "dummy" finished: SUCCESS
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_ksenichault_dummy" end time: Oct 21 00:19 CEST
+"test_ksenichault_dummy" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Oct 21 00:19 CEST
