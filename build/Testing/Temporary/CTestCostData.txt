@@ -1,4 +1,0 @@
-test_pgodbert_dummy 1 0.00395447
-test_gtardiou_dummy 1 0.00307269
-test_ksenichault_dummy 1 0.00322637
----
