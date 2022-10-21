@@ -8,8 +8,8 @@
 
 
 
-/* ********** ASSERT ********** */
-/*
+/* ********** ASSERT ********** 
+
 
 #define ASSERT(expr)                                                                  \
   do                                                                                  \
@@ -172,7 +172,7 @@ int main(int argc, char *argv[])
   fprintf(stderr, "=> Start test \"%s\"\n", argv[1]);
 
   bool ok= false;
-  /*
+/*
   uint test0= 0;
   uint test3= 3;
   uint test99= DEFAULT_SIZE+1;
