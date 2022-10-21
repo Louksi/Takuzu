@@ -1,7 +1,7 @@
 # include <stdlib.h>
 # include <stdio.h>
 # include <stdbool.h>
-#include <string.h>
+# include <string.h>
 
 # include "game.h"
 
@@ -73,7 +73,7 @@ bool test_get_next_square(uint coord, direction dir){
 //    return true;
 //  }
 //}
-*/
+//*/
 
 /* ********** TEST GET NEXT NUMBER ********** 
 bool test_get_next_number(uint coord, direction dir){
