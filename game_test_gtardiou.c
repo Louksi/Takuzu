@@ -68,11 +68,11 @@ bool test_get_next_square(uint coord, direction dir){
   int answr= game_get_next_square(gtest, coord, coord, dir, coord+1);
   if (answr!= S_EMPTY || answr!= S_ONE || answr!= S_ZERO){
     return false;
-  }
-  else{
-    return true;
-  }
-}
+//  }
+//  else{
+//    return true;
+//  }
+//}
 */
 
 /* ********** TEST GET NEXT NUMBER ********** 
