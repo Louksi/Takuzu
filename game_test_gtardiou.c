@@ -13,6 +13,14 @@ bool test_dummy(){
 }
 
 
+// ********** USAGE ********** 
+
+void usage(int argc, char *argv[]){
+  fprintf(stderr, "Usage: %s <testname> [<...>]\n", argv[0]);
+  exit(EXIT_FAILURE);
+}
+
+
 // ********** MAIN ROUTINE ********** 
 
 int main(int argc, char *argv[])
