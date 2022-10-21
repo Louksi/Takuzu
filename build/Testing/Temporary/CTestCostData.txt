@@ -1,11 +1,4 @@
-test_pgodbert_dummy 10 0.000267854
-test_pgodbert_game_new_empty 8 0.000395411
-test_pgodbert_game_copy 8 0.000365535
-test_pgodbert_game_equal 8 0.000384525
-test_pgodbert_game_delete 1 0.00263965
-test_gtardiou_dummy 12 0.000224429
-test_ksenichault_dummy 10 0.000267985
-test_pgodbert_game_new 3 0.000949954
-test_pgodbert_game_set_square 1 0.00315902
-test_pgodbert_game_get_square 1 0.00307954
+test_pgodbert_dummy 1 0.00395447
+test_gtardiou_dummy 1 0.00307269
+test_ksenichault_dummy 1 0.00322637
 ---
