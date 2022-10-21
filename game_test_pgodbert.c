@@ -46,12 +46,16 @@ game_get_square *TODO
 /* ********** Test functions ******** */
 
 
-// bool test_game_new()
-// {
+bool test_game_new()
+{
+    int size = DEFAULT_SIZE*DEFAULT_SIZE;
+    square* squareArray = (square*)malloc(sizeof(square)*size);
 
-//     //TODO : init the array, pass it as an argument of the function and check if the game has been created
-//     return true;
-// }
+    game gtest = game_new(squareArray);
+    ASSERT(gtest);
+
+    return true;
+}
 
 bool test_game_new_empty()
 {
@@ -125,8 +129,8 @@ int main(int argc, char *argv[])
     if (strcmp("dummy", argv[1]) == 0)
         ok = test_dummy();
 
-    // else if (strcmp("game_new", argv[1]) == 0)
-    //     ok = test_game_new();
+    else if (strcmp("game_new", argv[1]) == 0)
+        ok = test_game_new();
 
     else if (strcmp("game_new_empty", argv[1]) == 0)
         ok = test_game_new_empty();
