@@ -1,6 +1,6 @@
 # TAKUZU GAME - group: 04f
 
- _Co-ownen by __Godbert Paul__, __Senichault Kimia__, __Tardiou Gabriel__. Enjoy~ !_
+ _Co-ownen by __[Godbert Paul](https://gitlab.emi.u-bordeaux.fr/pgodbert)__, __[Senichault Kimia](https://gitlab.emi.u-bordeaux.fr/ksenichault)__, __[Tardiou Gabriel](https://gitlab.emi.u-bordeaux.fr/gtardiou)__. Enjoy~ !_
 
 
 
@@ -12,9 +12,9 @@ __Pol:__
 
 
 - [ ] game_new      <sub>game.h</sub>
-- [ ] game_new_empty        <sub>game.h</sub>
-- [ ] game_copy     <sub>game.h</sub>
-- [ ] game_equal        <sub>game.h</sub>
+- [X] game_new_empty        <sub>game.h</sub>
+- [X] game_copy     <sub>game.h</sub>
+- [X] game_equal        <sub>game.h</sub>
 - [ ] game_delete       <sub>game.h</sub>
 - [ ] game_set_square       <sub>game.h</sub>
 - [ ] game_get_square       <sub>game.h</sub>

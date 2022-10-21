@@ -1,1 +1,0 @@
-/usr/bin/cc -std=c99 -g -Wall -rdynamic CMakeFiles/game_test_gtardiou.dir/game_test_gtardiou.c.o -o game_test_gtardiou 
