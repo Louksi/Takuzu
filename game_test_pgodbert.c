@@ -27,8 +27,9 @@ bool test_dummy()
 }
 
 /* ************ ToDo List *********** */ 
+
 /*
-game_new *TODO
+game_new *DONE
 
 game_new_empty *DONE
 
@@ -38,9 +39,9 @@ game_equal *DONE
 
 game_delete *TODO
 
-game_set_square *TODO
+game_set_square *DONE
 
-game_get_square *TODO
+game_get_square *DONE
 */
 
 /* ********** Test functions ******** */
@@ -76,7 +77,7 @@ bool test_game_new_empty()
 
 bool test_game_copy()
 {
-    cgame gtest = game_new_empty();
+    game gtest = game_new_empty();
     ASSERT(gtest);
     game gtestCopy = game_copy(gtest);
     ASSERT(gtestCopy);
@@ -101,11 +102,39 @@ bool test_game_equal()
     return false;
 }
 
-// bool test_game_delete()
-// {
-//     game gtest = game_new_empty();
-//     game_delete(gtest);
-// }
+bool test_game_delete()
+{
+    game gtest = game_new_empty();
+    game_delete(gtest);
+
+    return gtest == NULL;
+}
+
+bool test_game_set_square()
+{
+    game gtest = game_new_empty();
+    ASSERT(gtest);
+    square valueToSetSquare = S_EMPTY;
+
+    game_set_square(gtest, 0, 0, valueToSetSquare);
+
+    if(game_get_square(gtest, 0, 0) == valueToSetSquare)
+        return true;
+    return false;
+}
+
+bool test_game_get_square()
+{
+    game gtest = game_new_empty();
+    ASSERT(gtest);
+    square valueToSetSquare = S_EMPTY;
+
+    game_set_square(gtest, 0, 0, valueToSetSquare);
+
+    if(game_get_square(gtest, 0, 0) == valueToSetSquare)
+        return true;
+    return false;
+}
 
 /* ********** USAGE ********** */
 
@@ -143,6 +172,12 @@ int main(int argc, char *argv[])
 
     // else if (strcmp("game_delete", argv[1]) == 0)
     //     ok = test_game_delete();
+
+    else if (strcmp("game_set_square", argv[1]) == 0)
+        ok = test_game_set_square();
+
+    else if (strcmp("game_get_square", argv[1]) == 0)
+        ok = test_game_get_square();
 
     else
     {
