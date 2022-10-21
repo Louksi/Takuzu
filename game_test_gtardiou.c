@@ -13,7 +13,7 @@ bool test_dummy(){
 }
 
 
-// ********** USAGE ********** 
+// ********** USAGE **********
 
 void usage(int argc, char *argv[]){
   fprintf(stderr, "Usage: %s <testname> [<...>]\n", argv[0]);
@@ -21,7 +21,7 @@ void usage(int argc, char *argv[]){
 }
 
 
-// ********** MAIN ROUTINE ********** 
+// ********** MAIN ROUTINE **********
 
 int main(int argc, char *argv[])
 {
@@ -36,7 +36,6 @@ int main(int argc, char *argv[])
   if (strcmp("dummy", argv[1]) == 0){
     ok= test_dummy();
   }
-
 
   else{
     fprintf(stderr, "Error: test \"%s\" not found!\n", argv[1]);
