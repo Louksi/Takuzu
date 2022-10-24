@@ -32,100 +32,106 @@ bool test_dummy(){
 //game_restart DONE
 //game_print DONE
 //game_default DONE
-//game_default_solution
-bool test_game_play_move()
-{
+//game_default_solution  DONE
+bool test_game_play_move(){ 
     game gtest=game_new_empty();
     game_play_move(gtest,0,0,S_ONE);
     ASSERT(gtest);
-    if (game_get_square(gtest,0,0)==S_ONE){
-        return true;
+    if (game_get_square(gtest,0,0)!=S_ONE){
+        game_delete(gtest);
+        return false;
     }
-    return false;
+   
+    game_play_move(gtest,1,0,S_ZERO);
+    if (game_get_square(gtest,1,0)!=S_ZERO){
+        game_delete(gtest);
+        return false;
+    }
+    game_play_move(gtest,5,5,S_ONE);
+    if (game_get_square(gtest,5,5)!=S_ONE){
+        game_delete(gtest);
+        return false;
+    }
+    game_delete(gtest);
+    return true;
 }
 
 
-int test_game_is_over()
-{
+bool test_game_is_over(){
     game gsol=game_default_solution();
+    game gtest=game_new_empty();
+    game_play_move(gtest,0,0,S_ONE);
     ASSERT(gsol);
-    if (game_is_over(gsol)){ //the default sol = game won normally
-      return true;
-    } 
-    return false;
-    //do i have to test on another game?
+    if (!game_is_over(gsol)){ //the default sol = game won normally
+      game_delete(gsol);
+      return false;
+    }
+    if (game_is_over(gtest)){ //test on a game not finished = game not won
+      game_delete(gtest);
+      return false;
+    }
+    game_delete(gsol);
+    game_delete(gtest);
+    return true;
 }
 
 
 
-int test_game_print(){
+bool test_game_print(){
   game gtest=game_new_empty();
   ASSERT(gtest);
   game_print(gtest);
+  game_delete(gtest);
   return true;
 }
 
 
-int test_game_restart()
-{
+bool test_game_restart(){
   game gtest=game_new_empty();
   ASSERT(gtest);
     //test if all the squares (except immutable) are empty
     for (int i=0;i<DEFAULT_SIZE;i++){
         for (int j=0;j<DEFAULT_SIZE;j++){
-            if (game_get_square(gtest,i,j)!=S_IMMUTABLE_ZERO ||game_get_square(gtest,i,j)!=S_IMMUTABLE_ONE){
+            if (game_get_square(gtest,i,j)!=S_IMMUTABLE_ZERO || game_get_square(gtest,i,j)!=S_IMMUTABLE_ONE){
                 if (game_get_square(gtest,i,j)!=S_EMPTY){
+                    game_delete(gtest);
                     return false;
                 }
             }
         }
     }
+    game_delete(gtest);
     return true;
 }
 
-int test_game_default(){ //???
-  game g=game_default();
-  ASSERT(g);
-    if (game_get_square(g,0,1)!=S_IMMUTABLE_ONE){
+bool test_game_default(){ 
+  game gtest=game_default();
+  int tab[]={0,1,S_IMMUTABLE_ONE,0,2,S_IMMUTABLE_ZERO,2,1,S_IMMUTABLE_ZERO,2,4,S_IMMUTABLE_ZERO,3,1,S_IMMUTABLE_ZERO,3,2,S_IMMUTABLE_ONE,4,2,S_IMMUTABLE_ONE,4,5,S_IMMUTABLE_ZERO,5,5,S_IMMUTABLE_ZERO};
+  ASSERT(gtest);
+  for (int i=0;i<9;i++){
+    if (game_get_square(gtest,tab[0+3*i],tab[1+3*i])!=tab[2+3*i]){
+        game_delete(gtest);
         return false;
     }
-    if (game_get_square(g,0,2)!=S_IMMUTABLE_ZERO ){
-        return false;
-    }
-    if (game_get_square(g,2,1)!=S_IMMUTABLE_ZERO ){
-        return false;
-    }
-    if (game_get_square(g,2,4)!=S_IMMUTABLE_ZERO ){
-        return false;
-    }
-    if (game_get_square(g,3,1)!=S_IMMUTABLE_ZERO ){
-        return false;
-    }
-    if (game_get_square(g,3,2)!=S_IMMUTABLE_ONE){
-        return false;
-    }
-    if (game_get_square(g,4,2)!=S_IMMUTABLE_ONE){
-        return false;
-    }
-    if (game_get_square(g,4,5)!=S_IMMUTABLE_ZERO ){
-        return false;
-    }
-    if (game_get_square(g,5,5)!=S_IMMUTABLE_ZERO) {
-        return false;
-    }
-    return true;
-}
-
-int test_game_default_solution(){
-  //game gtest=game_new_empty();
-  //game gdefault=game_default_solution();
-  //for (int i in moves.txt:
-   // game_play_move(gtest,i[1],i[2],i[0]);
-  /*echo "cat moves.txt" | ./game_text;
-  if (game_equal(gtest, gdefault)){
-    return true;
   }
-  return false;*/
+    game_delete(gtest);
+    return true;
+}
+
+
+
+bool test_game_default_solution(){
+  game gdefault=game_default_solution();
+  ASSERT(gdefault);
+  for (int i=0;i<DEFAULT_SIZE;i++){
+        for (int j=0;j<DEFAULT_SIZE;j++){
+            if (game_get_square(gdefault,i,j)==S_EMPTY){ //test if there is an empty square, if yes, false
+                    game_delete(gdefault);
+                    return false;
+                }
+            }
+        }
+  game_delete(gdefault);
   return true;
 }
 
