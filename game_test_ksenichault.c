@@ -4,6 +4,9 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "game.h"
+#include "game_aux.h"
+
 /* ********** ASSERT ********** */
 
 #define ASSERT(expr)                                                                  \
@@ -21,22 +24,158 @@ bool test_dummy(){
     return true;
 }
 
+
+/* *********** DUMMY TEST *********** */
+
+//game_play_move DONE
+//game_is_over DONE
+//game_restart DONE
+//game_print DONE
+//game_default DONE
+//game_default_solution  DONE
+bool test_game_play_move(){ 
+    game gtest=game_new_empty();
+    game_play_move(gtest,0,0,S_ONE);
+    ASSERT(gtest);
+    if (game_get_square(gtest,0,0)!=S_ONE){
+        game_delete(gtest);
+        return false;
+    }
+   
+    game_play_move(gtest,1,0,S_ZERO);
+    if (game_get_square(gtest,1,0)!=S_ZERO){
+        game_delete(gtest);
+        return false;
+    }
+    game_play_move(gtest,5,5,S_ONE);
+    if (game_get_square(gtest,5,5)!=S_ONE){
+        game_delete(gtest);
+        return false;
+    }
+    game_delete(gtest);
+    return true;
+}
+
+
+bool test_game_is_over(){
+    game gsol=game_default_solution();
+    game gtest=game_new_empty();
+    game_play_move(gtest,0,0,S_ONE);
+    ASSERT(gsol);
+    if (!game_is_over(gsol)){ //the default sol = game won normally
+      game_delete(gsol);
+      return false;
+    }
+    if (game_is_over(gtest)){ //test on a game not finished = game not won
+      game_delete(gtest);
+      return false;
+    }
+    game_delete(gsol);
+    game_delete(gtest);
+    return true;
+}
+
+
+
+bool test_game_print(){
+  game gtest=game_new_empty();
+  ASSERT(gtest);
+  game_print(gtest);
+  game_delete(gtest);
+  return true;
+}
+
+
+bool test_game_restart(){
+  game gtest=game_new_empty();
+  ASSERT(gtest);
+    //test if all the squares (except immutable) are empty
+    for (int i=0;i<DEFAULT_SIZE;i++){
+        for (int j=0;j<DEFAULT_SIZE;j++){
+            if (game_get_square(gtest,i,j)!=S_IMMUTABLE_ZERO || game_get_square(gtest,i,j)!=S_IMMUTABLE_ONE){
+                if (game_get_square(gtest,i,j)!=S_EMPTY){
+                    game_delete(gtest);
+                    return false;
+                }
+            }
+        }
+    }
+    game_delete(gtest);
+    return true;
+}
+
+bool test_game_default(){ 
+  game gtest=game_default();
+  int tab[]={0,1,S_IMMUTABLE_ONE,0,2,S_IMMUTABLE_ZERO,2,1,S_IMMUTABLE_ZERO,2,4,S_IMMUTABLE_ZERO,3,1,S_IMMUTABLE_ZERO,3,2,S_IMMUTABLE_ONE,4,2,S_IMMUTABLE_ONE,4,5,S_IMMUTABLE_ZERO,5,5,S_IMMUTABLE_ZERO};
+  ASSERT(gtest);
+  for (int i=0;i<9;i++){
+    if (game_get_square(gtest,tab[0+3*i],tab[1+3*i])!=tab[2+3*i]){
+        game_delete(gtest);
+        return false;
+    }
+  }
+    game_delete(gtest);
+    return true;
+}
+
+
+
+bool test_game_default_solution(){
+  game gdefault=game_default_solution();
+  ASSERT(gdefault);
+  for (int i=0;i<DEFAULT_SIZE;i++){
+        for (int j=0;j<DEFAULT_SIZE;j++){
+            if (game_get_square(gdefault,i,j)==S_EMPTY){ //test if there is an empty square, if yes, false
+                    game_delete(gdefault);
+                    return false;
+                }
+            }
+        }
+  game_delete(gdefault);
+  return true;
+}
+
+
+/* ********** USAGE ********** */
+
 void usage(int argc, char *argv[])
 {
   fprintf(stderr, "Usage: %s <testname> [<...>]\n", argv[0]);
   exit(EXIT_FAILURE);
 }
 
+/* ********** MAIN ROUTINE ********** */
+
 int main(int argc, char *argv[])
 {
-  if (argc == 1) ///ou 2 ??
+  if (argc == 1)
     usage(argc, argv);
 
   // start test
   fprintf(stderr, "=> Start test \"%s\"\n", argv[1]);
-  bool ok = false;
+    bool ok = false;
+
   if (strcmp("dummy", argv[1]) == 0)
-    ok = test_dummy(); 
+      ok = test_dummy();
+
+  else if (strcmp("play_move", argv[1]) == 0)
+      ok = test_game_play_move();
+  
+  else if (strcmp("is_over", argv[1]) == 0)
+      ok = test_game_is_over();
+  
+  else if (strcmp("restart", argv[1]) == 0)
+      ok = test_game_restart();
+  
+  else if (strcmp("print", argv[1]) == 0)
+      ok = test_game_print();
+  
+  else if (strcmp("default", argv[1]) == 0)
+      ok = test_game_default();
+  
+  else if (strcmp("default_solution", argv[1]) == 0)
+      ok = test_game_default_solution();
+  
   else
   {
     fprintf(stderr, "Error: test \"%s\" not found!\n", argv[1]);

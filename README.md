@@ -29,9 +29,9 @@ __Gabbyy:__
 - [ ] game_check_move       <sub>game.h</sub>
 
 __Kimia:__
-- [ ] game_play_move        <sub>game.h</sub>
-- [ ] game_is_over      <sub>game.h</sub>
-- [ ] game_restart      <sub>game.h</sub>
-- [ ] game_print        <sub>game_aux.h</sub>
-- [ ] game_default      <sub>game_aux.h</sub>
-- [ ] game_default_solution     <sub>game_aux.h</sub>
+- [X] game_play_move        <sub>game.h</sub>
+- [X] game_is_over      <sub>game.h</sub>
+- [X] game_restart      <sub>game.h</sub>
+- [X] game_print        <sub>game_aux.h</sub>
+- [X] game_default      <sub>game_aux.h</sub>
+- [X] game_default_solution     <sub>game_aux.h</sub>
