@@ -26,7 +26,7 @@ bool test_dummy()
     return true;
 }
 
-/* ************ ToDo List *********** */ 
+/* ************ ToDo List *********** */
 
 /*
 game_new *DONE
@@ -37,7 +37,7 @@ game_copy *DONE
 
 game_equal *DONE
 
-game_delete *TODO
+game_delete *DONE
 
 game_set_square *DONE
 
@@ -46,16 +46,22 @@ game_get_square *DONE
 
 /* ********** Test functions ******** */
 
-
 bool test_game_new()
 {
+   
     int size = DEFAULT_SIZE*DEFAULT_SIZE;
-    square* squareArray = (square*)malloc(sizeof(square)*size);
+    square squareArray[DEFAULT_SIZE*DEFAULT_SIZE] = {S_ONE,S_EMPTY}; 
+
+    int index =rand() % (size + 1 - 1) + 1;
 
     game gtest = game_new(squareArray);
     ASSERT(gtest);
 
-    return true;
+    bool isCorrectArray;
+
+    isCorrectArray = (squareArray[0] == S_ONE && squareArray[index] ==S_EMPTY);
+    game_delete(gtest);
+    return isCorrectArray;
 }
 
 bool test_game_new_empty()
@@ -69,9 +75,10 @@ bool test_game_new_empty()
         {
             if(!game_is_empty(gtest, i,j))
                 return false;
-        }   
+        }
     }
 
+    game_delete(gtest);
     return true;
 }
 
@@ -85,6 +92,9 @@ bool test_game_copy()
     if(game_equal(gtest, gtestCopy))
         return true;
     return false;
+
+    game_delete(gtest);
+    game_delete(gtestCopy);
 }
 
 bool test_game_equal()
@@ -99,6 +109,10 @@ bool test_game_equal()
 
     if(game_equal(gtest, compare1) && !game_equal(gtest,compare2))
         return true;
+
+    game_delete((game)gtest);
+    game_delete((game)compare1);
+    game_delete((game)compare2);
     return false;
 }
 
@@ -106,8 +120,7 @@ bool test_game_delete()
 {
     game gtest = game_new_empty();
     game_delete(gtest);
-
-    return gtest == NULL;
+    return true;
 }
 
 bool test_game_set_square()
@@ -120,6 +133,8 @@ bool test_game_set_square()
 
     if(game_get_square(gtest, 0, 0) == valueToSetSquare)
         return true;
+
+    game_delete(gtest);
     return false;
 }
 
@@ -133,6 +148,8 @@ bool test_game_get_square()
 
     if(game_get_square(gtest, 0, 0) == valueToSetSquare)
         return true;
+
+    game_delete(gtest);
     return false;
 }
 
@@ -170,8 +187,8 @@ int main(int argc, char *argv[])
     else if (strcmp("game_equal", argv[1]) == 0)
         ok = test_game_equal();
 
-    // else if (strcmp("game_delete", argv[1]) == 0)
-    //     ok = test_game_delete();
+    else if (strcmp("game_delete", argv[1]) == 0)
+        ok = test_game_delete();
 
     else if (strcmp("game_set_square", argv[1]) == 0)
         ok = test_game_set_square();

@@ -35,13 +35,13 @@ target_link_libraries(game_test_pgodbert game -L.)
 # ************* Pol tests *************
 
 add_test(test_pgodbert_dummy ./game_test_pgodbert dummy)
-#add_test(test_pgodbert_game_new ./game_test_pgodbert game_new)
-#add_test(test_pgodbert_game_new_empty ./game_test_pgodbert game_new_empty)
-#add_test(test_pgodbert_game_copy ./game_test_pgodbert game_copy)
-#add_test(test_pgodbert_game_equal ./game_test_pgodbert game_equal)
-#add_test(test_pgodbert_game_delete ./game_test_pgodbert game_delete)
-#add_test(test_pgodbert_game_set_square ./game_test_pgodbert game_set_square)
-#add_test(test_pgodbert_game_get_square ./game_test_pgodbert game_get_square)
+add_test(test_pgodbert_game_new ./game_test_pgodbert game_new)
+add_test(test_pgodbert_game_new_empty ./game_test_pgodbert game_new_empty)
+add_test(test_pgodbert_game_copy ./game_test_pgodbert game_copy)
+add_test(test_pgodbert_game_equal ./game_test_pgodbert game_equal)
+add_test(test_pgodbert_game_delete ./game_test_pgodbert game_delete)
+add_test(test_pgodbert_game_set_square ./game_test_pgodbert game_set_square)
+add_test(test_pgodbert_game_get_square ./game_test_pgodbert game_get_square)
 
 # ************* Gabb tests *************
 
