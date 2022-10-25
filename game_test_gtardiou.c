@@ -1,11 +1,11 @@
-# define __USE_GNU
-# include <stdbool.h>
-# include <stdio.h>
-# include <stdlib.h>
-# include <string.h>
+#define __USE_GNU
+#include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
-# include "game.h"
-# include "game_aux.h"
+#include "game.h"
+#include "game_aux.h"
 
 
 
@@ -211,7 +211,7 @@ int main(int argc, char *argv[])
   bool ok= false;
 
   if (strcmp("dummy", argv[1]) == 0){
-    ok= test_game_dummy();
+    ok= test_dummy();
   }
 
 
