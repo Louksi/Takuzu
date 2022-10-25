@@ -31,6 +31,7 @@ add_executable(game_test_ksenichault game_test_ksenichault.c)
 
 target_link_libraries(game_text game -L.)
 target_link_libraries(game_test_pgodbert game -L.)
+target_link_libraries(game_test_gtardiou game -L.)
 target_link_libraries(game_test_ksenichault game -L.)
 
 
