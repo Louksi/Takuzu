@@ -160,9 +160,9 @@ bool test_game_has_error(){
   game_delete(gtest);
 
   if (answr!= 0){
-    return false;
+    return true;
   }
-  return true;
+  return false;
 
 }
 
