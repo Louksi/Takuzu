@@ -17,7 +17,7 @@ bool test_dummy(){
 
 //********** TEST GET NUMBER **********
 bool test_game_get_number(){
-  game gtest= game_default();
+  game gtest= game_new_empty();
   ASSERT(gtest);
   square play= S_ZERO;
   uint x=0, y=0;
@@ -34,7 +34,7 @@ bool test_game_get_number(){
 
 //********** TEST GET NEXT SQUARE **********
 bool test_game_get_next_square(){
-  game gtest= game_default();
+  game gtest= game_new_empty();
   ASSERT(gtest);
   uint x=0, y=0;
   square play= S_ZERO;
@@ -52,7 +52,7 @@ bool test_game_get_next_square(){
 
 //********** TEST GET NEXT NUMBER **********
 bool test_game_get_next_number(){
-  game gtest= game_default();
+  game gtest= game_new_empty();
   ASSERT(gtest);
   uint x=0, y=0;
   square play= S_ZERO;
@@ -70,7 +70,7 @@ bool test_game_get_next_number(){
 
 //********** TEST IS EMPTY **********
 bool test_game_is_empty(){
-  game gtest= game_default();
+  game gtest= game_new_empty();
   ASSERT(gtest);
   uint x=0, y=0;
 
@@ -85,7 +85,7 @@ bool test_game_is_empty(){
 
 //********** TEST IS IMMUTABLE **********
 bool test_game_is_immutable(){
-  game gtest= game_default();
+  game gtest= game_new_empty();
   ASSERT(gtest);
   uint x=0, y=2;
 
@@ -99,9 +99,9 @@ bool test_game_is_immutable(){
   ret1= true;
 
   y=0;
-  bool answr= game_is_immutable(gtest, x, y);
+  bool answr2= game_is_immutable(gtest, x, y);
   game_delete(gtest);
-  if (answr==true){
+  if (answr2==true){
     ret2= false;
   }
   ret2= true;
@@ -116,7 +116,7 @@ bool test_game_is_immutable(){
 
 //********** TEST HAS ERROR **********
 bool test_game_has_error(){
-  game gtest= game_default();
+  game gtest= game_new_empty();
   ASSERT(gtest);
   uint x=4, y=1;
   square play= S_ZERO;
@@ -135,7 +135,7 @@ bool test_game_has_error(){
 
 //********** TEST CHECK MOVE **********
 bool test_game_check_move(){
-  game gtest= game_default();
+  game gtest= game_new_empty();
   ASSERT(gtest);
   uint x=4, y=1;
   square play= S_ZERO;
