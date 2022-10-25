@@ -11,8 +11,146 @@
 /* ********** TEST DUMMY ********** */
 
 bool test_dummy(){
-    return 1;
+  return 1;
 }
+
+
+//********** TEST GET NUMBER **********
+bool test_game_get_number(){
+  game gtest= game_default();
+  ASSERT(gtest);
+  square play= S_ZERO;
+  uint x=0, y=0;
+  game_play_move(gtest, x, y, play);
+
+  int answr= game_get_number(gtest, x, y);
+  game_delete(gtest);
+  if (answr!= 0){
+    return false;
+  }
+  return true;
+}
+
+
+//********** TEST GET NEXT SQUARE **********
+bool test_game_get_next_square(){
+  game gtest= game_default();
+  ASSERT(gtest);
+  uint x=0, y=0;
+  square play= S_ZERO;
+  game_play_move(gtest, x, y+2, play);
+  direction dir= DOWN;
+
+  int answr= game_get_next_square(gtest, x, y, dir, 2);
+  game_delete(gtest);
+  if (answr!= S_ZERO){
+    return false;
+  }
+  return true;
+}
+
+
+//********** TEST GET NEXT NUMBER **********
+bool test_game_get_next_number(){
+  game gtest= game_default();
+  ASSERT(gtest);
+  uint x=0, y=0;
+  square play= S_ZERO;
+  game_play_move(gtest, x, y+2, play);
+  direction dir= DOWN;
+
+  int answr= game_get_next_number(gtest, x, y, dir, 2);
+  game_delete(gtest);
+  if (answr!= 0){
+    return false;
+  }
+  return true;
+}
+
+
+//********** TEST IS EMPTY **********
+bool test_game_is_empty(){
+  game gtest= game_default();
+  ASSERT(gtest);
+  uint x=0, y=0;
+
+  bool answr= game_is_empty(gtest, x, y);
+  game_delete(gtest);
+  if (answr!= true){
+    return false;
+  }
+  return true;
+}
+
+
+//********** TEST IS IMMUTABLE **********
+bool test_game_is_immutable(){
+  game gtest= game_default();
+  ASSERT(gtest);
+  uint x=0, y=2;
+
+  bool ret1;
+  bool ret2;
+
+  bool answr= game_is_immutable(gtest, x, y);
+  if (answr!= true){
+    ret1= false;
+  }
+  ret1= true;
+
+  y=0;
+  bool answr= game_is_immutable(gtest, x, y);
+  game_delete(gtest);
+  if (answr==true){
+    ret2= false;
+  }
+  ret2= true;
+
+  if (ret1!= ret2){
+    return false;
+  }
+  return ret1;
+
+}
+
+
+//********** TEST HAS ERROR **********
+bool test_game_has_error(){
+  game gtest= game_default();
+  ASSERT(gtest);
+  uint x=4, y=1;
+  square play= S_ZERO;
+  game_play_move(gtest, x, y, play);
+
+
+  int answr= game_has_error(gtest, x, y);
+  game_delete(gtest);
+  if (answr!= 0){
+    return false;
+  }
+  return true;
+
+}
+
+
+//********** TEST CHECK MOVE **********
+bool test_game_check_move(){
+  game gtest= game_default();
+  ASSERT(gtest);
+  uint x=4, y=1;
+  square play= S_ZERO;
+  game_play_move(gtest, x, y, play);
+
+  bool answr= game_check_move(gtest, x, y, play);
+  game_delete(gtest);
+  if (answr!= true){
+    return false;
+  }
+    return true;
+
+}
+
+
 
 
 // ********** USAGE **********
