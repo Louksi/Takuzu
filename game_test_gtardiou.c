@@ -58,7 +58,7 @@ bool test_game_get_next_square(){
 
   uint x=0, y=0;
   square play= S_ZERO;
-  direction dir= UP;
+  direction dir= DOWN;
   int dist=1;
   game_play_move(gtest, y+dist, x, play);
 
