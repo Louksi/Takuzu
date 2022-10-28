@@ -53,7 +53,6 @@ bool test_game_get_number(){
 
 //********** TEST GET NEXT SQUARE **********
 bool test_game_get_next_square(){
-  return true;
   game gtest= game_default();
   ASSERT(gtest);
 
@@ -91,7 +90,6 @@ bool test_game_get_next_square(){
 
 //********** TEST GET NEXT NUMBER **********
 bool test_game_get_next_number(){
-  return true;
   game gtest= game_default();
   ASSERT(gtest);
 
@@ -185,7 +183,7 @@ bool test_game_has_error(){
   game gtest= game_default();
   ASSERT(gtest);
 
-  uint x=4, y=1;
+  uint x=0, y=4;
   square play= S_ZERO;
   game_play_move(gtest, y, x, play);
 
