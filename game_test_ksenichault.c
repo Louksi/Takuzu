@@ -20,21 +20,23 @@
   } while (0)
 
 
+/* *********** DUMMY TEST *********** */
+
 bool test_dummy(){
     return true;
 }
 
 
-/* *********** DUMMY TEST *********** */
 
 //game_play_move DONE
 //game_is_over DONE
 //game_restart DONE
 //game_print DONE
 //game_default DONE
-//game_default_solution  DONE
+//game_default_solution DONE
+
 bool test_game_play_move(){ 
-    game gtest=game_new_empty();
+    game gtest=game_default();
     game_play_move(gtest,0,0,S_ONE);
     ASSERT(gtest);
     if (game_get_square(gtest,0,0)!=S_ONE){
@@ -47,8 +49,8 @@ bool test_game_play_move(){
         game_delete(gtest);
         return false;
     }
-    game_play_move(gtest,5,5,S_ONE);
-    if (game_get_square(gtest,5,5)!=S_ONE){
+    game_play_move(gtest,5,4,S_ONE);
+    if (game_get_square(gtest,5,4)!=S_ONE){
         game_delete(gtest);
         return false;
     }
@@ -87,12 +89,15 @@ bool test_game_print(){
 
 
 bool test_game_restart(){
-  game gtest=game_new_empty();
+  
+  game gtest=game_default_solution();
+  game_restart(gtest);
   ASSERT(gtest);
+
     //test if all the squares (except immutable) are empty
     for (int i=0;i<DEFAULT_SIZE;i++){
         for (int j=0;j<DEFAULT_SIZE;j++){
-            if (game_get_square(gtest,i,j)!=S_IMMUTABLE_ZERO || game_get_square(gtest,i,j)!=S_IMMUTABLE_ONE){
+            if (game_get_square(gtest,i,j)!=S_IMMUTABLE_ZERO && game_get_square(gtest,i,j)!=S_IMMUTABLE_ONE){
                 if (game_get_square(gtest,i,j)!=S_EMPTY){
                     game_delete(gtest);
                     return false;
@@ -125,7 +130,7 @@ bool test_game_default_solution(){
   ASSERT(gdefault);
   for (int i=0;i<DEFAULT_SIZE;i++){
         for (int j=0;j<DEFAULT_SIZE;j++){
-            if (game_get_square(gdefault,i,j)==S_EMPTY){ //test if there is an empty square, if yes, false
+            if (game_get_square(gdefault,i,j)==S_EMPTY || game_has_error(gdefault,i,j) ){ //test if there is an empty square, if yes, false
                     game_delete(gdefault);
                     return false;
                 }
