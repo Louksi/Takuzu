@@ -70,14 +70,14 @@ bool test_game_get_next_square(){
   if (answr!= S_ZERO){
     ret1= false;
   }
-  ret2= true;
+  ret1= true;
 
   int answr2= game_get_next_square(gtest, yout, xout, dir, dist);
 
   game_delete(gtest);
 
   if (answr2!= -1){
-    ret1= false;
+    ret2= false;
   }
   ret2= true;
 
@@ -103,18 +103,19 @@ bool test_game_get_next_number(){
   uint xout= -6, yout= 18;
 
   int answr= game_get_next_number(gtest, y, x, dir, dist);
-
+  game_delete(gtest);
   if (answr!= 0){
     ret1= false;
   }
-  ret2= true;
+  ret1= true;
+
 
   int answr2= game_get_next_number(gtest, yout, xout, dir, dist);
 
   game_delete(gtest);
 
   if (answr2!= -1){
-    ret1= false;
+    ret2= false;
   }
   ret2= true;
 
@@ -122,6 +123,7 @@ bool test_game_get_next_number(){
     return true;
   }
   return false;
+
 
 }
 
@@ -183,7 +185,7 @@ bool test_game_has_error(){
   game gtest= game_default();
   ASSERT(gtest);
 
-  uint x=0, y=4;
+  uint x=1, y=1;
   square play= S_ZERO;
   game_play_move(gtest, y, x, play);
 
