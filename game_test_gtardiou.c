@@ -67,7 +67,7 @@ bool test_game_get_next_square(){
 
   int answr= game_get_next_square(gtest, y, x, dir, dist);
 
-  if (answr== 0){
+  if (answr== 1){ // j'ai mis 1 parce que c'est le numéro de S_ZERO dans l' enum type *~*
     ret1= true;
   }
   ret1= false;
