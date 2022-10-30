@@ -53,21 +53,18 @@ bool test_game_get_number(){
 
 //********** TEST GET NEXT SQUARE **********
 bool test_game_get_next_square(){
-  game gtest= game_default();
+  game gtest= game_default_solution();
   ASSERT(gtest);
 
-  uint x=0, y=0;
-  square play= S_ZERO;
+  uint x= 0, y= 0;
   direction dir= DOWN;
-  int dist=1;
-  game_set_square(gtest, y+dist, x, play);
-
+  int dist= 0;
   bool ret1, ret2;
   uint xout= -6, yout= 18;
 
   int answr= game_get_next_square(gtest, y, x, dir, dist);
 
-  if (answr== S_ZERO){
+  if (answr== 0){
     ret1= true;
   }
   ret1= false;
@@ -93,14 +90,12 @@ bool test_game_get_next_square(){
 
 //********** TEST GET NEXT NUMBER **********
 bool test_game_get_next_number(){
-  game gtest= game_default();
+  game gtest= game_default_solution();
   ASSERT(gtest);
 
-  uint x=0, y=0;
-  square play= S_ZERO;
-  int dist=1;
+  uint x= 0, y= 0;
+  int dist= 0;
   direction dir= DOWN;
-  game_play_move(gtest, y+dist, x, play);
 
   bool ret1, ret2;
   uint xout= -6, yout= 18;
