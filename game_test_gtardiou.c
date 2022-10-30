@@ -60,7 +60,7 @@ bool test_game_get_next_square(){
   square play= S_ZERO;
   direction dir= DOWN;
   int dist=1;
-  game_play_move(gtest, y+dist, x, play);
+  game_set_square(gtest, y+dist, x, play);
 
   bool ret1, ret2;
   uint xout= -6, yout= 18;
