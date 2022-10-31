@@ -95,6 +95,13 @@ bool test_game_get_next_square(){
     return false;
   }
 
+  dir= DOWN;
+  yout= DEFAULT_SIZE-1;
+
+  if (game_get_next_square(gtest, yout, x, dir, dist)!= -1){
+    game_delete(gtest);
+    return false;
+  }
 
   game_delete(gtest);
   return true;
@@ -141,6 +148,14 @@ bool test_game_get_next_number(){
   dist= 1;
 
   if (game_get_next_number(gtest, y, x, dir, dist)!= -1){
+    game_delete(gtest);
+    return false;
+  }
+
+  dir= DOWN;
+  yout= DEFAULT_SIZE-1;
+
+  if (game_get_next_number(gtest, yout, x, dir, dist)!= -1){
     game_delete(gtest);
     return false;
   }
