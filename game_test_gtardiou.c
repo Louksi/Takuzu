@@ -90,7 +90,7 @@ bool test_game_get_next_square(){
   dir= UP;
   dist= 1;
 
-  if (game_get_next_square(gtest, yout, xout, dir, dist)!= -1){
+  if (game_get_next_square(gtest, y, x, dir, dist)!= -1){
     game_delete(gtest);
     return false;
   }
@@ -140,7 +140,7 @@ bool test_game_get_next_number(){
   dir= UP;
   dist= 1;
 
-  if (game_get_next_number(gtest, yout, xout, dir, dist)!= -1){
+  if (game_get_next_number(gtest, y, x, dir, dist)!= -1){
     game_delete(gtest);
     return false;
   }
