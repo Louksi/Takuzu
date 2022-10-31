@@ -96,7 +96,7 @@ bool test_game_get_next_square(){
   }
 
   dir= DOWN;
-  yout= DEFAULT_SIZE-1;
+  uint yout= DEFAULT_SIZE-1;
 
   if (game_get_next_square(gtest, yout, x, dir, dist)!= -1){
     game_delete(gtest);
@@ -143,7 +143,6 @@ bool test_game_get_next_number(){
   }
 
 
-
   dir= UP;
   dist= 1;
 
@@ -153,7 +152,7 @@ bool test_game_get_next_number(){
   }
 
   dir= DOWN;
-  yout= DEFAULT_SIZE-1;
+  uint yout= DEFAULT_SIZE-1;
 
   if (game_get_next_number(gtest, yout, x, dir, dist)!= -1){
     game_delete(gtest);
