@@ -86,8 +86,6 @@ bool test_game_get_next_square(){
     return true;
   }
   return false;
-
-
 }
 
 
