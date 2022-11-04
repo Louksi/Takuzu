@@ -52,7 +52,7 @@ bool test_game_new()
     int size = DEFAULT_SIZE*DEFAULT_SIZE;
     square squareArray[DEFAULT_SIZE*DEFAULT_SIZE] = {S_ONE,S_EMPTY}; 
 
-    int index =rand() % (size + 1 - 1) + 1;
+    int index =rand() % (size + 1 - 1) + 1; //random int in [range from upper to lower] : rand%(upper - lower + 1)) + lower;
 
     game gtest = game_new(squareArray);
     ASSERT(gtest);
