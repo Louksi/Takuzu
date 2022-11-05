@@ -52,14 +52,18 @@ bool test_game_new()
     int size = DEFAULT_SIZE*DEFAULT_SIZE;
     square squareArray[DEFAULT_SIZE*DEFAULT_SIZE] = {S_ONE,S_EMPTY}; 
 
-    int index =rand() % (size + 1 - 1) + 1; //random int in [range from upper to lower] : rand%(upper - lower + 1)) + lower;
-
     game gtest = game_new(squareArray);
     ASSERT(gtest);
 
     bool isCorrectArray;
 
-    isCorrectArray = (squareArray[0] == S_ONE && squareArray[index] ==S_EMPTY);
+    isCorrectArray = (squareArray[0] == S_ONE);
+
+    for(int i = 1; i<size; i++)
+    {
+        isCorrectArray = (squareArray[i] ==S_EMPTY);
+    }
+    
     game_delete(gtest);
     return isCorrectArray;
 }
