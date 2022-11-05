@@ -145,12 +145,15 @@ bool test_game_set_square()
 {
     game gtest = game_new_empty();
     ASSERT(gtest);
-    square valueToSetSquare = S_EMPTY;
+    square valueToSetSquare = S_ONE;
+    int x = rand() % (DEFAULT_SIZE - 1);
+    int y = rand() % (DEFAULT_SIZE - 1);
+
     bool test_result;
 
-    game_set_square(gtest, 0, 0, valueToSetSquare);
+    game_set_square(gtest, x, y, valueToSetSquare);
 
-    if(game_get_square(gtest, 0, 0) == valueToSetSquare)
+    if(game_get_square(gtest, x, y) == valueToSetSquare)
         test_result = true;
     else test_result = false;
 
@@ -162,12 +165,15 @@ bool test_game_get_square()
 {
     game gtest = game_new_empty();
     ASSERT(gtest);
-    square valueToSetSquare = S_EMPTY;
+    square valueToSetSquare = S_ONE;
+    int x = rand() % (DEFAULT_SIZE - 1);
+    int y = rand() % (DEFAULT_SIZE - 1);
+
     bool test_result;
 
-    game_set_square(gtest, 0, 0, valueToSetSquare);
+    game_set_square(gtest, x, y, valueToSetSquare);
 
-    if(game_get_square(gtest, 0, 0) == valueToSetSquare)
+    if(game_get_square(gtest, x, y) == valueToSetSquare)
         test_result = true;
     else test_result = false;
 
