@@ -48,24 +48,31 @@ game_get_square *DONE
 
 bool test_game_new()
 {
-   
-    int size = DEFAULT_SIZE*DEFAULT_SIZE;
     square squareArray[DEFAULT_SIZE*DEFAULT_SIZE] = {S_ONE,S_EMPTY}; 
 
     game gtest = game_new(squareArray);
     ASSERT(gtest);
 
-    bool isCorrectArray;
+    bool isCorrectGame;
 
-    isCorrectArray = (squareArray[0] == S_ONE);
+    isCorrectGame = (game_get_square(gtest, 0, 0) == S_ONE);
 
-    for(int i = 1; i<size; i++)
+    if(!isCorrectGame) return false;
+
+    for(int x = 0; x<DEFAULT_SIZE; x++)
     {
-        isCorrectArray = (squareArray[i] ==S_EMPTY);
+        for(int y = 0; y<DEFAULT_SIZE; y++)
+        {
+            if(x!=0 && y!=0)
+            {
+                isCorrectGame = (game_get_square(gtest, x, y) == S_EMPTY);
+                if(!isCorrectGame) return false;
+            }
+        }
     }
     
     game_delete(gtest);
-    return isCorrectArray;
+    return isCorrectGame;
 }
 
 bool test_game_new_empty()
