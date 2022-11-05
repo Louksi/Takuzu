@@ -65,14 +65,14 @@ bool test_game_new()
         {
             if(x!=0 && y!=0)
             {
-                isCorrectGame = (game_get_square(gtest, x, y) == S_EMPTY);
+                isCorrectGame = game_is_empty(gtest,x,y);
                 if(!isCorrectGame) return false;
             }
         }
     }
     
     game_delete(gtest);
-    return isCorrectGame;
+    return true;
 }
 
 bool test_game_new_empty()
@@ -100,12 +100,15 @@ bool test_game_copy()
     game gtestCopy = game_copy(gtest);
     ASSERT(gtestCopy);
 
+    bool test_result;
+
     if(game_equal(gtest, gtestCopy))
-        return true;
-    return false;
+        test_result = true;
+    else test_result = false;
 
     game_delete(gtest);
     game_delete(gtestCopy);
+    return test_result;
 }
 
 bool test_game_equal()
@@ -118,18 +121,22 @@ bool test_game_equal()
     ASSERT(compare1);
     ASSERT(compare2);
 
+    bool test_result;
+
     if(game_equal(gtest, compare1) && !game_equal(gtest,compare2))
-        return true;
+        test_result = true;
+    else test_result = false;
 
     game_delete((game)gtest);
     game_delete((game)compare1);
     game_delete((game)compare2);
-    return false;
+    return test_result;
 }
 
 bool test_game_delete()
 {
     game gtest = game_new_empty();
+    ASSERT(gtest);
     game_delete(gtest);
     return true;
 }
@@ -139,14 +146,16 @@ bool test_game_set_square()
     game gtest = game_new_empty();
     ASSERT(gtest);
     square valueToSetSquare = S_EMPTY;
+    bool test_result;
 
     game_set_square(gtest, 0, 0, valueToSetSquare);
 
     if(game_get_square(gtest, 0, 0) == valueToSetSquare)
-        return true;
+        test_result = true;
+    else test_result = false;
 
     game_delete(gtest);
-    return false;
+    return test_result;
 }
 
 bool test_game_get_square()
@@ -154,14 +163,16 @@ bool test_game_get_square()
     game gtest = game_new_empty();
     ASSERT(gtest);
     square valueToSetSquare = S_EMPTY;
+    bool test_result;
 
     game_set_square(gtest, 0, 0, valueToSetSquare);
 
     if(game_get_square(gtest, 0, 0) == valueToSetSquare)
-        return true;
+        test_result = true;
+    else test_result = false;
 
     game_delete(gtest);
-    return false;
+    return test_result;
 }
 
 /* ********** USAGE ********** */
