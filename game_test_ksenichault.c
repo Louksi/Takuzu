@@ -70,9 +70,11 @@ bool test_game_is_over(){
     
     if (!game_is_over(gsol)){ //the default sol = game won normally
       game_delete(gsol);
+      game_delete(gtest);
       return false;
     }
     if (game_is_over(gtest)){ //test on a game not finished = game not won
+      game_delete(gsol);
       game_delete(gtest);
       return false;
     }
