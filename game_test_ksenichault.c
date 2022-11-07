@@ -75,7 +75,7 @@ bool test_game_is_over(){
     if (game_is_over(gtest2)){
       for (int i=0 ; i<DEFAULT_SIZE ; i++){
         for (int j=0 ; j<DEFAULT_SIZE ; j++){
-          if (game_has_error(gtest2,i,j){
+          if (game_has_error(gtest2,i,j)){
             return false;
           }
         }
