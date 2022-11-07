@@ -72,15 +72,20 @@ bool test_game_is_over(){
     game_play_move(gtest2,0,3,S_ONE);
     game_play_move(gtest2,0,4,S_ONE);
     game_play_move(gtest2,0,5,S_ONE);
-    if (game_is_over(gtest2)){
-      for (int i=0 ; i<DEFAULT_SIZE ; i++){
+
+
+    for (int i=0 ; i<DEFAULT_SIZE ; i++){
         for (int j=0 ; j<DEFAULT_SIZE ; j++){
-          if (game_has_error(gtest2,i,j)){
+          
+          if (game_has_error(gtest,i,j)){
+            return false;
+          }
+          if (game_has_error(gsol,i,j)){
             return false;
           }
         }
       }
-    }
+    
         
     if (!game_is_over(gsol)){ //the default sol = game won normally
       game_delete(gsol);
