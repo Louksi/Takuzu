@@ -177,15 +177,19 @@ bool test_game_is_empty(){
   bool answr= game_is_empty(gtest, y, x);
 
   if (answr!= true){
+    game_delete(gtest);
     return false;
   }
 
   play= S_ONE;
+  game_set_square(gtest, y, x, play);
+
   bool answr2= game_is_empty(gtest, y, x);
 
   game_delete(gtest);
 
   if (answr2!= false){
+    game_delete(gtest);
     return false;
   }
 
@@ -203,6 +207,7 @@ bool test_game_is_immutable(){
 
   bool answr= game_is_immutable(gtest, y, x);
   if (answr!= true){
+    game_delete(gtest);
     return false;
   }
 
@@ -212,6 +217,7 @@ bool test_game_is_immutable(){
   game_delete(gtest);
 
   if (answr2==true){
+    game_delete(gtest);
     return false;
   }
 
