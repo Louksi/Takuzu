@@ -27,7 +27,7 @@
 /* ********** TEST DUMMY ********** */
 
 bool test_dummy(){
-  return EXIT_SUCCESS;
+  return true;
 }
 
 
@@ -45,11 +45,11 @@ bool test_game_get_number(){
 
   if (answr!= 0){
     game_delete(gtest);
-    return EXIT_FAILURE;
+    return false;
   }
 
   game_delete(gtest);                                                                       // deletes the created game
-  return EXIT_SUCCESS;
+  return true;
 }
 
 
@@ -68,7 +68,7 @@ bool test_game_get_next_square(){
 
   if (game_get_next_square(gtest, y, x, dir, dist)!= game_get_square(gtest, y+dist, x)){    // checks if the output of get_next_square corresponds to the output of the right get_square
     game_delete(gtest);
-    return EXIT_FAILURE;
+    return false;
   }
 
 
@@ -77,7 +77,7 @@ bool test_game_get_next_square(){
 
   if (game_get_next_square(gtest, y, x, dir, dist)!= game_get_square(gtest, y+dist, x)){    // checks if the output of the 2 functions corresponds
     game_delete(gtest);
-    return EXIT_FAILURE;
+    return false;
   }
 
 
@@ -86,7 +86,7 @@ bool test_game_get_next_square(){
 
   if (game_get_next_square(gtest, y, x, dir, dist)!= game_get_square(gtest, y+dist, x)){    // checks if the output of the 2 functions corresponds
     game_delete(gtest);
-    return EXIT_FAILURE;
+    return false;
   }
 
 
@@ -95,7 +95,7 @@ bool test_game_get_next_square(){
 
   if (game_get_next_square(gtest, y, x, dir, dist)!= -1){                                   // checks if the function returns an error
     game_delete(gtest);
-    return EXIT_FAILURE;
+    return false;
   }
 
   dir= DOWN;                                                                                // changes the direction to DOWN
@@ -103,11 +103,11 @@ bool test_game_get_next_square(){
 
   if (game_get_next_square(gtest, yout, x, dir, dist)!= -1){                                // checks if the function returns an error
     game_delete(gtest);
-    return EXIT_FAILURE;
+    return false;
   }
 
   game_delete(gtest);
-  return EXIT_SUCCESS;
+  return true;
 }
 
 
@@ -126,7 +126,7 @@ bool test_game_get_next_number(){
 
   if (game_get_next_number(gtest, y, x, dir, dist)!= game_get_number(gtest, y+dist, x)){    // checks if the output of the 2 functions corresponds
     game_delete(gtest);
-    return EXIT_FAILURE;
+    return false;
   }
 
 
@@ -135,7 +135,7 @@ bool test_game_get_next_number(){
 
   if (game_get_next_number(gtest, y, x, dir, dist)!= game_get_number(gtest, y+dist, x)){    // checks if the output of the 2 functions corresponds
     game_delete(gtest);
-    return EXIT_FAILURE;
+    return false;
   }
 
 
@@ -144,7 +144,7 @@ bool test_game_get_next_number(){
 
   if (game_get_next_number(gtest, y, x, dir, dist)!= -1){                                   // checks if the function returns an error
     game_delete(gtest);
-    return EXIT_FAILURE;
+    return false;
   }
 
 
@@ -153,7 +153,7 @@ bool test_game_get_next_number(){
 
   if (game_get_next_number(gtest, y, x, dir, dist)!= -1){                                   // checks if the function returns an error
     game_delete(gtest);
-    return EXIT_FAILURE;
+    return false;
   }
 
   dir= DOWN;                                                                                // changes the direction to DOWN
@@ -161,12 +161,12 @@ bool test_game_get_next_number(){
 
   if (game_get_next_number(gtest, yout, x, dir, dist)!= -1){                                // checks if the function returns an error
     game_delete(gtest);
-    return EXIT_FAILURE;
+    return false;
   }
 
 
   game_delete(gtest);
-  return EXIT_SUCCESS;
+  return true;
 }
 
 
@@ -185,7 +185,7 @@ bool test_game_is_empty(){
 
   if (answr!= true){
     game_delete(gtest);
-    return EXIT_FAILURE;
+    return false;
   }
 
   play= S_ONE;                                                                              // sets a ONE square in (0,0)
@@ -197,11 +197,11 @@ bool test_game_is_empty(){
 
   if (answr2!= false){
     game_delete(gtest);
-    return EXIT_FAILURE;
+    return false;
   }
 
   game_delete(gtest);
-  return EXIT_FAILURE;
+  return false;
 }
 
 
@@ -253,11 +253,11 @@ bool test_game_has_error(){
 
   if (answr!= 0){
     game_delete(gtest);
-    return EXIT_SUCCESS;
+    return true;
   }
 
   game_delete(gtest);
-  return EXIT_FAILURE;
+  return false;
 
 }
 
@@ -277,7 +277,7 @@ bool test_game_check_move(){
 
   if (answr!= true){
     game_delete(gtest);
-    return EXIT_FAILURE;
+    return false;
   }
 
 
@@ -288,11 +288,11 @@ bool test_game_check_move(){
   game_delete(gtest);
 
   if (answr2!= false){
-    return EXIT_FAILURE;
+    return false;
   }
 
 
-  return EXIT_SUCCESS;
+  return true;
 
 }
 
@@ -365,13 +365,13 @@ int main(int argc, char *argv[])
 
 
   // print test result
-  if (ok== 0){
+  if (ok){
     fprintf(stderr, "Test \"%s\" finished: SUCCESS\n", argv[1]);
-    return EXIT_SUCCESS;
+    return true;
   }
   else{
     fprintf(stderr, "Test \"%s\" finished: FAILURE\n", argv[1]);
-    return EXIT_FAILURE;
+    return false;
   }
 }
 
