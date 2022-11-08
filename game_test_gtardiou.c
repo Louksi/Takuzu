@@ -143,13 +143,23 @@ bool test_game_get_next_number(){
   }
 
 
-  dir= UP;
+  dir= RIGHT;
   dist= 1;
+
+  if (game_get_next_number(gtest, y, x, dir, dist)!= game_get_number(gtest, y, x+dist)){
+    game_delete(gtest);
+    return false;
+  }
+
+
+  dir= UP;
 
   if (game_get_next_number(gtest, y, x, dir, dist)!= -1){
     game_delete(gtest);
     return false;
   }
+
+
 
 
   dir= DOWN;
@@ -189,7 +199,7 @@ bool test_game_is_immutable(){
   game gtest= game_default();
   ASSERT(gtest);
 
-  uint x= 0, y= 2;
+  uint x= 5, y= 5;
 
 
   bool answr= game_is_immutable(gtest, y, x);
@@ -197,7 +207,7 @@ bool test_game_is_immutable(){
     return= false;
   }
 
-  y= 0;
+  x= 5, y= 5;
   bool answr2= game_is_immutable(gtest, y, x);
 
   game_delete(gtest);
@@ -247,6 +257,12 @@ bool test_game_check_move(){
   game_delete(gtest);
 
   if (answr!= true){
+    return false;
+  }
+
+  x= 5, y= 5;
+  bool answr2= game_check_move(gtest, y, x, play);
+  if (answr2!= false){
     return false;
   }
 
