@@ -206,7 +206,7 @@ bool test_game_is_immutable(){
   uint x=0, y=2;
 
   bool answr= game_is_immutable(gtest, y, x);
-  if (answr!= true){
+  if (answr== false){
     game_delete(gtest);
     return false;
   }
@@ -216,7 +216,7 @@ bool test_game_is_immutable(){
 
   game_delete(gtest);
 
-  if (answr2==true){
+  if (answr2== true){
     game_delete(gtest);
     return false;
   }
