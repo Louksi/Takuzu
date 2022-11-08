@@ -1,3 +1,8 @@
+// Heyo  o/
+// This file allows you to run one of your tests
+// thus you can see individually whether it works or not
+// It is pretty useful 
+
 {
     "version": "0.2.0",
     "configurations": [{
