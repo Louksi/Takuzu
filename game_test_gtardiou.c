@@ -229,7 +229,7 @@ bool test_game_is_immutable(){
 
 
   game_delete(gtest);
-  return true;
+  return EXIT_SUCCESS;
 
 }
 
