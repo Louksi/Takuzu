@@ -171,14 +171,24 @@ bool test_game_is_empty(){
   ASSERT(gtest);
 
   uint x=0, y=0;
+  square play= S_EMPTY;
+  game_set_square(gtest, y, x, play);
 
   bool answr= game_is_empty(gtest, y, x);
-
-  game_delete(gtest);
 
   if (answr!= true){
     return false;
   }
+
+  play= S_ONE;
+  bool answr2= game_is_empty(gtest, y, x);
+
+  game_delete(gtest);
+
+  if (answr2!= false){
+    return false;
+  }
+
   return true;
 }
 
@@ -190,14 +200,10 @@ bool test_game_is_immutable(){
 
   uint x=0, y=2;
 
-  bool ret1;
-  bool ret2;
-
   bool answr= game_is_immutable(gtest, y, x);
   if (answr!= true){
-    ret1= false;
+    return= false;
   }
-  ret1= true;
 
   y=0;
   bool answr2= game_is_immutable(gtest, y, x);
@@ -205,14 +211,10 @@ bool test_game_is_immutable(){
   game_delete(gtest);
 
   if (answr2==true){
-    ret2= false;
+    return= false;
   }
-  ret2= true;
 
-  if (ret1== ret2 && ret1== true){
-    return true;
-  }
-  return false;
+  return true;
 
 }
 
@@ -250,12 +252,21 @@ bool test_game_check_move(){
 
   bool answr= game_check_move(gtest, y, x, play);
 
-  game_delete(gtest);
-
   if (answr!= true){
     return false;
   }
-    return true;
+
+
+  x= 5, y= 5;                                       //check immutable
+  bool answr2= game_check_move(gtest, y, x, play);
+
+  game_delete(gtest);
+
+  if (answr2!= false){
+    return false;
+  }
+
+  return true;
 
 }
 
