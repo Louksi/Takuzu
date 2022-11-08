@@ -208,7 +208,7 @@ bool test_game_is_immutable(){
   bool answr= game_is_immutable(gtest, y, x);
   if (answr== false){
     game_delete(gtest);
-    return false;
+    return EXIT_FAILURE;
   }
 
   y=0;
@@ -218,7 +218,7 @@ bool test_game_is_immutable(){
 
   if (answr2== true){
     game_delete(gtest);
-    return false;
+    return EXIT_FAILURE;
   }
 
 
