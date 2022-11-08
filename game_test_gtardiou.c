@@ -189,6 +189,7 @@ bool test_game_is_empty(){
     return false;
   }
 
+
   return true;
 }
 
@@ -202,7 +203,7 @@ bool test_game_is_immutable(){
 
   bool answr= game_is_immutable(gtest, y, x);
   if (answr!= true){
-    return= false;
+    return false;
   }
 
   y=0;
@@ -211,8 +212,9 @@ bool test_game_is_immutable(){
   game_delete(gtest);
 
   if (answr2==true){
-    return= false;
+    return false;
   }
+
 
   return true;
 
@@ -265,6 +267,7 @@ bool test_game_check_move(){
   if (answr2!= false){
     return false;
   }
+
 
   return true;
 
