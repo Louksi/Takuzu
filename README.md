@@ -20,12 +20,12 @@ __Pol:__
 - [X] game_get_square       <sub>game.h</sub>
 
 __Gabbyy:__
-- [ ] game_get_number       <sub>game.h</sub>
-- [ ] game_get_next_square      <sub>game.h</sub>
-- [ ] game_get_next_number      <sub>game.h</sub>
+- [X] game_get_number       <sub>game.h</sub>
+- [X] game_get_next_square      <sub>game.h</sub>
+- [X] game_get_next_number      <sub>game.h</sub>
 - [ ] game_is_empty     <sub>game.h</sub>
 - [ ] game_is_immutable     <sub>game.h</sub>
-- [ ] game_has_error        <sub>game.h</sub>
+- [X] game_has_error        <sub>game.h</sub>
 - [ ] game_check_move       <sub>game.h</sub>
 
 __Kimia:__
