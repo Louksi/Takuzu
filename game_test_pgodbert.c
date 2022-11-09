@@ -115,12 +115,11 @@ bool test_game_equal()
 {
 
     square array[DEFAULT_SIZE*DEFAULT_SIZE] = {S_ONE,S_EMPTY};
-    square compArr1[DEFAULT_SIZE*DEFAULT_SIZE] = {S_ONE,S_EMPTY};
-    square compArr2[DEFAULT_SIZE*DEFAULT_SIZE] = {S_IMMUTABLE_ONE,S_EMPTY};
+    square compArr1[DEFAULT_SIZE*DEFAULT_SIZE] = {S_IMMUTABLE_ONE,S_EMPTY};
 
     cgame gtest = game_new(array);
-    cgame compare1 = game_new(compArr1);
-    cgame compare2 = game_new(compArr2);
+    cgame compare1 = game_new(array);
+    cgame compare2 = game_new(compArr1);
 
     ASSERT(gtest);
     ASSERT(compare1);
