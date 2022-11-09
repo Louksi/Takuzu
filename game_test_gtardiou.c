@@ -30,7 +30,6 @@ bool test_dummy(){
   return 1;
 }
 
-
 //********** TEST GET NUMBER **********
 bool test_game_get_number(){
   game gtest= game_default();
@@ -65,7 +64,7 @@ bool test_game_get_next_square(){
 
   if (game_get_next_square(gtest, y, x, dir, dist)!= game_get_square(gtest, y+dist, x)){
     game_delete(gtest);
-    return false;
+    return EXIT_FAILURE;
   }
 
 
@@ -74,7 +73,7 @@ bool test_game_get_next_square(){
 
   if (game_get_next_square(gtest, y, x, dir, dist)!= game_get_square(gtest, y+dist, x)){
     game_delete(gtest);
-    return false;
+    return EXIT_FAILURE;
   }
 
 
@@ -83,7 +82,7 @@ bool test_game_get_next_square(){
 
   if (game_get_next_square(gtest, y, x, dir, dist)!= game_get_square(gtest, y+dist, x)){
     game_delete(gtest);
-    return false;
+    return EXIT_FAILURE;
   }
 
 
@@ -92,7 +91,7 @@ bool test_game_get_next_square(){
 
   if (game_get_next_square(gtest, y, x, dir, dist)!= -1){
     game_delete(gtest);
-    return false;
+    return EXIT_FAILURE;
   }
 
   dir= DOWN;
@@ -100,11 +99,11 @@ bool test_game_get_next_square(){
 
   if (game_get_next_square(gtest, yout, x, dir, dist)!= -1){
     game_delete(gtest);
-    return false;
+    return EXIT_FAILURE;
   }
 
   game_delete(gtest);
-  return true;
+  return EXIT_SUCCESS;
 }
 
 
@@ -121,7 +120,7 @@ bool test_game_get_next_number(){
 
   if (game_get_next_number(gtest, y, x, dir, dist)!= game_get_number(gtest, y+dist, x)){
     game_delete(gtest);
-    return false;
+    return EXIT_FAILURE;
   }
 
 
@@ -130,7 +129,7 @@ bool test_game_get_next_number(){
 
   if (game_get_next_number(gtest, y, x, dir, dist)!= game_get_number(gtest, y+dist, x)){
     game_delete(gtest);
-    return false;
+    return EXIT_FAILURE;
   }
 
 
@@ -139,7 +138,7 @@ bool test_game_get_next_number(){
 
   if (game_get_next_number(gtest, y, x, dir, dist)!= -1){
     game_delete(gtest);
-    return false;
+    return EXIT_FAILURE;
   }
 
 
@@ -148,7 +147,7 @@ bool test_game_get_next_number(){
 
   if (game_get_next_number(gtest, y, x, dir, dist)!= -1){
     game_delete(gtest);
-    return false;
+    return EXIT_FAILURE;
   }
 
   dir= DOWN;
@@ -156,12 +155,12 @@ bool test_game_get_next_number(){
 
   if (game_get_next_number(gtest, yout, x, dir, dist)!= -1){
     game_delete(gtest);
-    return false;
+    return EXIT_FAILURE;
   }
 
 
   game_delete(gtest);
-  return true;
+  return EXIT_SUCCESS;
 }
 
 
@@ -178,7 +177,7 @@ bool test_game_is_empty(){
 
   if (answr!= true){
     game_delete(gtest);
-    return false;
+    return EXIT_FAILURE;
   }
 
   play= S_ONE;
@@ -188,9 +187,11 @@ bool test_game_is_empty(){
 
   game_delete(gtest);
 
+  game_delete(gtest);
+
   if (answr2!= false){
     game_delete(gtest);
-    return false;
+    return EXIT_FAILURE;
   }
 
 
@@ -240,6 +241,7 @@ bool test_game_has_error(){
   int answr= game_has_error(gtest, y, x);
 
   game_delete(gtest);
+
 
   if (answr!= 0){
     return true;
