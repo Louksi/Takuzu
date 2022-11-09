@@ -63,13 +63,13 @@ bool test_game_play_move(){
 bool test_game_is_over(){
     game gsol=game_default_solution();
     game gtest=game_copy(gsol);
-    game gtest2=game_copy(gsol);
+    game gtest2=game_new_empty();
     ASSERT(gsol);
     ASSERT(gtest);
     ASSERT(gtest2);
     game_play_move(gtest,0,0,S_ONE);
+    game_play_move(gtest2,0,2,S_ZERO);
     game_play_move(gtest2,0,3,S_ZERO);
-    
     game_play_move(gtest2,0,4,S_ZERO);
 
     bool b=true;
