@@ -34,6 +34,10 @@ bool test_dummy(){
 
 
 //********** TEST GET NUMBER **********
+// creates a new game default
+// plays a ZERO move in (0,0)
+// checks if the output of the function corresponds to a ZERO square
+// deletes the created game and returns
 
 bool test_game_get_number(){
   game gtest= game_default();
@@ -45,16 +49,25 @@ bool test_game_get_number(){
 
   int answr= game_get_number(gtest, y, x);
 
-  game_delete(gtest);
-
   if (answr!= 0){
+    game_delete(gtest);
     return false;
   }
+
+  game_delete(gtest);
   return true;
 }
 
 
+
 //********** TEST GET NEXT SQUARE **********
+// creates a new game default
+// * sets a ZERO square in (0,0) and checks if the outputs of the 2 functions are equivalent
+// * sets a ONE square in (0,0) and checks if the outputs of the 2 functions are equivalent
+// * sets an EMPTY square in (0,0) and checks if the outputs of the 2 functions are equivalent
+// * changes the direction and the distance so that the given position is out of the grid (UP) and checks if the output of the function is an error
+// * changes the direction and the y coordinate so that the given position is out of the grid (DOWN) and checks if the output of the function is an error
+// deletes the created game and returns
 
 bool test_game_get_next_square(){
   game gtest= game_default();
@@ -68,34 +81,31 @@ bool test_game_get_next_square(){
 
   if (game_get_next_square(gtest, y, x, dir, dist)!= game_get_square(gtest, y+dist, x)){
     game_delete(gtest);
-    return EXIT_FAILURE;
+    return false;
   }
-
 
   play= S_ONE;
   game_set_square(gtest, y+dist, x, play);
 
   if (game_get_next_square(gtest, y, x, dir, dist)!= game_get_square(gtest, y+dist, x)){
     game_delete(gtest);
-    return EXIT_FAILURE;
+    return false;
   }
-
 
   play= S_EMPTY;
   game_set_square(gtest, y+dist, y, play);
 
   if (game_get_next_square(gtest, y, x, dir, dist)!= game_get_square(gtest, y+dist, x)){
     game_delete(gtest);
-    return EXIT_FAILURE;
+    return false;
   }
-
 
   dir= UP;
   dist= 1;
 
   if (game_get_next_square(gtest, y, x, dir, dist)!= -1){
     game_delete(gtest);
-    return EXIT_FAILURE;
+    return false;
   }
 
   dir= DOWN;
@@ -103,16 +113,25 @@ bool test_game_get_next_square(){
 
   if (game_get_next_square(gtest, yout, x, dir, dist)!= -1){
     game_delete(gtest);
-    return EXIT_FAILURE;
+    return false;
   }
 
   game_delete(gtest);
-  return EXIT_SUCCESS;
+  return true;
 }
 
 
 
+
+
 //********** TEST GET NEXT NUMBER **********
+// creates a new game default
+// * plays a ZERO move in (0,0) and checks if the outputs of the 2 functions are equivalent
+// * plays a ONE move in (0,0) and checks if the outputs of the 2 functions are equivalent
+// * plays an EMPTY move in (0,0) and checks if the output of the 2 functions are equivalent
+// * changes the direction and the distance so that the given position is out of the grid (UP) and checks if the output of the function is an error
+// * changes the direction and the y coordinate so that the given position is out of the grid (DOWN) and checks if the output of the function is an error
+// deletes the created game and returns
 
 bool test_game_get_next_number(){
   game gtest= game_default();
@@ -126,34 +145,31 @@ bool test_game_get_next_number(){
 
   if (game_get_next_number(gtest, y, x, dir, dist)!= game_get_number(gtest, y+dist, x)){
     game_delete(gtest);
-    return EXIT_FAILURE;
+    return false;
   }
-
 
   play= S_ONE;
   game_play_move(gtest, y+dist, x, play);
 
   if (game_get_next_number(gtest, y, x, dir, dist)!= game_get_number(gtest, y+dist, x)){
     game_delete(gtest);
-    return EXIT_FAILURE;
+    return false;
   }
-
 
   play= S_EMPTY;
   game_play_move(gtest, y+dist, x, play);
 
   if (game_get_next_number(gtest, y, x, dir, dist)!= -1){
     game_delete(gtest);
-    return EXIT_FAILURE;
+    return false;
   }
-
 
   dir= UP;
   dist= 1;
 
   if (game_get_next_number(gtest, y, x, dir, dist)!= -1){
     game_delete(gtest);
-    return EXIT_FAILURE;
+    return false;
   }
 
   dir= DOWN;
@@ -161,17 +177,21 @@ bool test_game_get_next_number(){
 
   if (game_get_next_number(gtest, yout, x, dir, dist)!= -1){
     game_delete(gtest);
-    return EXIT_FAILURE;
+    return false;
   }
 
-
   game_delete(gtest);
-  return EXIT_SUCCESS;
+  return true;
 }
 
 
 
+
 //********** TEST IS EMPTY **********
+// creates a new game default
+// * sets an EMPTY square in (0,0) and checks if the output of the function is TRUE
+// * sets a ONE square in (0,0) and checks if the output of the function is FALSE
+// deletes the created game and returns
 
 bool test_game_is_empty(){
   game gtest= game_default();
@@ -183,9 +203,9 @@ bool test_game_is_empty(){
 
   bool answr= game_is_empty(gtest, y, x);
 
-  if (answr!= true){
+  if (answr== false){
     game_delete(gtest);
-    return EXIT_FAILURE;
+    return false;
   }
 
   play= S_ONE;
@@ -193,29 +213,29 @@ bool test_game_is_empty(){
 
   bool answr2= game_is_empty(gtest, y, x);
 
-  game_delete(gtest);
-
-  game_delete(gtest);
-
-  if (answr2!= false){
+  if (answr2== true){
     game_delete(gtest);
-    return EXIT_FAILURE;
+    return false;
   }
 
-
+  game_delete(gtest);
   return true;
 }
 
 
 
+
 //********** TEST IS IMMUTABLE **********
+// creates a new game default
+// * given the immutable square (0,2), checks if the output of the function is TRUE
+// * changes the y coordinate so given the non-immutable square (0,0), checks if the output of the function is FALSE
+// deletes the created game and returns
 
 bool test_game_is_immutable(){
   game gtest= game_default();
   ASSERT(gtest);
 
   uint x=0, y=2;
-
   bool answr= game_is_immutable(gtest, y, x);
   if (answr== false){
     game_delete(gtest);
@@ -225,21 +245,23 @@ bool test_game_is_immutable(){
   y=0;
   bool answr2= game_is_immutable(gtest, y, x);
 
-  game_delete(gtest);
-
   if (answr2== true){
     game_delete(gtest);
     return EXIT_FAILURE;
   }
 
-
+  game_delete(gtest);
   return true;
-
 }
 
 
 
+
 //********** TEST HAS ERROR **********
+// creates a new game default
+// plays a ZERO move in (1,1)
+// checks if the output of the function is an error (non-zero output)
+// deletes the created game and returns
 
 bool test_game_has_error(){
   game gtest= game_default();
@@ -249,22 +271,25 @@ bool test_game_has_error(){
   square play= S_ZERO;
   game_play_move(gtest, y, x, play);
 
-
   int answr= game_has_error(gtest, y, x);
 
-  game_delete(gtest);
-
-
   if (answr!= 0){
+    game_delete(gtest);
     return true;
   }
-  return false;
 
+  game_delete(gtest);
+  return false;
 }
 
 
 
+
 //********** TEST CHECK MOVE **********
+// creates a new game default
+// * plays a ZERO move in (4,1) and checks if the output of the function is TRUE
+// * plays a ZERO move in (5,5) and checks if the output of the function is FALSE
+// deletes the created game and returns
 
 bool test_game_check_move(){
   game gtest= game_default();
@@ -276,24 +301,22 @@ bool test_game_check_move(){
 
   bool answr= game_check_move(gtest, y, x, play);
 
-  if (answr!= true){
+  if (answr== false){
     return false;
   }
 
-
-  x= 5, y= 5;                                       //check immutable
+  x= 5, y= 5;
   bool answr2= game_check_move(gtest, y, x, play);
 
-  game_delete(gtest);
-
-  if (answr2!= false){
+  if (answr2== true){
+    game_delete(gtest);
     return false;
   }
 
-
+  game_delete(gtest);
   return true;
-
 }
+
 
 
 
@@ -373,12 +396,6 @@ int main(int argc, char *argv[])
     return EXIT_FAILURE;
   }
 }
-
-
-
-
-
-
 
 
 
