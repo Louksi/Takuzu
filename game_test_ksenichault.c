@@ -63,7 +63,7 @@ bool test_game_play_move(){
 bool test_game_is_over(){
     game gsol=game_default_solution();
     game gtest=game_new_empty();
-    game gtest2=game_new_empty();
+    game gtest2=game_default();
     ASSERT(gsol);
     ASSERT(gtest);
     ASSERT(gtest2);
@@ -72,6 +72,15 @@ bool test_game_is_over(){
     game_play_move(gtest2,0,3,S_ONE);
     game_play_move(gtest2,0,4,S_ONE);
     game_play_move(gtest2,0,5,S_ONE);
+
+    int b=0;
+    for (int i=0;i<DEFAULT_SIZE;i++){
+        for (int j=0;j<DEFAULT_SIZE;j++){
+            if (game_has_error(gtest2,i,j)){
+                b=1;
+            }
+        }
+    }
         
     if (!game_is_over(gsol)){ //the default sol = game won normally
       game_delete(gsol);
@@ -86,7 +95,7 @@ bool test_game_is_over(){
       return false;
     }
 
-    if (game_is_over(gtest2)){ //test on a game not finished = game not won
+    if (game_is_over(gtest2) && b==1){ 
       game_delete(gsol);
       game_delete(gtest);
       game_delete(gtest2);
