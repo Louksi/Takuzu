@@ -34,10 +34,10 @@ bool test_dummy(){
 //********** TEST GET NUMBER **********
 
 bool test_game_get_number(){
-  game gtest= game_default();                                                               // creates a new default game
+  game gtest= game_default();                                              // creates a new default game
   ASSERT(gtest);
 
-  square play= S_ZERO;                                                                      // plays a ZERO square in (0,0)
+  square play= S_ZERO;                                                     // plays a ZERO square in (0,0)
   uint x= 0, y= 0;
   game_play_move(gtest, y, x, play);
 
@@ -193,13 +193,15 @@ bool test_game_is_empty(){
 
   bool answr2= game_is_empty(gtest, y, x);                                                  // checks if the given square is empty or not : FALSE here
 
+  game_delete(gtest);
+
   if (answr2!= false){
     game_delete(gtest);
     return false;
   }
 
   game_delete(gtest);
-  return true;
+  return false;
 }
 
 
@@ -229,7 +231,7 @@ bool test_game_is_immutable(){
 
 
   game_delete(gtest);
-  return true;
+  return EXIT_SUCCESS;
 
 }
 
@@ -248,13 +250,14 @@ bool test_game_has_error(){
 
   int answr= game_has_error(gtest, y, x);                                                   // checks if the given square is correct or an error : 0 here
 
+
   if (answr!= 0){
     game_delete(gtest);
-    return false;
+    return true;
   }
 
   game_delete(gtest);
-  return true;
+  return false;
 
 }
 
@@ -282,14 +285,13 @@ bool test_game_check_move(){
 
   bool answr2= game_check_move(gtest, y, x, play);                                        // checks if the move is playable or not : FALSE here because immutable square
 
+  game_delete(gtest);
 
   if (answr2!= false){
-    game_delete(gtest);
     return false;
   }
 
 
-  game_delete(gtest);
   return true;
 
 }
@@ -363,7 +365,7 @@ int main(int argc, char *argv[])
 
 
   // print test result
-  if (ok== true){
+  if (ok){
     fprintf(stderr, "Test \"%s\" finished: SUCCESS\n", argv[1]);
     return true;
   }
