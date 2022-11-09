@@ -86,6 +86,9 @@ bool test_game_is_over(){
           }
         }
     }
+    if (!game_is_over(gsol)){ //the default sol = game won normally
+      b=false;
+    }
     game_delete(gsol);
     game_delete(gtest);
     game_delete(gtest2);
