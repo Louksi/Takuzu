@@ -15,7 +15,7 @@ __Pol:__
 - [X] game_new_empty        <sub>game.h</sub>
 - [X] game_copy     <sub>game.h</sub>
 - [X] game_equal        <sub>game.h</sub>
-- [ ] game_delete       <sub>game.h</sub>
+- [X] game_delete       <sub>game.h</sub>
 - [X] game_set_square       <sub>game.h</sub>
 - [X] game_get_square       <sub>game.h</sub>
 
