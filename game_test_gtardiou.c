@@ -10,6 +10,7 @@
 
 
 // ********** ASSERT **********
+
 #define ASSERT(expr)                                                                  \
   do                                                                                  \
   {                                                                                   \
@@ -30,7 +31,10 @@ bool test_dummy(){
   return 1;
 }
 
+
+
 //********** TEST GET NUMBER **********
+
 bool test_game_get_number(){
   game gtest= game_default();
   ASSERT(gtest);
@@ -51,7 +55,7 @@ bool test_game_get_number(){
 
 
 //********** TEST GET NEXT SQUARE **********
-// out - zero - one - empty
+
 bool test_game_get_next_square(){
   game gtest= game_default();
   ASSERT(gtest);
@@ -107,7 +111,9 @@ bool test_game_get_next_square(){
 }
 
 
+
 //********** TEST GET NEXT NUMBER **********
+
 bool test_game_get_next_number(){
   game gtest= game_default();
   ASSERT(gtest);
@@ -164,7 +170,9 @@ bool test_game_get_next_number(){
 }
 
 
+
 //********** TEST IS EMPTY **********
+
 bool test_game_is_empty(){
   game gtest= game_default();
   ASSERT(gtest);
@@ -199,7 +207,9 @@ bool test_game_is_empty(){
 }
 
 
+
 //********** TEST IS IMMUTABLE **********
+
 bool test_game_is_immutable(){
   game gtest= game_default();
   ASSERT(gtest);
@@ -228,7 +238,9 @@ bool test_game_is_immutable(){
 }
 
 
+
 //********** TEST HAS ERROR **********
+
 bool test_game_has_error(){
   game gtest= game_default();
   ASSERT(gtest);
@@ -251,7 +263,9 @@ bool test_game_has_error(){
 }
 
 
+
 //********** TEST CHECK MOVE **********
+
 bool test_game_check_move(){
   game gtest= game_default();
   ASSERT(gtest);
