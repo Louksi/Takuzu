@@ -61,64 +61,15 @@ bool test_game_play_move(){
 
 
 bool test_game_is_over(){
-    game gsol=game_default_solution();
-    game gtest=game_copy(gsol);
-    game gtest2=game_new_empty();
-    ASSERT(gsol);
-    ASSERT(gtest);
+    game gtest2=game_default();
     ASSERT(gtest2);
-    game_play_move(gtest,0,0,S_ONE);
-    game_play_move(gtest2,0,2,S_ZERO);
+   
     game_play_move(gtest2,0,3,S_ZERO);
     game_play_move(gtest2,0,4,S_ZERO);
-    int compt_h_zero=0;
-    int compt_h_one=0;
-    int compt_v_zero=0;
-    int compt_v_one=0;
     bool b=true;
-    bool b2=true;
     if (game_is_over(gtest2)){
       return false;
     }
-    for (int i=0;i<DEFAULT_SIZE;i++){
-        for (int j=0;j<DEFAULT_SIZE;j++){
-          if (game_has_error(gsol,i,j) && game_is_over(gsol)){
-            b=false;
-          }
-          if (game_has_error(gtest,i,j) && game_is_over(gtest)){
-            b=false;
-          }
-          if (game_has_error(gtest2,i,j) && game_is_over(gtest2)){
-            b=false;
-          }
-          if (game_get_square(gsol,i,j)==S_IMMUTABLE_ONE || game_get_square(gsol,i,j)==S_ONE){
-            compt_h_one++;
-          }
-          if (game_get_square(gsol,i,j)==S_IMMUTABLE_ZERO || game_get_square(gsol,i,j)==S_ZERO){
-            compt_h_zero++;
-          }
-          
-          
-          if (game_get_square(gsol,j,i)==S_IMMUTABLE_ONE || game_get_square(gsol,j,i)==S_ONE){
-            compt_v_one++;
-          }
-          if (game_get_square(gsol,j,i)==S_IMMUTABLE_ZERO || game_get_square(gsol,j,i)==S_ZERO){
-            compt_v_zero++;
-          }
-        }
-        if (compt_h_one!=compt_h_zero || compt_v_one!=compt_v_zero){
-          b2=false;
-        }
-        compt_h_one=0,compt_h_zero=0,compt_v_one=0,compt_v_zero=0;
-    }
-    if (game_is_over(gsol) && b2==false){ //the default sol = game won normally
-      b=false;
-    }
-    if (!game_is_over(gsol)){ //the default sol = game won normally
-      b=false;
-    }
-    game_delete(gsol);
-    game_delete(gtest);
     game_delete(gtest2);
     return b;
   
