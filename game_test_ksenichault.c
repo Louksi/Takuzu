@@ -76,10 +76,14 @@ bool test_game_is_over(){
     int compt_h_zero=0,compt_h_one=0,compt_v_zero=0,compt_v_one=0;
     bool b=true,b2=true;
     if (game_is_over(gtest2)){
-      b=false;
+      game_delete(gsol);
+      game_delete(gtest);
+      game_delete(gtest2);
+      return false;
     }
     for (int i=0;i<DEFAULT_SIZE;i++){
         for (int j=0;j<DEFAULT_SIZE;j++){
+          
           if (game_get_square(gsol,i,j)==S_IMMUTABLE_ONE || game_get_square(gsol,i,j)==S_ONE){
             compt_h_one++;
           }
