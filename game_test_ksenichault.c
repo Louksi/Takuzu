@@ -62,44 +62,67 @@ bool test_game_play_move(){
 
 bool test_game_is_over(){
     game gsol=game_default_solution();
-    game gtest=game_new_empty();
-    game gtest2=game_new_empty();
+    game gtest=game_copy(gsol);
+    game gtest2=game_copy(gsol);
     ASSERT(gsol);
     ASSERT(gtest);
     ASSERT(gtest2);
     game_play_move(gtest,0,0,S_ONE);
-    
-    game_play_move(gtest2,0,3,S_ONE);
-    game_play_move(gtest2,0,4,S_ONE);
-    game_play_move(gtest2,0,5,S_ONE);
-
-
-    for (int i=0 ; i<DEFAULT_SIZE ; i++){
-        for (int j=0 ; j<DEFAULT_SIZE ; j++){
-          
-          if (game_has_error(gtest,i,j)){
-            return false;
+   
+    game_play_move(gtest2,0,3,S_ZERO);
+    game_play_move(gtest2,0,0,S_ONE);
+    game_play_move(gtest2,3,0,S_ZERO);
+    game_play_move(gtest2,3,3,S_ONE);
+    int compt_h_zero=0,compt_h_one=0,compt_v_zero=0,compt_v_one=0;
+    bool b=true,b2=true;
+    if (game_is_over(gtest2)){
+      game_delete(gsol);
+      game_delete(gtest);
+      game_delete(gtest2);
+      return false;
+    }
+    for (int i=0;i<DEFAULT_SIZE;i++){
+        for (int j=0;j<DEFAULT_SIZE;j++){
+          if (game_has_error(gsol,i,j) && game_is_over(gsol)){
+            b=false;
           }
-          if (game_has_error(gsol,i,j)){
-            return false;
+          if (game_has_error(gtest,i,j) && game_is_over(gtest)){
+            b=false;
+          }
+          if (game_has_error(gtest2,i,j) && game_is_over(gtest2)){
+            b=false;
+          }
+          if (game_get_square(gsol,i,j)==S_IMMUTABLE_ONE || game_get_square(gsol,i,j)==S_ONE){
+            compt_h_one++;
+          }
+          if (game_get_square(gsol,i,j)==S_IMMUTABLE_ZERO || game_get_square(gsol,i,j)==S_ZERO){
+            compt_h_zero++;
+          }
+          
+          if (game_get_square(gsol,j,i)==S_IMMUTABLE_ONE || game_get_square(gsol,j,i)==S_ONE){
+            compt_v_one++;
+          }
+          if (game_get_square(gsol,j,i)==S_IMMUTABLE_ZERO || game_get_square(gsol,j,i)==S_ZERO){
+            compt_v_zero++;
           }
         }
-      }
-    
-        
+        if (compt_h_one!=compt_h_zero || compt_v_one!=compt_v_zero){ //test if the nbr of 1==nbr of 2 on each line & column
+          b2=false;
+        }
+        compt_h_one=0,compt_h_zero=0,compt_v_one=0,compt_v_zero=0;
+    }
+    if (game_is_over(gsol) && b2==false){ //the default sol = game won normally
+      b=false;
+    }
     if (!game_is_over(gsol)){ //the default sol = game won normally
-      game_delete(gsol);
-      game_delete(gtest);
-      return false;
+      b=false;
     }
-    if (game_is_over(gtest)){ //test on a game not finished = game not won
-      game_delete(gsol);
-      game_delete(gtest);
-      return false;
-    }
+    
     game_delete(gsol);
     game_delete(gtest);
-    return true;
+    game_delete(gtest2);
+    return b;
+  
 }
 
 

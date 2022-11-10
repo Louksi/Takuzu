@@ -48,7 +48,7 @@ game_get_square *DONE
 
 bool test_game_new()
 {
-    square squareArray[DEFAULT_SIZE*DEFAULT_SIZE] = {S_ONE,S_EMPTY}; 
+    square squareArray[DEFAULT_SIZE*DEFAULT_SIZE] = {S_ONE,S_EMPTY};
 
     game gtest = game_new(squareArray);
     ASSERT(gtest);
@@ -70,7 +70,7 @@ bool test_game_new()
             }
         }
     }
-    
+
     game_delete(gtest);
     return true;
 }
@@ -113,9 +113,13 @@ bool test_game_copy()
 
 bool test_game_equal()
 {
-    cgame gtest = game_new_empty();
-    cgame compare1 = game_new_empty();
-    cgame compare2 = game_default();
+
+    square array[DEFAULT_SIZE*DEFAULT_SIZE] = {S_ONE,S_EMPTY};
+    square compArr1[DEFAULT_SIZE*DEFAULT_SIZE] = {S_IMMUTABLE_ONE,S_EMPTY};
+
+    cgame gtest = game_new(array);
+    cgame compare1 = game_new(array);
+    cgame compare2 = game_new(compArr1);
 
     ASSERT(gtest);
     ASSERT(compare1);
