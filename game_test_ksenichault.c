@@ -77,6 +77,9 @@ bool test_game_is_over(){
     int compt_v_one=0;
     bool b=true;
     bool b2=true;
+    if (game_is_over(gtest2)){
+      return false;
+    }
     for (int i=0;i<DEFAULT_SIZE;i++){
         for (int j=0;j<DEFAULT_SIZE;j++){
           if (game_has_error(gsol,i,j) && game_is_over(gsol)){
