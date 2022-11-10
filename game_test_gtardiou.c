@@ -208,7 +208,7 @@ bool test_game_is_empty(){
     return false;
   }
 
-  play= S_ONE;
+  play= S_ZERO;
   game_set_square(gtest, y, x, play);
 
   bool answr2= game_is_empty(gtest, y, x);
