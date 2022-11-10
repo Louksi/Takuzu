@@ -83,7 +83,15 @@ bool test_game_is_over(){
     }
     for (int i=0;i<DEFAULT_SIZE;i++){
         for (int j=0;j<DEFAULT_SIZE;j++){
-          
+          if (game_has_error(gsol,i,j) && game_is_over(gsol)){
+            b=false;
+          }
+          if (game_has_error(gtest,i,j) && game_is_over(gtest)){
+            b=false;
+          }
+          if (game_has_error(gtest2,i,j) && game_is_over(gtest2)){
+            b=false;
+          }
           if (game_get_square(gsol,i,j)==S_IMMUTABLE_ONE || game_get_square(gsol,i,j)==S_ONE){
             compt_h_one++;
           }
