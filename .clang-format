@@ -1,0 +1,13 @@
+# clang format style by aurelien.esnard@u-bordeaux.fr
+---
+Language: C
+BasedOnStyle: Google
+ColumnLimit: 128
+TabWidth: 8
+UseTab: Never
+DerivePointerAlignment: false
+PointerAlignment: Left
+# BreakBeforeBraces: Attach
+BreakBeforeBraces: Linux
+---
+
