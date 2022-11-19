@@ -1,11 +1,11 @@
-#include <stdlib.h>
-#include <stdio.h>
-#include <stdbool.h>
-
 #include "game_aux.h"
+
+#include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
 
 void game_print(cgame g){};
 
-game game_default(void){};
+game game_default(void) { return NULL; };
 
-game game_default_solution(void){};
+game game_default_solution(void) { return NULL; };
