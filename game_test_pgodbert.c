@@ -9,22 +9,17 @@
 
 /* ********** ASSERT ********** */
 
-#define ASSERT(expr)                                                                    \
-    do                                                                                  \
-    {                                                                                   \
-        if ((expr) == 0)                                                                \
-        {                                                                               \
-        fprintf(stderr, "[%s:%d] Assertion '%s' failed!\n", __FILE__, __LINE__, #expr); \
-        abort();                                                                        \
-        }                                                                               \
-    } while (0)
+#define ASSERT(expr)                                                                  \
+  do {                                                                                \
+    if ((expr) == 0) {                                                                \
+      fprintf(stderr, "[%s:%d] Assertion '%s' failed!\n", __FILE__, __LINE__, #expr); \
+      abort();                                                                        \
+    }                                                                                 \
+  } while (0)
 
 /* *********** DUMMY TEST *********** */
 
-bool test_dummy()
-{
-    return true;
-}
+bool test_dummy() { return true; }
 
 /* ************ ToDo List *********** */
 
@@ -48,201 +43,193 @@ game_get_square *DONE
 
 bool test_game_new()
 {
-    square squareArray[DEFAULT_SIZE*DEFAULT_SIZE] = {S_ONE,S_EMPTY};
+  square squareArray[DEFAULT_SIZE * DEFAULT_SIZE] = {S_ONE, S_EMPTY};
 
-    game gtest = game_new(squareArray);
-    ASSERT(gtest);
+  game gtest = game_new(squareArray);
+  ASSERT(gtest);
 
-    bool isCorrectGame;
+  bool isCorrectGame;
 
-    isCorrectGame = (game_get_square(gtest, 0, 0) == S_ONE);
+  isCorrectGame = (game_get_square(gtest, 0, 0) == S_ONE);
 
-    if(!isCorrectGame) return false;
+  if (!isCorrectGame) return false;
 
-    for(int x = 0; x<DEFAULT_SIZE; x++)
-    {
-        for(int y = 0; y<DEFAULT_SIZE; y++)
-        {
-            if(x!=0 && y!=0)
-            {
-                isCorrectGame = game_is_empty(gtest,x,y);
-                if(!isCorrectGame) return false;
-            }
-        }
+  for (int x = 0; x < DEFAULT_SIZE; x++) {
+    for (int y = 0; y < DEFAULT_SIZE; y++) {
+      if (x != 0 && y != 0) {
+        isCorrectGame = game_is_empty(gtest, x, y);
+        if (!isCorrectGame) return false;
+      }
     }
+  }
 
-    game_delete(gtest);
-    return true;
+  game_delete(gtest);
+  return true;
 }
 
 bool test_game_new_empty()
 {
-    game gtest = game_new_empty();
-    ASSERT(gtest);
+  game gtest = game_new_empty();
+  ASSERT(gtest);
 
-    for(int i=0; i<DEFAULT_SIZE; i++)
-    {
-        for(int j=0; j<DEFAULT_SIZE; j++)
-        {
-            if(!game_is_empty(gtest, i,j))
-                return false;
-        }
+  for (int i = 0; i < DEFAULT_SIZE; i++) {
+    for (int j = 0; j < DEFAULT_SIZE; j++) {
+      if (!game_is_empty(gtest, i, j)) return false;
     }
+  }
 
-    game_delete(gtest);
-    return true;
+  game_delete(gtest);
+  return true;
 }
 
 bool test_game_copy()
 {
-    game gtest = game_new_empty();
-    ASSERT(gtest);
-    game gtestCopy = game_copy(gtest);
-    ASSERT(gtestCopy);
+  game gtest = game_new_empty();
+  ASSERT(gtest);
+  game gtestCopy = game_copy(gtest);
+  ASSERT(gtestCopy);
 
-    bool test_result;
+  bool test_result;
 
-    if(game_equal(gtest, gtestCopy))
-        test_result = true;
-    else test_result = false;
+  if (game_equal(gtest, gtestCopy))
+    test_result = true;
+  else
+    test_result = false;
 
-    game_delete(gtest);
-    game_delete(gtestCopy);
-    return test_result;
+  game_delete(gtest);
+  game_delete(gtestCopy);
+  return test_result;
 }
 
 bool test_game_equal()
 {
+  square array[DEFAULT_SIZE * DEFAULT_SIZE] = {S_ONE, S_EMPTY};
+  square compArr1[DEFAULT_SIZE * DEFAULT_SIZE] = {S_IMMUTABLE_ONE, S_EMPTY};
 
-    square array[DEFAULT_SIZE*DEFAULT_SIZE] = {S_ONE,S_EMPTY};
-    square compArr1[DEFAULT_SIZE*DEFAULT_SIZE] = {S_IMMUTABLE_ONE,S_EMPTY};
+  cgame gtest = game_new(array);
+  cgame compare1 = game_new(array);
+  cgame compare2 = game_new(compArr1);
 
-    cgame gtest = game_new(array);
-    cgame compare1 = game_new(array);
-    cgame compare2 = game_new(compArr1);
+  ASSERT(gtest);
+  ASSERT(compare1);
+  ASSERT(compare2);
 
-    ASSERT(gtest);
-    ASSERT(compare1);
-    ASSERT(compare2);
+  bool test_result;
 
-    bool test_result;
+  if (game_equal(gtest, compare1) && !game_equal(gtest, compare2))
+    test_result = true;
+  else
+    test_result = false;
 
-    if(game_equal(gtest, compare1) && !game_equal(gtest,compare2))
-        test_result = true;
-    else test_result = false;
-
-    game_delete((game)gtest);
-    game_delete((game)compare1);
-    game_delete((game)compare2);
-    return test_result;
+  game_delete((game)gtest);
+  game_delete((game)compare1);
+  game_delete((game)compare2);
+  return test_result;
 }
 
 bool test_game_delete()
 {
-    game gtest = game_new_empty();
-    ASSERT(gtest);
-    game_delete(gtest);
-    return true;
+  game gtest = game_new_empty();
+  ASSERT(gtest);
+  game_delete(gtest);
+  return true;
 }
 
 bool test_game_set_square()
 {
-    game gtest = game_new_empty();
-    ASSERT(gtest);
-    square valueToSetSquare = S_ONE;
-    int x = rand() % (DEFAULT_SIZE - 1);
-    int y = rand() % (DEFAULT_SIZE - 1);
+  game gtest = game_new_empty();
+  ASSERT(gtest);
+  square valueToSetSquare = S_ONE;
+  int x = rand() % (DEFAULT_SIZE - 1);
+  int y = rand() % (DEFAULT_SIZE - 1);
 
-    bool test_result;
+  bool test_result;
 
-    game_set_square(gtest, x, y, valueToSetSquare);
+  game_set_square(gtest, x, y, valueToSetSquare);
 
-    if(game_get_square(gtest, x, y) == valueToSetSquare)
-        test_result = true;
-    else test_result = false;
+  if (game_get_square(gtest, x, y) == valueToSetSquare)
+    test_result = true;
+  else
+    test_result = false;
 
-    game_delete(gtest);
-    return test_result;
+  game_delete(gtest);
+  return test_result;
 }
 
 bool test_game_get_square()
 {
-    game gtest = game_new_empty();
-    ASSERT(gtest);
-    square valueToSetSquare = S_ONE;
-    int x = rand() % (DEFAULT_SIZE - 1);
-    int y = rand() % (DEFAULT_SIZE - 1);
+  game gtest = game_new_empty();
+  ASSERT(gtest);
+  square valueToSetSquare = S_ONE;
+  int x = rand() % (DEFAULT_SIZE - 1);
+  int y = rand() % (DEFAULT_SIZE - 1);
 
-    bool test_result;
+  bool test_result;
 
-    game_set_square(gtest, x, y, valueToSetSquare);
+  game_set_square(gtest, x, y, valueToSetSquare);
 
-    if(game_get_square(gtest, x, y) == valueToSetSquare)
-        test_result = true;
-    else test_result = false;
+  if (game_get_square(gtest, x, y) == valueToSetSquare)
+    test_result = true;
+  else
+    test_result = false;
 
-    game_delete(gtest);
-    return test_result;
+  game_delete(gtest);
+  return test_result;
 }
 
 /* ********** USAGE ********** */
 
-void usage(int argc, char *argv[])
+void usage(int argc, char* argv[])
 {
-    fprintf(stderr, "Usage: %s <testname> [<...>]\n", argv[0]);
-    exit(EXIT_FAILURE);
+  fprintf(stderr, "Usage: %s <testname> [<...>]\n", argv[0]);
+  exit(EXIT_FAILURE);
 }
 
 /* ********** MAIN ROUTINE ********** */
 
-int main(int argc, char *argv[])
+int main(int argc, char* argv[])
 {
-    if (argc == 1)
-        usage(argc, argv);
+  if (argc == 1) usage(argc, argv);
 
-    // start test
-    fprintf(stderr, "=> Start test \"%s\"\n", argv[1]);
-    bool ok = false;
+  // start test
+  fprintf(stderr, "=> Start test \"%s\"\n", argv[1]);
+  bool ok = false;
 
-    if (strcmp("dummy", argv[1]) == 0)
-        ok = test_dummy();
+  if (strcmp("dummy", argv[1]) == 0)
+    ok = test_dummy();
 
-    else if (strcmp("game_new", argv[1]) == 0)
-        ok = test_game_new();
+  else if (strcmp("game_new", argv[1]) == 0)
+    ok = test_game_new();
 
-    else if (strcmp("game_new_empty", argv[1]) == 0)
-        ok = test_game_new_empty();
+  else if (strcmp("game_new_empty", argv[1]) == 0)
+    ok = test_game_new_empty();
 
-    else if (strcmp("game_copy", argv[1]) == 0)
-        ok = test_game_copy();
+  else if (strcmp("game_copy", argv[1]) == 0)
+    ok = test_game_copy();
 
-    else if (strcmp("game_equal", argv[1]) == 0)
-        ok = test_game_equal();
+  else if (strcmp("game_equal", argv[1]) == 0)
+    ok = test_game_equal();
 
-    else if (strcmp("game_delete", argv[1]) == 0)
-        ok = test_game_delete();
+  else if (strcmp("game_delete", argv[1]) == 0)
+    ok = test_game_delete();
 
-    else if (strcmp("game_set_square", argv[1]) == 0)
-        ok = test_game_set_square();
+  else if (strcmp("game_set_square", argv[1]) == 0)
+    ok = test_game_set_square();
 
-    else if (strcmp("game_get_square", argv[1]) == 0)
-        ok = test_game_get_square();
+  else if (strcmp("game_get_square", argv[1]) == 0)
+    ok = test_game_get_square();
 
-    else
-    {
-        fprintf(stderr, "Error: test \"%s\" not found!\n", argv[1]);
-        exit(EXIT_FAILURE);
-    }
+  else {
+    fprintf(stderr, "Error: test \"%s\" not found!\n", argv[1]);
+    exit(EXIT_FAILURE);
+  }
 
-    // print test result
-    if (ok)
-    {
-        fprintf(stderr, "Test \"%s\" finished: SUCCESS\n", argv[1]);
-        return EXIT_SUCCESS;
-    }
-    else
-    {
-        fprintf(stderr, "Test \"%s\" finished: FAILURE\n", argv[1]);
-        return EXIT_FAILURE;
-    }
+  // print test result
+  if (ok) {
+    fprintf(stderr, "Test \"%s\" finished: SUCCESS\n", argv[1]);
+    return EXIT_SUCCESS;
+  } else {
+    fprintf(stderr, "Test \"%s\" finished: FAILURE\n", argv[1]);
+    return EXIT_FAILURE;
+  }
 }

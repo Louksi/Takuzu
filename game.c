@@ -7,9 +7,6 @@ typedef struct game{
     square tab[DEFAULT_SIZE][DEFAULT_SIZE];
 } game;
 
-
-
-
 game game_new(square* squares);
 
 game game_new_empty(void);
