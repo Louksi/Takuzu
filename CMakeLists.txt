@@ -26,6 +26,9 @@ add_executable(game_text game_text.c)
 add_executable(game_test_pgodbert game_test_pgodbert.c)
 add_executable(game_test_gtardiou game_test_gtardiou.c)
 add_executable(game_test_ksenichault game_test_ksenichault.c)
+add_executable(game_pgodbert game_pgodbert.c)
+add_executable(game_gtardiou game_gtardiou.c)
+add_executable(game_ksenichault game_ksenichault.c)
 
 
 # *********** Libs linking ************
@@ -35,6 +38,10 @@ target_link_libraries(game_text game -L.)
 target_link_libraries(game_test_pgodbert game -L.)
 target_link_libraries(game_test_gtardiou game -L.)
 target_link_libraries(game_test_ksenichault game -L.)
+
+target_link_libraries(game_pgodbert game -L.)
+target_link_libraries(game_gtardiou game -L.)
+target_link_libraries(game_ksenichault game -L.)
 
 # ************* Pol tests *************
 
@@ -58,7 +65,7 @@ add_test(test_gtardiou_game_is_immutable ./game_test_gtardiou game_is_immutable)
 add_test(test_gtardiou_game_has_error ./game_test_gtardiou game_has_error)
 add_test(test_gtardiou_game_check_move ./game_test_gtardiou game_check_move)
 
-# ************* kimiax tests *************
+# ************* Kimiax tests *************
 
 add_test(test_ksenichault_dummy ./game_test_ksenichault dummy)
 add_test(test_ksenichault_play_move ./game_test_ksenichault play_move)
@@ -67,3 +74,11 @@ add_test(test_ksenichault_restart ./game_test_ksenichault restart)
 add_test(test_ksenichault_print ./game_test_ksenichault print)
 add_test(test_ksenichault_default ./game_test_ksenichault default)
 add_test(test_ksenichault_default_solution ./game_test_ksenichault default_solution)
+
+
+
+# ************* Pol functions *************
+
+# ************* Gabb functions *************
+
+# ************* Kimiax functions *************
