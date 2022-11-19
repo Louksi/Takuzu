@@ -24,7 +24,6 @@
 
 
 
-
 /* ********** TEST DUMMY ********** */
 
 bool test_dummy(){
@@ -322,6 +321,8 @@ bool test_game_check_move(){
 
 
 // ********** USAGE **********
+// displays the usage if you gave wrong arguments to the program
+// and then exits the program
 
 void usage(int argc, char *argv[]){
   fprintf(stderr, "Usage: %s <testname> [<...>]\n", argv[0]);
@@ -331,6 +332,10 @@ void usage(int argc, char *argv[]){
 
 
 // ********** MAIN ROUTINE **********
+// depending on the input you give the program, this main routine tests one of those functions
+// if your test isn't working as it should, then the program exits in a failure
+// otherwise, if there's no problem, it ends in a success (your test is successful)
+
 int main(int argc, char *argv[])
 {
   if (argc != 2)

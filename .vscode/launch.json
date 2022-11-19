@@ -1,8 +1,10 @@
 // Heyo  o/
 // This file allows you to run one of your tests
 // thus you can see individually whether it works or not
-// It is pretty useful
-// COMMAND: cd build; ./game_test_yourname testname
+// It is pretty useful, hope it'll help ya !
+// USAGE:
+// > cd build
+// > ./game_test_yourname testname
 
 {
     "version": "0.2.0",
