@@ -5,7 +5,9 @@ TabWidth: 8
 UseTab: Never
 DerivePointerAlignment: false
 PointerAlignment: Left
-# BreakBeforeBraces: Attach
-BreakBeforeBraces: Linux
-
+#BreakBeforeBraces: Attach
+#BreakBeforeBraces: Linux
+BreakBeforeBraces: Custom
+BraceWrapping: 
+  BeforeElse: true
 #ReferenceAlignment: RAS_Right

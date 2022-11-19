@@ -2,8 +2,10 @@
 #include <stdio.h>
 #include <stdbool.h>
 
-void game_print(cgame g);
+#include "game_aux.h"
 
-game game_default(void);
+void game_print(cgame g){};
 
-game game_default_solution(void);
+game game_default(void){};
+
+game game_default_solution(void){};

@@ -26,9 +26,9 @@ add_executable(game_text game_text.c)
 add_executable(game_test_pgodbert game_test_pgodbert.c)
 add_executable(game_test_gtardiou game_test_gtardiou.c)
 add_executable(game_test_ksenichault game_test_ksenichault.c)
-add_executable(game_pgodbert game_pgodbert.c)
-add_executable(game_gtardiou game_gtardiou.c)
-add_executable(game_ksenichault game_ksenichault.c)
+#add_executable(game_pgodbert game_pgodbert.c)
+#add_executable(game_gtardiou game_gtardiou.c)
+#add_executable(game_ksenichault game_ksenichault.c)
 
 # *********** Libs linking ************
 
@@ -38,9 +38,9 @@ target_link_libraries(game_test_pgodbert game -L.)
 target_link_libraries(game_test_gtardiou game -L.)
 target_link_libraries(game_test_ksenichault game -L.)
 
-target_link_libraries(game_pgodbert game -L.)
-target_link_libraries(game_gtardiou game -L.)
-target_link_libraries(game_ksenichault game -L.)
+#target_link_libraries(game_pgodbert game -L.)
+#target_link_libraries(game_gtardiou game -L.)
+#target_link_libraries(game_ksenichault game -L.)
 
 # ************* Pol tests *************
 
