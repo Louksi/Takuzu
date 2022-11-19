@@ -1,6 +1,4 @@
-# clang format style by aurelien.esnard@u-bordeaux.fr
----
-Language: C
+Language: Cpp
 BasedOnStyle: Google
 ColumnLimit: 128
 TabWidth: 8
@@ -9,5 +7,5 @@ DerivePointerAlignment: false
 PointerAlignment: Left
 # BreakBeforeBraces: Attach
 BreakBeforeBraces: Linux
----
 
+#ReferenceAlignment: RAS_Right
