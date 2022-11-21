@@ -18,6 +18,7 @@ void game_print(cgame g) {
     printf("%d |",i);
     for (int j = 0; j < DEFAULT_SIZE; j++) {
       printf("%c", c[g->tab[i][j]]);
+      break;
     }
     printf("|\n");
   }
