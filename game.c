@@ -24,7 +24,7 @@ game game_new(square* squares) {
 }
 
 game game_new_empty(void) {
-  game newGame = (game)malloc(sizeof(game));
+  game newGame = (game)malloc(sizeof(struct game_s));
 
   if (newGame == NULL) abort();
 
@@ -32,7 +32,7 @@ game game_new_empty(void) {
 }
 
 game game_copy(cgame g) {
-  game copy = (game)malloc(sizeof(game));
+  game copy = (game)malloc(sizeof(struct game_s));
 
   if (g == NULL || copy == NULL) abort();
 
