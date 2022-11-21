@@ -13,6 +13,8 @@ game game_new(square* squares) {
   if (squares == NULL) abort();
 
   game newGame = (game)malloc(sizeof(struct game_s));
+
+  if (newGame == NULL) abort();
   int size = DEFAULT_SIZE;
   for (int i = 0; i < size; i++) {
     for (int j = 0; j < size; j++) {
@@ -27,6 +29,12 @@ game game_new_empty(void) {
   game newGame = (game)malloc(sizeof(struct game_s));
 
   if (newGame == NULL) abort();
+  int size = DEFAULT_SIZE;
+  for (int i = 0; i < size; i++) {
+    for (int j = 0; j < size; j++) {
+      newGame->tab[i][j] = S_EMPTY;
+    }
+  }
 
   return newGame;
 }
