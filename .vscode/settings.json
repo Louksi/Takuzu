@@ -1,0 +1,9 @@
+// Heyo  o/
+// This file allows you to configure some lil' thing 'bout clang-format if you so happen to use the dedicated extension
+//here I added automatic formatics on save
+//please feel free to add whatever you want in order to make your life easier during your clang journey !
+//HF :))
+
+{
+    "editor.formatOnSave": true
+}
