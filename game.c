@@ -9,70 +9,71 @@ struct game_s {
   square tab[DEFAULT_SIZE][DEFAULT_SIZE];
 };
 
-game game_new(square* squares)
-{
-    game newGame = (game)malloc(sizeof(struct game_s));
-    int size = DEFAULT_SIZE;
-    for(int i=0; i<size; i++)
-    {
-        for(int j=0; j<size; j++)
-        {
-            newGame->tab[i][j] = squares[j*size+i];
-        }
+game game_new(square* squares) {
+  if (squares == NULL) abort();
+
+  game newGame = (game)malloc(sizeof(struct game_s));
+  int size = DEFAULT_SIZE;
+  for (int i = 0; i < size; i++) {
+    for (int j = 0; j < size; j++) {
+      newGame->tab[i][j] = squares[j * size + i];
     }
+  }
 
-    return newGame;
+  return newGame;
 }
 
-game game_new_empty(void)
-{
-    game newGame = (game)malloc(sizeof(game));
-    return newGame;
+game game_new_empty(void) {
+  game newGame = (game)malloc(sizeof(game));
+
+  if (newGame == NULL) abort();
+
+  return newGame;
 }
 
-game game_copy(cgame g)
-{
-    game copy = (game)malloc(sizeof(game));
-    int size = DEFAULT_SIZE;
-    for(int i=0; i<size; i++)
-    {
-        for(int j=0; j<size; j++)
-        {
-            copy->tab[i][j] = g->tab[i][j];
-        }
+game game_copy(cgame g) {
+  game copy = (game)malloc(sizeof(game));
+
+  if (g == NULL || copy == NULL) abort();
+
+  int size = DEFAULT_SIZE;
+  for (int i = 0; i < size; i++) {
+    for (int j = 0; j < size; j++) {
+      copy->tab[i][j] = g->tab[i][j];
     }
+  }
 
-    return copy;
+  return copy;
 }
 
-bool game_equal(cgame g1, cgame g2)
-{
-    int size = DEFAULT_SIZE;
+bool game_equal(cgame g1, cgame g2) {
+  if (g1 == NULL || g2 == NULL) abort();
 
-    for(int i=0; i<size; i++)
-    {
-        for(int j=0; j<size; j++)
-        {
-            if(g1->tab[i][j] != g2->tab[i][j]) return false;
-        }
+  int size = DEFAULT_SIZE;
+
+  for (int i = 0; i < size; i++) {
+    for (int j = 0; j < size; j++) {
+      if (g1->tab[i][j] != g2->tab[i][j]) return false;
     }
+  }
 
-    return true;
+  return true;
 }
 
-void game_delete(game g)
-{
-    free(g);
+void game_delete(game g) {
+  if (g != NULL) free(g);
 }
 
-void game_set_square(game g, uint i, uint j, square s)
-{
-    g->tab[i][j] = s;
+void game_set_square(game g, uint i, uint j, square s) {
+  if (g == NULL || i > DEFAULT_SIZE || j > DEFAULT_SIZE) abort();
+
+  g->tab[i][j] = s;
 }
 
-square game_get_square(cgame g, uint i, uint j)
-{
-    return g->tab[i][j];
+square game_get_square(cgame g, uint i, uint j) {
+  if (g == NULL || i > DEFAULT_SIZE || j > DEFAULT_SIZE) abort();
+
+  return g->tab[i][j];
 }
 
 int game_get_number(cgame g, uint i, uint j) { return 1; }
@@ -89,8 +90,8 @@ int game_has_error(cgame g, uint i, uint j) { return 1; }
 
 bool game_check_move(cgame g, uint i, uint j, square s) { return true; }
 
-void game_play_move(game g, uint i, uint j, square s){}
+void game_play_move(game g, uint i, uint j, square s) {}
 
 bool game_is_over(cgame g) { return true; }
 
-void game_restart(game g){}
+void game_restart(game g) {}
