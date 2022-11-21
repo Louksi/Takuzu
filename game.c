@@ -98,8 +98,55 @@ int game_has_error(cgame g, uint i, uint j) { return 1; }
 
 bool game_check_move(cgame g, uint i, uint j, square s) { return true; }
 
-void game_play_move(game g, uint i, uint j, square s) {}
+void game_play_move(game g, uint i, uint j, square s) {
+  if (g == NULL || i > DEFAULT_SIZE || j > DEFAULT_SIZE) {  // ou >= ?
+    exit(EXIT_FAILURE);
+  }
+  if (s != S_EMPTY && s != S_ONE && s != S_ZERO) {
+    exit(EXIT_FAILURE);
+  }
+  g->tab[i][j] = s;
+};
 
-bool game_is_over(cgame g) { return true; }
+bool game_is_over(cgame g) {
+  if (g == NULL) abort();
+  int compt_h_zero = 0, compt_h_one = 0, compt_v_zero = 0, compt_v_one = 0;
+  for (int i = 0; i < DEFAULT_SIZE; i++) {
+    for (int j = 0; j < DEFAULT_SIZE; j++) {
+      if (game_has_error(g, i, j)) {
+        return false;
+      }
+      if (g->tab[i][j] == S_IMMUTABLE_ONE || g->tab[i][j] == S_ONE) {
+        compt_h_one++;
+      }
+      if (g->tab[i][j] == S_IMMUTABLE_ZERO || g->tab[i][j] == S_ZERO) {
+        compt_h_zero++;
+      }
 
-void game_restart(game g) {}
+      if (g->tab[j][i] == S_IMMUTABLE_ONE || g->tab[j][i] == S_ONE) {
+        compt_v_one++;
+      }
+      if (g->tab[j][i] == S_IMMUTABLE_ZERO || g->tab[j][i] == S_ZERO) {
+        compt_v_zero++;
+      }
+    }
+
+    if (compt_h_one != compt_h_zero || compt_v_one != compt_v_zero) {
+      return false;
+    }
+    compt_h_one = 0, compt_h_zero = 0, compt_v_one = 0, compt_v_zero = 0;
+  }
+
+  return true;
+}
+
+void game_restart(game g) {
+  if (g == NULL) abort();
+  for (int i = 0; i < DEFAULT_SIZE; i++) {
+    for (int j = 0; j < DEFAULT_SIZE; j++) {
+      if (g->tab[i][j] != S_IMMUTABLE_ONE && g->tab[i][j] != S_IMMUTABLE_ZERO) {
+        g->tab[i][j] = S_EMPTY;
+      }
+    }
+  }
+}
