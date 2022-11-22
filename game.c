@@ -1,11 +1,12 @@
-#include "game.h"
 
-#include "game_aux.h"
+#include "game.h"
 
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+#include "game_aux.h"
 
 struct game_s {
   square tab[DEFAULT_SIZE][DEFAULT_SIZE];
@@ -102,7 +103,7 @@ int game_get_number(cgame g, uint i, uint j) {
   else if (value == S_IMMUTABLE_ONE || value == S_ONE) {
     return 1;
   }
-  else{
+  else {
     abort();
   }
 }
@@ -135,7 +136,7 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist) {
       return value;
     }
   }
-  else{
+  else {
     abort();
   }
 }
@@ -176,7 +177,7 @@ int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist) {
   else if (value == S_IMMUTABLE_ONE || value == S_ONE) {
     return 1;
   }
-  else{
+  else {
     abort();
   }
 }
