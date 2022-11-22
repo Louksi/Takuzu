@@ -1,10 +1,12 @@
-#include "game_aux.h"
+//#include "game_aux.h"
 
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 
-void game_print(game g) {
+#include "game.h"
+
+void game_print(cgame g) {
   if (g == NULL) abort();
   printf("   012345\n");
   printf("   ------\n");
@@ -14,7 +16,7 @@ void game_print(game g) {
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     printf("%d |", i);
     for (int j = 0; j < DEFAULT_SIZE; j++) {
-      printf("%c", c[g->tab[i][j]]);
+      printf("%c", c[game_get_square(g, i, j)]);
     }
 
     printf("|\n");
@@ -29,7 +31,8 @@ game game_default(void) {
              2, 4, S_IMMUTABLE_ZERO, 3, 1, S_IMMUTABLE_ZERO, 3, 2, S_IMMUTABLE_ONE,
              4, 2, S_IMMUTABLE_ONE,  4, 5, S_IMMUTABLE_ZERO, 5, 5, S_IMMUTABLE_ZERO};
   for (int i = 0; i < 9; i++) {
-    g->tab[t[3 * i]][t[1 + 3 * i]] = t[2 + 3 * i];
+    game_set_square(g, t[3 * i], t[1 + 3 * i], t[2 + 3 * i]);
+    // g->tab[t[3 * i]][t[1 + 3 * i]] = t[2 + 3 * i];
   }
   return g;
 }
@@ -81,7 +84,8 @@ game game_default_solution(void) {
   int k = 0;
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {
-      g->tab[i][j] = t[k];
+      game_set_square(g, i, j, t[k]);
+      // g->tab[i][j] = t[k];
       k++;
     }
   }
