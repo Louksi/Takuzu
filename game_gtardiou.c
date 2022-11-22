@@ -9,112 +9,112 @@
 
 void checkparams(cgame g, uint i, uint j) {
   if (g == NULL || i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
-    exit(EXIT_FAILURE);
+    abort();
   }
 }
 
+
 int game_get_number(cgame g, uint i, uint j) {
-  // return 1;
-
-  checkparams(g, i, j);
-
-  square value = g->[i][j];
-
-  switch (value) {
-    case S_EMPTY:
-      return -1;
-    case S_IMMUTABLE_ZERO:
-    case S_ZERO:
-      return 0;
-    case S_IMMUTABLE_ONE:
-    case S_ONE:
-      return 1;
+  if (g == NULL || i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
+    abort();
   }
 
-  /*
-    char strvalue= str(value);
-    int answr[5]= {["S_EMPTY"] = -1, ["S_IMMUTABLE_ONE"] = 1, ["S_ONE"] = 1, ["S_IMMUTABLE_ZERO"]= 0, ["S_ZERO"] = 0};
-    return answr[strvalue];
-  */
+  square value = g->tab[i][j];
+
+  if (value == S_EMPTY) {
+    return -1;
+  }
+  else if (value == S_IMMUTABLE_ZERO || value == S_ZERO) {
+    return 0;
+  }
+  else if (value == S_IMMUTABLE_ONE || value == S_ONE) {
+    return 1;
+  }
+  else{
+    abort();
+  }
 }
 
 int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist) {
-  // return 1;
-
-  checkparams(g, i, j);
-  if (dist >= 3) {
-    exit(EXIT_FAILURE);
+  if (g == NULL || i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
+    abort();
   }
+  if (dist >= 3) {
+    abort();
+  }
+
+  square value;
 
   if (dir == UP || dir == DOWN) {
     if (j + dist < 0 || j + dist > DEFAULT_SIZE - 1) {
       return -1;
     }
     else {
-      square value = g->[i][j + dist];
+      value = g->tab[i][j + dist];
       return value;
     }
   }
-
-  if (dir == LEFT || dir == RIGHT) {
+  else if (dir == LEFT || dir == RIGHT) {
     if (i + dist < 0 || i + dist > DEFAULT_SIZE - 1) {
       return -1;
     }
     else {
-      square value = g->[i + dist][j];
+      value = g->tab[i + dist][j];
       return value;
     }
+  }
+  else{
+    abort();
   }
 }
 
 int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist) {
-  // return 1;
-
-  checkparams(g, i, j);
-  if (dist >= 3) {
-    exit(EXIT_FAILURE);
+  if (g == NULL || i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
+    abort();
   }
+  if (dist >= 3) {
+    abort();
+  }
+
+  square value;
 
   if (dir == UP || dir == DOWN) {
     if (j + dist < 0 || j + dist > DEFAULT_SIZE) {
       return -1;
     }
     else {
-      square value = g->[i][j + dist];
+      value = g->tab[i][j + dist];
     }
   }
-
-  if (dir == LEFT || dir == RIGHT) {
+  else if (dir == LEFT || dir == RIGHT) {
     if (i + dist < 0 || i + dist > DEFAULT_SIZE) {
       return -1;
     }
     else {
-      square value = g->[i + dist][j];
+      value = g->tab[i + dist][j];
     }
   }
 
-  switch (value) {
-    case S_EMPTY:
-      return -1;
-    case S_IMMUTABLE_ZERO:
-    case S_ZERO:
-      return 0;
-    case S_IMMUTABLE_ONE:
-    case S_ONE:
-      return 1;
+  if (value == S_EMPTY) {
+    return -1;
   }
-  /*
-    int answr[5] = {S_EMPTY = -1, S_IMMUTABLE_ONE = 1, S_ONE = 1, S_IMMUTABLE_ZERO = 0, S_ZERO = 0};
-    return answr[value];
-  */
+  else if (value == S_IMMUTABLE_ZERO || value == S_ZERO) {
+    return 0;
+  }
+  else if (value == S_IMMUTABLE_ONE || value == S_ONE) {
+    return 1;
+  }
+  else{
+    abort();
+  }
 }
 
 bool game_is_empty(cgame g, uint i, uint j) {
-  // return true;
+  if (g == NULL || i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
+    abort();
+  }
 
-  checkparams(g, i, j);
-
-  square value = g->[i][j];
+  square value = g->tab[i][j];
 
   if (value == S_EMPTY) {
     return true;
@@ -123,11 +123,11 @@ bool game_is_empty(cgame g, uint i, uint j) {
 }
 
 bool game_is_immutable(cgame g, uint i, uint j) {
-  // return true;
+  if (g == NULL || i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
+    abort();
+  }
 
-  checkparams(g, i, j);
-
-  square value = g->[i][j];
+  square value = g->tab[i][j];
 
   if (value == S_IMMUTABLE_ZERO || value == S_IMMUTABLE_ONE) {
     return true;
@@ -136,14 +136,14 @@ bool game_is_immutable(cgame g, uint i, uint j) {
 }
 
 int game_has_error(cgame g, uint i, uint j) {
-  // return 1;
-
-  checkparams(g, i, j);
+  if (g == NULL || i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
+    abort();
+  }
 
   game gsol = game_default_solution();
-  square valsol = gsol->[i][j];
+  square valsol = gsol->tab[i][j];
 
-  square value = g->[i][j];
+  square value = g->tab[i][j];
 
   if (value != valsol) {
     return -8000;
@@ -152,15 +152,14 @@ int game_has_error(cgame g, uint i, uint j) {
 }
 
 bool game_check_move(cgame g, uint i, uint j, square s) {
-  // return true;
-
   if (g == NULL) {
-    exit(EXIT_FAILURE);
+    abort();
   }
 
-  square value = g->[i][j];
+  square value = g->tab[i][j];
 
-  if (value == S_IMMUTABLE_ZERO || value == S_IMMUTABLE_ONE || s == S_IMMUTABLE_ZERO || s == S_IMMUTABLE_ONE || i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
+  if (value == S_IMMUTABLE_ZERO || value == S_IMMUTABLE_ONE || s == S_IMMUTABLE_ZERO || s == S_IMMUTABLE_ONE ||
+      i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
     return false;
   }
   return true;
