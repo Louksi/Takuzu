@@ -45,7 +45,7 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist) {
   square value;
 
   if (dir == UP || dir == DOWN) {
-    if (j + dist < 0 || j + dist > DEFAULT_SIZE - 1) {
+    if (j + dist >= DEFAULT_SIZE) {
       return -1;
     }
     else {
@@ -54,7 +54,7 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist) {
     }
   }
   else if (dir == LEFT || dir == RIGHT) {
-    if (i + dist < 0 || i + dist > DEFAULT_SIZE - 1) {
+    if (i + dist >= DEFAULT_SIZE) {
       return -1;
     }
     else {
@@ -78,7 +78,7 @@ int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist) {
   square value;
 
   if (dir == UP || dir == DOWN) {
-    if (j + dist < 0 || j + dist > DEFAULT_SIZE) {
+    if (j + dist >= DEFAULT_SIZE) {
       return -1;
     }
     else {
@@ -86,7 +86,7 @@ int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist) {
     }
   }
   else if (dir == LEFT || dir == RIGHT) {
-    if (i + dist < 0 || i + dist > DEFAULT_SIZE) {
+    if (i + dist >= DEFAULT_SIZE) {
       return -1;
     }
     else {
@@ -134,21 +134,103 @@ bool game_is_immutable(cgame g, uint i, uint j) {
   return false;
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 int game_has_error(cgame g, uint i, uint j) {
   if (g == NULL || i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
     abort();
   }
 
-  game gsol = game_default_solution();
-  square valsol = gsol->tab[i][j];
+  bool empty= game_is_empty(g, i, j);
+  if (empty== true){
+    return 0;
+  }
 
-  square value = g->tab[i][j];
+  int valueX = game_get_number(g, i, j);
+  int valueY;
+  int valueZ;
+  direction dir;
 
-  if (value != valsol) {
+  dir= UP;
+  valueY= game_get_next_number(g, i, j, dir, 1);
+  valueZ= game_get_next_number(g, i, j, dir, 2);
+  if (valueX== valueY && valueX== valueZ){
     return -8000;
   }
+
+  dir= DOWN;
+  valueZ= game_get_next_number(g, i, j, dir, 1);
+  if (valueX== valueY && valueX== valueZ){
+    return -8000;
+  }
+
+  dir= DOWN;
+  valueY= game_get_next_number(g, i, j, dir, 1);
+  valueZ= game_get_next_number(g, i, j, dir, 2);
+  if (valueX== valueY && valueX== valueZ){
+    return -8000;
+  }
+
+  dir= LEFT;
+  valueY= game_get_next_number(g, i, j, dir, 1);
+  valueZ= game_get_next_number(g, i, j, dir, 2);
+  if (valueX== valueY && valueX== valueZ){
+    return -8000;
+  }
+
+  dir= RIGHT;
+  valueZ= game_get_next_number(g, i, j, dir, 1);
+  if (valueX== valueY && valueX== valueZ){
+    return -8000;
+  }
+
+  dir= RIGHT;
+  valueY= game_get_next_number(g, i, j, dir, 1);
+  valueZ= game_get_next_number(g, i, j, dir, 2);
+  if (valueX== valueY && valueX== valueZ){
+    return -8000;
+  }
+
   return 0;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 bool game_check_move(cgame g, uint i, uint j, square s) {
   if (g == NULL) {

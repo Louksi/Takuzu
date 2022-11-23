@@ -119,7 +119,7 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist) {
   square value;
 
   if (dir == UP || dir == DOWN) {
-    if (j + dist < 0 || j + dist > DEFAULT_SIZE - 1) {
+    if (j + dist >= DEFAULT_SIZE) {
       return -1;
     }
     else {
@@ -128,7 +128,7 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist) {
     }
   }
   else if (dir == LEFT || dir == RIGHT) {
-    if (i + dist < 0 || i + dist > DEFAULT_SIZE - 1) {
+    if (i + dist >= DEFAULT_SIZE) {
       return -1;
     }
     else {
@@ -152,7 +152,7 @@ int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist) {
   square value;
 
   if (dir == UP || dir == DOWN) {
-    if (j + dist < 0 || j + dist > DEFAULT_SIZE) {
+    if (j + dist >= DEFAULT_SIZE) {
       return -1;
     }
     else {
@@ -160,7 +160,7 @@ int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist) {
     }
   }
   else if (dir == LEFT || dir == RIGHT) {
-    if (i + dist < 0 || i + dist > DEFAULT_SIZE) {
+    if (i + dist >= DEFAULT_SIZE) {
       return -1;
     }
     else {
@@ -213,58 +213,55 @@ int game_has_error(cgame g, uint i, uint j) {
     abort();
   }
 
-  square valueX = g->tab[i][j];
-
-  if (i - 2 >= 0) {
-    square valueY = g->tab[i - 1][j];
-    square valueZ = g->tab[i - 2][j];
-    if (valueX == valueY && valueX == valueZ) {  // CASE vZ vY vX horizontal
-      return -8000;
-    }
+  bool empty = game_is_empty(g, i, j);
+  bool immutable = game_is_immutable(g, i, j);
+  if (empty == true || immutable == true) {
+    return 0;
   }
 
-  if (i + 1 <= DEFAULT_SIZE) {
-    square valueY = g->tab[i + 1][j];
+  int valueX = game_get_number(g, i, j);
+  int valueY;
+  int valueZ;
+  direction dir;
 
-    if (i + 2 < DEFAULT_SIZE) {
-      square valueZ = g->tab[i + 2][j];
-      if (valueX == valueY && valueX == valueZ) {  // CASE vX vY vZ horizontal
-        return -8000;
-      }
-    }
-
-    if (i - 1 >= 0) {
-      square valueZ = g->tab[i - 1][j];
-      if (valueX == valueY && valueX == valueZ) {  // CASE vZ vX vY horizontal
-        return -8000;
-      }
-    }
+  dir = UP;
+  valueY = game_get_next_number(g, i, j, dir, 1);
+  valueZ = game_get_next_number(g, i, j, dir, 2);
+  if (valueX == valueY && valueX == valueZ && valueY == valueZ) {
+    return -8000;
   }
 
-  if (j + 1 <= DEFAULT_SIZE) {
-    square valueY = g->tab[i][j + 1];
-
-    if (j + 2 <= DEFAULT_SIZE) {
-      square valueZ = g->tab[i][j + 2];
-      if (valueX == valueY && valueX == valueZ) {  // CASE vX vY vZ vertical
-        return -8000;
-      }
-    }
-
-    if (j - 1 >= 0) {
-      square valueZ = g->tab[i][j - 1];
-      if (valueX == valueY && valueX == valueZ) {  // CASE vZ vX vY vertical
-        return -8000;
-      }
-    }
+  dir = DOWN;
+  valueZ = game_get_next_number(g, i, j, dir, 1);
+  if (valueX == valueY && valueX == valueZ && valueY == valueZ) {
+    return -8000;
   }
 
-  if (j - 2 >= 0) {
-    square valueY = g->tab[i][j - 1];
-    square valueZ = g->tab[i][j - 2];
-    if (valueX == valueY && valueX == valueZ) {  // CASE vZ vY vX vertical
-      return -8000;
-    }
+  dir = DOWN;
+  valueY = game_get_next_number(g, i, j, dir, 1);
+  valueZ = game_get_next_number(g, i, j, dir, 2);
+  if (valueX == valueY && valueX == valueZ && valueY == valueZ) {
+    return -8000;
+  }
+
+  dir = LEFT;
+  valueY = game_get_next_number(g, i, j, dir, 1);
+  valueZ = game_get_next_number(g, i, j, dir, 2);
+  if (valueX == valueY && valueX == valueZ && valueY == valueZ) {
+    return -8000;
+  }
+
+  dir = RIGHT;
+  valueZ = game_get_next_number(g, i, j, dir, 1);
+  if (valueX == valueY && valueX == valueZ && valueY == valueZ) {
+    return -8000;
+  }
+
+  dir = RIGHT;
+  valueY = game_get_next_number(g, i, j, dir, 1);
+  valueZ = game_get_next_number(g, i, j, dir, 2);
+  if (valueX == valueY && valueX == valueZ && valueY == valueZ) {
+    return -8000;
   }
 
   return 0;
