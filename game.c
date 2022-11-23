@@ -213,14 +213,60 @@ int game_has_error(cgame g, uint i, uint j) {
     abort();
   }
 
-  game gsol = game_default_solution();
-  square valsol = gsol->tab[i][j];
+  square valueX = g->tab[i][j];
 
-  square value = g->tab[i][j];
-
-  if (value != valsol) {
-    return -8000;
+  if (i - 2 >= 0) {
+    square valueY = g->tab[i - 1][j];
+    square valueZ = g->tab[i - 2][j];
+    if (valueX == valueY && valueX == valueZ) {  // CASE vZ vY vX horizontal
+      return -8000;
+    }
   }
+
+  if (i + 1 <= DEFAULT_SIZE) {
+    square valueY = g->tab[i + 1][j];
+
+    if (i + 2 < DEFAULT_SIZE) {
+      square valueZ = g->tab[i + 2][j];
+      if (valueX == valueY && valueX == valueZ) {  // CASE vX vY vZ horizontal
+        return -8000;
+      }
+    }
+
+    if (i - 1 >= 0) {
+      square valueZ = g->tab[i - 1][j];
+      if (valueX == valueY && valueX == valueZ) {  // CASE vZ vX vY horizontal
+        return -8000;
+      }
+    }
+  }
+
+  if (j + 1 <= DEFAULT_SIZE) {
+    square valueY = g->tab[i][j + 1];
+
+    if (j + 2 <= DEFAULT_SIZE) {
+      square valueZ = g->tab[i][j + 2];
+      if (valueX == valueY && valueX == valueZ) {  // CASE vX vY vZ vertical
+        return -8000;
+      }
+    }
+
+    if (j - 1 >= 0) {
+      square valueZ = g->tab[i][j - 1];
+      if (valueX == valueY && valueX == valueZ) {  // CASE vZ vX vY vertical
+        return -8000;
+      }
+    }
+  }
+
+  if (j - 2 >= 0) {
+    square valueY = g->tab[i][j - 1];
+    square valueZ = g->tab[i][j - 2];
+    if (valueX == valueY && valueX == valueZ) {  // CASE vZ vY vX vertical
+      return -8000;
+    }
+  }
+
   return 0;
 }
 
@@ -228,7 +274,6 @@ bool game_check_move(cgame g, uint i, uint j, square s) {
   if (g == NULL) {
     abort();
   }
-
   square value = g->tab[i][j];
 
   if (value == S_IMMUTABLE_ZERO || value == S_IMMUTABLE_ONE || s == S_IMMUTABLE_ZERO || s == S_IMMUTABLE_ONE ||
@@ -246,7 +291,7 @@ void game_play_move(game g, uint i, uint j, square s) {
     exit(EXIT_FAILURE);
   }
   g->tab[i][j] = s;
-};
+}
 
 bool game_is_over(cgame g) {
   if (g == NULL) abort();
