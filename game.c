@@ -117,22 +117,28 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist) {
   }
 
   square value;
-
+  
   if (dir == UP || dir == DOWN) {
-    if (j + dist >= DEFAULT_SIZE) {
-      return -1;
+    if (dir==UP){
+      dist=-dist;
     }
-    else {
-      value = g->tab[i + dist][j];
-      return value;
-    }
-  }
-  else if (dir == LEFT || dir == RIGHT) {
     if (i + dist >= DEFAULT_SIZE) {
       return -1;
     }
     else {
-      value = g->tab[i][j + dist];
+      value = g->tab[i+ dist][j];
+      return value;
+    }
+  }
+  else if (dir == LEFT || dir == RIGHT) {
+    if (dir==LEFT){
+      dist=-dist;
+    }
+    if (j + dist >= DEFAULT_SIZE) {
+      return -1;
+    }
+    else {
+      value = g->tab[i][j+ dist];
       return value;
     }
   }
@@ -150,21 +156,26 @@ int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist) {
   }
 
   square value;
-
   if (dir == UP || dir == DOWN) {
-    if (j + dist >= DEFAULT_SIZE) {
-      return -1;
+    if (dir==UP){
+      dist=-dist;
     }
-    else {
-      value = g->tab[i + dist][j];
-    }
+      if (i + dist >= DEFAULT_SIZE) {
+        return -1;
+      }
+      else {
+        value = g->tab[i+ dist][j];
+      }
   }
   else if (dir == LEFT || dir == RIGHT) {
-    if (i + dist >= DEFAULT_SIZE) {
+    if (dir==LEFT){
+      dist=-dist;
+    }
+    if (j+ dist >= DEFAULT_SIZE) {
       return -1;
     }
     else {
-      value = g->tab[i][j + dist];
+      value = g->tab[i][j+ dist];
     }
   }
 
@@ -227,12 +238,14 @@ int game_has_error(cgame g, uint i, uint j) {
   dir = UP;
   valueY = game_get_next_number(g, i, j, dir, 1);
   valueZ = game_get_next_number(g, i, j, dir, 2);
+ 
   if (valueX == valueY && valueX == valueZ && valueY == valueZ) {
     return -8000;
   }
 
   dir = DOWN;
   valueZ = game_get_next_number(g, i, j, dir, 1);
+ 
   if (valueX == valueY && valueX == valueZ && valueY == valueZ) {
     return -8000;
   }
@@ -240,6 +253,7 @@ int game_has_error(cgame g, uint i, uint j) {
   dir = DOWN;
   valueY = game_get_next_number(g, i, j, dir, 1);
   valueZ = game_get_next_number(g, i, j, dir, 2);
+ 
   if (valueX == valueY && valueX == valueZ && valueY == valueZ) {
     return -8000;
   }
@@ -247,12 +261,14 @@ int game_has_error(cgame g, uint i, uint j) {
   dir = LEFT;
   valueY = game_get_next_number(g, i, j, dir, 1);
   valueZ = game_get_next_number(g, i, j, dir, 2);
+
   if (valueX == valueY && valueX == valueZ && valueY == valueZ) {
     return -8000;
   }
 
   dir = RIGHT;
   valueZ = game_get_next_number(g, i, j, dir, 1);
+ 
   if (valueX == valueY && valueX == valueZ && valueY == valueZ) {
     return -8000;
   }
@@ -260,6 +276,7 @@ int game_has_error(cgame g, uint i, uint j) {
   dir = RIGHT;
   valueY = game_get_next_number(g, i, j, dir, 1);
   valueZ = game_get_next_number(g, i, j, dir, 2);
+ 
   if (valueX == valueY && valueX == valueZ && valueY == valueZ) {
     return -8000;
   }
@@ -295,6 +312,9 @@ bool game_is_over(cgame g) {
   int compt_h_zero = 0, compt_h_one = 0, compt_v_zero = 0, compt_v_one = 0;
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {
+      if (g->tab[i][j] == S_EMPTY){
+        return false;
+      }
       if (game_has_error(g, i, j)) {
         return false;
       }
