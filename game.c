@@ -123,7 +123,7 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist) {
       return -1;
     }
     else {
-      value = g->tab[i][j + dist];
+      value = g->tab[i + dist][j];
       return value;
     }
   }
@@ -132,7 +132,7 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist) {
       return -1;
     }
     else {
-      value = g->tab[i + dist][j];
+      value = g->tab[i][j + dist];
       return value;
     }
   }
@@ -156,7 +156,7 @@ int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist) {
       return -1;
     }
     else {
-      value = g->tab[i][j + dist];
+      value = g->tab[i + dist][j];
     }
   }
   else if (dir == LEFT || dir == RIGHT) {
@@ -164,7 +164,7 @@ int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist) {
       return -1;
     }
     else {
-      value = g->tab[i + dist][j];
+      value = g->tab[i][j + dist];
     }
   }
 
