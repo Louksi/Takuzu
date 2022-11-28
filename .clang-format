@@ -9,6 +9,7 @@ PointerAlignment: Left
 #BreakBeforeBraces: Linux
 BreakBeforeBraces: Custom
 BraceWrapping: 
-  BeforeElse: true
+BeforeElse: true
+IndentWidth: 4
 #ReferenceAlignment: RAS_Right
 
