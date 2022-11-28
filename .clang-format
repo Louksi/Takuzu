@@ -11,3 +11,4 @@ BreakBeforeBraces: Custom
 BraceWrapping: 
   BeforeElse: true
 #ReferenceAlignment: RAS_Right
+
