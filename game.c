@@ -19,9 +19,10 @@ game game_new(square* squares) {
 
   if (newGame == NULL) abort();
   int size = DEFAULT_SIZE;
+
   for (int i = 0; i < size; i++) {
     for (int j = 0; j < size; j++) {
-      newGame->tab[i][j] = squares[j * size + i];
+      newGame->tab[i][j] = squares[i * size + j]; //modified j*size + i en i*size+i
     }
   }
 
