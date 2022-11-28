@@ -38,8 +38,8 @@ game game_default(void) {
 }
 
 game game_default_solution(void) {
-  game g = game_new_empty();
-  int t[] = {S_ZERO,
+  //game g = game_new_empty();
+  square t[] = {S_ZERO,
              S_IMMUTABLE_ONE,
              S_IMMUTABLE_ZERO,
              S_ONE,
@@ -81,13 +81,6 @@ game game_default_solution(void) {
           S_ONE, S_IMMUTABLE_ZERO, S_IMMUTABLE_ONE, S_ZERO, S_ZERO, S_ONE,
           S_ZERO, S_ONE, S_IMMUTABLE_ONE, S_ZERO, S_ONE,S_IMMUTABLE_ZERO,
           S_ONE,S_ZERO,S_ZERO,S_ONE,S_ONE,S_IMMUTABLE_ZERO};*/
-  int k = 0;
-  for (int i = 0; i < DEFAULT_SIZE; i++) {
-    for (int j = 0; j < DEFAULT_SIZE; j++) {
-      game_set_square(g, i, j, t[k]);
-      // g->tab[i][j] = t[k];
-      k++;
-    }
-  }
+  game g=game_new(t);
   return g;
 }
