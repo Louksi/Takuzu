@@ -1,15 +1,23 @@
-Language: Cpp
-BasedOnStyle: Google
-ColumnLimit: 128
-TabWidth: 8
-UseTab: Never
-DerivePointerAlignment: false
-PointerAlignment: Left
-#BreakBeforeBraces: Attach
-#BreakBeforeBraces: Linux
-BreakBeforeBraces: Custom
-BraceWrapping: 
-BeforeElse: true
-IndentWidth: 4
-#ReferenceAlignment: RAS_Right
 
+---
+
+BasedOnStyle: Google
+AlignConsecutiveAssignments: 'false'
+AlignConsecutiveDeclarations: 'false'
+BreakBeforeBraces: Custom
+ColumnLimit: '128'
+Cpp11BracedListStyle: 'false'
+DerivePointerAlignment: 'false'
+IncludeBlocks: Regroup
+IndentWidth: '3'
+KeepEmptyLinesAtTheStartOfBlocks: 'false'
+Language: Cpp
+MaxEmptyLinesToKeep: '1'
+NamespaceIndentation: All
+ObjCBlockIndentWidth: '3'
+PointerAlignment: Left
+SpaceInEmptyParentheses: 'false'
+TabWidth: '3'
+UseTab: Never
+
+...
