@@ -22,7 +22,7 @@ game game_new(square* squares) {
 
   for (int i = 0; i < size; i++) {
     for (int j = 0; j < size; j++) {
-      newGame->tab[i][j] = squares[i * size + j]; //modified j*size + i en i*size+i
+      newGame->tab[i][j] = squares[i * size + j];  // modified j*size + i en i*size+i
     }
   }
 
@@ -83,7 +83,8 @@ void game_set_square(game g, uint i, uint j, square s) {
 }
 
 square game_get_square(cgame g, uint i, uint j) {
-  if (g == NULL || i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) abort();  // Gab changed i>DEFAULT_SIZE for i>=DEFAULT_SIZE same for j
+  if (g == NULL || i >= DEFAULT_SIZE || j >= DEFAULT_SIZE)
+    abort();  // Gab changed i>DEFAULT_SIZE for i>=DEFAULT_SIZE same for j
 
   return g->tab[i][j];
 }
@@ -97,14 +98,11 @@ int game_get_number(cgame g, uint i, uint j) {
 
   if (value == S_EMPTY) {
     return -1;
-  }
-  else if (value == S_IMMUTABLE_ZERO || value == S_ZERO) {
+  } else if (value == S_IMMUTABLE_ZERO || value == S_ZERO) {
     return 0;
-  }
-  else if (value == S_IMMUTABLE_ONE || value == S_ONE) {
+  } else if (value == S_IMMUTABLE_ONE || value == S_ONE) {
     return 1;
-  }
-  else {
+  } else {
     abort();
   }
 }
@@ -125,25 +123,21 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist) {
     }
     if (i + dist >= DEFAULT_SIZE) {
       return -1;
-    }
-    else {
+    } else {
       value = g->tab[i + dist][j];
       return value;
     }
-  }
-  else if (dir == LEFT || dir == RIGHT) {
+  } else if (dir == LEFT || dir == RIGHT) {
     if (dir == LEFT) {
       dist = -dist;
     }
     if (j + dist >= DEFAULT_SIZE) {
       return -1;
-    }
-    else {
+    } else {
       value = g->tab[i][j + dist];
       return value;
     }
-  }
-  else {
+  } else {
     abort();
   }
 }
@@ -163,33 +157,27 @@ int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist) {
     }
     if (i + dist >= DEFAULT_SIZE) {
       return -1;
-    }
-    else {
+    } else {
       value = g->tab[i + dist][j];
     }
-  }
-  else if (dir == LEFT || dir == RIGHT) {
+  } else if (dir == LEFT || dir == RIGHT) {
     if (dir == LEFT) {
       dist = -dist;
     }
     if (j + dist >= DEFAULT_SIZE) {
       return -1;
-    }
-    else {
+    } else {
       value = g->tab[i][j + dist];
     }
   }
 
   if (value == S_EMPTY) {
     return -1;
-  }
-  else if (value == S_IMMUTABLE_ZERO || value == S_ZERO) {
+  } else if (value == S_IMMUTABLE_ZERO || value == S_ZERO) {
     return 0;
-  }
-  else if (value == S_IMMUTABLE_ONE || value == S_ONE) {
+  } else if (value == S_IMMUTABLE_ONE || value == S_ONE) {
     return 1;
-  }
-  else {
+  } else {
     abort();
   }
 }
@@ -299,7 +287,8 @@ bool game_check_move(cgame g, uint i, uint j, square s) {
 }
 
 void game_play_move(game g, uint i, uint j, square s) {
-  if (g == NULL || i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {  // ou >= ?  // Gab changed i>DEFAULT SIZE for i>=DEFAULT_SIZE, same for j
+  if (g == NULL || i >= DEFAULT_SIZE ||
+      j >= DEFAULT_SIZE) {  // ou >= ?  // Gab changed i>DEFAULT SIZE for i>=DEFAULT_SIZE, same for j
     exit(EXIT_FAILURE);
   }
   if (s != S_EMPTY && s != S_ONE && s != S_ZERO) {

@@ -1,6 +1,4 @@
 
----
-
 BasedOnStyle: Google
 AlignConsecutiveAssignments: 'false'
 AlignConsecutiveDeclarations: 'false'
@@ -9,7 +7,7 @@ ColumnLimit: '128'
 Cpp11BracedListStyle: 'false'
 DerivePointerAlignment: 'false'
 IncludeBlocks: Regroup
-IndentWidth: '3'
+#IndentWidth: '3'
 KeepEmptyLinesAtTheStartOfBlocks: 'false'
 Language: Cpp
 MaxEmptyLinesToKeep: '1'
@@ -17,7 +15,5 @@ NamespaceIndentation: All
 ObjCBlockIndentWidth: '3'
 PointerAlignment: Left
 SpaceInEmptyParentheses: 'false'
-TabWidth: '3'
+# TabWidth: '3'
 UseTab: Never
-
-...
