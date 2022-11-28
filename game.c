@@ -83,7 +83,7 @@ void game_set_square(game g, uint i, uint j, square s) {
 }
 
 square game_get_square(cgame g, uint i, uint j) {
-  if (g == NULL || i > DEFAULT_SIZE || j > DEFAULT_SIZE) abort();
+  if (g == NULL || i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) abort();  // Gab changed i>DEFAULT_SIZE for i>=DEFAULT_SIZE same for j
 
   return g->tab[i][j];
 }
@@ -299,7 +299,7 @@ bool game_check_move(cgame g, uint i, uint j, square s) {
 }
 
 void game_play_move(game g, uint i, uint j, square s) {
-  if (g == NULL || i > DEFAULT_SIZE || j > DEFAULT_SIZE) {  // ou >= ?
+  if (g == NULL || i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {  // ou >= ?  // Gab changed i>DEFAULT SIZE for i>=DEFAULT_SIZE, same for j
     exit(EXIT_FAILURE);
   }
   if (s != S_EMPTY && s != S_ONE && s != S_ZERO) {
