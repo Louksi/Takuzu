@@ -10,7 +10,8 @@ struct game_s {
   square tab[DEFAULT_SIZE][DEFAULT_SIZE];
 };
 
-void game_play_move(game g, uint i, uint j, square s) {
+void game_play_move(game g, uint i, uint j, square s)
+{
   if (g == NULL || i > DEFAULT_SIZE || j > DEFAULT_SIZE) {  // ou >= ?
     exit(EXIT_FAILURE);
   }
@@ -20,7 +21,8 @@ void game_play_move(game g, uint i, uint j, square s) {
   g->tab[i][j] = s;
 };
 
-bool game_is_over(cgame g) {
+bool game_is_over(cgame g)
+{
   if (g == NULL) {
     exit(EXIT_FAILURE);
   }
@@ -53,7 +55,8 @@ bool game_is_over(cgame g) {
   return true;
 }
 
-void game_restart(game g) {
+void game_restart(game g)
+{
   if (g == NULL) {
     exit(EXIT_FAILURE);
   }
@@ -67,7 +70,8 @@ void game_restart(game g) {
 }
 // utiliser assert ou abort
 // faire fonction check_params
-void game_print(cgame g) {
+void game_print(cgame g)
+{
   if (g == NULL) {
     exit(EXIT_FAILURE);
     // abort();
@@ -87,7 +91,8 @@ void game_print(cgame g) {
   printf("  ------\n");
 }
 
-game game_default(void) {
+game game_default(void)
+{
   game g = game_new_empty();
   if (g == NULL) {
     exit(EXIT_FAILURE);
@@ -101,7 +106,8 @@ game game_default(void) {
   return g;
 }
 
-game game_default_solution(void) {
+game game_default_solution(void)
+{
   game g = game_new_empty();
   int t[] = { S_ZERO,
               S_IMMUTABLE_ONE,

@@ -29,7 +29,8 @@ bool test_dummy() { return true; }
 // game_default DONE
 // game_default_solution DONE
 
-bool test_game_play_move() {
+bool test_game_play_move()
+{
   game gtest = game_default();
   ASSERT(gtest);
 
@@ -53,7 +54,8 @@ bool test_game_play_move() {
   return true;
 }
 
-bool test_game_is_over() {
+bool test_game_is_over()
+{
   game gsol = game_default_solution();
   game gtest = game_copy(gsol);
   game gtest2 = game_copy(gsol);
@@ -117,7 +119,8 @@ bool test_game_is_over() {
   return b;
 }
 
-bool test_game_print() {
+bool test_game_print()
+{
   game gtest = game_new_empty();
   ASSERT(gtest);
   game_print(gtest);
@@ -125,7 +128,8 @@ bool test_game_print() {
   return true;
 }
 
-bool test_game_restart() {
+bool test_game_restart()
+{
   game gtest = game_default_solution();
   game_restart(gtest);
   ASSERT(gtest);
@@ -145,7 +149,8 @@ bool test_game_restart() {
   return true;
 }
 
-bool test_game_default() {
+bool test_game_default()
+{
   game gtest = game_default();
   int tab[] = { 0, 1, S_IMMUTABLE_ONE,  0, 2, S_IMMUTABLE_ZERO, 2, 1, S_IMMUTABLE_ZERO,
                 2, 4, S_IMMUTABLE_ZERO, 3, 1, S_IMMUTABLE_ZERO, 3, 2, S_IMMUTABLE_ONE,
@@ -161,7 +166,8 @@ bool test_game_default() {
   return true;
 }
 
-bool test_game_default_solution() {
+bool test_game_default_solution()
+{
   game gdefault = game_default_solution();
   game gtest = game_default();
   ASSERT(gdefault);
@@ -192,14 +198,16 @@ bool test_game_default_solution() {
 
 /* ********** USAGE ********** */
 
-void usage(int argc, char* argv[]) {
+void usage(int argc, char* argv[])
+{
   fprintf(stderr, "Usage: %s <testname> [<...>]\n", argv[0]);
   exit(EXIT_FAILURE);
 }
 
 /* ********** MAIN ROUTINE ********** */
 
-int main(int argc, char* argv[]) {
+int main(int argc, char* argv[])
+{
   if (argc == 1) usage(argc, argv);
 
   // start test
@@ -236,7 +244,8 @@ int main(int argc, char* argv[]) {
   if (ok) {
     fprintf(stderr, "Test \"%s\" finished: SUCCESS\n", argv[1]);
     return EXIT_SUCCESS;
-  } else {
+  }
+  else {
     fprintf(stderr, "Test \"%s\" finished: FAILURE\n", argv[1]);
     return EXIT_FAILURE;
   }

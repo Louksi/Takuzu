@@ -27,7 +27,8 @@ bool test_dummy() { return 1; }
 // checks if the output of the function corresponds to a ZERO square
 // deletes the created game and returns
 
-bool test_game_get_number() {
+bool test_game_get_number()
+{
   game gtest = game_default();
   ASSERT(gtest);
 
@@ -56,7 +57,8 @@ bool test_game_get_number() {
 // * changes the direction and the y coordinate so that the given position is out of the grid (DOWN) and checks if the output of
 // the function is an error deletes the created game and returns
 
-bool test_game_get_next_square() {
+bool test_game_get_next_square()
+{
   game gtest = game_default();
   ASSERT(gtest);
 
@@ -117,7 +119,8 @@ bool test_game_get_next_square() {
 // * changes the direction and the y coordinate so that the given position is out of the grid (DOWN) and checks if the output of
 // the function is an error deletes the created game and returns
 
-bool test_game_get_next_number() {
+bool test_game_get_next_number()
+{
   game gtest = game_default();
   ASSERT(gtest);
 
@@ -174,7 +177,8 @@ bool test_game_get_next_number() {
 // * sets a ONE square in (0,0) and checks if the output of the function is FALSE
 // deletes the created game and returns
 
-bool test_game_is_empty() {
+bool test_game_is_empty()
+{
   game gtest = game_default();
   ASSERT(gtest);
 
@@ -209,7 +213,8 @@ bool test_game_is_empty() {
 // * changes the y coordinate so given the non-immutable square (0,0), checks if the output of the function is FALSE
 // deletes the created game and returns
 
-bool test_game_is_immutable() {
+bool test_game_is_immutable()
+{
   game gtest = game_default();
   ASSERT(gtest);
 
@@ -238,7 +243,8 @@ bool test_game_is_immutable() {
 // checks if the output of the function is an error (non-zero output)
 // deletes the created game and returns
 
-bool test_game_has_error() {
+bool test_game_has_error()
+{
   game gtest = game_default();
   ASSERT(gtest);
 
@@ -263,7 +269,8 @@ bool test_game_has_error() {
 // * plays a ZERO move in (5,5) and checks if the output of the function is FALSE
 // deletes the created game and returns
 
-bool test_game_check_move() {
+bool test_game_check_move()
+{
   game gtest = game_default();
   ASSERT(gtest);
 
@@ -293,7 +300,8 @@ bool test_game_check_move() {
 // displays the usage if you gave wrong arguments to the program
 // and then exits the program
 
-void usage(int argc, char* argv[]) {
+void usage(int argc, char* argv[])
+{
   fprintf(stderr, "Usage: %s <testname> [<...>]\n", argv[0]);
   exit(EXIT_FAILURE);
 }
@@ -303,7 +311,8 @@ void usage(int argc, char* argv[]) {
 // if your test isn't working as it should, then the program exits in a failure
 // otherwise, if there's no problem, it ends in a success (your test is successful)
 
-int main(int argc, char* argv[]) {
+int main(int argc, char* argv[])
+{
   if (argc != 2) usage(argc, argv);
 
   // start test
@@ -352,7 +361,8 @@ int main(int argc, char* argv[]) {
   if (ok) {
     fprintf(stderr, "Test \"%s\" finished: SUCCESS\n", argv[1]);
     return EXIT_SUCCESS;
-  } else {
+  }
+  else {
     fprintf(stderr, "Test \"%s\" finished: FAILURE\n", argv[1]);
     return EXIT_FAILURE;
   }

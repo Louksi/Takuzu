@@ -1,19 +1,18 @@
-
 BasedOnStyle: Google
-AlignConsecutiveAssignments: 'false'
-AlignConsecutiveDeclarations: 'false'
-BreakBeforeBraces: Custom
-ColumnLimit: '128'
-Cpp11BracedListStyle: 'false'
-DerivePointerAlignment: 'false'
+AlignConsecutiveAssignments: "false"
+AlignConsecutiveDeclarations: "false"
+BreakBeforeBraces: Stroustrup
+ColumnLimit: "128"
+Cpp11BracedListStyle: "false"
+DerivePointerAlignment: "false"
 IncludeBlocks: Regroup
 #IndentWidth: '3'
-KeepEmptyLinesAtTheStartOfBlocks: 'false'
+KeepEmptyLinesAtTheStartOfBlocks: "false"
 Language: Cpp
-MaxEmptyLinesToKeep: '1'
+MaxEmptyLinesToKeep: "1"
 NamespaceIndentation: All
-ObjCBlockIndentWidth: '3'
+ObjCBlockIndentWidth: "3"
 PointerAlignment: Left
-SpaceInEmptyParentheses: 'false'
+SpaceInEmptyParentheses: "false"
 # TabWidth: '3'
 UseTab: Never

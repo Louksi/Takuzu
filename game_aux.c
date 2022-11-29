@@ -6,7 +6,8 @@
 
 #include "game.h"
 
-void game_print(cgame g) {
+void game_print(cgame g)
+{
   if (g == NULL) abort();
   printf("   012345\n");
   printf("   ------\n");
@@ -24,7 +25,8 @@ void game_print(cgame g) {
   printf("   ------\n");
 }
 
-game game_default(void) {
+game game_default(void)
+{
   game g = game_new_empty();
   if (g == NULL) abort();
   int t[] = { 0, 1, S_IMMUTABLE_ONE,  0, 2, S_IMMUTABLE_ZERO, 2, 1, S_IMMUTABLE_ZERO,
@@ -37,7 +39,8 @@ game game_default(void) {
   return g;
 }
 
-game game_default_solution(void) {
+game game_default_solution(void)
+{
   // game g = game_new_empty();
   square t[] = { S_ZERO,
                  S_IMMUTABLE_ONE,

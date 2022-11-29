@@ -7,7 +7,8 @@
 
 // I/O functions:
 
-void display_errors(cgame g) {
+void display_errors(cgame g)
+{
   for (uint i = 0; i < DEFAULT_SIZE; i++) {
     for (uint j = 0; j < DEFAULT_SIZE; j++) {
       if (game_has_error(g, i, j)) printf("Error at Square (%u,%u)\n", i, j);
@@ -15,7 +16,8 @@ void display_errors(cgame g) {
   }
 }
 
-void display_help(void) {
+void display_help(void)
+{
   printf("> action: help\n");
   printf("- press \'w <i> <j>\' to put a zero/white at square (i,j)\n");
   printf("- press \'b <i> <j>\' to put a one/black at square (i,j)\n");
@@ -25,7 +27,8 @@ void display_help(void) {
 }
 
 // main loop
-int main(void) {
+int main(void)
+{
   char commandName;
   uint i, j;
   square toPlace;
@@ -44,19 +47,23 @@ int main(void) {
     else if (commandName == 'r') {
       game_restart(g);
       printf("> action: restart\n");
-    } else if (commandName == 'q') {
+    }
+    else if (commandName == 'q') {
       printf("> action: quit\n");
       printf("> shame >:(\n");
       game_delete(g);
       return EXIT_SUCCESS;
-    } else {
+    }
+    else {
       if (commandName == 'w') {
         toPlace = S_ZERO;
         isCommandValid = true;
-      } else if (commandName == 'b') {
+      }
+      else if (commandName == 'b') {
         toPlace = S_ONE;
         isCommandValid = true;
-      } else if (commandName == 'e') {
+      }
+      else if (commandName == 'e') {
         toPlace = S_EMPTY;
         isCommandValid = true;
       }
@@ -66,9 +73,11 @@ int main(void) {
         if (game_check_move(g, i, j, toPlace)) {
           game_set_square(g, i, j, toPlace);
           printf("> action: Play move \'%c\' into square (%u,%u)\n", commandName, i, j);
-        } else
+        }
+        else
           printf("> Error: illegal move, try again :) [h for help]\n");
-      } else
+      }
+      else
         printf("> Error: wrong command format, try again :) [h for help]\n");
 
       isCommandValid = false;
