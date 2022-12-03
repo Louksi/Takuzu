@@ -33,10 +33,10 @@ bool test_game_get_number()
   ASSERT(gtest);
 
   square play = S_ZERO;
-  uint x = 0, y = 0;
-  game_play_move(gtest, y, x, play);
+  uint j = 0, i = 0;
+  game_play_move(gtest, i, j, play);
 
-  int answr = game_get_number(gtest, y, x);
+  int answr = game_get_number(gtest, i, j);
 
   if (answr != 0) {
     game_delete(gtest);
@@ -62,29 +62,29 @@ bool test_game_get_next_square()
   game gtest = game_default();
   ASSERT(gtest);
 
-  uint x = 0, y = 0;
+  uint j = 0, i = 0;
   direction dir = DOWN;
   square play = S_ZERO;
   int dist = 0;
-  game_set_square(gtest, y + dist, x, play);
+  game_set_square(gtest, i + dist, j, play);
 
-  if (game_get_next_square(gtest, y, x, dir, dist) != game_get_square(gtest, y + dist, x)) {
+  if (game_get_next_square(gtest, i, j, dir, dist) != game_get_square(gtest, i + dist, j)) {
     game_delete(gtest);
     return false;
   }
 
   play = S_ONE;
-  game_set_square(gtest, y + dist, x, play);
+  game_set_square(gtest, i + dist, j, play);
 
-  if (game_get_next_square(gtest, y, x, dir, dist) != game_get_square(gtest, y + dist, x)) {
+  if (game_get_next_square(gtest, i, j, dir, dist) != game_get_square(gtest, i + dist, j)) {
     game_delete(gtest);
     return false;
   }
 
   play = S_EMPTY;
-  game_set_square(gtest, y + dist, y, play);
+  game_set_square(gtest, i + dist, i, play);
 
-  if (game_get_next_square(gtest, y, x, dir, dist) != game_get_square(gtest, y + dist, x)) {
+  if (game_get_next_square(gtest, i, j, dir, dist) != game_get_square(gtest, i + dist, j)) {
     game_delete(gtest);
     return false;
   }
@@ -92,15 +92,15 @@ bool test_game_get_next_square()
   dir = UP;
   dist = 1;
 
-  if (game_get_next_square(gtest, y, x, dir, dist) != -1) {
+  if (game_get_next_square(gtest, i, j, dir, dist) != -1) {
     game_delete(gtest);
     return false;
   }
 
   dir = DOWN;
-  uint yout = DEFAULT_SIZE - 1;
+  uint iout = DEFAULT_SIZE - 1;
 
-  if (game_get_next_square(gtest, yout, x, dir, dist) != -1) {
+  if (game_get_next_square(gtest, iout, j, dir, dist) != -1) {
     game_delete(gtest);
     return false;
   }
@@ -124,29 +124,29 @@ bool test_game_get_next_number()
   game gtest = game_default();
   ASSERT(gtest);
 
-  uint x = 0, y = 0;
+  uint j = 0, i = 0;
   direction dir = DOWN;
   square play = S_ZERO;
   int dist = 0;
-  game_play_move(gtest, y + dist, x, play);
+  game_play_move(gtest, i + dist, j, play);
 
-  if (game_get_next_number(gtest, y, x, dir, dist) != game_get_number(gtest, y + dist, x)) {
+  if (game_get_next_number(gtest, i, j, dir, dist) != game_get_number(gtest, i + dist, j)) {
     game_delete(gtest);
     return false;
   }
 
   play = S_ONE;
-  game_play_move(gtest, y + dist, x, play);
+  game_play_move(gtest, i + dist, j, play);
 
-  if (game_get_next_number(gtest, y, x, dir, dist) != game_get_number(gtest, y + dist, x)) {
+  if (game_get_next_number(gtest, i, j, dir, dist) != game_get_number(gtest, i + dist, j)) {
     game_delete(gtest);
     return false;
   }
 
   play = S_EMPTY;
-  game_play_move(gtest, y + dist, x, play);
+  game_play_move(gtest, i + dist, j, play);
 
-  if (game_get_next_number(gtest, y, x, dir, dist) != -1) {
+  if (game_get_next_number(gtest, i, j, dir, dist) != -1) {
     game_delete(gtest);
     return false;
   }
@@ -154,15 +154,15 @@ bool test_game_get_next_number()
   dir = UP;
   dist = 1;
 
-  if (game_get_next_number(gtest, y, x, dir, dist) != -1) {
+  if (game_get_next_number(gtest, i, j, dir, dist) != -1) {
     game_delete(gtest);
     return false;
   }
 
   dir = DOWN;
-  uint yout = DEFAULT_SIZE - 1;
+  uint iout = DEFAULT_SIZE - 1;
 
-  if (game_get_next_number(gtest, yout, x, dir, dist) != -1) {
+  if (game_get_next_number(gtest, iout, j, dir, dist) != -1) {
     game_delete(gtest);
     return false;
   }
@@ -182,11 +182,11 @@ bool test_game_is_empty()
   game gtest = game_default();
   ASSERT(gtest);
 
-  uint x = 0, y = 0;
+  uint j = 0, i = 0;
   square play = S_EMPTY;
-  game_set_square(gtest, y, x, play);
+  game_set_square(gtest, i, j, play);
 
-  bool answr = game_is_empty(gtest, y, x);
+  bool answr = game_is_empty(gtest, i, j);
 
   if (answr == false) {
     game_delete(gtest);
@@ -194,9 +194,9 @@ bool test_game_is_empty()
   }
 
   play = S_ZERO;
-  game_set_square(gtest, y, x, play);
+  game_set_square(gtest, i, j, play);
 
-  bool answr2 = game_is_empty(gtest, y, x);
+  bool answr2 = game_is_empty(gtest, i, j);
 
   if (answr2 == true) {
     game_delete(gtest);
@@ -218,15 +218,15 @@ bool test_game_is_immutable()
   game gtest = game_default();
   ASSERT(gtest);
 
-  uint x = 0, y = 2;
-  bool answr = game_is_immutable(gtest, y, x);
+  uint j = 0, i = 2;
+  bool answr = game_is_immutable(gtest, i, j);
   if (answr == false) {
     game_delete(gtest);
     return EXIT_FAILURE;
   }
 
-  y = 0;
-  bool answr2 = game_is_immutable(gtest, y, x);
+  i = 0;
+  bool answr2 = game_is_immutable(gtest, i, j);
 
   if (answr2 == true) {
     game_delete(gtest);
@@ -248,11 +248,11 @@ bool test_game_has_error()
   game gtest = game_default();
   ASSERT(gtest);
 
-  uint x = 1, y = 1;
+  uint j = 1, i = 1;
   square play = S_ZERO;
-  game_play_move(gtest, y, x, play);
+  game_play_move(gtest, i, j, play);
 
-  int answr = game_has_error(gtest, y, x);
+  int answr = game_has_error(gtest, i, j);
 
   if (answr != 0) {
     game_delete(gtest);
@@ -274,18 +274,18 @@ bool test_game_check_move()
   game gtest = game_default();
   ASSERT(gtest);
 
-  uint x = 4, y = 1;
+  uint j = 4, i = 1;
   square play = S_ZERO;
-  game_play_move(gtest, y, x, play);
+  game_play_move(gtest, i, j, play);
 
-  bool answr = game_check_move(gtest, y, x, play);
+  bool answr = game_check_move(gtest, i, j, play);
 
   if (answr == false) {
     return false;
   }
 
-  x = 5, y = 5;
-  bool answr2 = game_check_move(gtest, y, x, play);
+  j = 5, i = 5;
+  bool answr2 = game_check_move(gtest, i, j, play);
 
   if (answr2 == true) {
     game_delete(gtest);
