@@ -23,7 +23,9 @@ game game_new(square* squares)
 
   for (int i = 0; i < size; i++) {
     for (int j = 0; j < size; j++) {
-      newGame->tab[i][j] = squares[i * size + j];  // modified j*size + i en i*size+i
+      square s = squares[i * size + j];
+      if (s < S_EMPTY || s > S_IMMUTABLE_ONE) abort();
+      newGame->tab[i][j] = s;  // modified j*size + i en i*size+i
     }
   }
 
@@ -83,7 +85,7 @@ void game_delete(game g)
 
 void game_set_square(game g, uint i, uint j, square s)
 {
-  if (g == NULL || i > DEFAULT_SIZE || j > DEFAULT_SIZE) abort();
+  if (g == NULL || i >= DEFAULT_SIZE || j >= DEFAULT_SIZE || s < S_EMPTY || s > S_IMMUTABLE_ONE) abort();
 
   g->tab[i][j] = s;
 }
