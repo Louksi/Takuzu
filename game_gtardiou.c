@@ -20,9 +20,6 @@ void checkparams(cgame g, uint i, uint j)
 }
 ////////////////////////////////////////////////////////////////////////
 
-
-
-
 int game_get_number(cgame g, uint i, uint j)
 {
   if (g == NULL || i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
