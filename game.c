@@ -315,12 +315,14 @@ bool game_check_move(cgame g, uint i, uint j, square s)
 
 void game_play_move(game g, uint i, uint j, square s)
 {
-  if (g == NULL || i >= DEFAULT_SIZE ||
-      j >= DEFAULT_SIZE) {  // ou >= ?  // Gab changed i>DEFAULT SIZE for i>=DEFAULT_SIZE, same for j
-    exit(EXIT_FAILURE);
+  if (g == NULL || i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
+    abort();
   }
   if (s != S_EMPTY && s != S_ONE && s != S_ZERO) {
-    exit(EXIT_FAILURE);
+    abort();
+  }
+  if (g->tab[i][j] == S_IMMUTABLE_ONE || g->tab[i][j] == S_IMMUTABLE_ONE) {
+    abort();
   }
   g->tab[i][j] = s;
 }
