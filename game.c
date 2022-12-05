@@ -332,34 +332,20 @@ void game_play_move(game g, uint i, uint j, square s)
 bool game_is_over(cgame g)
 {
   if (g == NULL) abort();
-  int compt_h_zero = 0, compt_h_one = 0, compt_v_zero = 0, compt_v_one = 0;
+  
   for (int i = 0; i < DEFAULT_SIZE; i++) {
+    int val_h[]={0,0,0,0,0};
+    int val_v[]={0,0,0,0,0};
     for (int j = 0; j < DEFAULT_SIZE; j++) {
-      if (g->tab[i][j] == S_EMPTY) {
+      if (g->tab[i][j] == S_EMPTY || game_has_error(g, i, j)) {
         return false;
       }
-      if (game_has_error(g, i, j)) {
-        return false;
-      }
-      if (g->tab[i][j] == S_IMMUTABLE_ONE || g->tab[i][j] == S_ONE) {
-        compt_h_one++;
-      }
-      if (g->tab[i][j] == S_IMMUTABLE_ZERO || g->tab[i][j] == S_ZERO) {
-        compt_h_zero++;
-      }
-
-      if (g->tab[j][i] == S_IMMUTABLE_ONE || g->tab[j][i] == S_ONE) {
-        compt_v_one++;
-      }
-      if (g->tab[j][i] == S_IMMUTABLE_ZERO || g->tab[j][i] == S_ZERO) {
-        compt_v_zero++;
-      }
+      val_h[g->tab[i][j]]++;
+      val_v[g->tab[j][i]]++;
     }
-
-    if (compt_h_one != compt_h_zero || compt_v_one != compt_v_zero) {
+    if (val_h[1]+val_h[3] != val_v[1]+val_v[3] || val_h[2]+val_h[4] != val_v[2]+val_v[4]){
       return false;
     }
-    compt_h_one = 0, compt_h_zero = 0, compt_v_one = 0, compt_v_zero = 0;
   }
 
   return true;
