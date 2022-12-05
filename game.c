@@ -250,52 +250,18 @@ int game_has_error(cgame g, uint i, uint j)
   int valueX = game_get_number(g, i, j);
   int valueY;
   int valueZ;
-  direction dir;
+  direction dir[]= {UP, UP, UP, DOWN, DOWN, DOWN, LEFT, LEFT, LEFT, RIGHT, RIGHT, RIGHT};
 
-  dir = UP;
-  valueY = game_get_next_number(g, i, j, dir, 1);
-  valueZ = game_get_next_number(g, i, j, dir, 2);
+  int distY=1;
+  int distZ[]={2, 1, 2, 2, 1, 2};
 
-  if (valueX == valueY && valueX == valueZ && valueY == valueZ) {
-    return -8000;
-  }
+  for (int case=0, int card; case<6, case++, card+=2){
+    valueY = game_get_next_number(g, i, j, dir[card], distY);
+    valueZ = game_get_next_number(g, i, j, dir[card+1], distZ[case]);
 
-  dir = DOWN;
-  valueZ = game_get_next_number(g, i, j, dir, 1);
-
-  if (valueX == valueY && valueX == valueZ && valueY == valueZ) {
-    return -8000;
-  }
-
-  dir = DOWN;
-  valueY = game_get_next_number(g, i, j, dir, 1);
-  valueZ = game_get_next_number(g, i, j, dir, 2);
-
-  if (valueX == valueY && valueX == valueZ && valueY == valueZ) {
-    return -8000;
-  }
-
-  dir = LEFT;
-  valueY = game_get_next_number(g, i, j, dir, 1);
-  valueZ = game_get_next_number(g, i, j, dir, 2);
-
-  if (valueX == valueY && valueX == valueZ && valueY == valueZ) {
-    return -8000;
-  }
-
-  dir = RIGHT;
-  valueZ = game_get_next_number(g, i, j, dir, 1);
-
-  if (valueX == valueY && valueX == valueZ && valueY == valueZ) {
-    return -8000;
-  }
-
-  dir = RIGHT;
-  valueY = game_get_next_number(g, i, j, dir, 1);
-  valueZ = game_get_next_number(g, i, j, dir, 2);
-
-  if (valueX == valueY && valueX == valueZ && valueY == valueZ) {
-    return -8000;
+    if (valueX == valueY && valueX == valueZ && valueY == valueZ) {
+      return ERROR_CODE;
+    }
   }
 
   return 0;
@@ -332,7 +298,7 @@ void game_play_move(game g, uint i, uint j, square s)
 bool game_is_over(cgame g)
 {
   if (g == NULL) abort();
-  
+
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     int val_h[]={0,0,0,0,0};
     int val_v[]={0,0,0,0,0};
