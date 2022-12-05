@@ -172,14 +172,14 @@ int game_has_error(cgame g, uint i, uint j)
   int valueX = game_get_number(g, i, j);
   int valueY;
   int valueZ;
-  direction dir[]= {UP, UP, UP, DOWN, DOWN, DOWN, LEFT, LEFT, LEFT, RIGHT, RIGHT, RIGHT};
+  direction dir[] = { UP, UP, UP, DOWN, DOWN, DOWN, LEFT, LEFT, LEFT, RIGHT, RIGHT, RIGHT };
 
-  int distY=1;
-  int distZ[]={2, 1, 2, 2, 1, 2};
+  int distY = 1;
+  int distZ[] = { 2, 1, 2, 2, 1, 2 };
 
-  for (int case=0, int card; case<6, case++, card+=2){
+  for (int case = 0, int card; case < 6, case ++, card += 2) {
     valueY = game_get_next_number(g, i, j, dir[card], distY);
-    valueZ = game_get_next_number(g, i, j, dir[card+1], distZ[case]);
+    valueZ = game_get_next_number(g, i, j, dir[card + 1], distZ[case]);
 
     if (valueX == valueY && valueX == valueZ && valueY == valueZ) {
       return ERROR_CODE;

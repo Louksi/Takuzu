@@ -250,14 +250,14 @@ int game_has_error(cgame g, uint i, uint j)
   int valueX = game_get_number(g, i, j);
   int valueY;
   int valueZ;
-  direction dir[]= {UP, UP, UP, DOWN, DOWN, DOWN, LEFT, LEFT, LEFT, RIGHT, RIGHT, RIGHT};
+  direction dir[] = { UP, UP, UP, DOWN, DOWN, DOWN, LEFT, LEFT, LEFT, RIGHT, RIGHT, RIGHT };
 
-  int distY=1;
-  int distZ[]={2, 1, 2, 2, 1, 2};
+  int distY = 1;
+  int distZ[] = { 2, 1, 2, 2, 1, 2 };
 
-  for (int case=0, int card; case<6, case++, card+=2){
+  for (int case = 0, int card; case < 6, case ++, card += 2) {
     valueY = game_get_next_number(g, i, j, dir[card], distY);
-    valueZ = game_get_next_number(g, i, j, dir[card+1], distZ[case]);
+    valueZ = game_get_next_number(g, i, j, dir[card + 1], distZ[case]);
 
     if (valueX == valueY && valueX == valueZ && valueY == valueZ) {
       return ERROR_CODE;
@@ -300,8 +300,8 @@ bool game_is_over(cgame g)
   if (g == NULL) abort();
 
   for (int i = 0; i < DEFAULT_SIZE; i++) {
-    int val_h[]={0,0,0,0,0};
-    int val_v[]={0,0,0,0,0};
+    int val_h[] = { 0, 0, 0, 0, 0 };
+    int val_v[] = { 0, 0, 0, 0, 0 };
     for (int j = 0; j < DEFAULT_SIZE; j++) {
       if (g->tab[i][j] == S_EMPTY || game_has_error(g, i, j)) {
         return false;
@@ -309,7 +309,7 @@ bool game_is_over(cgame g)
       val_h[g->tab[i][j]]++;
       val_v[g->tab[j][i]]++;
     }
-    if (val_h[1]+val_h[3] != val_v[1]+val_v[3] || val_h[2]+val_h[4] != val_v[2]+val_v[4]){
+    if (val_h[1] + val_h[3] != val_v[1] + val_v[3] || val_h[2] + val_h[4] != val_v[2] + val_v[4]) {
       return false;
     }
   }
