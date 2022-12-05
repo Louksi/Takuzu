@@ -181,14 +181,14 @@ int game_has_error(cgame g, uint i, uint j)
   int cases = 0;
   int card = 0;
 
-  for (; cases < 6; cases ++) {
+  for (; cases < 6; cases++) {
     valueY = game_get_next_number(g, i, j, dir[card], distY);
     valueZ = game_get_next_number(g, i, j, dir[card + 1], distZ[cases]);
 
     if (valueX == valueY && valueX == valueZ && valueY == valueZ) {
       return ERROR_CODE;
     }
-    card+=2;
+    card += 2;
   }
 
   return 0;
