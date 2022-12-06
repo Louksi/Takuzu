@@ -306,10 +306,7 @@ bool game_is_over(cgame g)
   int compt_h_zero = 0, compt_h_one = 0, compt_v_zero = 0, compt_v_one = 0;
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {
-      if (g->tab[i][j] == S_EMPTY) {
-        return false;
-      }
-      if (game_has_error(g, i, j)) {
+      if (g->tab[i][j] == S_EMPTY || game_has_error(g, i, j)) {
         return false;
       }
       if (g->tab[i][j] == S_IMMUTABLE_ONE || g->tab[i][j] == S_ONE) {
