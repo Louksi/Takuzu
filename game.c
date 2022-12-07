@@ -14,6 +14,13 @@ struct game_s {
   square tab[DEFAULT_SIZE][DEFAULT_SIZE];
 };
 
+void checkparams(cgame g, uint i, uint j)
+{
+  if (g == NULL || i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
+    abort();
+  }
+}
+
 game game_new(square* squares)
 {
   if (squares == NULL) abort();
@@ -87,24 +94,22 @@ void game_delete(game g)
 
 void game_set_square(game g, uint i, uint j, square s)
 {
-  if (g == NULL || i >= DEFAULT_SIZE || j >= DEFAULT_SIZE || s < S_EMPTY || s > S_IMMUTABLE_ONE) abort();
+  checkparams(g, i, j);
+  if (s < S_EMPTY || s > S_IMMUTABLE_ONE) abort();
 
   g->tab[i][j] = s;
 }
 
 square game_get_square(cgame g, uint i, uint j)
 {
-  if (g == NULL || i >= DEFAULT_SIZE || j >= DEFAULT_SIZE)
-    abort();  // Gab changed i>DEFAULT_SIZE for i>=DEFAULT_SIZE same for j
+  checkparams(g, i, j);  // Gab changed i>DEFAULT_SIZE for i>=DEFAULT_SIZE same for j
 
   return g->tab[i][j];
 }
 
 int game_get_number(cgame g, uint i, uint j)
 {
-  if (g == NULL || i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
-    abort();
-  }
+  checkparams(g, i, j);
 
   square value = g->tab[i][j];
 
@@ -124,9 +129,7 @@ int game_get_number(cgame g, uint i, uint j)
 
 int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)
 {
-  if (g == NULL || i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
-    abort();
-  }
+  checkparams(g, i, j);
   if (dist >= 3) {
     abort();
   }
@@ -164,9 +167,7 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)
 
 int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist)
 {
-  if (g == NULL || i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
-    abort();
-  }
+  checkparams(g, i, j);
   if (dist >= 3) {
     abort();
   }
@@ -211,9 +212,7 @@ int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist)
 
 bool game_is_empty(cgame g, uint i, uint j)
 {
-  if (g == NULL || i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
-    abort();
-  }
+  checkparams(g, i, j);
 
   square value = g->tab[i][j];
 
@@ -225,9 +224,7 @@ bool game_is_empty(cgame g, uint i, uint j)
 
 bool game_is_immutable(cgame g, uint i, uint j)
 {
-  if (g == NULL || i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
-    abort();
-  }
+  checkparams(g, i, j);
 
   square value = g->tab[i][j];
 
@@ -243,13 +240,33 @@ int game_has_error(cgame g, uint i, uint j)
     abort();
   }
 
+  if (i < 0 || j < 0) {
+    abort();
+  }
+
   bool empty = game_is_empty(g, i, j);
   bool immutable = game_is_immutable(g, i, j);
-  if (empty == true || immutable == true) {
+  if (empty == true) {
     return 0;
   }
 
   int valueX = game_get_number(g, i, j);
+  int cptI = 0;
+  int cptJ = 0;
+
+  for (int index = 0; index < DEFAULT_SIZE; index++) {
+    if (game_get_number(g, index, j) == valueX) {
+      cptI += 1;
+    }
+    if (game_get_number(g, i, index) == valueX) {
+      cptJ += 1;
+    }
+  }
+
+  if (cptI > 3 || cptJ > 3) {
+    return ERROR_CODE;
+  }
+
   int valueY;
   int valueZ;
   direction dir[] = { UP, UP, UP, DOWN, DOWN, DOWN, LEFT, LEFT, LEFT, RIGHT, RIGHT, RIGHT };
@@ -288,9 +305,7 @@ bool game_check_move(cgame g, uint i, uint j, square s)
 
 void game_play_move(game g, uint i, uint j, square s)
 {
-  if (g == NULL || i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
-    abort();
-  }
+  checkparams(g, i, j);
   if (s != S_EMPTY && s != S_ONE && s != S_ZERO) {
     abort();
   }
@@ -331,7 +346,6 @@ bool game_is_over(cgame g)
   }
 
   return true;
-
 }
 
 void game_restart(game g)
