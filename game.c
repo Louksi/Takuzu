@@ -236,16 +236,13 @@ bool game_is_immutable(cgame g, uint i, uint j)
 
 int game_has_error(cgame g, uint i, uint j)
 {
-  if (g == NULL || i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
-    abort();
-  }
+  checkparams(g, i, j);
 
   if (i < 0 || j < 0) {
     abort();
   }
 
   bool empty = game_is_empty(g, i, j);
-  bool immutable = game_is_immutable(g, i, j);
   if (empty == true) {
     return 0;
   }
@@ -297,7 +294,7 @@ bool game_check_move(cgame g, uint i, uint j, square s)
   square value = g->tab[i][j];
 
   if (value == S_IMMUTABLE_ZERO || value == S_IMMUTABLE_ONE || s == S_IMMUTABLE_ZERO || s == S_IMMUTABLE_ONE ||
-      i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
+      i >= DEFAULT_SIZE || j >= DEFAULT_SIZE || i < 0 || j < 0) {
     return false;
   }
   return true;
