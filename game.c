@@ -291,10 +291,12 @@ bool game_check_move(cgame g, uint i, uint j, square s)
   if (g == NULL) {
     abort();
   }
+
+  if(i >= DEFAULT_SIZE || j >= DEFAULT_SIZE || i < 0 || j < 0) return false;
+
   square value = g->tab[i][j];
 
-  if (value == S_IMMUTABLE_ZERO || value == S_IMMUTABLE_ONE || s == S_IMMUTABLE_ZERO || s == S_IMMUTABLE_ONE ||
-      i >= DEFAULT_SIZE || j >= DEFAULT_SIZE || i < 0 || j < 0) {
+  if (value == S_IMMUTABLE_ZERO || value == S_IMMUTABLE_ONE || s == S_IMMUTABLE_ZERO || s == S_IMMUTABLE_ONE) {
     return false;
   }
   return true;
