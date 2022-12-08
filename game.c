@@ -25,7 +25,7 @@ game game_new(square* squares)
 {
   if (squares == NULL) abort();
 
-  game newGame = (game)malloc(sizeof(struct game_s));
+  game newGame = (game)calloc(1,sizeof(struct game_s));
 
   if (newGame == NULL) abort();
   int size = DEFAULT_SIZE;
@@ -43,7 +43,7 @@ game game_new(square* squares)
 
 game game_new_empty(void)
 {
-  game newGame = (game)malloc(sizeof(struct game_s));
+  game newGame = (game)calloc(1,sizeof(struct game_s));
 
   if (newGame == NULL) abort();
   int size = DEFAULT_SIZE;
@@ -58,7 +58,7 @@ game game_new_empty(void)
 
 game game_copy(cgame g)
 {
-  game copy = (game)malloc(sizeof(struct game_s));
+  game copy = (game)calloc(1,sizeof(struct game_s));
 
   if (g == NULL || copy == NULL) abort();
 
