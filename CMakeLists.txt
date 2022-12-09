@@ -32,7 +32,7 @@ add_executable(game_test_ksenichault game_test_ksenichault.c)
 
 # *********** Libs linking ************
 
-add_library(game game.c game_aux.c)
+add_library(game game.c game_aux.c game_ext.c)
 target_link_libraries(game_text game -L.)
 target_link_libraries(game_test_pgodbert game -L.)
 target_link_libraries(game_test_gtardiou game -L.)

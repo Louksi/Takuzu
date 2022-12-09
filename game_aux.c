@@ -5,6 +5,7 @@
 #include <stdlib.h>
 
 #include "game.h"
+#include "game_struct.h"
 
 void game_print(cgame g)
 {

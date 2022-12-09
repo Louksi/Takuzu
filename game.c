@@ -7,12 +7,10 @@
 #include <string.h>
 
 #include "game_aux.h"
+#include "game_struct.h"
 
 #define ERROR_CODE -8000
 
-struct game_s {
-  square tab[DEFAULT_SIZE][DEFAULT_SIZE];
-};
 
 void checkparams(cgame g, uint i, uint j)
 {
