@@ -1,0 +1,219 @@
+
+
+>>> game_struct
+
+
+# changer la structure pour pouvoir avoir un rectangle
+# (ceci est un exemple, si vous trouvez mieux on prend!!)
+# est-ce qu'on met wrapping et unique comme params dedans aussi??
+
+struct game_s{
+  int SizeI;
+  int SizeJ;
+  # bool wrapping = false;
+  # bool unique = false;
+  square tab[SizeI, SizeJ];
+}
+
+
+
+
+
+>>> game_aux
+
+
+- print
+
+# changer l'affichage des numéros de ligne et colonne
+#   pour les avoir en fonction de SizeI et SizeJ
+
+
+
+- empty
+
+# j'imagine qu'ici rien ne change
+
+
+
+- default solution
+
+# pareil que pour empty, en fait ça dépendra des size
+#   passées en paramètres, et du default qu'on devra implémenter
+
+
+
+
+
+>>> game
+
+
+# faudrait rajouter une taille max en variable prédéfinie à mon avis
+#   pour plus de lisibilité ou un truc comme ça
+#   ne pas oublier de le tester quand on initialisera le game
+
+#define MAXSIZE 10
+
+
+
+# quand on a les différentes sizes passées en paramètres de fonction,
+#   NE PAS OUBLIER de vérif si elles sont paires
+#   ET si elles sont inférieures à MAXSIZE
+
+
+
+# IDEE INCROYABLE
+#   vous verrez ci-dessous beaucoup de 'idem Xfonction'
+#   faudrait faire une fonction de changement de coordonnées
+#   qui prend en compte que: si wrapping est TRUE,
+#   la fin d'une ligne revient à son début (indiceI - 1* SizeI)
+#   la fin d'une colonne revient à son début (indiceJ - 1* SizeJ)
+#   ET IL ME SEMBLE QU'ON DOIT AUSSI AVOIR
+#   /!\ je suis pas sûr du tout /!\
+#   si on est à la fin de la dernière colonne, on va au début de la première colonne
+#   si on est à la fin de la prmière ligne, on va à la fin de la dernière ligne
+# faudra modifier checkparams du coup,
+#   puisque i et j n'ont plus besoin d'être inférieurs à une taille prédéfinie
+
+
+
+- new
+
+# déjà faut voir si on l'utilise encore ou
+#   si on peut tout faire avec new ext en remplacement dunno???
+# modifier les size de la structure créée:
+#   si c'est un carré, on met SizeI = SizeJ = DEFAULT_SIZE
+#   si c'est un rectangle, on doit utiliser new ext? ou sinon j'en sais rien TOBEDEFINED
+
+
+
+- new empty
+
+# même commentaires que pour new, on peut surement
+#   utiliser new empty ext à la place
+
+
+
+- copy
+
+# ici, on veut toujours copier le game
+#   donc là il nous faut absolument:
+# changer size en deux différentes sizes et les utiliser
+# retenir si wrapping et ou unique sont actifs sur ce game
+
+
+
+- equal
+
+# pareil que copy
+# changer size en deux différentes sizes et les utiliser
+# vérifier si wrapping et unique sont identiques pour les deux game étudiés
+
+
+
+- delete
+
+# RAS ici j'imagine
+
+
+
+- set square
+
+# en fonction des coordonnées i et j, faire gaffe à quel indice on set
+# donc si i et j sortent de la grille initiale ET que wrapping est TRUE,
+#   alors on change les indices pour qu'ils soient adéquats
+# (ptit exemple de ce qui se passe dans ma tête)
+if wrapping==true
+  while i > SizeI or j > SizeJ
+    if i > SizeI
+      i= i-SizeI
+    if j > SizeJ
+      j= j-SizeJ
+
+
+
+- get square
+
+# en fonction des coords i et j, faire gaffe à quel indice on get
+#   idem set square
+
+
+
+- get number
+
+# idem get square
+# la partie sur le changement de square value en nombre ne bouge pas je pense
+
+
+
+- get next square
+
+# idem get square
+# faire attention à la distance, faire un get square après avoir calculé
+#   le i+/- dist ou j+/- dist en fonction de la direction
+
+
+
+- get next number
+
+# idem get next square
+# pareil, la partie sur le changement de squares en int ne change pas (I think)
+
+
+
+- is empty
+
+# ici rien ne bouge je pense, si ce n'est
+# changer size en les deux différentes sizes
+
+
+
+- is immutable
+
+# faire attention à i et j qui peuvent être supérieurs aux tailles par défaut
+# utiliser la fonction de changement d'indice??
+
+
+
+- has error
+
+# bon celle là va être très trèèèèès chiante, let's go:
+# on peut garder le code de base, ça servira toujours les cas d'erreurs sont les mêmes
+# si wrapping est true, vérifier:
+#   que la fin d'une ligne connectée à son début ne forment pas
+#   de triplet (deux cas: X***XX ou XX***X)
+#   pareil pour les colonnes
+#   que la fin de la prem. ligne connectée au début de la dernière
+#   ne forment pas de triplet (les 2 mêmes cas)
+#   que la fin de la dernière colonne connectée eu début de la prem.
+#   ne forment pas non plus de triplet (toujours les mêmes cas)
+# si unique est true, vérifier:
+#   que chaque ligne est différente de toutes les autres
+#   que chaque colonne est différente de toutes les autres
+
+
+
+- check move
+
+# là ça change pas beaucoup
+# changer les indices i et j si ils dépassent des tailles par défaut
+
+
+
+- play move
+
+# pareil pas grand chose ne change
+# modifier les incices si ils dépassent
+
+
+
+- is over
+
+# ici je ne pense pas qu'il faille changer quoi que ce soit
+#   étant donné que has error à été bien modifié, c'est le seul truc auquel je pense
+
+
+
+- restart
+
+# changer les sizes en fonction
+# rien à changer sinon je pense
