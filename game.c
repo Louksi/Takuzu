@@ -10,9 +10,10 @@
 
 #define ERROR_CODE -8000
 
-struct game_s {
-  square tab[DEFAULT_SIZE][DEFAULT_SIZE];
-};
+// struct game_s {
+//   square tab[DEFAULT_SIZE][DEFAULT_SIZE];
+// };
+#include "game_struct.h"
 
 void checkparams(cgame g, uint i, uint j)
 {
@@ -29,6 +30,12 @@ game game_new(square* squares)
 
   if (newGame == NULL) abort();
   int size = DEFAULT_SIZE;
+
+  newGame->tab = (square**)calloc(size, sizeof(square*));
+
+  for(int i = 0; i<size; i++) {
+    newGame->tab[i] = (square*)calloc(size, sizeof(square)); 
+  }
 
   for (int i = 0; i < size; i++) {
     for (int j = 0; j < size; j++) {

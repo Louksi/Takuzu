@@ -13,5 +13,5 @@ struct game_s {
   uint Height;
   bool wrapping;
   bool unique;
-  square tab[DEFAULT_SIZE][DEFAULT_SIZE];
+  square** tab;
 };
