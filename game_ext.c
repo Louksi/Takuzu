@@ -27,7 +27,7 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
   }
   for (int i = 0; i < nb_rows; i++) {
     for (int j = 0; j < nb_cols; j++) {
-      square s = squares[i * size + j];
+      square s = squares[i * nb_rows + j];
       if (s < S_EMPTY || s > S_IMMUTABLE_ONE) abort();
       newGame->tab[i][j] = s;
     }
