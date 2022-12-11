@@ -88,6 +88,28 @@ bool game_is_unique(cgame g){
 }
 
 
-void game_undo(game g);
+void game_undo(game g){
+    //si on ajoute une pile moves à game_s
+    if (g == NULL) abort();
+    if (!queue_is_empty(g->moves)){
+        ... move=queue_peek_tail(g->moves);
+        queue_push_tail(g->redo,move)
+    }
+     //il faut ajouter à redo le coup qu'on vient d'enlever
+    //jouer le coup (i,j) en mettant S_EMPTY à la place de ce qu'on vient de jouer
+    //ne marche pas si on a écrasé une case (si on a rejoué sur une case déja jouée)
+    //voir aussi qu'est ce qu'on stocke dans la pile : comment stocker un mouv ? : (i,j,square) ?
+    queue_pop_tail(g->moves);
 
-void game_redo(game g);
+
+}
+
+void game_redo(game g){
+    if (g == NULL) abort();
+    //il faut une 2e pile redo pour mémoriser la dernière séquence de coups annulés
+    if (!queue_is_empty(g->redo)){
+        ... move=queue_peek_tail(g->redo);
+     queue_pop_tail(g->redo);
+    }
+    
+}
