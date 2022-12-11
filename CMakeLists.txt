@@ -37,6 +37,7 @@ target_link_libraries(game_test_ksenichault game -L.)
 
 target_link_libraries(queue game -L.)
 
+
 # ************* Pol tests *************
 
 add_test(test_pgodbert_dummy ./game_test_pgodbert dummy)
@@ -69,10 +70,3 @@ add_test(test_ksenichault_print ./game_test_ksenichault print)
 add_test(test_ksenichault_default ./game_test_ksenichault default)
 add_test(test_ksenichault_default_solution ./game_test_ksenichault default_solution)
 
-
-
-# ************* Pol functions *************
-
-# ************* Gabb functions *************
-
-# ************* Kimiax functions *************
