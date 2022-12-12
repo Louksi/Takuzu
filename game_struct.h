@@ -8,8 +8,8 @@
 #include "game_aux.h"
 
 struct game_s {
-  uint Width;
-  uint Height;
+  uint width;
+  uint height;
   bool wrapping;
   bool unique;
   square** tab;

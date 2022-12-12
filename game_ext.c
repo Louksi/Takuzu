@@ -15,8 +15,8 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
 
   if (newGame == NULL) abort();
 
-  newGame->Width = nb_rows;
-  newGame->Height = nb_cols;
+  newGame->width = nb_rows;
+  newGame->height = nb_cols;
   newGame->wrapping = wrapping;
   newGame->unique = unique;
 
@@ -42,8 +42,8 @@ game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping, bool unique)
 
   if (newGame == NULL) abort();
 
-  newGame->Width = nb_rows;
-  newGame->Height = nb_cols;
+  newGame->width = nb_rows;
+  newGame->height = nb_cols;
   newGame->wrapping = wrapping;
   newGame->unique = unique;
 
@@ -64,13 +64,13 @@ game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping, bool unique)
 uint game_nb_rows(cgame g)
 {
   if (g == NULL) abort();
-  return g->Height;
+  return g->height;
 }
 
 uint game_nb_cols(cgame g)
 {
   if (g == NULL) abort();
-  return g->Width;
+  return g->width;
 }
 
 bool game_is_wrapping(cgame g)
