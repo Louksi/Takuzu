@@ -4,7 +4,7 @@
 
 
 
-## Project Description
+<ins>## Project Description</ins>
 
 ### This is project is an implementation of the board game Takuzu :
 
@@ -35,7 +35,7 @@ In summary, the game uses 5 different square states, that can be printed in a te
 
 Note that immutable squares are represented with an uppercase character.</sub>
 
-## VERSIONING
+<ins>## VERSIONING</ins>
 
 ### This project has multiple versions:
 
@@ -52,69 +52,32 @@ this V2 adds a lot of features to the existing like :
 - The ability to make the grid wrap around it-self (in a torus fashion)
 - The ability to take in account the rule stating that each and every lines must be different from one-another
 
+<ins>## HOW TO USE IT</ins>
 
-## TESTS
+### Step 1 : grab the version you need
 
-<sub> FUNCTION TEST DISTRIBUTION </sub>
+First, clone the project and switch on the version your heart desires ( V1 or V2 ) by using the following command:
 
-__Pol:__
+``$ git switch V1``
 
+once that's done, you're ready for step 2 :
 
-- [X] game_new      <sub>game.h</sub>
-- [X] game_new_empty        <sub>game.h</sub>
-- [X] game_copy     <sub>game.h</sub>
-- [X] game_equal        <sub>game.h</sub>
-- [X] game_delete       <sub>game.h</sub>
-- [X] game_set_square       <sub>game.h</sub>
-- [X] game_get_square       <sub>game.h</sub>
+### Step 2 : compile your version of the project
 
-__Gabbyy:__
-- [X] game_get_number       <sub>game.h</sub>
-- [X] game_get_next_square      <sub>game.h</sub>
-- [X] game_get_next_number      <sub>game.h</sub>
-- [x] game_is_empty     <sub>game.h</sub>
-- [x] game_is_immutable     <sub>game.h</sub>
-- [X] game_has_error        <sub>game.h</sub>
-- [x] game_check_move       <sub>game.h</sub>
+First, navigate to the build directory
 
-__Kimia:__
-- [X] game_play_move        <sub>game.h</sub>
-- [X] game_is_over      <sub>game.h</sub>
-- [X] game_restart      <sub>game.h</sub>
-- [X] game_print        <sub>game_aux.h</sub>
-- [X] game_default      <sub>game_aux.h</sub>
-- [X] game_default_solution     <sub>game_aux.h</sub>
+``$ cd build``
 
+Then using cmake, compile your freshly acquired version of the project :
 
+``$ cmake .. ; make``
 
+### Step 3 : PLAY !
 
-## GAME
-<sub> FUNCTION GAME DISTRIBUTION </sub>
+Now that the game is compiled and ready to use, you should go ahead and try it ! 
 
-__Pol:__
+to do so, execture the file game_text like so:
 
+``$./game_text``
 
-- [ ] game_new      <sub>game.h</sub>
-- [ ] game_new_empty        <sub>game.h</sub>
-- [ ] game_copy     <sub>game.h</sub>
-- [ ] game_equal        <sub>game.h</sub>
-- [ ] game_delete       <sub>game.h</sub>
-- [ ] game_set_square       <sub>game.h</sub>
-- [ ] game_get_square       <sub>game.h</sub>
-
-__Gabbyy:__
-- [ ] game_get_number       <sub>game.h</sub>
-- [ ] game_get_next_square      <sub>game.h</sub>
-- [ ] game_get_next_number      <sub>game.h</sub>
-- [ ] game_is_empty     <sub>game.h</sub>
-- [ ] game_is_immutable     <sub>game.h</sub>
-- [ ] game_has_error        <sub>game.h</sub>
-- [ ] game_check_move       <sub>game.h</sub>
-
-__Kimia:__
-- [ ] game_play_move        <sub>game.h</sub>
-- [ ] game_is_over      <sub>game.h</sub>
-- [ ] game_restart      <sub>game.h</sub>
-- [ ] game_print        <sub>game_aux.h</sub>
-- [ ] game_default      <sub>game_aux.h</sub>
-- [ ] game_default_solution     <sub>game_aux.h</sub>
+you should have full access to the game, ENJOY~ !!
