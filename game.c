@@ -19,7 +19,7 @@ void checkparams(cgame g, uint i, uint j)
   }
 }
 
-uint changecoords(uint height, uint width, uint i, uint j)
+uint* changecoords(uint height, uint width, uint i, uint j)
 {
   while (i >= height || j >= width) {
     if (i >= height) {
@@ -29,7 +29,10 @@ uint changecoords(uint height, uint width, uint i, uint j)
       j = abs(j - (width - 1));
     }
   }
-  return (i, j);
+  uint* tup = (uint*)malloc(2 * sizeof(uint));
+  tup[0] = i;
+  tup[1] = j;
+  return tup;
 }
 // à changer si vous trouvez mieux, pour l'instant j'ai réécrit mes fonctions avec ça
 // si on peut changer ça en addresses mémoires pour changer directement les coordonnées
@@ -164,9 +167,10 @@ int game_get_number(cgame g, uint i, uint j)
   checkparams(g, i, j);
 
   if (g->wrapping == true && (i >= g->height || j >= g->width)) {
-    uint tup = changecoords(g->height, g->width, i, j);
-    i = tup(0);
-    j = tup(1);
+    uint* tup = changecoords(g->height, g->width, i, j);
+    i = tup[0];
+    j = tup[1];
+    free(tup);
   }
 
   square value = g->tab[i][j];
@@ -199,9 +203,10 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)
       return -1;
     }
     else {
-      uint tup = changecoords(g->height, g->width, ival[dir], jval[dir]);
-      ival[dir] = tup(0);
-      jval[dir] = tup(1);
+      uint* tup = changecoords(g->height, g->width, ival[dir], jval[dir]);
+      ival[dir] = tup[0];
+      jval[dir] = tup[1];
+      free(tup);
     }
   }
   return g->tab[ival[dir]][jval[dir]];
@@ -264,9 +269,10 @@ bool game_is_empty(cgame g, uint i, uint j)
   checkparams(g, i, j);
 
   if (g->wrapping == true && (i >= g->height || j >= g->width)) {
-    uint tup = changecoords(g->height, g->width, i, j);
-    i = tup(0);
-    j = tup(1);
+    uint* tup = changecoords(g->height, g->width, i, j);
+    i = tup[0];
+    j = tup[1];
+    free(tup);
   }
 
   square value = g->tab[i][j];
@@ -282,9 +288,10 @@ bool game_is_immutable(cgame g, uint i, uint j)
   checkparams(g, i, j);
 
   if (g->wrapping == true && (i >= g->height || j >= g->width)) {
-    uint tup = changecoords(g->height, g->width, i, j);
-    i = tup(0);
-    j = tup(1);
+    uint* tup = changecoords(g->height, g->width, i, j);
+    i = tup[0];
+    j = tup[1];
+    free(tup);
   }
 
   square value = g->tab[i][j];
