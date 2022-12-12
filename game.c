@@ -23,10 +23,10 @@ void checkparams(cgame g, uint i, uint j)
 uint changecoords( uint height, uint width, uint i, uint j){
   while (i>= height || j >= width){
     if (i>= height){
-      i -= (height -1);
+      i = abs(i- (height -1));
     }
     if (j>= width){
-      j-= (width-1);
+      j= abs(j- (width-1));
     }
   }
   return (i, j);
@@ -198,7 +198,7 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)
 
   int ival[] = { i - dist, i + dist, i + 0, i + 0 };
   int jval[] = { j + 0, j + 0, j - dist, j + dist };
-  if (ival[dir] >= height || jval[dir] >= width) {
+  if (ival[dir] >= (height-1) || jval[dir] >= (width-1)) {
     if (g->wrapping == false){
       return -1;
     }
@@ -350,6 +350,8 @@ int game_has_error(cgame g, uint i, uint j)
   }
 
   if (g-> unique == true){
+
+
     for (int indexhei=0; indexhei<g->height; indexhei++){
       square arrayline[g->width];
       for (int indexwid=0; indexwid<g->width; indexwid++){
@@ -357,7 +359,7 @@ int game_has_error(cgame g, uint i, uint j)
       }
     }
   }
-  
+
   return 0;
 }
 
