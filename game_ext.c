@@ -87,26 +87,26 @@ bool game_is_unique(cgame g)
 
 void game_undo(game g)
 {
-  // si on ajoute une pile Movments à game_s
+  // si on ajoute une pile movments à game_s
   if (g == NULL) abort();
-  if (!queue_is_empty(g->Movments)) {
-    int move = queue_peek_tail(g->Movments);
-    queue_push_tail(g->Wasted, move);
+  if (!queue_is_empty(g->movments)) {
+    void* move = queue_peek_tail(g->movments);
+    queue_push_tail(g->wasted, move);
   }
-  // il faut ajouter à Wasted le coup qu'on vient d'enlever
+  // il faut ajouter à wasted le coup qu'on vient d'enlever
   // jouer le coup (i,j) en mettant S_EMPTY à la place de ce qu'on vient de jouer
   // ne marche pas si on a écrasé une case (si on a rejoué sur une case déja jouée)
   // voir aussi qu'est ce qu'on stocke dans la pile : comment stocker un mouv ? : (i,j,square) ?
-  queue_pop_tail(g->Movments);
+  queue_pop_tail(g->movments);
 }
 
 void game_redo(game g)
 {
   if (g == NULL) abort();
-  // il faut une 2e pile Wasted pour mémoriser la dernière séquence de coups annulés
-  if (!queue_is_empty(g->Wasted)) {
-    int move = queue_peek_tail(g->Wasted);
-    queue_push_tail(g->Movments, move);
-    queue_pop_tail(g->Wasted);
+  // il faut une 2e pile wasted pour mémoriser la dernière séquence de coups annulés
+  if (!queue_is_empty(g->wasted)) {
+    void* move = queue_peek_tail(g->wasted);
+    queue_push_tail(g->movments, move);
+    queue_pop_tail(g->wasted);
   }
 }
