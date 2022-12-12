@@ -14,8 +14,8 @@
 
 void checkparams(cgame g, uint i, uint j)
 {
-  if (g == NULL || i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
-    abort();
+  if (g->wrapping == false) {
+    if (g == NULL || i > g->height || j > g->width) abort();
   }
 }
 
@@ -43,6 +43,12 @@ uint* changecoords(uint height, uint width, uint i, uint j)
 //       * associer à votre i sa nouvelle valeur : tup(0)
 //       * idem pour j
 
+struct move {
+  uint i;
+  uint j;
+  square squareBefore;
+  square squarePlayed;
+} move;
 void checkPtr(void* ptr)
 {
   if (ptr == NULL) {
@@ -327,6 +333,11 @@ int game_has_error(cgame g, uint i, uint j)
       cptJ += 1;
     }
   }
+  // modif kimia (le prof m'a dit qu'un truc comme ça ça marchait) (à la place du truc au-dessus)
+  for (int index = 0; index < DEFAULT_SIZE; index++) {
+    cptI += (game_get_number(g, index, j) == valueX);  // ajoute 1 si true, 0 sinon
+    cptJ += (game_get_number(g, i, index) == valueX);
+  }
 
   if (cptI > 3 || cptJ > 3) {
     return ERROR_CODE;
@@ -410,6 +421,13 @@ void game_play_move(game g, uint i, uint j, square s)
   if (g->tab[i][j] == S_IMMUTABLE_ONE || g->tab[i][j] == S_IMMUTABLE_ONE) {
     abort();
   }
+  move m = (move)malloc(sizeof(move));
+  m->i = i;
+  m->j = j;
+  m->squareBefore = game_get_square(g, i, j);
+  m->squarePlayed = s;
+  free(g->wasted);
+  queue_push_tail(g->movments, m);
   g->tab[i][j] = s;
 }
 
@@ -432,7 +450,7 @@ bool game_is_over(cgame g)
       }
       compt_h_one = 0, compt_h_zero = 0, compt_v_one = 0, compt_v_zero = 0;
     }
-    //ça marche peut-être pas
+    // ça marche peut-être pas
     return true;
   }
 }
