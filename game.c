@@ -347,11 +347,15 @@ bool game_is_over(cgame g)
 void game_restart(game g)
 {
   if (g == NULL) abort();
-  for (int i = 0; i < DEFAULT_SIZE; i++) {
-    for (int j = 0; j < DEFAULT_SIZE; j++) {
+  for (int i = 0; i < g->width; i++) {
+    for (int j = 0; j < g->heigth; j++) {
       if (g->tab[i][j] != S_IMMUTABLE_ONE && g->tab[i][j] != S_IMMUTABLE_ZERO) {
         g->tab[i][j] = S_EMPTY;
       }
     }
   }
+  if (queue_is_empty(g->movments)){
+    queue_free(g->movments);
+  } //free wasted aussi?
+  
 }
