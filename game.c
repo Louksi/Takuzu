@@ -377,7 +377,14 @@ bool game_check_move(cgame g, uint i, uint j, square s)
     abort();
   }
 
-  if (i >= DEFAULT_SIZE || j >= DEFAULT_SIZE || i < 0 || j < 0) return false;
+  if (i < 0 || j < 0) return false;
+
+  if (g->wrapping == true && (i >= g->height || j >= g->width)) {
+    uint* tup = changecoords(g->height, g->width, i, j);
+    i = tup[0];
+    j = tup[1];
+    free(tup);
+  }
 
   square value = g->tab[i][j];
 
@@ -392,6 +399,13 @@ void game_play_move(game g, uint i, uint j, square s)
   checkparams(g, i, j);
   if (s != S_EMPTY && s != S_ONE && s != S_ZERO) {
     abort();
+  }
+
+  if (g->wrapping == true && (i >= g->height || j >= g->width)) {
+    uint* tup = changecoords(g->height, g->width, i, j);
+    i = tup[0];
+    j = tup[1];
+    free(tup);
   }
   if (g->tab[i][j] == S_IMMUTABLE_ONE || g->tab[i][j] == S_IMMUTABLE_ONE) {
     abort();
