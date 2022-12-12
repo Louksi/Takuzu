@@ -1,17 +1,16 @@
+#include "game.h"
+
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
-#include "game.h"
 #include "game_aux.h"
-#include "game_struct.h"
 #include "game_ext.h"
+#include "game_struct.h"
 
 #define ERROR_CODE -8000
 #define MAXSIZE 10
-
-
 
 void checkparams(cgame g, uint i, uint j)
 {
@@ -20,13 +19,14 @@ void checkparams(cgame g, uint i, uint j)
   }
 }
 
-uint changecoords( uint height, uint width, uint i, uint j){
-  while (i>= height || j >= width){
-    if (i>= height){
-      i = abs(i- (height -1));
+uint changecoords(uint height, uint width, uint i, uint j)
+{
+  while (i >= height || j >= width) {
+    if (i >= height) {
+      i = abs(i - (height - 1));
     }
-    if (j>= width){
-      j= abs(j- (width-1));
+    if (j >= width) {
+      j = abs(j - (width - 1));
     }
   }
   return (i, j);
@@ -40,14 +40,12 @@ uint changecoords( uint height, uint width, uint i, uint j){
 //       * associer à votre i sa nouvelle valeur : tup(0)
 //       * idem pour j
 
-
 void checkPtr(void* ptr)
 {
-    if(ptr == NULL)
-    {
-        fprintf(stderr,"not enough memory and/or bad argument");
-        abort();
-    }
+  if (ptr == NULL) {
+    fprintf(stderr, "not enough memory and/or bad argument");
+    abort();
+  }
 }
 
 game game_new(square* squares)
@@ -87,20 +85,20 @@ game game_new_empty(void)
   square squareArray[DEFAULT_SIZE * DEFAULT_SIZE] = { S_EMPTY };
   game newGame = game_new(squareArray);
 
-//   if (newGame == NULL) abort();
-//   int size = DEFAULT_SIZE;
-//   for (int i = 0; i < size; i++) {
-//     for (int j = 0; j < size; j++) {
-//       newGame->tab[i][j] = S_EMPTY;
-//     }
-//   }
+  //   if (newGame == NULL) abort();
+  //   int size = DEFAULT_SIZE;
+  //   for (int i = 0; i < size; i++) {
+  //     for (int j = 0; j < size; j++) {
+  //       newGame->tab[i][j] = S_EMPTY;
+  //     }
+  //   }
 
   return newGame;
 }
 
 game game_copy(cgame g)
 {
-  checkPtr(g);
+  checkPtr((game)g);
   square squareArray[DEFAULT_SIZE * DEFAULT_SIZE] = { S_EMPTY };
   game copy = game_new_ext(g->width, g->height, squareArray, g->wrapping, g->unique);
 
@@ -119,9 +117,10 @@ bool game_equal(cgame g1, cgame g2)
 {
   if (g1 == NULL || g2 == NULL) abort();
 
-  if(g1->height != g2->height || g1->width != g2->width) return false;
+  if (g1->height != g2->height || g1->width != g2->width) return false;
 
-  for (int i = 0; i < g1->width; i++) { //might have to inverse width and height later in case I made an oopsy and it doesn't work
+  for (int i = 0; i < g1->width;
+       i++) {  // might have to inverse width and height later in case I made an oopsy and it doesn't work
     for (int j = 0; j < g1->height; j++) {
       if (g1->tab[i][j] != g2->tab[i][j]) return false;
     }
@@ -132,16 +131,13 @@ bool game_equal(cgame g1, cgame g2)
 
 void game_delete(game g)
 {
-  if(g==NULL) return;
+  if (g == NULL) return;
 
-  if(g->tab != NULL)
-  {
-    for(int i = 0; i<g->width; i++)
-    {
-        if(g->tab[i] != NULL)
-        {
-            free(g->tab[i]);
-        }
+  if (g->tab != NULL) {
+    for (int i = 0; i < g->width; i++) {
+      if (g->tab[i] != NULL) {
+        free(g->tab[i]);
+      }
     }
     free(g->tab);
   }
@@ -167,10 +163,10 @@ int game_get_number(cgame g, uint i, uint j)
 {
   checkparams(g, i, j);
 
-  if (g->wrapping == true && (i >= g->height || j>= g->width)){
-    uint tup= changecoords(g-> height, g->width, i, j);
-    i= tup(0);
-    j= tup(1);
+  if (g->wrapping == true && (i >= g->height || j >= g->width)) {
+    uint tup = changecoords(g->height, g->width, i, j);
+    i = tup(0);
+    j = tup(1);
   }
 
   square value = g->tab[i][j];
@@ -198,14 +194,14 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)
 
   int ival[] = { i - dist, i + dist, i + 0, i + 0 };
   int jval[] = { j + 0, j + 0, j - dist, j + dist };
-  if (ival[dir] >= (height-1) || jval[dir] >= (width-1)) {
-    if (g->wrapping == false){
+  if (ival[dir] >= (g->height - 1) || jval[dir] >= (g->width - 1)) {
+    if (g->wrapping == false) {
       return -1;
     }
-    else{
-      uint tup= changecoords(g-> height, g->width, ival[dir], jval[dir]);
-      ival[dir]= tup(0);
-      jval[dir]= tup(1);
+    else {
+      uint tup = changecoords(g->height, g->width, ival[dir], jval[dir]);
+      ival[dir] = tup(0);
+      jval[dir] = tup(1);
     }
   }
   return g->tab[ival[dir]][jval[dir]];
@@ -267,10 +263,10 @@ bool game_is_empty(cgame g, uint i, uint j)
 {
   checkparams(g, i, j);
 
-  if (g->wrapping == true && (i >= g->height || j>= g->width)){
-    uint tup= changecoords(g-> height, g->width, i, j);
-    i= tup(0);
-    j= tup(1);
+  if (g->wrapping == true && (i >= g->height || j >= g->width)) {
+    uint tup = changecoords(g->height, g->width, i, j);
+    i = tup(0);
+    j = tup(1);
   }
 
   square value = g->tab[i][j];
@@ -285,11 +281,10 @@ bool game_is_immutable(cgame g, uint i, uint j)
 {
   checkparams(g, i, j);
 
-
-  if (g->wrapping == true && (i >= g->height || j>= g->width)){
-    uint tup= changecoords(g-> height, g->width, i, j);
-    i= tup(0);
-    j= tup(1);
+  if (g->wrapping == true && (i >= g->height || j >= g->width)) {
+    uint tup = changecoords(g->height, g->width, i, j);
+    i = tup(0);
+    j = tup(1);
   }
 
   square value = g->tab[i][j];
@@ -349,18 +344,18 @@ int game_has_error(cgame g, uint i, uint j)
     card += 2;
   }
 
-  if (g-> unique == true){
-    for(int comphei=1; comphei< g->height){
-      int indexwid=0;
-      while(indexwid<g->width){
-        if (g->tab[i][indexwid]==g->tab[comphei][indexwid]){
+  if (g->unique == true) {
+    for (int comphei = 1; comphei < g->height; comphei++) {
+      int indexwid = 0;
+      while (indexwid < g->width) {
+        if (g->tab[i][indexwid] == g->tab[comphei][indexwid]) {
           indexwid++;
         }
-        else{
+        else {
           break;
         }
       }
-      if (indexwid == g->width){
+      if (indexwid == g->width) {
         return ERROR_CODE;
       }
     }
@@ -406,32 +401,31 @@ bool game_is_over(cgame g)
       if (g->tab[i][j] == S_EMPTY || game_has_error(g, i, j)) {
         return false;
       }
-      compt_h_one+=(g->tab[i][j] == S_IMMUTABLE_ONE) || (g->tab[i][j] == S_ONE);
-      compt_h_zero+=(g->tab[i][j] == S_IMMUTABLE_ZERO) || (g->tab[i][j] == S_ZERO;)
-      compt_v_one+=(g->tab[j][i] == S_IMMUTABLE_ONE) || (g->tab[j][i] == S_ONE);
-      compt_v_zero+=(g->tab[j][i] == S_IMMUTABLE_ZERO) || (g->tab[j][i] == S_ZERO);
+      compt_h_one += (g->tab[i][j] == S_IMMUTABLE_ONE) || (g->tab[i][j] == S_ONE);
+      compt_h_zero += (g->tab[i][j] == S_IMMUTABLE_ZERO) || (g->tab[i][j] == S_ZERO);
+      compt_v_one += (g->tab[j][i] == S_IMMUTABLE_ONE) || (g->tab[j][i] == S_ONE);
+      compt_v_zero += (g->tab[j][i] == S_IMMUTABLE_ZERO) || (g->tab[j][i] == S_ZERO);
 
-    if (compt_h_one != compt_h_zero || compt_v_one != compt_v_zero) {
-      return false;
+      if (compt_h_one != compt_h_zero || compt_v_one != compt_v_zero) {
+        return false;
+      }
+      compt_h_one = 0, compt_h_zero = 0, compt_v_one = 0, compt_v_zero = 0;
     }
-    compt_h_one = 0, compt_h_zero = 0, compt_v_one = 0, compt_v_zero = 0;
+    //ça marche peut-être pas
+    return true;
   }
-  //ça marche peut-être pas
-  return true;
-}
 
-void game_restart(game g)
-{
-  if (g == NULL) abort();
-  for (int i = 0; i < g->width; i++) {
-    for (int j = 0; j < g->heigth; j++) {
-      if (g->tab[i][j] != S_IMMUTABLE_ONE && g->tab[i][j] != S_IMMUTABLE_ZERO) {
-        g->tab[i][j] = S_EMPTY;
+  void game_restart(game g)
+  {
+    if (g == NULL) abort();
+    for (int i = 0; i < g->width; i++) {
+      for (int j = 0; j < g->height; j++) {
+        if (g->tab[i][j] != S_IMMUTABLE_ONE && g->tab[i][j] != S_IMMUTABLE_ZERO) {
+          g->tab[i][j] = S_EMPTY;
+        }
       }
     }
+    if (queue_is_empty(g->movments)) {
+      queue_free(g->movments);
+    }  // free wasted aussi?
   }
-  if (queue_is_empty(g->movments)){
-    queue_free(g->movments);
-  } //free wasted aussi?
-
-}
