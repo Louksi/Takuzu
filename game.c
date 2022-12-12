@@ -334,12 +334,18 @@ int game_has_error(cgame g, uint i, uint j)
   }
 
   if (g-> unique == true){
-
-
-    for (int indexhei=0; indexhei<g->height; indexhei++){
-      square arrayline[g->width];
-      for (int indexwid=0; indexwid<g->width; indexwid++){
-        arrayline[indexwid]= game_get_square(g, i, j)
+    for(int comphei=1; comphei< g->height){
+      int indexwid=0;
+      while(indexwid<g->width){
+        if (g->tab[i][indexwid]==g->tab[comphei][indexwid]){
+          indexwid++;
+        }
+        else{
+          break;
+        }
+      }
+      if (indexwid == g->width){
+        return ERROR_CODE;
       }
     }
   }
