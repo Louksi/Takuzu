@@ -9,10 +9,8 @@
 #include "game_aux.h"
 
 #define ERROR_CODE -8000
+#define MAXSIZE 10
 
-// struct game_s {
-//   square tab[DEFAULT_SIZE][DEFAULT_SIZE];
-// };
 #include "game_struct.h"
 
 void checkparams(cgame g, uint i, uint j)
@@ -21,6 +19,27 @@ void checkparams(cgame g, uint i, uint j)
     abort();
   }
 }
+
+uint changecoords( uint height, uint width, uint i, uint j){
+  while (i>= height || j >= width){
+    if (i>= height){
+      i -= (height -1);
+    }
+    if (j>= width){
+      j-= (width-1);
+    }
+  }
+  return (i, j);
+}
+// à changer si vous trouvez mieux, pour l'instant j'ai réécrit mes fonctions avec ça
+// si on peut changer ça en addresses mémoires pour changer directement les coordonnées
+//   ça serait mieux: void function + pas de pb avec 2 valeurs à renvoyer
+// je retourne un tuple, c'est pas l'idéal je sais
+//    du coup à chaque appel de changecoords, oubliez pas de
+//       * récupérer le tuple dans une variable : uint tup= changecoords ...
+//       * associer à votre i sa nouvelle valeur : tup(0)
+//       * idem pour j
+
 
 void checkPtr(void* ptr)
 {
@@ -45,7 +64,7 @@ game game_new(square* squares)
   newGame->unique = false;
 
   newGame->tab = (square**)calloc(size, sizeof(square*));
-  
+
   checkPtr(newGame->tab);
   for (int i = 0; i < size; i++) {
     newGame->tab[i] = (square*)calloc(size, sizeof(square));
@@ -124,14 +143,19 @@ void game_set_square(game g, uint i, uint j, square s)
 
 square game_get_square(cgame g, uint i, uint j)
 {
-  checkparams(g, i, j);  // Gab changed i>DEFAULT_SIZE for i>=DEFAULT_SIZE same for j
-
+  checkparams(g, i, j);
   return g->tab[i][j];
 }
 
 int game_get_number(cgame g, uint i, uint j)
 {
   checkparams(g, i, j);
+
+  if (g->wrapping == true && (i >= g->height || j>= g->width)){
+    uint tup= changecoords(g-> height, g->width, i, j);
+    i= tup(0);
+    j= tup(1);
+  }
 
   square value = g->tab[i][j];
 
@@ -158,9 +182,15 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)
 
   int ival[] = { i - dist, i + dist, i + 0, i + 0 };
   int jval[] = { j + 0, j + 0, j - dist, j + dist };
-  // return ival[dir] +jval[dir]
-  if (ival[dir] >= DEFAULT_SIZE || jval[dir] >= DEFAULT_SIZE) {
-    return -1;
+  if (ival[dir] >= height || jval[dir] >= width) {
+    if (g->wrapping == false){
+      return -1;
+    }
+    else{
+      uint tup= changecoords(g-> height, g->width, ival[dir], jval[dir]);
+      ival[dir]= tup(0);
+      jval[dir]= tup(1);
+    }
   }
   return g->tab[ival[dir]][jval[dir]];
   /*
@@ -221,6 +251,12 @@ bool game_is_empty(cgame g, uint i, uint j)
 {
   checkparams(g, i, j);
 
+  if (g->wrapping == true && (i >= g->height || j>= g->width)){
+    uint tup= changecoords(g-> height, g->width, i, j);
+    i= tup(0);
+    j= tup(1);
+  }
+
   square value = g->tab[i][j];
 
   if (value == S_EMPTY) {
@@ -232,6 +268,13 @@ bool game_is_empty(cgame g, uint i, uint j)
 bool game_is_immutable(cgame g, uint i, uint j)
 {
   checkparams(g, i, j);
+
+
+  if (g->wrapping == true && (i >= g->height || j>= g->width)){
+    uint tup= changecoords(g-> height, g->width, i, j);
+    i= tup(0);
+    j= tup(1);
+  }
 
   square value = g->tab[i][j];
 
@@ -290,6 +333,15 @@ int game_has_error(cgame g, uint i, uint j)
     card += 2;
   }
 
+  if (g-> unique == true){
+    for (int indexhei=0; indexhei<g->height; indexhei++){
+      square arrayline[g->width];
+      for (int indexwid=0; indexwid<g->width; indexwid++){
+        arrayline[indexwid]= game_get_square(g, i, j)
+      }
+    }
+  }
+  
   return 0;
 }
 
@@ -357,5 +409,5 @@ void game_restart(game g)
   if (queue_is_empty(g->movments)){
     queue_free(g->movments);
   } //free wasted aussi?
-  
+
 }
