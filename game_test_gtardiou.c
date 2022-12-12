@@ -6,6 +6,7 @@
 
 #include "game.h"
 #include "game_aux.h"
+#include "game_ext.h"
 
 // ********** ASSERT **********
 
@@ -43,7 +44,21 @@ bool test_game_get_number()
     return false;
   }
 
+  uint size_ext=3;
+  bool wrapAndUniq=true;
+  game gexttest= game_new_empty_ext(size_ext,size_ext, wrapAndUniq, wrapAndUniq);
+  ASSERT(gexttest);
+  game_play_move(gexttest, i, j, play);
+
+  answr= game_get_number(gexttest, i, j);
+
+  if (answr!=0){
+    game_delete(gexttest);
+    return false;
+  }
+
   game_delete(gtest);
+  game_delete(gexttest);
   return true;
 }
 
@@ -62,30 +77,50 @@ bool test_game_get_next_square()
   game gtest = game_default();
   ASSERT(gtest);
 
+  uint size_ext=3;
+  bool wrapAndUniq=true;
+  game gexttest= game_new_empty_ext(size_ext,size_ext, wrapAndUniq, wrapAndUniq);
+  ASSERT(gexttest);
+
   uint j = 0, i = 0;
   direction dir = DOWN;
   square play = S_ZERO;
   int dist = 0;
   game_set_square(gtest, i + dist, j, play);
+  game_set_square(gexttest, i, j, play);
 
   if (game_get_next_square(gtest, i, j, dir, dist) != game_get_square(gtest, i + dist, j)) {
     game_delete(gtest);
+    return false;
+  }
+  if (game_get_next_square(gexttest, i, j, dir, dist) != game_get_square(gexttest, i + dist, j)) {
+    game_delete(gexttest);
     return false;
   }
 
   play = S_ONE;
   game_set_square(gtest, i + dist, j, play);
+  game_set_square(gexttest, i + dist, j, play);
 
   if (game_get_next_square(gtest, i, j, dir, dist) != game_get_square(gtest, i + dist, j)) {
     game_delete(gtest);
     return false;
   }
+  if (game_get_next_square(gexttest, i, j, dir, dist) != game_get_square(gexttest, i + dist, j)) {
+    game_delete(gexttest);
+    return false;
+  }
 
   play = S_EMPTY;
   game_set_square(gtest, i + dist, i, play);
+  game_set_square(gexttest, i + dist, i, play);
 
   if (game_get_next_square(gtest, i, j, dir, dist) != game_get_square(gtest, i + dist, j)) {
     game_delete(gtest);
+    return false;
+  }
+  if (game_get_next_square(gexttest, i, j, dir, dist) != game_get_square(gexttest, i + dist, j)) {
+    game_delete(gexttest);
     return false;
   }
 
@@ -105,6 +140,7 @@ bool test_game_get_next_square()
     return false;
   }
 
+  game_delete(gexttest);
   game_delete(gtest);
   return true;
 }

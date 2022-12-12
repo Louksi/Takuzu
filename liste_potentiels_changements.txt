@@ -3,6 +3,7 @@
 >>> game_struct
 
 
+
 # changer la structure pour pouvoir avoir un rectangle
 # (ceci est un exemple, si vous trouvez mieux on prend!!)
 # est-ce qu'on met wrapping et unique comme params dedans aussi??
@@ -15,6 +16,8 @@ struct game_s{
   square tab[SizeI, SizeJ];
 }
 
+
+<<< CLEARED
 
 
 
@@ -40,7 +43,7 @@ struct game_s{
 # pareil que pour empty, en fait ça dépendra des size
 #   passées en paramètres, et du default qu'on devra implémenter
 
-
+<<< WIP
 
 
 
@@ -217,3 +220,5 @@ if wrapping==true
 
 # changer les sizes en fonction
 # rien à changer sinon je pense
+
+<<< WIP
