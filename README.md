@@ -4,6 +4,36 @@
 
 
 
+## Project Description
+
+### This is project is an implementation of the board game Takuzu :
+
+<sub> RULES : Given a grid of squares, you must fill it with zeros and ones. Some squares are initially provided as clues and are immutable. You must complete the remaining empty squares, according to the following rules.
+
+- Each row and column must contain the same number of zeros and ones.
+- No row or column may contain three consecutive squares of the same number.
+
+Some game also include an extra rule (named uniqueness), stating that no two rows or two columns may contain the same exact sequence of zeros and ones. (A row and a column can match, though.) But we will not consider ths rule here.
+
+Moreover, we will limit our game to square grid of size 6x6.
+
+This puzzle is known under several names including Takuzu, Tohu-Wa-Vohu, Binairo or Unruly. There are some variations in the symbols used for this game, as for instance X and O letters, white and black colours, though 0 and 1 are the most common symbols used.
+
+You can try this game here.
+
+By convention, the square in the i-th row and j-th column of the grid is referred to as the coordinate (i,j), and the coordinate (0,0) corresponds to the top left corner (like in matrices).
+
+The squares are stored as an C array in memory using row-major storage.
+
+In summary, the game uses 5 different square states, that can be printed in a terminal as a single character:
+
+- empty (' '),
+- zero/white ('w'),
+- one/black ('b'),
+- immutable zero/white ('W'),
+- immutable one/black ('B').
+
+Note that immutable squares are represented with an uppercase character.</sub>
 
 ## TESTS
 <sub> FUNCTION TEST DISTRIBUTION </sub>
