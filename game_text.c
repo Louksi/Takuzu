@@ -40,11 +40,11 @@ int main(void)
   square toPlace;
   bool isCommandValid = false;
   game g = game_default();
-  printf("hi1");
+  printf("hi1\n");
   while (!game_is_over(g)) {
-    printf("hi2");
+    printf("hi2\n");
     game_print(g);
-    printf("hi3");
+    printf("hi3\n");
     display_errors(g);
 
     printf("> ? [h for help]\n");

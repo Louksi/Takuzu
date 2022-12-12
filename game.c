@@ -95,14 +95,14 @@ game game_new_empty(void)
   square squareArray[DEFAULT_SIZE * DEFAULT_SIZE] = { S_EMPTY };
   game newGame = game_new(squareArray);
 
-  //   if (newGame == NULL) abort();
-  //   int size = DEFAULT_SIZE;
-  //   for (int i = 0; i < size; i++) {
-  //     for (int j = 0; j < size; j++) {
-  //       newGame->tab[i][j] = S_EMPTY;
-  //     }
-  //   }
+  //  if (newGame == NULL) abort();
+  //  for (int i = 0; i < newGame->width; i++) {
+  //    for (int j = 0; j < newGame->height; j++) {
+  //      newGame->tab[i][j] = S_EMPTY;
+  //    }
+  //  }
 
+  printf("passed new_empty\n");
   return newGame;
 }
 

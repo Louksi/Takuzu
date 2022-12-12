@@ -26,12 +26,15 @@ void game_print(cgame g)
     printf("|\n");
   }
   printf("   ------\n");
+  printf("print ended\n");
 }
 
 game game_default(void)
 {
+  printf("passed game_default\n");
   game g = game_new_empty();
   if (g == NULL) abort();
+  printf("game_default g is goud soup\n");
   int t[] = { 0, 1, S_IMMUTABLE_ONE,  0, 2, S_IMMUTABLE_ZERO, 2, 1, S_IMMUTABLE_ZERO,
               2, 4, S_IMMUTABLE_ZERO, 3, 1, S_IMMUTABLE_ZERO, 3, 2, S_IMMUTABLE_ONE,
               4, 2, S_IMMUTABLE_ONE,  4, 5, S_IMMUTABLE_ZERO, 5, 5, S_IMMUTABLE_ZERO };
