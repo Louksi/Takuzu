@@ -88,7 +88,7 @@ you should have full access to the game, ENJOY~ !!
 ## TESTING:
 ---
 
-### for those wanting to tinker a litle bit, his project comes with mutiples test unit
+### for those wanting to tinker a litle bit, this project comes with mutiples test unit
 
 after compilation, you'll be able exectute those tests using the following command :
 
