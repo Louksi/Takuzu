@@ -26,16 +26,16 @@ add_executable(game_text game_text.c)
 add_executable(game_test_pgodbert game_test_pgodbert.c)
 add_executable(game_test_gtardiou game_test_gtardiou.c)
 add_executable(game_test_ksenichault game_test_ksenichault.c)
-
+add_executable(test_queue test_queue.c)
 # *********** Libs linking ************
 
-add_library(game game.c game_aux.c game_ext.c)
+add_library(game game.c game_aux.c game_ext.c queue.c)
 target_link_libraries(game_text game -L.)
 target_link_libraries(game_test_pgodbert game -L.)
 target_link_libraries(game_test_gtardiou game -L.)
 target_link_libraries(game_test_ksenichault game -L.)
 
-target_link_libraries(queue game -L.)
+target_link_libraries(test_queue game -L.)
 
 
 # ************* Pol tests *************
