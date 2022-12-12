@@ -33,7 +33,7 @@ game game_new(square* squares)
 
   newGame->tab = (square**)calloc(size, sizeof(square*));
 
-  for(int i = 0; i<size; i++) {
+  for (int i = 0; i < size; i++) {
     newGame->tab[i] = (square*)calloc(size, sizeof(square));
   }
 
@@ -141,35 +141,42 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)
     abort();
   }
 
-  square value;
-
-  if (dir == UP || dir == DOWN) {
-    if (dir == UP) {
-      dist = -dist;
-    }
-    if (i + dist >= DEFAULT_SIZE) {
-      return -1;
-    }
-    else {
-      value = g->tab[i + dist][j];
-      return value;
-    }
+  int ival[] = { i - dist, i + dist, i + 0, i + 0 };
+  int jval[] = { j + 0, j + 0, j - dist, j + dist };
+  // return ival[dir] +jval[dir]
+  if (ival[dir] >= DEFAULT_SIZE || jval[dir] >= DEFAULT_SIZE) {
+    return -1;
   }
-  else if (dir == LEFT || dir == RIGHT) {
-    if (dir == LEFT) {
-      dist = -dist;
+  return g->tab[ival[dir]][jval[dir]];
+  /*
+    if (dir == UP || dir == DOWN)
+    {
+      if (dir == UP) {
+        dist = -dist;
+      }
+      if (i + dist >= DEFAULT_SIZE) {
+        return -1;
+      }
+      else {
+        value = g->tab[i + dist][j];
+        return value;
+      }
     }
-    if (j + dist >= DEFAULT_SIZE) {
-      return -1;
+    else if (dir == LEFT || dir == RIGHT)
+    {
+      if (dir == LEFT) {
+        dist = -dist;
+      }
+      if (j + dist >= DEFAULT_SIZE) {
+        return -1;
+      }
+      else {
+        value = g->tab[i][j + dist];
+        return value;
+      }
     }
-    else {
-      value = g->tab[i][j + dist];
-      return value;
-    }
-  }
-  else {
-    abort();
-  }
+    else { abort(); }
+  */
 }
 
 int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist)
@@ -179,29 +186,7 @@ int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist)
     abort();
   }
 
-  square value;
-  if (dir == UP || dir == DOWN) {
-    if (dir == UP) {
-      dist = -dist;
-    }
-    if (i + dist >= DEFAULT_SIZE) {
-      return -1;
-    }
-    else {
-      value = g->tab[i + dist][j];
-    }
-  }
-  else if (dir == LEFT || dir == RIGHT) {
-    if (dir == LEFT) {
-      dist = -dist;
-    }
-    if (j + dist >= DEFAULT_SIZE) {
-      return -1;
-    }
-    else {
-      value = g->tab[i][j + dist];
-    }
-  }
+  square value = game_get_next_square(g, i, j, dir, dist);
 
   if (value == S_EMPTY) {
     return -1;
