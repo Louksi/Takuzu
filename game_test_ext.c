@@ -6,9 +6,8 @@
 
 #include "game.h"
 #include "game_aux.h"
-#include "game_struct.h"
 #include "game_ext.h"
-
+#include "game_struct.h"
 
 /* ********** ASSERT ********** */
 
@@ -24,36 +23,29 @@
 
 bool test_game_new_ext()
 {
-    //to do : modif squareArray et suite de la fonction
-    square squareArray[DEFAULT_SIZE * DEFAULT_SIZE] = { S_ONE, S_EMPTY };
+  // to do : modif squareArray et suite de la fonction
+  square squareArray[2 * 3] = { S_ONE, S_EMPTY, S_ZERO, S_ONE, S_EMPTY, S_EMPTY };
 
-  game gtest = game_new_ext(2,3,squareArray,true,true);
+  game gtest = game_new_ext(2, 3, squareArray, true, true);
   ASSERT(gtest);
-
-  bool isCorrectGame;
-
-  isCorrectGame = (game_get_square(gtest, 0, 0) == S_ONE);
-
-  if (!isCorrectGame) return false;
+  if (gtest->width != 2 || gtest->height != 3 || gtest->wrapping != true || gtest->unique != true) return false;
 
   for (int i = 0; i < gtest->width; i++) {
     for (int j = 0; j < gtest->height; j++) {
-      if (i != 0 && j != 0) {
-        isCorrectGame = game_is_empty(gtest, i, j);
-        if (!isCorrectGame) return false;
-      }
+      if (game_get_square(gtest, i, j) != squareArray[i * gtest->width + j]) return false;
     }
   }
 
   game_delete(gtest);
   return true;
-
 }
 
 bool test_game_new_empty_ext()
 {
-    game gtest = game_new_empty_ext(4,4,true,true);
+  game gtest = game_new_empty_ext(4, 4, true, true);
   ASSERT(gtest);
+
+  if (gtest->width != 4 || gtest->height != 4 || gtest->wrapping != true || gtest->unique != true) return false;
 
   for (int i = 0; i < gtest->width; i++) {
     for (int j = 0; j < gtest->height; j++) {
@@ -67,50 +59,44 @@ bool test_game_new_empty_ext()
 
 bool test_game_nb_rows()
 {
-  game gtest = game_new_empty_ext(8,4,,true,true);
+  game gtest = game_new_empty_ext(8, 4, true, true);
   ASSERT(gtest);
-    uint rows=game_nb_rows(gtest);
-    game_delete(gtest);
-    return (rows==4);
+  uint rows = game_nb_rows(gtest);
+  game_delete(gtest);
+  return (rows == 4);
 }
 
-bool test_game_nb_rows()
+bool test_game_nb_cols()
 {
-  game gtest = game_new_empty_ext(8,4,,true,true);
+  game gtest = game_new_empty_ext(8, 4, true, true);
   ASSERT(gtest);
-    uint cols=game_nb_cols(gtest);
-    game_delete(gtest);
-    return (rows==8);
+  uint cols = game_nb_cols(gtest);
+  game_delete(gtest);
+  return (cols == 8);
 }
 
 bool test_game_wrapping()
 {
-  game gtest = game_new_empty_ext(8,4,,true,true);
+  game gtest = game_new_empty_ext(8, 4, true, true);
   ASSERT(gtest);
-    uint wrapping=game_wrapping(gtest);
-    game_delete(gtest);
-    return (wrapping==true);
+  uint wrapping = game_is_wrapping(gtest);
+  game_delete(gtest);
+  return (wrapping == true);
 }
 
 bool test_game_unique()
 {
-  game gtest = game_new_empty_ext(8,4,,true,true);
+  game gtest = game_new_empty_ext(8, 4, true, true);
   ASSERT(gtest);
-    uint wrapping=game_unique(gtest);
-    game_delete(gtest);
-    return (unique==true);
+  uint unique = game_is_unique(gtest);
+  game_delete(gtest);
+  return (unique == true);
 }
 
-bool test_game_undo()
-{
-    return true;
-}
+bool test_game_undo() { return true; }
 
+bool test_game_redo() { return true; }
 
-bool test_game_redo()
-{
-    return true;
-}
 /* ********** USAGE ********** */
 
 void usage(int argc, char* argv[])
@@ -130,7 +116,7 @@ int main(int argc, char* argv[])
   bool ok = false;
 
   if (strcmp("new_ext", argv[1]) == 0)
-    ok = test_new_ext();
+    ok = test_game_new_ext();
 
   else if (strcmp("new_empty_ext", argv[1]) == 0)
     ok = test_game_new_empty_ext();
