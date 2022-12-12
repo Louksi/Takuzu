@@ -6,6 +6,7 @@
 
 #include "game.h"
 #include "game_aux.h"
+#include "queue.h"
 
 struct game_s {
   uint width;
@@ -13,6 +14,6 @@ struct game_s {
   bool wrapping;
   bool unique;
   square** tab;
-  queue Movments;
-  queue Wasted;
+  queue* movments;
+  queue* wasted;
 };
