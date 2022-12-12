@@ -315,27 +315,17 @@ bool game_is_over(cgame g)
       if (g->tab[i][j] == S_EMPTY || game_has_error(g, i, j)) {
         return false;
       }
-      if (g->tab[i][j] == S_IMMUTABLE_ONE || g->tab[i][j] == S_ONE) {
-        compt_h_one++;
-      }
-      if (g->tab[i][j] == S_IMMUTABLE_ZERO || g->tab[i][j] == S_ZERO) {
-        compt_h_zero++;
-      }
-
-      if (g->tab[j][i] == S_IMMUTABLE_ONE || g->tab[j][i] == S_ONE) {
-        compt_v_one++;
-      }
-      if (g->tab[j][i] == S_IMMUTABLE_ZERO || g->tab[j][i] == S_ZERO) {
-        compt_v_zero++;
-      }
-    }
+      compt_h_one+=(g->tab[i][j] == S_IMMUTABLE_ONE) || (g->tab[i][j] == S_ONE);
+      compt_h_zero+=(g->tab[i][j] == S_IMMUTABLE_ZERO) || (g->tab[i][j] == S_ZERO;)
+      compt_v_one+=(g->tab[j][i] == S_IMMUTABLE_ONE) || (g->tab[j][i] == S_ONE);
+      compt_v_zero+=(g->tab[j][i] == S_IMMUTABLE_ZERO) || (g->tab[j][i] == S_ZERO);
 
     if (compt_h_one != compt_h_zero || compt_v_one != compt_v_zero) {
       return false;
     }
     compt_h_one = 0, compt_h_zero = 0, compt_v_one = 0, compt_v_zero = 0;
   }
-
+  //ça marche peut-être pas
   return true;
 }
 
