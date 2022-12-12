@@ -4,7 +4,8 @@
 
 
 
-<ins>## Project Description</ins>
+## PROJECT DESCRIPTION
+---
 
 ### This is project is an implementation of the board game Takuzu :
 
@@ -35,7 +36,8 @@ In summary, the game uses 5 different square states, that can be printed in a te
 
 Note that immutable squares are represented with an uppercase character.</sub>
 
-<ins>## VERSIONING</ins>
+## VERSIONING
+---
 
 ### This project has multiple versions:
 
@@ -52,7 +54,8 @@ this V2 adds a lot of features to the existing like :
 - The ability to make the grid wrap around it-self (in a torus fashion)
 - The ability to take in account the rule stating that each and every lines must be different from one-another
 
-<ins>## HOW TO USE IT</ins>
+## HOW TO USE IT
+---
 
 ### Step 1 : grab the version you need
 
@@ -74,10 +77,27 @@ Then using cmake, compile your freshly acquired version of the project :
 
 ### Step 3 : PLAY !
 
-Now that the game is compiled and ready to use, you should go ahead and try it ! 
+Now that the game is compiled and ready to use, you should go ahead and try it !
 
 to do so, execture the file game_text like so:
 
 ``$./game_text``
 
 you should have full access to the game, ENJOY~ !!
+
+## TESTING:
+---
+
+### for those wanting to tinker a litle bit, his project comes with mutiples test unit
+
+after compilation, you'll be able exectute those tests using the following command :
+
+``$make test``
+
+this will provide you a complete feedback for all function tested, a success rate and the time spent running those tests
+please feel free to add your own tests, either in a separate file or inside one of the many files already defined :
+
+- game_test_gtardiou.c
+- game_test_ksenichault.c
+- game_test_pgodbert.c
+- game_test_ext.c
