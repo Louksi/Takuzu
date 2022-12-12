@@ -1,0 +1,170 @@
+#define __USE_GNU
+#include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include "game.h"
+#include "game_aux.h"
+#include "game_struct.h"
+#include "game_ext.h"
+
+
+/* ********** ASSERT ********** */
+
+#define ASSERT(expr)                                                                  \
+  do {                                                                                \
+    if ((expr) == 0) {                                                                \
+      fprintf(stderr, "[%s:%d] Assertion '%s' failed!\n", __FILE__, __LINE__, #expr); \
+      abort();                                                                        \
+    }                                                                                 \
+  } while (0)
+
+/* *********** TEST *********** */
+
+bool test_game_new_ext()
+{
+    //to do : modif squareArray et suite de la fonction
+    square squareArray[DEFAULT_SIZE * DEFAULT_SIZE] = { S_ONE, S_EMPTY };
+
+  game gtest = game_new_ext(2,3,squareArray,true,true);
+  ASSERT(gtest);
+
+  bool isCorrectGame;
+
+  isCorrectGame = (game_get_square(gtest, 0, 0) == S_ONE);
+
+  if (!isCorrectGame) return false;
+
+  for (int i = 0; i < gtest->width; i++) {
+    for (int j = 0; j < gtest->height; j++) {
+      if (i != 0 && j != 0) {
+        isCorrectGame = game_is_empty(gtest, i, j);
+        if (!isCorrectGame) return false;
+      }
+    }
+  }
+
+  game_delete(gtest);
+  return true;
+
+}
+
+bool test_game_new_empty_ext()
+{
+    game gtest = game_new_empty_ext(4,4,true,true);
+  ASSERT(gtest);
+
+  for (int i = 0; i < gtest->width; i++) {
+    for (int j = 0; j < gtest->height; j++) {
+      if (!game_is_empty(gtest, i, j)) return false;
+    }
+  }
+
+  game_delete(gtest);
+  return true;
+}
+
+bool test_game_nb_rows()
+{
+  game gtest = game_new_empty_ext(8,4,,true,true);
+  ASSERT(gtest);
+    uint rows=game_nb_rows(gtest);
+    game_delete(gtest);
+    return (rows==4);
+}
+
+bool test_game_nb_rows()
+{
+  game gtest = game_new_empty_ext(8,4,,true,true);
+  ASSERT(gtest);
+    uint cols=game_nb_cols(gtest);
+    game_delete(gtest);
+    return (rows==8);
+}
+
+bool test_game_wrapping()
+{
+  game gtest = game_new_empty_ext(8,4,,true,true);
+  ASSERT(gtest);
+    uint wrapping=game_wrapping(gtest);
+    game_delete(gtest);
+    return (wrapping==true);
+}
+
+bool test_game_unique()
+{
+  game gtest = game_new_empty_ext(8,4,,true,true);
+  ASSERT(gtest);
+    uint wrapping=game_unique(gtest);
+    game_delete(gtest);
+    return (unique==true);
+}
+
+bool test_game_undo()
+{
+    return true;
+}
+
+
+bool test_game_redo()
+{
+    return true;
+}
+/* ********** USAGE ********** */
+
+void usage(int argc, char* argv[])
+{
+  fprintf(stderr, "Usage: %s <testname> [<...>]\n", argv[0]);
+  exit(EXIT_FAILURE);
+}
+
+/* ********** MAIN ROUTINE ********** */
+
+int main(int argc, char* argv[])
+{
+  if (argc == 1) usage(argc, argv);
+
+  // start test
+  fprintf(stderr, "=> Start test \"%s\"\n", argv[1]);
+  bool ok = false;
+
+  if (strcmp("new_ext", argv[1]) == 0)
+    ok = test_new_ext();
+
+  else if (strcmp("new_empty_ext", argv[1]) == 0)
+    ok = test_game_new_empty_ext();
+
+  else if (strcmp("nb_rows", argv[1]) == 0)
+    ok = test_game_nb_rows();
+
+  else if (strcmp("nb_cols", argv[1]) == 0)
+    ok = test_game_nb_cols();
+
+  else if (strcmp("wrapping", argv[1]) == 0)
+    ok = test_game_wrapping();
+
+  else if (strcmp("unique", argv[1]) == 0)
+    ok = test_game_unique();
+
+  else if (strcmp("undo", argv[1]) == 0)
+    ok = test_game_undo();
+
+  else if (strcmp("redo", argv[1]) == 0)
+    ok = test_game_redo();
+
+  else {
+    fprintf(stderr, "Error: test \"%s\" not found!\n", argv[1]);
+    exit(EXIT_FAILURE);
+  }
+
+  // print test result
+  if (ok) {
+    fprintf(stderr, "Test \"%s\" finished: SUCCESS\n", argv[1]);
+    return EXIT_SUCCESS;
+  }
+  else {
+    fprintf(stderr, "Test \"%s\" finished: FAILURE\n", argv[1]);
+    return EXIT_FAILURE;
+  }
+}
