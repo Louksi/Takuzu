@@ -4,13 +4,17 @@
 
 #include "game.h"
 #include "game_aux.h"
+#include "game_ext.h"
 
 // I/O functions:
 
 void display_errors(cgame g)
 {
-  for (uint i = 0; i < DEFAULT_SIZE; i++) {
-    for (uint j = 0; j < DEFAULT_SIZE; j++) {
+  printf("hi4");
+  for (uint i = 0; i < game_nb_cols(g); i++) {
+    printf("hi5");
+    for (uint j = 0; j < game_nb_rows(g); j++) {
+      printf("hi6");
       if (game_has_error(g, i, j)) printf("Error at Square (%u,%u)\n", i, j);
     }
   }
@@ -22,6 +26,8 @@ void display_help(void)
   printf("- press \'w <i> <j>\' to put a zero/white at square (i,j)\n");
   printf("- press \'b <i> <j>\' to put a one/black at square (i,j)\n");
   printf("- press \'e <i> <j>\' to empty square (i,j)\n");
+  printf("- press \'z\' to undo\n");
+  printf("- press \'y\' to redo\n");
   printf("- press \'r\' to restart\n");
   printf("- press \'q\' to quit\n");
 }
@@ -34,9 +40,11 @@ int main(void)
   square toPlace;
   bool isCommandValid = false;
   game g = game_default();
-
+  printf("hi1");
   while (!game_is_over(g)) {
+    printf("hi2");
     game_print(g);
+    printf("hi3");
     display_errors(g);
 
     printf("> ? [h for help]\n");
@@ -53,6 +61,14 @@ int main(void)
       printf("> shame >:(\n");
       game_delete(g);
       return EXIT_SUCCESS;
+    }
+    else if (commandName == 'z') {
+      game_undo(g);
+      printf("> action: undo\n");
+    }
+    else if (commandName == 'y') {
+      game_redo(g);
+      printf("> action: reddo\n");
     }
     else {
       if (commandName == 'w') {

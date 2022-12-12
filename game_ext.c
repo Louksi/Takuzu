@@ -7,6 +7,14 @@
 #include "game_aux.h"
 #include "game_struct.h"
 
+// à ne pas laisser ici, mais je sais pas comment faire pour que ça marche
+typedef struct move {
+  uint i;
+  uint j;
+  square squareBefore;
+  square squarePlayed;
+} move;
+
 game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bool unique)
 {
   if (squares == NULL) abort();
@@ -91,7 +99,7 @@ void game_undo(game g)
 {
   if (g == NULL) abort();
   if (!queue_is_empty(g->movments)) {
-    move m = queue_peek_tail(g->movments);
+    move* m = queue_peek_tail(g->movments);
     queue_push_tail(g->wasted, m);
     queue_pop_tail(g->movments);
     game_play_move(g, m->i, m->j, m->squareBefore);
@@ -102,7 +110,7 @@ void game_redo(game g)
 {
   if (g == NULL) abort();
   if (!queue_is_empty(g->wasted)) {
-    move m = queue_peek_tail(g->wasted);
+    move* m = queue_peek_tail(g->wasted);
     game_play_move(g, m->i, m->j, m->squarePlayed);
     queue_push_tail(g->movments, m);
     queue_pop_tail(g->wasted);

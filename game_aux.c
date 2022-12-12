@@ -5,6 +5,7 @@
 #include <stdlib.h>
 
 #include "game.h"
+#include "game_ext.h"
 #include "game_struct.h"
 
 void game_print(cgame g)
@@ -16,9 +17,9 @@ void game_print(cgame g)
 
   char c[5] = { ' ', 'w', 'b', 'W', 'B' };
 
-  for (int i = 0; i < DEFAULT_SIZE; i++) {
+  for (int i = 0; i < game_nb_cols(g); i++) {
     printf("%d |", i);
-    for (int j = 0; j < DEFAULT_SIZE; j++) {
+    for (int j = 0; j < game_nb_rows(g); j++) {
       printf("%c", c[game_get_square(g, i, j)]);
     }
 

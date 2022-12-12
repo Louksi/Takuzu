@@ -43,12 +43,13 @@ uint* changecoords(uint height, uint width, uint i, uint j)
 //       * associer à votre i sa nouvelle valeur : tup(0)
 //       * idem pour j
 
-struct move {
+typedef struct move {
   uint i;
   uint j;
   square squareBefore;
   square squarePlayed;
 } move;
+
 void checkPtr(void* ptr)
 {
   if (ptr == NULL) {
@@ -378,7 +379,7 @@ int game_has_error(cgame g, uint i, uint j)
       }
     }
   }
-
+  printf("hi\n");
   return 0;
 }
 
@@ -421,7 +422,7 @@ void game_play_move(game g, uint i, uint j, square s)
   if (g->tab[i][j] == S_IMMUTABLE_ONE || g->tab[i][j] == S_IMMUTABLE_ONE) {
     abort();
   }
-  move m = (move)malloc(sizeof(move));
+  move* m = (move*)malloc(sizeof(move));
   m->i = i;
   m->j = j;
   m->squareBefore = game_get_square(g, i, j);
@@ -435,8 +436,8 @@ bool game_is_over(cgame g)
 {
   if (g == NULL) abort();
   int compt_h_zero = 0, compt_h_one = 0, compt_v_zero = 0, compt_v_one = 0;
-  for (int i = 0; i < DEFAULT_SIZE; i++) {
-    for (int j = 0; j < DEFAULT_SIZE; j++) {
+  for (int i = 0; i < g->width; i++) {
+    for (int j = 0; j < g->height; j++) {
       if (g->tab[i][j] == S_EMPTY || game_has_error(g, i, j)) {
         return false;
       }
@@ -444,15 +445,15 @@ bool game_is_over(cgame g)
       compt_h_zero += (g->tab[i][j] == S_IMMUTABLE_ZERO) || (g->tab[i][j] == S_ZERO);
       compt_v_one += (g->tab[j][i] == S_IMMUTABLE_ONE) || (g->tab[j][i] == S_ONE);
       compt_v_zero += (g->tab[j][i] == S_IMMUTABLE_ZERO) || (g->tab[j][i] == S_ZERO);
-
+      // printf("%d %d %d %d\n", compt_h_one, compt_h_zero, compt_v_one, compt_v_zero);
       if (compt_h_one != compt_h_zero || compt_v_one != compt_v_zero) {
         return false;
       }
       compt_h_one = 0, compt_h_zero = 0, compt_v_one = 0, compt_v_zero = 0;
     }
     // ça marche peut-être pas
-    return true;
   }
+  return true;
 }
 
 void game_restart(game g)
@@ -467,5 +468,8 @@ void game_restart(game g)
   }
   if (queue_is_empty(g->movments)) {
     queue_free(g->movments);
-  }  // free wasted aussi?
+  }
+  if (queue_is_empty(g->wasted)) {
+    queue_free(g->wasted);
+  }
 }
