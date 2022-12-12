@@ -1,17 +1,17 @@
-
-#include "game.h"
-
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
+#include "game.h"
 #include "game_aux.h"
+#include "game_struct.h"
+#include "game_ext.h"
 
 #define ERROR_CODE -8000
 #define MAXSIZE 10
 
-#include "game_struct.h"
+
 
 void checkparams(cgame g, uint i, uint j)
 {
@@ -100,12 +100,14 @@ game game_new_empty(void)
 
 game game_copy(cgame g)
 {
-  game copy = (game)calloc(1, sizeof(struct game_s));
+  checkPtr(g);
+  square squareArray[DEFAULT_SIZE * DEFAULT_SIZE] = { S_EMPTY };
+  game copy = game_new_ext(g->width, g->height, squareArray, g->wrapping, g->unique);
 
-  if (g == NULL || copy == NULL) abort();
+  checkPtr(copy);
 
-  for (int i = 0; i < size; i++) {
-    for (int j = 0; j < size; j++) {
+  for (int i = 0; i < copy->width; i++) {
+    for (int j = 0; j < copy->height; j++) {
       copy->tab[i][j] = g->tab[i][j];
     }
   }
@@ -119,7 +121,7 @@ bool game_equal(cgame g1, cgame g2)
 
   if(g1->height != g2->height || g1->width != g2->width) return false;
 
-  for (int i = 0; i < g1->width; i++) { //might have to inverse width and height later in case it doesn't work
+  for (int i = 0; i < g1->width; i++) { //might have to inverse width and height later in case I made an oopsy and it doesn't work
     for (int j = 0; j < g1->height; j++) {
       if (g1->tab[i][j] != g2->tab[i][j]) return false;
     }
@@ -130,7 +132,21 @@ bool game_equal(cgame g1, cgame g2)
 
 void game_delete(game g)
 {
-  if (g != NULL) free(g);
+  if(g==NULL) return;
+
+  if(g->tab != NULL)
+  {
+    for(int i = 0; i<g->width; i++)
+    {
+        if(g->tab[i] != NULL)
+        {
+            free(g->tab[i]);
+        }
+    }
+    free(g->tab);
+  }
+
+  free(g);
 }
 
 void game_set_square(game g, uint i, uint j, square s)
