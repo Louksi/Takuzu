@@ -334,6 +334,8 @@ int game_has_error(cgame g, uint i, uint j)
   }
 
   if (g-> unique == true){
+
+
     for (int indexhei=0; indexhei<g->height; indexhei++){
       square arrayline[g->width];
       for (int indexwid=0; indexwid<g->width; indexwid++){
