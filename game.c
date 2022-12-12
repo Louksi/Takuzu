@@ -22,19 +22,34 @@ void checkparams(cgame g, uint i, uint j)
   }
 }
 
+void checkPtr(void* ptr)
+{
+    if(ptr == NULL)
+    {
+        fprintf(stderr,"not enough memory and/or bad argument");
+        abort();
+    }
+}
+
 game game_new(square* squares)
 {
-  if (squares == NULL) abort();
+  checkPtr(squares);
 
   game newGame = (game)calloc(1, sizeof(struct game_s));
 
-  if (newGame == NULL) abort();
+  checkPtr(newGame);
   int size = DEFAULT_SIZE;
+  newGame->height = size;
+  newGame->width = size;
+  newGame->wrapping = false;
+  newGame->unique = false;
 
   newGame->tab = (square**)calloc(size, sizeof(square*));
-
+  
+  checkPtr(newGame->tab);
   for (int i = 0; i < size; i++) {
     newGame->tab[i] = (square*)calloc(size, sizeof(square));
+    checkPtr(newGame->tab[i]);
   }
 
   for (int i = 0; i < size; i++) {
@@ -50,15 +65,16 @@ game game_new(square* squares)
 
 game game_new_empty(void)
 {
-  game newGame = (game)calloc(1, sizeof(struct game_s));
+  square squareArray[DEFAULT_SIZE * DEFAULT_SIZE] = { S_EMPTY };
+  game newGame = game_new(squareArray);
 
-  if (newGame == NULL) abort();
-  int size = DEFAULT_SIZE;
-  for (int i = 0; i < size; i++) {
-    for (int j = 0; j < size; j++) {
-      newGame->tab[i][j] = S_EMPTY;
-    }
-  }
+//   if (newGame == NULL) abort();
+//   int size = DEFAULT_SIZE;
+//   for (int i = 0; i < size; i++) {
+//     for (int j = 0; j < size; j++) {
+//       newGame->tab[i][j] = S_EMPTY;
+//     }
+//   }
 
   return newGame;
 }
@@ -69,7 +85,6 @@ game game_copy(cgame g)
 
   if (g == NULL || copy == NULL) abort();
 
-  int size = DEFAULT_SIZE;
   for (int i = 0; i < size; i++) {
     for (int j = 0; j < size; j++) {
       copy->tab[i][j] = g->tab[i][j];
@@ -83,10 +98,10 @@ bool game_equal(cgame g1, cgame g2)
 {
   if (g1 == NULL || g2 == NULL) abort();
 
-  int size = DEFAULT_SIZE;
+  if(g1->height != g2->height || g1->width != g2->width) return false;
 
-  for (int i = 0; i < size; i++) {
-    for (int j = 0; j < size; j++) {
+  for (int i = 0; i < g1->width; i++) { //might have to inverse width and height later in case it doesn't work
+    for (int j = 0; j < g1->height; j++) {
       if (g1->tab[i][j] != g2->tab[i][j]) return false;
     }
   }
