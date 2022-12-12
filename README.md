@@ -41,18 +41,20 @@ Note that immutable squares are represented with an uppercase character.</sub>
 
 #### V1 :
 
-<sub> contains all the basis of the game, 6x6 grid and fully playable text version as described above </sub>
+contains all the basis of the game, 6x6 grid and fully playable text version as described above
 
 #### V2 :
 
-<sub> this V2 adds a lot of features to the existing like :
+this V2 adds a lot of features to the existing like :
 
 - The ability to chose the precise size of the grid
 - The ability to undo & redo moves
 - The ability to make the grid wrap around it-self (in a torus fashion)
 - The ability to take in account the rule stating that each and every lines must be different from one-another
-</sub>
+
+
 ## TESTS
+
 <sub> FUNCTION TEST DISTRIBUTION </sub>
 
 __Pol:__
