@@ -414,18 +414,19 @@ bool game_is_over(cgame g)
     //ça marche peut-être pas
     return true;
   }
+}
 
-  void game_restart(game g)
-  {
-    if (g == NULL) abort();
-    for (int i = 0; i < g->width; i++) {
-      for (int j = 0; j < g->height; j++) {
-        if (g->tab[i][j] != S_IMMUTABLE_ONE && g->tab[i][j] != S_IMMUTABLE_ZERO) {
-          g->tab[i][j] = S_EMPTY;
-        }
+void game_restart(game g)
+{
+  if (g == NULL) abort();
+  for (int i = 0; i < g->width; i++) {
+    for (int j = 0; j < g->height; j++) {
+      if (g->tab[i][j] != S_IMMUTABLE_ONE && g->tab[i][j] != S_IMMUTABLE_ZERO) {
+        g->tab[i][j] = S_EMPTY;
       }
     }
-    if (queue_is_empty(g->movments)) {
-      queue_free(g->movments);
-    }  // free wasted aussi?
   }
+  if (queue_is_empty(g->movments)) {
+    queue_free(g->movments);
+  }  // free wasted aussi?
+}
