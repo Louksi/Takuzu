@@ -256,7 +256,7 @@ int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist)
   }
 
   square value = game_get_next_square(g, i, j, dir, dist);
-
+  printf("value : %d\n",value);
   if (value == S_EMPTY) {
     return -1;
   }
@@ -267,8 +267,10 @@ int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist)
     return 1;
   }
   else {
+    printf("ça s'arrête juste après\n");
     abort();
   }
+  
 }
 
 bool game_is_empty(cgame g, uint i, uint j)
@@ -312,16 +314,16 @@ bool game_is_immutable(cgame g, uint i, uint j)
 int game_has_error(cgame g, uint i, uint j)
 {
   checkparams(g, i, j);
-
+  printf("hola\n");
   if (i < 0 || j < 0) {
     abort();
   }
-
+  printf("hola2\n");
   bool empty = game_is_empty(g, i, j);
   if (empty == true) {
     return 0;
   }
-
+  printf("hola3\n");
   int valueX = game_get_number(g, i, j);
   int cptI = 0;
   int cptJ = 0;
@@ -334,16 +336,17 @@ int game_has_error(cgame g, uint i, uint j)
       cptJ += 1;
     }
   }
+  printf("hola4\n");
   // modif kimia (le prof m'a dit qu'un truc comme ça ça marchait) (à la place du truc au-dessus)
   for (int index = 0; index < DEFAULT_SIZE; index++) {
     cptI += (game_get_number(g, index, j) == valueX);  // ajoute 1 si true, 0 sinon
     cptJ += (game_get_number(g, i, index) == valueX);
   }
-
+  printf("hola5\n");
   if (cptI > 3 || cptJ > 3) {
     return ERROR_CODE;
   }
-
+  printf("hola6\n");
   int valueY;
   int valueZ;
   direction dir[] = { UP, UP, UP, DOWN, DOWN, DOWN, LEFT, LEFT, LEFT, RIGHT, RIGHT, RIGHT };
@@ -354,7 +357,9 @@ int game_has_error(cgame g, uint i, uint j)
   int card = 0;
 
   for (; cases < 6; cases++) {
+    
     valueY = game_get_next_number(g, i, j, dir[card], distY);
+    printf("ahhhhhhh\n");
     valueZ = game_get_next_number(g, i, j, dir[card + 1], distZ[cases]);
 
     if (valueX == valueY && valueX == valueZ && valueY == valueZ) {
@@ -362,7 +367,7 @@ int game_has_error(cgame g, uint i, uint j)
     }
     card += 2;
   }
-
+  printf("hola7\n");
   if (g->unique == true) {
     for (int comphei = 1; comphei < g->height; comphei++) {
       int indexwid = 0;
@@ -412,7 +417,7 @@ void game_play_move(game g, uint i, uint j, square s)
   if (s != S_EMPTY && s != S_ONE && s != S_ZERO) {
     abort();
   }
-
+  
   if (g->wrapping == true && (i >= g->height || j >= g->width)) {
     uint* tup = changecoords(g->height, g->width, i, j);
     i = tup[0];

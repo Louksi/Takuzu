@@ -41,6 +41,7 @@ game game_default(void)
   for (int i = 0; i < 9; i++) {
     game_set_square(g, t[3 * i], t[1 + 3 * i], t[2 + 3 * i]);
   }
+
   return g;
 }
 

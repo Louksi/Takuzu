@@ -10,11 +10,12 @@
 
 void display_errors(cgame g)
 {
-  printf("hi4");
+  printf("hi4\n");
   for (uint i = 0; i < game_nb_cols(g); i++) {
-    printf("hi5");
+    printf("hi5\n");
     for (uint j = 0; j < game_nb_rows(g); j++) {
-      printf("hi6");
+      printf("hi6\n");
+      printf("game has error: %d\n", game_has_error(g, i, j));
       if (game_has_error(g, i, j)) printf("Error at Square (%u,%u)\n", i, j);
     }
   }
@@ -68,7 +69,7 @@ int main(void)
     }
     else if (commandName == 'y') {
       game_redo(g);
-      printf("> action: reddo\n");
+      printf("> action: redo\n");
     }
     else {
       if (commandName == 'w') {
@@ -99,6 +100,7 @@ int main(void)
       isCommandValid = false;
     }
   }
+
   game_print(g);
   printf("> Congratulation !\n");
   game_delete(g);
