@@ -61,7 +61,7 @@ this V2 adds a lot of features to the existing like :
 
 First, clone the project and switch on the version your heart desires ( V1 or V2 ) by using the following command:
 
-``$ git switch V1``
+```$ git switch V1```
 
 once that's done, you're ready for step 2 :
 
@@ -69,7 +69,7 @@ once that's done, you're ready for step 2 :
 
 First, navigate to the build directory
 
-``$ cd build``
+```$ cd build```
 
 Then using cmake, compile your freshly acquired version of the project :
 
