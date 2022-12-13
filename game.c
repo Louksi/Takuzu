@@ -70,6 +70,8 @@ game game_new(square* squares)
   newGame->width = size;
   newGame->wrapping = false;
   newGame->unique = false;
+  newGame->wasted = queue_new();
+  newGame->movments = queue_new();
 
   newGame->tab = (square**)calloc(size, sizeof(square*));
 
@@ -151,7 +153,8 @@ void game_delete(game g)
     }
     free(g->tab);
   }
-
+  queue_free(g->movments);
+  queue_free(g->wasted);
   free(g);
 }
 
@@ -256,7 +259,7 @@ int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist)
   }
 
   square value = game_get_next_square(g, i, j, dir, dist);
-  printf("value : %d\n",value);
+  printf("value : %d\n", value);
   if (value == S_EMPTY) {
     return -1;
   }
@@ -270,7 +273,6 @@ int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist)
     printf("ça s'arrête juste après\n");
     abort();
   }
-  
 }
 
 bool game_is_empty(cgame g, uint i, uint j)
@@ -357,7 +359,6 @@ int game_has_error(cgame g, uint i, uint j)
   int card = 0;
 
   for (; cases < 6; cases++) {
-    
     valueY = game_get_next_number(g, i, j, dir[card], distY);
     printf("ahhhhhhh\n");
     valueZ = game_get_next_number(g, i, j, dir[card + 1], distZ[cases]);
@@ -417,7 +418,7 @@ void game_play_move(game g, uint i, uint j, square s)
   if (s != S_EMPTY && s != S_ONE && s != S_ZERO) {
     abort();
   }
-  
+
   if (g->wrapping == true && (i >= g->height || j >= g->width)) {
     uint* tup = changecoords(g->height, g->width, i, j);
     i = tup[0];
