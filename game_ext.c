@@ -23,20 +23,22 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
 
   if (newGame == NULL) abort();
 
-  newGame->width = nb_rows;
-  newGame->height = nb_cols;
+  newGame->width = nb_cols;
+  newGame->height = nb_rows;
   newGame->wrapping = wrapping;
   newGame->unique = unique;
 
-  newGame->tab = (square**)calloc(nb_rows, sizeof(square*));
+  newGame->tab = (square**)calloc(newGame->height, sizeof(square*));
+  if (newGame->tab == NULL) abort();
   newGame->movments = queue_new();
   newGame->wasted = queue_new();
 
-  for (int i = 0; i < nb_rows; i++) {
+  for (int i = 0; i < newGame->width; i++) {
     newGame->tab[i] = (square*)calloc(nb_cols, sizeof(square));
+    if (newGame->tab[i] == NULL) abort();
   }
-  for (int i = 0; i < nb_rows; i++) {
-    for (int j = 0; j < nb_cols; j++) {
+  for (int i = 0; i < newGame->width; i++) {
+    for (int j = 0; j < newGame->height; j++) {
       square s = squares[i * nb_rows + j];
       if (s < S_EMPTY || s > S_IMMUTABLE_ONE) abort();
       newGame->tab[i][j] = s;
