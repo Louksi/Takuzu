@@ -28,11 +28,11 @@ bool test_game_new_ext()
 
   game gtest = game_new_ext(2, 3, squareArray, true, true);
   ASSERT(gtest);
-  if (gtest->width != 2 || gtest->height != 3 || gtest->wrapping != true || gtest->unique != true) return false;
+  if (gtest->width != 3 || gtest->height != 2 || gtest->wrapping != true || gtest->unique != true) return false;
 
-  for (int i = 0; i < gtest->width; i++) {
-    for (int j = 0; j < gtest->height; j++) {
-      if (game_get_square(gtest, i, j) != squareArray[i * gtest->width + j]) return false;
+  for (int i = 0; i < gtest->height; i++) {
+    for (int j = 0; j < gtest->width; j++) {
+      if (game_get_square(gtest, i, j) != squareArray[i * gtest->height + j]) return false;
     }
   }
 
@@ -42,13 +42,13 @@ bool test_game_new_ext()
 
 bool test_game_new_empty_ext()
 {
-  game gtest = game_new_empty_ext(4, 4, true, true);
+  game gtest = game_new_empty_ext(5, 4, true, true);
   ASSERT(gtest);
 
-  if (gtest->width != 4 || gtest->height != 4 || gtest->wrapping != true || gtest->unique != true) return false;
+  if (gtest->width != 4 || gtest->height != 5 || gtest->wrapping != true || gtest->unique != true) return false;
 
-  for (int i = 0; i < gtest->width; i++) {
-    for (int j = 0; j < gtest->height; j++) {
+  for (int i = 0; i < gtest->height; i++) {
+    for (int j = 0; j < gtest->width; j++) {
       if (!game_is_empty(gtest, i, j)) return false;
     }
   }

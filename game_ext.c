@@ -19,7 +19,7 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
 {
   if (squares == NULL) abort();
 
-  game newGame = (game)calloc(1, sizeof(struct game_s));
+  game newGame = (game)malloc(sizeof(struct game_s));
 
   if (newGame == NULL) abort();
 
@@ -27,18 +27,18 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
   newGame->height = nb_rows;
   newGame->wrapping = wrapping;
   newGame->unique = unique;
-
-  newGame->tab = (square**)calloc(newGame->height, sizeof(square*));
-  if (newGame->tab == NULL) abort();
   newGame->movments = queue_new();
   newGame->wasted = queue_new();
 
-  for (int i = 0; i < newGame->width; i++) {
-    newGame->tab[i] = (square*)calloc(nb_cols, sizeof(square));
+  newGame->tab = (square**)malloc(newGame->height * sizeof(square*));
+  if (newGame->tab == NULL) abort();
+
+  for (int i = 0; i < newGame->height; i++) {
+    newGame->tab[i] = (square*)calloc(newGame->width, sizeof(square));
     if (newGame->tab[i] == NULL) abort();
   }
-  for (int i = 0; i < newGame->width; i++) {
-    for (int j = 0; j < newGame->height; j++) {
+  for (int i = 0; i < newGame->height; i++) {
+    for (int j = 0; j < newGame->width; j++) {
       square s = squares[i * nb_rows + j];
       if (s < S_EMPTY || s > S_IMMUTABLE_ONE) abort();
       newGame->tab[i][j] = s;
@@ -50,39 +50,42 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
 
 game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping, bool unique)
 {
-  game newGame = (game)calloc(1, sizeof(struct game_s));
+  game newGame = (game)malloc(sizeof(struct game_s));
 
   if (newGame == NULL) abort();
 
-  newGame->width = nb_rows;
-  newGame->height = nb_cols;
+  newGame->width = nb_cols;
+  newGame->height = nb_rows;
   newGame->wrapping = wrapping;
   newGame->unique = unique;
+  newGame->movments = queue_new();
+  newGame->wasted = queue_new();
 
-  newGame->tab = (square**)calloc(nb_rows, sizeof(square*));
+  newGame->tab = (square**)malloc(newGame->height * sizeof(square*));
+  if (newGame->tab == NULL) abort();
 
-  for (int i = 0; i < nb_rows; i++) {
-    newGame->tab[i] = (square*)calloc(nb_cols, sizeof(square));
+  for (int i = 0; i < newGame->height; i++) {
+    newGame->tab[i] = (square*)malloc(newGame->width * sizeof(square));
+    if (newGame->tab[i] == NULL) abort();
   }
-  for (int i = 0; i < nb_rows; i++) {
-    for (int j = 0; j < nb_cols; j++) {
+  for (int i = 0; i < newGame->height; i++) {
+    for (int j = 0; j < newGame->width; j++) {
       newGame->tab[i][j] = S_EMPTY;
     }
   }
-
   return newGame;
 }
 
 uint game_nb_rows(cgame g)
 {
   if (g == NULL) abort();
-  return g->height;
+  return g->width;
 }
 
 uint game_nb_cols(cgame g)
 {
   if (g == NULL) abort();
-  return g->width;
+  return g->height;
 }
 
 bool game_is_wrapping(cgame g)
