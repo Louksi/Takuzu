@@ -104,7 +104,6 @@ game game_new_empty(void)
   //    }
   //  }
 
-  printf("passed new_empty\n");
   return newGame;
 }
 
@@ -210,9 +209,9 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)
   int jval[] = { j + 0, j + 0, j - dist, j + dist };
   if (ival[dir] >= (g->height - 1) || jval[dir] >= (g->width - 1)) {
     if (g->wrapping == false) {
-      return -1;
+     return -1;
     }
-    else {
+    if (g->wrapping) {
       uint* tup = changecoords(g->height, g->width, ival[dir], jval[dir]);
       ival[dir] = tup[0];
       jval[dir] = tup[1];
@@ -259,8 +258,8 @@ int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist)
   }
 
   square value = game_get_next_square(g, i, j, dir, dist);
-  printf("value : %d\n", value);
-  if (value == S_EMPTY) {
+  
+  if (value == S_EMPTY || value == -1) {
     return -1;
   }
   else if (value == S_IMMUTABLE_ZERO || value == S_ZERO) {
@@ -270,7 +269,6 @@ int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist)
     return 1;
   }
   else {
-    printf("ça s'arrête juste après\n");
     abort();
   }
 }
@@ -316,39 +314,38 @@ bool game_is_immutable(cgame g, uint i, uint j)
 int game_has_error(cgame g, uint i, uint j)
 {
   checkparams(g, i, j);
-  printf("hola\n");
   if (i < 0 || j < 0) {
     abort();
   }
-  printf("hola2\n");
+
   bool empty = game_is_empty(g, i, j);
   if (empty == true) {
     return 0;
   }
-  printf("hola3\n");
+
   int valueX = game_get_number(g, i, j);
   int cptI = 0;
   int cptJ = 0;
 
-  for (int index = 0; index < DEFAULT_SIZE; index++) {
-    if (game_get_number(g, index, j) == valueX) {
-      cptI += 1;
-    }
-    if (game_get_number(g, i, index) == valueX) {
-      cptJ += 1;
-    }
-  }
-  printf("hola4\n");
+//   for (int index = 0; index < DEFAULT_SIZE; index++) {
+//     if (game_get_number(g, index, j) == valueX) {
+//       cptI += 1;
+//     }
+//     if (game_get_number(g, i, index) == valueX) {
+//       cptJ += 1;
+//     }
+//   }
+  
   // modif kimia (le prof m'a dit qu'un truc comme ça ça marchait) (à la place du truc au-dessus)
   for (int index = 0; index < DEFAULT_SIZE; index++) {
     cptI += (game_get_number(g, index, j) == valueX);  // ajoute 1 si true, 0 sinon
     cptJ += (game_get_number(g, i, index) == valueX);
   }
-  printf("hola5\n");
+  
   if (cptI > 3 || cptJ > 3) {
     return ERROR_CODE;
   }
-  printf("hola6\n");
+  
   int valueY;
   int valueZ;
   direction dir[] = { UP, UP, UP, DOWN, DOWN, DOWN, LEFT, LEFT, LEFT, RIGHT, RIGHT, RIGHT };
@@ -360,7 +357,7 @@ int game_has_error(cgame g, uint i, uint j)
 
   for (; cases < 6; cases++) {
     valueY = game_get_next_number(g, i, j, dir[card], distY);
-    printf("ahhhhhhh\n");
+
     valueZ = game_get_next_number(g, i, j, dir[card + 1], distZ[cases]);
 
     if (valueX == valueY && valueX == valueZ && valueY == valueZ) {
@@ -368,7 +365,7 @@ int game_has_error(cgame g, uint i, uint j)
     }
     card += 2;
   }
-  printf("hola7\n");
+
   if (g->unique == true) {
     for (int comphei = 1; comphei < g->height; comphei++) {
       int indexwid = 0;
@@ -385,7 +382,6 @@ int game_has_error(cgame g, uint i, uint j)
       }
     }
   }
-  printf("hi\n");
   return 0;
 }
 

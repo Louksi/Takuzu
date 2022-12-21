@@ -10,12 +10,8 @@
 
 void display_errors(cgame g)
 {
-  printf("hi4\n");
   for (uint i = 0; i < game_nb_cols(g); i++) {
-    printf("hi5\n");
     for (uint j = 0; j < game_nb_rows(g); j++) {
-      printf("hi6\n");
-      printf("game has error: %d\n", game_has_error(g, i, j));
       if (game_has_error(g, i, j)) printf("Error at Square (%u,%u)\n", i, j);
     }
   }
@@ -41,11 +37,9 @@ int main(void)
   square toPlace;
   bool isCommandValid = false;
   game g = game_default();
-  printf("hi1\n");
+
   while (!game_is_over(g)) {
-    printf("hi2\n");
     game_print(g);
-    printf("hi3\n");
     display_errors(g);
 
     printf("> ? [h for help]\n");
