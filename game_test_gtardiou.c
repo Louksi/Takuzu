@@ -8,6 +8,8 @@
 #include "game_aux.h"
 #include "game_ext.h"
 
+#define ERROR_CODE -8000
+
 // ********** ASSERT **********
 
 #define ASSERT(expr)                                                                  \
@@ -32,30 +34,25 @@ bool test_game_get_number()
 {
   game gtest= game_new_empty();
   ASSERT(gtest);
+  bool result;
 
   square play= S_ZERO;
+  uint i=0, j=0;
+  game_set_square(gtest, i, j, play);
 
-
-
-  game gtest = game_default();
-  ASSERT(gtest);
-
-  bool result;
-  square play = S_ZERO;
-  uint j = 0, i = 0;
-  game_play_move(gtest, i, j, play);
-
-  int answr = game_get_number(gtest, i, j);
-
-  if (answr != 0) {
-    result= false;
-  }
-  else{
+  if (game_get_number(gtest, i, j)==0){
     result= true;
   }
+  else{
+    result=false;
+  }
+
   game_delete(gtest);
   return result;
 }
+
+
+
 
 //********** TEST GET NEXT SQUARE **********
 // creates a new game default
@@ -134,11 +131,12 @@ bool test_game_get_next_number()
   game gtest = game_default();
   ASSERT(gtest);
 
-  uint j = 0, i = 0;
-  direction dir = DOWN;
+  uint i = 0, j = 0;
   square play = S_ZERO;
+
+  direction dir = DOWN;
   int dist = 0;
-  game_play_move(gtest, i + dist, j, play);
+  game_set_square(gtest, i + dist, j, play);
 
   if (game_get_next_number(gtest, i, j, dir, dist) != game_get_number(gtest, i + dist, j)) {
     game_delete(gtest);
@@ -146,7 +144,7 @@ bool test_game_get_next_number()
   }
 
   play = S_ONE;
-  game_play_move(gtest, i + dist, j, play);
+  game_set_square(gtest, i + dist, j, play);
 
   if (game_get_next_number(gtest, i, j, dir, dist) != game_get_number(gtest, i + dist, j)) {
     game_delete(gtest);
@@ -154,9 +152,9 @@ bool test_game_get_next_number()
   }
 
   play = S_EMPTY;
-  game_play_move(gtest, i + dist, j, play);
+  game_set_square(gtest, i + dist, i, play);
 
-  if (game_get_next_number(gtest, i, j, dir, dist) != -1) {
+  if (game_get_next_number(gtest, i, j, dir, dist) != game_get_number(gtest, i + dist, j)) {
     game_delete(gtest);
     return false;
   }
@@ -255,22 +253,79 @@ bool test_game_is_immutable()
 
 bool test_game_has_error()
 {
-  game gtest = game_default();
-  ASSERT(gtest);
+  game gtestext1= game_new_empty_ext(6, 4, false, false);
+  ASSERT(gtestext1);
 
-  uint j = 1, i = 1;
-  square play = S_ZERO;
-  game_play_move(gtest, i, j, play);
+  square playzero = S_ZERO;
+  square playone= S_ONE;
 
-  int answr = game_has_error(gtest, i, j);
+  game_set_square(gtestext1, 1, 1, playzero);
+  game_set_square(gtestext1, 1, 2, playzero);
+  game_set_square(gtestext1, 1, 3, playzero);
+  game_set_square(gtestext1, 0, 3, playzero);
+  game_set_square(gtestext1, 2, 3, playzero);
+  game_set_square(gtestext1, 4, 0, playzero);
+  game_set_square(gtestext1, 4, 1, playone);
+  game_set_square(gtestext1, 4, 2, playzero);
+  game_set_square(gtestext1, 4, 3, playzero);
 
-  if (answr != 0) {
-    game_delete(gtest);
-    return true;
+
+  if (game_has_error(gtestext1, 0, 0)== ERROR_CODE){
+    game_delete(gtestext1);
+    return false;
   }
 
-  game_delete(gtest);
-  return false;
+  if (game_has_error(gtestext1, 1, 1)!= ERROR_CODE){
+    game_delete(gtestext1);
+    return false;
+  }
+
+  if (game_has_error(gtestext1, 0, 3)!= ERROR_CODE){
+    game_delete(gtestext1);
+    return false;
+  }
+
+  if (game_has_error(gtestext1, 4, 0)!= ERROR_CODE){
+    game_delete(gtestext1);
+    return false;
+  }
+
+  game_delete(gtestext1);
+
+  game gtestext2= game_new_empty_ext(6, 4, true, true);
+  ASSERT(gtestext2);
+
+  game_set_square(gtestext2, 1, 0, playzero);
+  game_set_square(gtestext2, 1, 2, playzero);
+  game_set_square(gtestext2, 1, 3, playzero);
+  game_set_square(gtestext2, 0, 2, playzero);
+  game_set_square(gtestext2, 4, 0, playzero);
+  game_set_square(gtestext2, 4, 1, playone);
+  game_set_square(gtestext2, 4, 2, playzero);
+  game_set_square(gtestext2, 4, 3, playone);
+  game_set_square(gtestext2, 5, 0, playzero);
+  game_set_square(gtestext2, 5, 1, playone);
+  game_set_square(gtestext2, 5, 2, playzero);
+  game_set_square(gtestext2, 5, 3, playone);
+
+  if (game_has_error(gtestext2, 1, 0)!= ERROR_CODE){
+    game_delete(gtestext2);
+    return false;
+  }
+
+  if (game_has_error(gtestext2, 0, 2)!= ERROR_CODE){
+    game_delete(gtestext2);
+    return false;
+  }
+
+  if (game_has_error(gtestext2, 4, 0)!= ERROR_CODE){
+    game_delete(gtestext2);
+    return false;
+  }
+
+  game_delete(gtestext2);
+  return true;
+
 }
 
 //********** TEST CHECK MOVE **********
@@ -281,29 +336,45 @@ bool test_game_has_error()
 
 bool test_game_check_move()
 {
-  game gtest = game_default();
-  ASSERT(gtest);
+  game gtestext1= game_new_empty_ext(4, 4, false, false);
+  ASSERT(gtestext1);
 
-  uint j = 4, i = 1;
-  square play = S_ZERO;
-  game_play_move(gtest, i, j, play);
+  game gtestext2= game_new_empty_ext(4, 4, true, false);
+  ASSERT(gtestext2);
 
-  bool answr = game_check_move(gtest, i, j, play);
+  uint i=9, j= 9;
+  square play= S_ONE;
 
-  if (answr == false) {
+  if (game_check_move(gtestext1, i, j, play)!=false){
+    game_delete(gtestext1);
     return false;
   }
 
-  j = 5, i = 5;
-  bool answr2 = game_check_move(gtest, i, j, play);
-
-  if (answr2 == true) {
-    game_delete(gtest);
+  if (game_check_move(gtestext2, i, j, play)!=true){
+    game_delete(gtestext1);
     return false;
   }
 
-  game_delete(gtest);
+  i=0, j=1;
+  square playimmut = S_IMMUTABLE_ONE;
+  game_set_square(gtestext1, i, j, playimmut);
+
+  if (game_check_move(gtestext1, i, j, play)!=false){
+    game_delete(gtestext1);
+    return false;
+  }
+
+  i=3;
+
+  if (game_check_move(gtestext1, i, j, playimmut)!=false){
+    game_delete(gtestext1);
+    return false;
+  }
+
+  game_delete(gtestext1);
+  game_delete(gtestext2);
   return true;
+
 }
 
 // ********** USAGE **********

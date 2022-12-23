@@ -322,9 +322,11 @@ int game_has_error(cgame g, uint i, uint j)
 //   }
 
   // modif kimia (le prof m'a dit qu'un truc comme ça ça marchait) (à la place du truc au-dessus)
-  for (int index = 0; index < DEFAULT_SIZE; index++) {
-    cptI += (game_get_number(g, index, j) == valueX);  // ajoute 1 si true, 0 sinon
-    cptJ += (game_get_number(g, i, index) == valueX);
+  for (int indexhei = 0; indexhei < g->height ; indexhei++) {
+    cptI += (game_get_number(g, indexhei, j) == valueX);  // ajoute 1 si true, 0 sinon
+  }
+  for (int indexwid=0; indexwid < g->width ; indexwid++) {
+    cptJ += (game_get_number(g, i, indexwid) == valueX);
   }
 
   if (cptI > g->height/2 || cptJ > g->width/2) { // changé 3 par height ou width / 2 (game extended)
@@ -370,6 +372,7 @@ int game_has_error(cgame g, uint i, uint j)
       }
     }
   }
+
   return 0;
 }
 
@@ -386,6 +389,9 @@ bool game_check_move(cgame g, uint i, uint j, square s)
     i = tup[0];
     j = tup[1];
     free(tup);
+  }
+  if (g->wrapping==false && (i >= g->height || j >= g->width)){ // added this condition bc otherwise, we're out of the grid, no good
+    return false;
   }
 
   square value = g->tab[i][j];

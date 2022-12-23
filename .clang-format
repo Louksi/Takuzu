@@ -1,3 +1,12 @@
+#       USAGE:
+#   you can format all documents needed with this line:
+# >>> clang-format-11 -i *.c *.h
+#   or you can use it on one or more precise file.s
+# >>> clang-format-11 -i namefile.extension anotherone.ifneeded etc.youunderstansnow
+#   don't forget to format the file.s you commit EVERY TIME
+#   Have fun !
+
+
 BasedOnStyle: Google
 AlignConsecutiveAssignments: "false"
 AlignConsecutiveDeclarations: "false"
