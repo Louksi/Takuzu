@@ -327,7 +327,7 @@ int game_has_error(cgame g, uint i, uint j)
     cptJ += (game_get_number(g, i, index) == valueX);
   }
 
-  if (cptI > 3 || cptJ > 3) {
+  if (cptI > g->height/2 || cptJ > g->width/2) { // changé 3 par height ou width / 2 (game extended)
     return ERROR_CODE;
   }
 
@@ -354,6 +354,9 @@ int game_has_error(cgame g, uint i, uint j)
   if (g->unique == true) {
     for (int comphei = 1; comphei < g->height; comphei++) {
       int indexwid = 0;
+      if (g->tab[i][indexwid]== S_EMPTY) {
+        break;
+      }
       while (indexwid < g->width) {
         if (g->tab[i][indexwid] == g->tab[comphei][indexwid]) {
           indexwid++;
