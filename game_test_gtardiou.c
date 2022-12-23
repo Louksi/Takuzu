@@ -30,9 +30,17 @@ bool test_dummy() { return 1; }
 
 bool test_game_get_number()
 {
+  game gtest= game_new_empty();
+  ASSERT(gtest);
+
+  square play= S_ZERO;
+
+
+
   game gtest = game_default();
   ASSERT(gtest);
 
+  bool result;
   square play = S_ZERO;
   uint j = 0, i = 0;
   game_play_move(gtest, i, j, play);
@@ -40,26 +48,13 @@ bool test_game_get_number()
   int answr = game_get_number(gtest, i, j);
 
   if (answr != 0) {
-    game_delete(gtest);
-    return false;
+    result= false;
   }
-
-  uint size_ext=3;
-  bool wrapAndUniq=true;
-  game gexttest= game_new_empty_ext(size_ext,size_ext, wrapAndUniq, wrapAndUniq);
-  ASSERT(gexttest);
-  game_play_move(gexttest, i, j, play);
-
-  answr= game_get_number(gexttest, i, j);
-
-  if (answr!=0){
-    game_delete(gexttest);
-    return false;
+  else{
+    result= true;
   }
-
   game_delete(gtest);
-  game_delete(gexttest);
-  return true;
+  return result;
 }
 
 //********** TEST GET NEXT SQUARE **********
@@ -69,58 +64,38 @@ bool test_game_get_number()
 // * sets an EMPTY square in (0,0) and checks if the outputs of the 2 functions are equivalent
 // * changes the direction and the distance so that the given position is out of the grid (UP) and checks if the output of the
 // function is an error
-// * changes the direction and the y coordinate so that the given position is out of the grid (DOWN) and checks if the output of
-// the function is an error deletes the created game and returns
+// * changes the direction and the y coordinate so that the given position is out of the grid (DOWN) and checks if the output
+// of the function is an error deletes the created game and returns
 
 bool test_game_get_next_square()
 {
   game gtest = game_default();
   ASSERT(gtest);
 
-  uint size_ext=3;
-  bool wrapAndUniq=true;
-  game gexttest= game_new_empty_ext(size_ext,size_ext, wrapAndUniq, wrapAndUniq);
-  ASSERT(gexttest);
-
   uint j = 0, i = 0;
   direction dir = DOWN;
   square play = S_ZERO;
   int dist = 0;
   game_set_square(gtest, i + dist, j, play);
-  game_set_square(gexttest, i, j, play);
 
   if (game_get_next_square(gtest, i, j, dir, dist) != game_get_square(gtest, i + dist, j)) {
     game_delete(gtest);
-    return false;
-  }
-  if (game_get_next_square(gexttest, i, j, dir, dist) != game_get_square(gexttest, i + dist, j)) {
-    game_delete(gexttest);
     return false;
   }
 
   play = S_ONE;
   game_set_square(gtest, i + dist, j, play);
-  game_set_square(gexttest, i + dist, j, play);
 
   if (game_get_next_square(gtest, i, j, dir, dist) != game_get_square(gtest, i + dist, j)) {
     game_delete(gtest);
-    return false;
-  }
-  if (game_get_next_square(gexttest, i, j, dir, dist) != game_get_square(gexttest, i + dist, j)) {
-    game_delete(gexttest);
     return false;
   }
 
   play = S_EMPTY;
   game_set_square(gtest, i + dist, i, play);
-  game_set_square(gexttest, i + dist, i, play);
 
   if (game_get_next_square(gtest, i, j, dir, dist) != game_get_square(gtest, i + dist, j)) {
     game_delete(gtest);
-    return false;
-  }
-  if (game_get_next_square(gexttest, i, j, dir, dist) != game_get_square(gexttest, i + dist, j)) {
-    game_delete(gexttest);
     return false;
   }
 
@@ -140,7 +115,6 @@ bool test_game_get_next_square()
     return false;
   }
 
-  game_delete(gexttest);
   game_delete(gtest);
   return true;
 }
@@ -152,8 +126,8 @@ bool test_game_get_next_square()
 // * plays an EMPTY move in (0,0) and checks if the output of the 2 functions are equivalent
 // * changes the direction and the distance so that the given position is out of the grid (UP) and checks if the output of the
 // function is an error
-// * changes the direction and the y coordinate so that the given position is out of the grid (DOWN) and checks if the output of
-// the function is an error deletes the created game and returns
+// * changes the direction and the y coordinate so that the given position is out of the grid (DOWN) and checks if the output
+// of the function is an error deletes the created game and returns
 
 bool test_game_get_next_number()
 {

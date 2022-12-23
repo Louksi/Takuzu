@@ -34,14 +34,6 @@ uint* changecoords(uint height, uint width, uint i, uint j)
   tup[1] = j;
   return tup;
 }
-// à changer si vous trouvez mieux, pour l'instant j'ai réécrit mes fonctions avec ça
-// si on peut changer ça en addresses mémoires pour changer directement les coordonnées
-//   ça serait mieux: void function + pas de pb avec 2 valeurs à renvoyer
-// je retourne un tuple, c'est pas l'idéal je sais
-//    du coup à chaque appel de changecoords, oubliez pas de
-//       * récupérer le tuple dans une variable : uint tup= changecoords ...
-//       * associer à votre i sa nouvelle valeur : tup(0)
-//       * idem pour j
 
 typedef struct move {
   uint i;
@@ -175,13 +167,6 @@ int game_get_number(cgame g, uint i, uint j)
 {
   checkparams(g, i, j);
 
-  if (g->wrapping == true && (i >= g->height || j >= g->width)) {
-    uint* tup = changecoords(g->height, g->width, i, j);
-    i = tup[0];
-    j = tup[1];
-    free(tup);
-  }
-
   square value = g->tab[i][j];
 
   if (value == S_EMPTY) {
@@ -209,7 +194,7 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)
   int jval[] = { j + 0, j + 0, j - dist, j + dist };
   if (ival[dir] >= (g->height - 1) || jval[dir] >= (g->width - 1)) {
     if (g->wrapping == false) {
-     return -1;
+      return -1;
     }
     if (g->wrapping) {
       uint* tup = changecoords(g->height, g->width, ival[dir], jval[dir]);
@@ -258,7 +243,7 @@ int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist)
   }
 
   square value = game_get_next_square(g, i, j, dir, dist);
-  
+
   if (value == S_EMPTY || value == -1) {
     return -1;
   }
@@ -335,17 +320,17 @@ int game_has_error(cgame g, uint i, uint j)
 //       cptJ += 1;
 //     }
 //   }
-  
+
   // modif kimia (le prof m'a dit qu'un truc comme ça ça marchait) (à la place du truc au-dessus)
   for (int index = 0; index < DEFAULT_SIZE; index++) {
     cptI += (game_get_number(g, index, j) == valueX);  // ajoute 1 si true, 0 sinon
     cptJ += (game_get_number(g, i, index) == valueX);
   }
-  
+
   if (cptI > 3 || cptJ > 3) {
     return ERROR_CODE;
   }
-  
+
   int valueY;
   int valueZ;
   direction dir[] = { UP, UP, UP, DOWN, DOWN, DOWN, LEFT, LEFT, LEFT, RIGHT, RIGHT, RIGHT };
