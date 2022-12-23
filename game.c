@@ -199,35 +199,6 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)
     }
   }
   return g->tab[ival[dir]][jval[dir]];
-  /*
-    if (dir == UP || dir == DOWN)
-    {
-      if (dir == UP) {
-        dist = -dist;
-      }
-      if (i + dist >= DEFAULT_SIZE) {
-        return -1;
-      }
-      else {
-        value = g->tab[i + dist][j];
-        return value;
-      }
-    }
-    else if (dir == LEFT || dir == RIGHT)
-    {
-      if (dir == LEFT) {
-        dist = -dist;
-      }
-      if (j + dist >= DEFAULT_SIZE) {
-        return -1;
-      }
-      else {
-        value = g->tab[i][j + dist];
-        return value;
-      }
-    }
-    else { abort(); }
-  */
 }
 
 int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist)
@@ -307,16 +278,7 @@ int game_has_error(cgame g, uint i, uint j)
   int cptI = 0;
   int cptJ = 0;
 
-  //   for (int index = 0; index < DEFAULT_SIZE; index++) {
-  //     if (game_get_number(g, index, j) == valueX) {
-  //       cptI += 1;
-  //     }
-  //     if (game_get_number(g, i, index) == valueX) {
-  //       cptJ += 1;
-  //     }
-  //   }
-
-  // modif kimia (le prof m'a dit qu'un truc comme ça ça marchait) (à la place du truc au-dessus)
+  // modif kimia (le prof m'a dit qu'un truc comme ça ça marchait)
   for (int indexhei = 0; indexhei < g->height; indexhei++) {
     cptI += (game_get_number(g, indexhei, j) == valueX);  // ajoute 1 si true, 0 sinon
   }
