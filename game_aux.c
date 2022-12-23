@@ -12,20 +12,28 @@ void game_print(cgame g)
 {
   if (g == NULL) abort();
 
-  printf("   012345\n");
-  printf("   ------\n");
+  printf("   ");
+
+  for(int i = 0; i<game_nb_cols(g); i++) {
+    printf("%d",i);
+  }
+  printf("\n");
+
+  printf("   ");
+  printf("%.*s\n", game_nb_cols(g), "-----------"); //black magic stuff
 
   char c[5] = { ' ', 'w', 'b', 'W', 'B' };
 
-  for (int i = 0; i < game_nb_cols(g); i++) {
+  for (int i = 0; i < game_nb_rows(g); i++) {
     printf("%d |", i);
-    for (int j = 0; j < game_nb_rows(g); j++) {
-      printf("%c", c[game_get_square(g, i, j)]);
+    for (int j = 0; j < game_nb_cols(g); j++) {
+      printf("%c", c[game_get_square(g, j, i)]);
     }
 
     printf("|\n");
   }
-  printf("   ------\n");
+  printf("   ");
+  printf("%.*s\n", game_nb_cols(g), "-----------"); //black magic stuff : second itteration
   printf("print ended\n");
 }
 
