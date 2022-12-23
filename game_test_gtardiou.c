@@ -32,27 +32,24 @@ bool test_dummy() { return 1; }
 
 bool test_game_get_number()
 {
-  game gtest= game_new_empty();
+  game gtest = game_new_empty();
   ASSERT(gtest);
   bool result;
 
-  square play= S_ZERO;
-  uint i=0, j=0;
+  square play = S_ZERO;
+  uint i = 0, j = 0;
   game_set_square(gtest, i, j, play);
 
-  if (game_get_number(gtest, i, j)==0){
-    result= true;
+  if (game_get_number(gtest, i, j) == 0) {
+    result = true;
   }
-  else{
-    result=false;
+  else {
+    result = false;
   }
 
   game_delete(gtest);
   return result;
 }
-
-
-
 
 //********** TEST GET NEXT SQUARE **********
 // creates a new game default
@@ -253,11 +250,11 @@ bool test_game_is_immutable()
 
 bool test_game_has_error()
 {
-  game gtestext1= game_new_empty_ext(6, 4, false, false);
+  game gtestext1 = game_new_empty_ext(6, 4, false, false);
   ASSERT(gtestext1);
 
   square playzero = S_ZERO;
-  square playone= S_ONE;
+  square playone = S_ONE;
 
   game_set_square(gtestext1, 1, 1, playzero);
   game_set_square(gtestext1, 1, 2, playzero);
@@ -269,30 +266,29 @@ bool test_game_has_error()
   game_set_square(gtestext1, 4, 2, playzero);
   game_set_square(gtestext1, 4, 3, playzero);
 
-
-  if (game_has_error(gtestext1, 0, 0)== ERROR_CODE){
+  if (game_has_error(gtestext1, 0, 0) == ERROR_CODE) {
     game_delete(gtestext1);
     return false;
   }
 
-  if (game_has_error(gtestext1, 1, 1)!= ERROR_CODE){
+  if (game_has_error(gtestext1, 1, 1) != ERROR_CODE) {
     game_delete(gtestext1);
     return false;
   }
 
-  if (game_has_error(gtestext1, 0, 3)!= ERROR_CODE){
+  if (game_has_error(gtestext1, 0, 3) != ERROR_CODE) {
     game_delete(gtestext1);
     return false;
   }
 
-  if (game_has_error(gtestext1, 4, 0)!= ERROR_CODE){
+  if (game_has_error(gtestext1, 4, 0) != ERROR_CODE) {
     game_delete(gtestext1);
     return false;
   }
 
   game_delete(gtestext1);
 
-  game gtestext2= game_new_empty_ext(6, 4, true, true);
+  game gtestext2 = game_new_empty_ext(6, 4, true, true);
   ASSERT(gtestext2);
 
   game_set_square(gtestext2, 1, 0, playzero);
@@ -308,24 +304,23 @@ bool test_game_has_error()
   game_set_square(gtestext2, 5, 2, playzero);
   game_set_square(gtestext2, 5, 3, playone);
 
-  if (game_has_error(gtestext2, 1, 0)!= ERROR_CODE){
+  if (game_has_error(gtestext2, 1, 0) != ERROR_CODE) {
     game_delete(gtestext2);
     return false;
   }
 
-  if (game_has_error(gtestext2, 0, 2)!= ERROR_CODE){
+  if (game_has_error(gtestext2, 0, 2) != ERROR_CODE) {
     game_delete(gtestext2);
     return false;
   }
 
-  if (game_has_error(gtestext2, 4, 0)!= ERROR_CODE){
+  if (game_has_error(gtestext2, 4, 0) != ERROR_CODE) {
     game_delete(gtestext2);
     return false;
   }
 
   game_delete(gtestext2);
   return true;
-
 }
 
 //********** TEST CHECK MOVE **********
@@ -336,37 +331,37 @@ bool test_game_has_error()
 
 bool test_game_check_move()
 {
-  game gtestext1= game_new_empty_ext(4, 4, false, false);
+  game gtestext1 = game_new_empty_ext(4, 4, false, false);
   ASSERT(gtestext1);
 
-  game gtestext2= game_new_empty_ext(4, 4, true, false);
+  game gtestext2 = game_new_empty_ext(4, 4, true, false);
   ASSERT(gtestext2);
 
-  uint i=9, j= 9;
-  square play= S_ONE;
+  uint i = 9, j = 9;
+  square play = S_ONE;
 
-  if (game_check_move(gtestext1, i, j, play)!=false){
+  if (game_check_move(gtestext1, i, j, play) != false) {
     game_delete(gtestext1);
     return false;
   }
 
-  if (game_check_move(gtestext2, i, j, play)!=true){
+  if (game_check_move(gtestext2, i, j, play) != true) {
     game_delete(gtestext1);
     return false;
   }
 
-  i=0, j=1;
+  i = 0, j = 1;
   square playimmut = S_IMMUTABLE_ONE;
   game_set_square(gtestext1, i, j, playimmut);
 
-  if (game_check_move(gtestext1, i, j, play)!=false){
+  if (game_check_move(gtestext1, i, j, play) != false) {
     game_delete(gtestext1);
     return false;
   }
 
-  i=3;
+  i = 3;
 
-  if (game_check_move(gtestext1, i, j, playimmut)!=false){
+  if (game_check_move(gtestext1, i, j, playimmut) != false) {
     game_delete(gtestext1);
     return false;
   }
@@ -374,7 +369,6 @@ bool test_game_check_move()
   game_delete(gtestext1);
   game_delete(gtestext2);
   return true;
-
 }
 
 // ********** USAGE **********

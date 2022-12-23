@@ -312,24 +312,24 @@ int game_has_error(cgame g, uint i, uint j)
   int cptI = 0;
   int cptJ = 0;
 
-//   for (int index = 0; index < DEFAULT_SIZE; index++) {
-//     if (game_get_number(g, index, j) == valueX) {
-//       cptI += 1;
-//     }
-//     if (game_get_number(g, i, index) == valueX) {
-//       cptJ += 1;
-//     }
-//   }
+  //   for (int index = 0; index < DEFAULT_SIZE; index++) {
+  //     if (game_get_number(g, index, j) == valueX) {
+  //       cptI += 1;
+  //     }
+  //     if (game_get_number(g, i, index) == valueX) {
+  //       cptJ += 1;
+  //     }
+  //   }
 
   // modif kimia (le prof m'a dit qu'un truc comme ça ça marchait) (à la place du truc au-dessus)
-  for (int indexhei = 0; indexhei < g->height ; indexhei++) {
+  for (int indexhei = 0; indexhei < g->height; indexhei++) {
     cptI += (game_get_number(g, indexhei, j) == valueX);  // ajoute 1 si true, 0 sinon
   }
-  for (int indexwid=0; indexwid < g->width ; indexwid++) {
+  for (int indexwid = 0; indexwid < g->width; indexwid++) {
     cptJ += (game_get_number(g, i, indexwid) == valueX);
   }
 
-  if (cptI > g->height/2 || cptJ > g->width/2) { // changé 3 par height ou width / 2 (game extended)
+  if (cptI > g->height / 2 || cptJ > g->width / 2) {  // changé 3 par height ou width / 2 (game extended)
     return ERROR_CODE;
   }
 
@@ -356,7 +356,7 @@ int game_has_error(cgame g, uint i, uint j)
   if (g->unique == true) {
     for (int comphei = 1; comphei < g->height; comphei++) {
       int indexwid = 0;
-      if (g->tab[i][indexwid]== S_EMPTY) {
+      if (g->tab[i][indexwid] == S_EMPTY) {
         break;
       }
       while (indexwid < g->width) {
@@ -390,7 +390,8 @@ bool game_check_move(cgame g, uint i, uint j, square s)
     j = tup[1];
     free(tup);
   }
-  if (g->wrapping==false && (i >= g->height || j >= g->width)){ // added this condition bc otherwise, we're out of the grid, no good
+  if (g->wrapping == false &&
+      (i >= g->height || j >= g->width)) {  // added this condition bc otherwise, we're out of the grid, no good
     return false;
   }
 
