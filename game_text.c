@@ -82,7 +82,7 @@ int main(void)
 
       if (isCommandValid) {
         if (game_check_move(g, i, j, toPlace)) {
-          game_set_square(g, i, j, toPlace);
+          game_play_move(g, i, j, toPlace);
           printf("> action: Play move \'%c\' into square (%u,%u)\n", commandName, i, j);
         }
         else

@@ -30,7 +30,7 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
   newGame->movments = queue_new();
   newGame->wasted = queue_new();
 
-  newGame->tab = (square**)malloc(newGame->height * sizeof(square*));
+  newGame->tab = (square**)calloc(newGame->height, sizeof(square*));
   if (newGame->tab == NULL) abort();
 
   for (int i = 0; i < newGame->height; i++) {
@@ -104,9 +104,8 @@ void game_undo(game g)
 {
   if (g == NULL) abort();
   if (!queue_is_empty(g->movments)) {
-    move* m = queue_peek_tail(g->movments);
+    move* m = queue_pop_tail(g->movments);
     queue_push_tail(g->wasted, m);
-    queue_pop_tail(g->movments);
     game_play_move(g, m->i, m->j, m->squareBefore);
   }
 }
@@ -115,9 +114,20 @@ void game_redo(game g)
 {
   if (g == NULL) abort();
   if (!queue_is_empty(g->wasted)) {
-    move* m = queue_peek_tail(g->wasted);
+    move* m = queue_pop_tail(g->wasted);
     game_play_move(g, m->i, m->j, m->squarePlayed);
     queue_push_tail(g->movments, m);
-    queue_pop_tail(g->wasted);
   }
+}
+
+queue* game_movments(cgame g)
+{
+  if (g == NULL) abort();
+  return g->movments;
+}
+
+queue* game_wasted(cgame g)
+{
+  if (g == NULL) abort();
+  return g->wasted;
 }

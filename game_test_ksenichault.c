@@ -6,6 +6,8 @@
 
 #include "game.h"
 #include "game_aux.h"
+#include "game_ext.h"
+#include "queue.h"
 
 /* ********** ASSERT ********** */
 
@@ -144,6 +146,14 @@ bool test_game_restart()
         }
       }
     }
+  }
+  if (!queue_is_empty(game_movments(gtest))) {
+    game_delete(gtest);
+    return false;
+  }
+  if (!queue_is_empty(game_wasted(gtest))) {
+    game_delete(gtest);
+    return false;
   }
   game_delete(gtest);
   return true;

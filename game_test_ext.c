@@ -28,11 +28,16 @@ bool test_game_new_ext()
 
   game gtest = game_new_ext(2, 3, squareArray, true, true);
   ASSERT(gtest);
-  if (gtest->width != 3 || gtest->height != 2 || gtest->wrapping != true || gtest->unique != true) return false;
-
+  if (gtest->width != 3 || gtest->height != 2 || gtest->wrapping != true || gtest->unique != true) {
+    game_delete(gtest);
+    return false;
+  }
   for (int i = 0; i < gtest->height; i++) {
     for (int j = 0; j < gtest->width; j++) {
-      if (game_get_square(gtest, i, j) != squareArray[i * gtest->height + j]) return false;
+      if (game_get_square(gtest, i, j) != squareArray[i * gtest->height + j]) {
+        game_delete(gtest);
+        return false;
+      }
     }
   }
 
@@ -45,11 +50,16 @@ bool test_game_new_empty_ext()
   game gtest = game_new_empty_ext(5, 4, true, true);
   ASSERT(gtest);
 
-  if (gtest->width != 4 || gtest->height != 5 || gtest->wrapping != true || gtest->unique != true) return false;
-
+  if (gtest->width != 4 || gtest->height != 5 || gtest->wrapping != true || gtest->unique != true) {
+    game_delete(gtest);
+    return false;
+  }
   for (int i = 0; i < gtest->height; i++) {
     for (int j = 0; j < gtest->width; j++) {
-      if (!game_is_empty(gtest, i, j)) return false;
+      if (!game_is_empty(gtest, i, j)) {
+        game_delete(gtest);
+        return false;
+      }
     }
   }
 
@@ -93,9 +103,50 @@ bool test_game_unique()
   return (unique == true);
 }
 
-bool test_game_undo() { return true; }
+bool test_game_undo()
+{
+  game gtest = game_new_empty_ext(8, 4, true, true);
+  ASSERT(gtest);
+  game_play_move(gtest, 0, 1, 1);
+  game_undo(gtest);
+  if (game_get_square(gtest, 0, 1) != 0) {
+    game_delete(gtest);
+    return false;
+  }
+  game_play_move(gtest, 0, 1, 1);
+  game_play_move(gtest, 0, 1, 2);
+  game_undo(gtest);
+  if (game_get_square(gtest, 0, 1) != 1) {
+    game_delete(gtest);
+    return false;
+  }
+  game_delete(gtest);
+  return true;
+}
 
-bool test_game_redo() { return true; }
+bool test_game_redo()
+{
+  game gtest = game_new_empty_ext(8, 4, true, true);
+  ASSERT(gtest);
+  game_play_move(gtest, 0, 1, 1);
+  game_play_move(gtest, 0, 1, 2);
+  game_undo(gtest);
+  game_redo(gtest);
+
+  if (game_get_square(gtest, 0, 1) != 2) {
+    game_delete(gtest);
+    return false;
+  }
+  game_undo(gtest);
+  game_undo(gtest);
+  game_redo(gtest);
+  if (game_get_square(gtest, 0, 1) != 1) {
+    game_delete(gtest);
+    return false;
+  }
+  game_delete(gtest);
+  return true;
+}
 
 /* ********** USAGE ********** */
 

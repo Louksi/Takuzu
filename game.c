@@ -381,7 +381,7 @@ void game_play_move(game g, uint i, uint j, square s)
   m->j = j;
   m->squareBefore = game_get_square(g, i, j);
   m->squarePlayed = s;
-  free(g->wasted);
+  // free(g->wasted);
   queue_push_tail(g->movments, m);
   g->tab[i][j] = s;
 }
