@@ -105,18 +105,18 @@ bool test_game_unique()
 
 bool test_game_undo()
 {
-  game gtest = game_new_empty_ext(8, 4, true, true);
+  game gtest = game_new_empty_ext(8, 4, false, false);
   ASSERT(gtest);
-  game_play_move(gtest, 0, 1, 1);
+  game_play_move(gtest, 0, 1, S_ZERO);
   game_undo(gtest);
-  if (game_get_square(gtest, 0, 1) != 0) {
+  if (game_get_square(gtest, 0, 1) != S_EMPTY) {
     game_delete(gtest);
     return false;
   }
-  game_play_move(gtest, 0, 1, 1);
-  game_play_move(gtest, 0, 1, 2);
+  game_play_move(gtest, 0, 1, S_ZERO);
+  game_play_move(gtest, 0, 1, S_ONE);
   game_undo(gtest);
-  if (game_get_square(gtest, 0, 1) != 1) {
+  if (game_get_square(gtest, 0, 1) != S_ZERO) {
     game_delete(gtest);
     return false;
   }

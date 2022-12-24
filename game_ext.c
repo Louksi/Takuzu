@@ -107,6 +107,8 @@ void game_undo(game g)
     move* m = queue_pop_tail(g->movments);
     queue_push_tail(g->wasted, m);
     game_play_move(g, m->i, m->j, m->squareBefore);
+    free(m);
+    m = NULL;
   }
 }
 
@@ -117,6 +119,8 @@ void game_redo(game g)
     move* m = queue_pop_tail(g->wasted);
     game_play_move(g, m->i, m->j, m->squarePlayed);
     queue_push_tail(g->movments, m);
+    free(m);
+    m = NULL;
   }
 }
 

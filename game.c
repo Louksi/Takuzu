@@ -35,12 +35,13 @@ uint* changecoords(uint height, uint width, uint i, uint j)
   return tup;
 }
 
-typedef struct move {
+struct move {
   uint i;
   uint j;
   square squareBefore;
   square squarePlayed;
-} move;
+};
+typedef struct move move;
 
 void checkPtr(void* ptr)
 {
@@ -97,13 +98,13 @@ game game_copy(cgame g)
   checkPtr((game)g);
   uint size = game_nb_cols(g) * game_nb_rows(g);
   square* squareArray = calloc(size, sizeof(square));
-  game copy = game_new_ext(g->width, g->height, squareArray, g->wrapping, g->unique);
+  game copy = game_new_ext(g->height, g->width, squareArray, g->wrapping, g->unique);
   free(squareArray);
 
   checkPtr(copy);
 
-  for (int i = 0; i < copy->width; i++) {
-    for (int j = 0; j < copy->height; j++) {
+  for (int i = 0; i < copy->height; i++) {
+    for (int j = 0; j < copy->width; j++) {
       copy->tab[i][j] = g->tab[i][j];
     }
   }
@@ -117,9 +118,9 @@ bool game_equal(cgame g1, cgame g2)
 
   if (g1->height != g2->height || g1->width != g2->width) return false;
 
-  for (int i = 0; i < g1->width;
+  for (int i = 0; i < g1->height;
        i++) {  // might have to inverse width and height later in case I made an oopsy and it doesn't work
-    for (int j = 0; j < g1->height; j++) {
+    for (int j = 0; j < g1->width; j++) {
       if (g1->tab[i][j] != g2->tab[i][j]) return false;
     }
   }
@@ -132,7 +133,7 @@ void game_delete(game g)
   if (g == NULL) return;
 
   if (g->tab != NULL) {
-    for (int i = 0; i < g->width; i++) {
+    for (int i = 0; i < g->height; i++) {
       if (g->tab[i] != NULL) {
         free(g->tab[i]);
       }
@@ -376,13 +377,16 @@ void game_play_move(game g, uint i, uint j, square s)
   if (g->tab[i][j] == S_IMMUTABLE_ONE || g->tab[i][j] == S_IMMUTABLE_ONE) {
     abort();
   }
-  move* m = (move*)malloc(sizeof(move));
+  move* m = (move *)malloc(sizeof(move));
+  if (m==NULL) abort();
   m->i = i;
   m->j = j;
   m->squareBefore = game_get_square(g, i, j);
   m->squarePlayed = s;
   // free(g->wasted);
   queue_push_tail(g->movments, m);
+  free(m);
+  m=NULL;
   g->tab[i][j] = s;
 }
 
@@ -390,8 +394,8 @@ bool game_is_over(cgame g)
 {
   if (g == NULL) abort();
   int compt_h_zero = 0, compt_h_one = 0, compt_v_zero = 0, compt_v_one = 0;
-  for (int i = 0; i < g->width; i++) {
-    for (int j = 0; j < g->height; j++) {
+  for (int i = 0; i < g->height; i++) {
+    for (int j = 0; j < g->width; j++) {
       if (g->tab[i][j] == S_EMPTY || game_has_error(g, i, j)) {
         return false;
       }
@@ -413,17 +417,16 @@ bool game_is_over(cgame g)
 void game_restart(game g)
 {
   if (g == NULL) abort();
-  for (int i = 0; i < g->width; i++) {
-    for (int j = 0; j < g->height; j++) {
+  for (int i = 0; i < g->height; i++) {
+    for (int j = 0; j < g->width; j++) {
       if (g->tab[i][j] != S_IMMUTABLE_ONE && g->tab[i][j] != S_IMMUTABLE_ZERO) {
         g->tab[i][j] = S_EMPTY;
       }
     }
   }
-  if (queue_is_empty(g->movments)) {
-    queue_free(g->movments);
-  }
-  if (queue_is_empty(g->wasted)) {
-    queue_free(g->wasted);
-  }
+  queue_free(g->movments);
+  g->movments=NULL;
+  queue_free(g->wasted);
+  g->movments=NULL;
+  
 }
