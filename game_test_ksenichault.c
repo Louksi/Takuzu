@@ -6,6 +6,7 @@
 
 #include "game.h"
 #include "game_aux.h"
+#include "game_ext.c"
 #include "game_ext.h"
 #include "queue.h"
 
@@ -133,9 +134,9 @@ bool test_game_print()
 bool test_game_restart()
 {
   game gtest = game_default_solution();
+  ASSERT(gtest);
   game_restart(gtest);
   ASSERT(gtest);
-
   // test if all the squares (except immutable) are empty
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {

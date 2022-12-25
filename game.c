@@ -23,10 +23,10 @@ uint* changecoords(uint height, uint width, uint i, uint j)
 {
   while (i >= height || j >= width) {
     if (i >= height) {
-      i = abs(i - (height - 1));
+      i = abs(i - (height - 1)) - 1;  // added -1 parce que sinon ça correspondait pas
     }
     if (j >= width) {
-      j = abs(j - (width - 1));
+      j = abs(j - (width - 1)) - 1;  // same here
     }
   }
   uint* tup = (uint*)malloc(2 * sizeof(uint));
@@ -61,7 +61,7 @@ game game_new(square* squares)
   int size = DEFAULT_SIZE;
   newGame->height = size;
   newGame->width = size;
-  newGame->wrapping = false;
+  newGame->wrapping = true;
   newGame->unique = false;
   newGame->wasted = queue_new();
   newGame->movments = queue_new();
@@ -140,8 +140,8 @@ void game_delete(game g)
     }
     free(g->tab);
   }
-  queue_free(g->movments);
-  queue_free(g->wasted);
+  queue_free_full(g->movments, free);
+  queue_free_full(g->wasted, free);
   free(g);
 }
 
@@ -367,7 +367,6 @@ void game_play_move(game g, uint i, uint j, square s)
   if (s != S_EMPTY && s != S_ONE && s != S_ZERO) {
     abort();
   }
-
   if (g->wrapping == true && (i >= g->height || j >= g->width)) {
     uint* tup = changecoords(g->height, g->width, i, j);
     i = tup[0];
@@ -377,16 +376,14 @@ void game_play_move(game g, uint i, uint j, square s)
   if (g->tab[i][j] == S_IMMUTABLE_ONE || g->tab[i][j] == S_IMMUTABLE_ONE) {
     abort();
   }
-  move* m = (move *)malloc(sizeof(move));
-  if (m==NULL) abort();
+  move* m = (move*)malloc(sizeof(move));
+  if (m == NULL) abort();
   m->i = i;
   m->j = j;
   m->squareBefore = game_get_square(g, i, j);
   m->squarePlayed = s;
   // free(g->wasted);
   queue_push_tail(g->movments, m);
-  free(m);
-  m=NULL;
   g->tab[i][j] = s;
 }
 
@@ -396,7 +393,7 @@ bool game_is_over(cgame g)
   int compt_h_zero = 0, compt_h_one = 0, compt_v_zero = 0, compt_v_one = 0;
   for (int i = 0; i < g->height; i++) {
     for (int j = 0; j < g->width; j++) {
-      if (g->tab[i][j] == S_EMPTY || game_has_error(g, i, j)) {
+      if (game_has_error(g, i, j)) {
         return false;
       }
       compt_h_one += (g->tab[i][j] == S_IMMUTABLE_ONE) || (g->tab[i][j] == S_ONE);
@@ -424,9 +421,10 @@ void game_restart(game g)
       }
     }
   }
-  queue_free(g->movments);
-  g->movments=NULL;
-  queue_free(g->wasted);
-  g->movments=NULL;
-  
+  while (!queue_is_empty(g->movments)) {
+    queue_pop_tail(g->movments);
+  }
+  while (!queue_is_empty(g->wasted)) {
+    queue_pop_tail(g->wasted);
+  }
 }
