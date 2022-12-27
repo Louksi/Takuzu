@@ -25,12 +25,12 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
   newGame->height = nb_rows;
   newGame->wrapping = wrapping;
   newGame->unique = unique;
-  /*newGame->movments = queue_new();
+  newGame->movments = queue_new();
   if (newGame->movments == NULL) abort();
 
   newGame->wasted = queue_new();
   if (newGame->wasted == NULL) abort();
-*/
+
   newGame->tab = (square**)malloc(newGame->height * sizeof(square*));
   if (newGame->tab == NULL) abort();
 
