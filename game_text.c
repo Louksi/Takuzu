@@ -41,6 +41,7 @@ int main(void)
   /*square s[8] = { 0, 1, 2, 3, 0, 2, 2, 1 };
   game g = game_new_ext(4, 2, s, false, false);
   */
+
   while (!game_is_over(g)) {
     game_print(g);
     display_errors(g);

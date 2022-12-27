@@ -104,11 +104,12 @@ bool game_is_unique(cgame g)
 void game_undo(game g)
 {
   if (g == NULL) abort();
-
   if (!queue_is_empty(g->movments)) {
     move* m = queue_pop_tail(g->movments);
+    if (m == NULL) abort();
     queue_push_tail(g->wasted, m);
     game_play_move(g, m->i, m->j, m->squareBefore);
+    free(m);
   }
 }
 
@@ -117,8 +118,10 @@ void game_redo(game g)
   if (g == NULL) abort();
   if (!queue_is_empty(g->wasted)) {
     move* m = queue_pop_tail(g->wasted);
+    if (m == NULL) abort();
     game_play_move(g, m->i, m->j, m->squarePlayed);
     queue_push_tail(g->movments, m);
+    free(m);
   }
 }
 
