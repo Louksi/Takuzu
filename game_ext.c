@@ -18,9 +18,9 @@ typedef struct move {
 game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bool unique)
 {
   if (squares == NULL) abort();
-
+  printf("hola1\n");
   game newGame = (game)malloc(sizeof(struct game_s));
-
+  printf("hola2\n");
   if (newGame == NULL) abort();
 
   newGame->width = nb_cols;
@@ -28,25 +28,28 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
   newGame->wrapping = wrapping;
   newGame->unique = unique;
   newGame->movments = queue_new();
-  if (newGame->movments ==NULL) abort();
+  if (newGame->movments == NULL) abort();
 
   newGame->wasted = queue_new();
-  if (newGame->wasted ==NULL) abort();
+  if (newGame->wasted == NULL) abort();
 
-  newGame->tab = (square**)calloc(newGame->height, sizeof(square*));
+  newGame->tab = (square**)malloc(newGame->height * sizeof(square*));
   if (newGame->tab == NULL) abort();
 
   for (int i = 0; i < newGame->height; i++) {
     newGame->tab[i] = (square*)calloc(newGame->width, sizeof(square));
     if (newGame->tab[i] == NULL) abort();
   }
+  printf("hola6\n");
   for (int i = 0; i < newGame->height; i++) {
     for (int j = 0; j < newGame->width; j++) {
-      square s = squares[i * nb_rows + j];
+            square s = squares[i * nb_cols + j];
       if (s < S_EMPTY || s > S_IMMUTABLE_ONE) abort();
       newGame->tab[i][j] = s;
+      printf("%d\n", i * nb_cols + j);
     }
   }
+  printf("hola7\n");
 
   return newGame;
 }

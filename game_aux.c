@@ -14,26 +14,26 @@ void game_print(cgame g)
 
   printf("   ");
 
-  for (int i = 0; i < game_nb_cols(g); i++) {
+  for (int i = 0; i < game_nb_rows(g); i++) {
     printf("%d", i);
   }
   printf("\n");
 
   printf("   ");
-  printf("%.*s\n", game_nb_cols(g), "-----------");  // black magic stuff
+  printf("%.*s\n", game_nb_rows(g), "-----------");  // black magic stuff
 
   char c[5] = { ' ', 'w', 'b', 'W', 'B' };
 
-  for (int i = 0; i < game_nb_rows(g); i++) {
+  for (int i = 0; i < game_nb_cols(g); i++) {
     printf("%d |", i);
-    for (int j = 0; j < game_nb_cols(g); j++) {
+    for (int j = 0; j < game_nb_rows(g); j++) {
       printf("%c", c[game_get_square(g, i, j)]);
     }
 
     printf("|\n");
   }
   printf("   ");
-  printf("%.*s\n", game_nb_cols(g), "-----------");  // black magic stuff : second itteration
+  printf("%.*s\n", game_nb_rows(g), "-----------");  // black magic stuff : second itteration
   printf("print ended\n");
 }
 
