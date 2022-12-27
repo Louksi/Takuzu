@@ -34,13 +34,17 @@ bool test_game_new_ext()
   }
   for (int i = 0; i < gtest->height; i++) {
     for (int j = 0; j < gtest->width; j++) {
-      if (game_get_square(gtest, i, j) != squareArray[i * gtest->height + j]) {
+      if (game_get_square(gtest, i, j) != squareArray[i * gtest->width + j]) {
         game_delete(gtest);
         return false;
       }
     }
   }
-
+  if (game_nb_rows(gtest) != 2 || game_nb_cols(gtest) != 3 || game_is_wrapping(gtest) != true ||
+      game_is_unique(gtest) != true) {
+    game_delete(gtest);
+    return false;
+  }
   game_delete(gtest);
   return true;
 }
@@ -73,7 +77,7 @@ bool test_game_nb_rows()
   ASSERT(gtest);
   uint rows = game_nb_rows(gtest);
   game_delete(gtest);
-  return (rows == 4);
+  return (rows == 8);
 }
 
 bool test_game_nb_cols()
@@ -82,7 +86,7 @@ bool test_game_nb_cols()
   ASSERT(gtest);
   uint cols = game_nb_cols(gtest);
   game_delete(gtest);
-  return (cols == 8);
+  return (cols == 4);
 }
 
 bool test_game_wrapping()
