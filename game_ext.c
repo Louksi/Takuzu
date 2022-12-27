@@ -109,7 +109,6 @@ void game_undo(game g)
     if (m == NULL) abort();
     queue_push_tail(g->wasted, m);
     game_play_move(g, m->i, m->j, m->squareBefore);
-    free(m);
   }
 }
 
@@ -121,7 +120,6 @@ void game_redo(game g)
     if (m == NULL) abort();
     game_play_move(g, m->i, m->j, m->squarePlayed);
     queue_push_tail(g->movments, m);
-    free(m);
   }
 }
 
