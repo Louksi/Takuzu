@@ -182,7 +182,7 @@ bool test_game_get_next_number()
     return false;
   }
 
-  if (game_get_next_number(gtestext2, i, j, dir, dist) != game_get_number(gtestext2, i, j + dist)) {
+  if (game_get_next_number(gtestext2, i, j, dir, dist) != game_get_number(gtestext2, i + dist, j)) {
     game_delete(gtestext2);
     return false;
   }
