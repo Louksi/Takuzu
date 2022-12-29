@@ -410,6 +410,7 @@ void game_play_move(game g, uint i, uint j, square s)
   }
   move* m = (move*)malloc(sizeof(move));
   if (m == NULL) abort();
+  queue_clear(g->wasted);
   m->i = i;
   m->j = j;
   m->squareBefore = game_get_square(g, i, j);

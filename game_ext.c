@@ -106,7 +106,6 @@ void game_undo(game g)
   if (g == NULL) abort();
   if (!queue_is_empty(g->movments)) {
     move* m = queue_pop_tail(g->movments);
-    printf("taille %d\n", queue_length(g->movments));
     if (m == NULL) abort();
     queue_push_tail(g->wasted, m);
     g->tab[m->i][m->j] = m->squareBefore;
@@ -121,7 +120,8 @@ void game_redo(game g)
   if (!queue_is_empty(g->wasted)) {
     move* m = queue_pop_tail(g->wasted);
     if (m == NULL) abort();
-    game_play_move(g, m->i, m->j, m->squarePlayed);
+    g->tab[m->i][m->j] = m->squarePlayed;
+    // game_play_move(g, m->i, m->j, m->squarePlayed);
     queue_push_tail(g->movments, m);
     m = NULL;
   }
