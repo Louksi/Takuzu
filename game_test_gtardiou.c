@@ -71,54 +71,54 @@ bool test_game_get_next_square()
   square playzero = S_ZERO;
   square playone = S_ONE;
 
-  uint i=1, j=1;
-  direction dir= RIGHT;
-  int dist=1;
+  uint i = 1, j = 1;
+  direction dir = RIGHT;
+  int dist = 1;
 
   game_set_square(gtestext1, i, j, playzero);
-  game_set_square(gtestext1, i, j+dist, playone);
+  game_set_square(gtestext1, i, j + dist, playone);
 
-  if (game_get_next_square(gtestext1, i, j, dir, dist) != game_get_square(gtestext1, i, j+dist)){
+  if (game_get_next_square(gtestext1, i, j, dir, dist) != game_get_square(gtestext1, i, j + dist)) {
     game_delete(gtestext1);
     return false;
   }
 
-  j=3;
+  j = 3;
 
-  if (game_get_next_square(gtestext1, i, j, dir, dist) != -1){
+  if (game_get_next_square(gtestext1, i, j, dir, dist) != -1) {
     game_delete(gtestext1);
     return false;
   }
 
-  if (game_get_next_square(gtestext2, i, j, dir, dist) != game_get_square(gtestext2, i, j+dist)){
+  if (game_get_next_square(gtestext2, i, j, dir, dist) != game_get_square(gtestext2, i, j + dist)) {
     game_delete(gtestext2);
     return false;
   }
 
-  dist=2;
-  i=0;
-  j=0;
-  dir=UP;
+  dist = 2;
+  i = 0;
+  j = 0;
+  dir = UP;
 
-  if (game_get_next_square(gtestext1, i, j, dir, dist)!=-1){
+  if (game_get_next_square(gtestext1, i, j, dir, dist) != -1) {
     game_delete(gtestext1);
     return false;
   }
 
-  if (game_get_next_square(gtestext2, i, j, dir, dist) != game_get_square(gtestext2, i, j+dist)){
+  if (game_get_next_square(gtestext2, i, j, dir, dist) != game_get_square(gtestext2, i, j + dist)) {
     game_delete(gtestext2);
     return false;
   }
 
-  i=5;
-  dir=DOWN;
+  i = 5;
+  dir = DOWN;
 
-  if (game_get_next_square(gtestext1, i, j, dir, dist)!=-1){
+  if (game_get_next_square(gtestext1, i, j, dir, dist) != -1) {
     game_delete(gtestext1);
     return false;
   }
 
-  if (game_get_next_square(gtestext2, i, j, dir, dist) != game_get_square(gtestext2, i, j+dist)){
+  if (game_get_next_square(gtestext2, i, j, dir, dist) != game_get_square(gtestext2, i, j + dist)) {
     game_delete(gtestext2);
     return false;
   }
@@ -148,54 +148,54 @@ bool test_game_get_next_number()
   square playzero = S_ZERO;
   square playone = S_ONE;
 
-  uint i=1, j=1;
-  direction dir= RIGHT;
-  int dist=1;
+  uint i = 1, j = 1;
+  direction dir = RIGHT;
+  int dist = 1;
 
   game_set_square(gtestext1, i, j, playzero);
-  game_set_square(gtestext1, i, j+dist, playone);
+  game_set_square(gtestext1, i, j + dist, playone);
 
-  if (game_get_next_number(gtestext1, i, j, dir, dist) != game_get_number(gtestext1, i, j+dist)){
+  if (game_get_next_number(gtestext1, i, j, dir, dist) != game_get_number(gtestext1, i, j + dist)) {
     game_delete(gtestext1);
     return false;
   }
 
-  j=3;
+  j = 3;
 
-  if (game_get_next_number(gtestext1, i, j, dir, dist) != -1){
+  if (game_get_next_number(gtestext1, i, j, dir, dist) != -1) {
     game_delete(gtestext1);
     return false;
   }
 
-  if (game_get_next_number(gtestext2, i, j, dir, dist) != game_get_number(gtestext2, i, j+dist)){
+  if (game_get_next_number(gtestext2, i, j, dir, dist) != game_get_number(gtestext2, i, j + dist)) {
     game_delete(gtestext2);
     return false;
   }
 
-  dist=2;
-  i=0;
-  j=0;
-  dir=UP;
+  dist = 2;
+  i = 0;
+  j = 0;
+  dir = UP;
 
-  if (game_get_next_number(gtestext1, i, j, dir, dist)!=-1){
+  if (game_get_next_number(gtestext1, i, j, dir, dist) != -1) {
     game_delete(gtestext1);
     return false;
   }
 
-  if (game_get_next_number(gtestext2, i, j, dir, dist) != game_get_number(gtestext2, i, j+dist)){
+  if (game_get_next_number(gtestext2, i, j, dir, dist) != game_get_number(gtestext2, i, j + dist)) {
     game_delete(gtestext2);
     return false;
   }
 
-  i=5;
-  dir=DOWN;
+  i = 5;
+  dir = DOWN;
 
-  if (game_get_next_number(gtestext1, i, j, dir, dist)!=-1){
+  if (game_get_next_number(gtestext1, i, j, dir, dist) != -1) {
     game_delete(gtestext1);
     return false;
   }
 
-  if (game_get_next_number(gtestext2, i, j, dir, dist) != game_get_number(gtestext2, i, j+dist)){
+  if (game_get_next_number(gtestext2, i, j, dir, dist) != game_get_number(gtestext2, i, j + dist)) {
     game_delete(gtestext2);
     return false;
   }
