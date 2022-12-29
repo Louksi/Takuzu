@@ -29,6 +29,14 @@ uint* changecoords(uint height, uint width, uint i, uint j)
       j = abs(j - (width - 1)) - 1;  // same here
     }
   }
+  while (i < 0 || j < 0) {
+    if (i < 0) {
+      i = abs((height - i));  // added -1 parce que sinon ça correspondait pas
+    }
+    if (j < 0) {
+      j = abs((width - j));  // same here
+    }
+  }
   uint* tup = (uint*)malloc(2 * sizeof(uint));
   tup[0] = i;
   tup[1] = j;
@@ -156,12 +164,27 @@ void game_set_square(game g, uint i, uint j, square s)
 square game_get_square(cgame g, uint i, uint j)
 {
   checkparams(g, i, j);
+
+  if (g->wrapping == true && (i >= g->height || j >= g->width)) {
+    uint* tup = changecoords(g->height, g->width, i, j);
+    i = tup[0];
+    j = tup[1];
+    free(tup);
+  }
+
   return g->tab[i][j];
 }
 
 int game_get_number(cgame g, uint i, uint j)
 {
   checkparams(g, i, j);
+
+  if (g->wrapping == true && (i >= g->height || j >= g->width)) {
+    uint* tup = changecoords(g->height, g->width, i, j);
+    i = tup[0];
+    j = tup[1];
+    free(tup);
+  }
 
   square value = g->tab[i][j];
 
@@ -189,7 +212,7 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)
   int ival[] = { i - dist, i + dist, i + 0, i + 0 };
   int jval[] = { j + 0, j + 0, j - dist, j + dist };
 
-  if (ival[dir] >= (g->height - 1) || jval[dir] >= (g->width - 1)) {
+  if (ival[dir] >= (g->height - 1) || jval[dir] >= (g->width - 1) || ival[dir] < 0 || jval[dir] < 0) {
     if (g->wrapping == false) {
       return -1;
     }
@@ -200,7 +223,6 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)
       free(tup);
     }
   }
-
   return g->tab[ival[dir]][jval[dir]];
 }
 
