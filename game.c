@@ -188,17 +188,19 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)
 
   int ival[] = { i - dist, i + dist, i + 0, i + 0 };
   int jval[] = { j + 0, j + 0, j - dist, j + dist };
+
   if (ival[dir] >= (g->height - 1) || jval[dir] >= (g->width - 1)) {
     if (g->wrapping == false) {
       return -1;
     }
-    if (g->wrapping) {
+    else if (g->wrapping == true) {
       uint* tup = changecoords(g->height, g->width, ival[dir], jval[dir]);
       ival[dir] = tup[0];
       jval[dir] = tup[1];
       free(tup);
     }
   }
+
   return g->tab[ival[dir]][jval[dir]];
 }
 
