@@ -110,6 +110,7 @@ void game_undo(game g)
     queue_push_tail(g->wasted, m);
     g->tab[m->i][m->j] = m->squareBefore;
     // game_play_move(g, m->i, m->j, m->squareBefore);
+
     m = NULL;
   }
 }
@@ -123,7 +124,6 @@ void game_redo(game g)
     g->tab[m->i][m->j] = m->squarePlayed;
     // game_play_move(g, m->i, m->j, m->squarePlayed);
     queue_push_tail(g->movments, m);
-    free(m);
     m = NULL;
   }
 }

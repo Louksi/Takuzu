@@ -36,11 +36,10 @@ int main(void)
   uint i, j;
   square toPlace;
   bool isCommandValid = false;
-  game g = game_default();
+  // game g = game_default();
 
-  /*square s[8] = { 0, 1, 2, 3, 0, 2, 2, 1 };
-  game g = game_new_ext(4, 2, s, false, false);
-  */
+  /*square s[8] = { 0, 0, 0, 0, 2, 0, 0, 0 };
+  game g = game_new_ext(2, 4, s, true, false);*/
 
   while (!game_is_over(g)) {
     game_print(g);
