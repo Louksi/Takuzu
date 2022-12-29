@@ -123,6 +123,7 @@ void game_redo(game g)
     g->tab[m->i][m->j] = m->squarePlayed;
     // game_play_move(g, m->i, m->j, m->squarePlayed);
     queue_push_tail(g->movments, m);
+    free(m);
     m = NULL;
   }
 }
