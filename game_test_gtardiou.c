@@ -135,6 +135,35 @@ bool test_game_get_next_square()
     return false;
   }
 
+  // check wrapping corners
+  i = 5;
+  j = 3;
+  dir = RIGHT;
+  dist = 1;
+  if (game_get_next_square(gtestext2, i, j, dir, dist) != game_get_square(gtestext2, i, j + dist)) {
+    game_delete(gtestext2);
+    return false;
+  }
+
+  i = 0;
+  if (game_get_next_square(gtestext2, i, j, dir, dist) != game_get_square(gtestext2, i, j + dist)) {
+    game_delete(gtestext2);
+    return false;
+  }
+
+  j = 0;
+  dir = LEFT;
+  if (game_get_next_square(gtestext2, i, j, dir, dist) != game_get_square(gtestext2, i, j + dist)) {
+    game_delete(gtestext2);
+    return false;
+  }
+
+  i = 5;
+  if (game_get_next_square(gtestext2, i, j, dir, dist) != game_get_square(gtestext2, i, j + dist)) {
+    game_delete(gtestext2);
+    return false;
+  }
+
   game_delete(gtestext1);
   game_delete(gtestext2);
   return true;
@@ -220,6 +249,35 @@ bool test_game_get_next_number()
   }
 
   if (game_get_next_number(gtestext2, i, j, dir, dist) != game_get_number(gtestext2, i + dist, j)) {
+    game_delete(gtestext2);
+    return false;
+  }
+
+  // check wrapping corners
+  i = 5;
+  j = 3;
+  dir = RIGHT;
+  dist = 1;
+  if (game_get_next_number(gtestext2, i, j, dir, dist) != game_get_number(gtestext2, i, j + dist)) {
+    game_delete(gtestext2);
+    return false;
+  }
+
+  i = 0;
+  if (game_get_next_number(gtestext2, i, j, dir, dist) != game_get_number(gtestext2, i, j + dist)) {
+    game_delete(gtestext2);
+    return false;
+  }
+
+  j = 0;
+  dir = LEFT;
+  if (game_get_next_number(gtestext2, i, j, dir, dist) != game_get_number(gtestext2, i, j + dist)) {
+    game_delete(gtestext2);
+    return false;
+  }
+
+  i = 5;
+  if (game_get_next_number(gtestext2, i, j, dir, dist) != game_get_number(gtestext2, i, j + dist)) {
     game_delete(gtestext2);
     return false;
   }
