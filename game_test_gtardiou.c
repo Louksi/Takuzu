@@ -110,6 +110,18 @@ bool test_game_get_next_square()
     return false;
   }
 
+  dir = LEFT;
+
+  if (game_get_next_square(gtestext1, i, j, dir, dist) != -1) {
+    game_delete(gtestext1);
+    return false;
+  }
+
+  if (game_get_next_square(gtestext2, i, j, dir, dist) != game_get_square(gtestext2, i, j - dist)) {
+    game_delete(gtestext2);
+    return false;
+  }
+
   i = 5;
   dir = DOWN;
 
@@ -183,6 +195,18 @@ bool test_game_get_next_number()
   }
 
   if (game_get_next_number(gtestext2, i, j, dir, dist) != game_get_number(gtestext2, i - dist, j)) {
+    game_delete(gtestext2);
+    return false;
+  }
+
+  dir = LEFT;
+
+  if (game_get_next_number(gtestext1, i, j, dir, dist) != -1) {
+    game_delete(gtestext1);
+    return false;
+  }
+
+  if (game_get_next_number(gtestext2, i, j, dir, dist) != game_get_number(gtestext2, i, j - dist)) {
     game_delete(gtestext2);
     return false;
   }
