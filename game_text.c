@@ -36,10 +36,10 @@ int main(void)
   uint i, j;
   square toPlace;
   bool isCommandValid = false;
-  // game g = game_default();
+  game g = game_default();
 
-  square s[8] = { 0, 0, 0, 0, 3, 0, 0, 0 };
-  game g=game_new_empty_ext(6, 4, true, true);
+  //square s[8] = { 0, 0, 0, 0, 3, 0, 0, 0 };
+  //game g=game_new_empty_ext(6, 4, true, true);
   // game isUnique = game_new_empty();
   // game_delete(isUnique);
 
