@@ -293,6 +293,43 @@ bool game_is_immutable(cgame g, uint i, uint j)
   }
   return false;
 }
+bool is_unique(cgame g, uint i, uint j)
+{
+  for (int row = 0; row < g->height; row++) {
+    int col = 0;
+    if (i != row) {
+      while (col < g->width) {
+        if (g->tab[i][col] == g->tab[row][col]) {
+          col++;
+        }
+        else {
+          break;
+        }
+      }
+      if (col == g->width) {
+        return false;
+      }
+    }
+  }
+
+  for (int col = 0; col < g->width; col++) {
+    int row = 0;
+    if (j != col) {
+      while (row < g->height) {
+        if (g->tab[row][j] == g->tab[row][col]) {
+          col++;
+        }
+        else {
+          break;
+        }
+      }
+      if (row == g->height) {
+        return false;
+      }
+    }
+  }
+  return true;
+}
 
 int game_has_error(cgame g, uint i, uint j)
 {
@@ -301,8 +338,7 @@ int game_has_error(cgame g, uint i, uint j)
     abort();
   }
 
-  bool empty = game_is_empty(g, i, j);
-  if (empty == true) {
+  if (game_is_empty(g, i, j)) {
     return 0;
   }
 
@@ -343,23 +379,9 @@ int game_has_error(cgame g, uint i, uint j)
   }
   // printf("%d %d hi\n", i, j);
   if (g->unique == true) {
-    for (int comphei = 1; comphei < g->height; comphei++) {
-      int indexwid = 0;
-      if (g->tab[i][indexwid] == S_EMPTY) {
-        break;
-      }
-      while (indexwid < g->width) {
-        if (g->tab[i][indexwid] == g->tab[comphei][indexwid]) {
-          indexwid++;
-        }
-        else {
-          break;
-        }
-      }
-      if (indexwid == g->width) {
-        return ERROR_CODE;
-      }
-    }
+    if (!is_unique(g, i, j)) {
+      return ERROR_CODE;
+    };
   }
 
   return 0;
@@ -424,10 +446,10 @@ bool game_is_over(cgame g)
   if (g == NULL) abort();
   for (int i = 0; i < g->height; i++) {
     for (int j = 0; j < g->width; j++) {
-      /*if (game_has_error(g, i, j) == ERROR_CODE) {
-          printf("error %d %d\n", i, j);
-          return false;
-        }*/
+      if (game_has_error(g, i, j) == ERROR_CODE) {
+        printf("error %d %d\n", i, j);
+        return false;
+      }
       int valueX = game_get_number(g, i, j);
       int cptI = 0;
       int cptJ = 0;
@@ -443,23 +465,7 @@ bool game_is_over(cgame g)
         return false;
       }
       if (g->unique == true) {
-        for (int comphei = 1; comphei < g->height; comphei++) {
-          int indexwid = 0;
-          if (g->tab[i][indexwid] == S_EMPTY) {
-            break;
-          }
-          while (indexwid < g->width) {
-            if (g->tab[i][indexwid] == g->tab[comphei][indexwid]) {
-              indexwid++;
-            }
-            else {
-              break;
-            }
-          }
-          if (indexwid == g->width) {
-            return ERROR_CODE;
-          }
-        }
+        game_is_unique(g);
       }
     }
   }
