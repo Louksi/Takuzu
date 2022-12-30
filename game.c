@@ -19,6 +19,31 @@ void checkparams(cgame g, uint i, uint j)
   }
 }
 
+
+uint* changecoords(uint height, uint width, uint i, uint j)
+{
+  while (i >= height || j >= width) {
+    if (i >= height && (i != height || i != 0)) {
+      i = abs(i - (height - 1)) - 1;  // added -1 parce que sinon ça correspondait pas
+    }
+    if (j >= width ) {
+      j = abs(j - (width - 1)) - 1;  // same here
+    }
+  }
+  while (i < 0 || j < 0) {
+    if (i < 0 ) {
+      i = abs((height - i));  // added -1 parce que sinon ça correspondait pas
+    }
+    if (j < 0 ) {
+      j = abs((width - j));  // same here
+    }
+  }
+  uint* tup = (uint*)malloc(2 * sizeof(uint));
+  tup[0] = i;
+  tup[1] = j;
+  return tup;
+}
+/*
 uint* changecoords(uint height, uint width, uint i, uint j)
 {
   while (i >= height || j >= width) {
@@ -50,6 +75,7 @@ uint* changecoords(uint height, uint width, uint i, uint j)
   tup[1] = j;
   return tup;
 }
+*/
 
 struct move {
   uint i;

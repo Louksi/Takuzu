@@ -144,7 +144,7 @@ bool test_game_get_next_square()
     game_delete(gtestext2);
     return false;
   }
-
+/*
   i = 0;
   if (game_get_next_square(gtestext2, i, j, dir, dist) != game_get_square(gtestext2, i, j + dist)) {
     game_delete(gtestext2);
@@ -163,6 +163,7 @@ bool test_game_get_next_square()
     game_delete(gtestext2);
     return false;
   }
+*/
 
   game_delete(gtestext1);
   game_delete(gtestext2);
