@@ -39,20 +39,20 @@ int main(void)
   // game g = game_default();
 
   // square s[8] = { 0, 0, 0, 0, 2, 0, 0, 0 };
-  game g = game_new_empty_ext(2, 2, true, false);
+  game g = game_new_empty_ext(4, 4, true, true);
   // game isUnique = game_new_empty();
   // game_delete(isUnique);
 
   while (!game_is_over(g)) {
     game_print(g);
-    printf("%d\n", game_get_next_square(g, 0, 0, UP, 1));
+    /*printf("%d\n", game_get_next_square(g, 0, 0, UP, 1));
     printf("%d\n", game_get_next_square(g, 0, 0, LEFT, 1));
     printf("%d\n", game_get_next_square(g, 0, 7, UP, 1));
     printf("%d\n", game_get_next_square(g, 0, 7, RIGHT, 1));
     printf("%d\n", game_get_next_square(g, 3, 0, DOWN, 1));
     printf("%d\n", game_get_next_square(g, 3, 0, LEFT, 1));
     printf("%d\n", game_get_next_square(g, 3, 7, DOWN, 1));
-    printf("%d\n", game_get_next_square(g, 3, 7, RIGHT, 1));
+    printf("%d\n", game_get_next_square(g, 3, 7, RIGHT, 1));*/
     display_errors(g);
 
     printf("> ? [h for help]\n");
