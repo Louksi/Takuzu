@@ -13,7 +13,7 @@ typedef struct move {
   square squarePlayed;
 } move;
 
-/*uint* changecoords(int height, int width, int i, int j)
+uint* changecoords2(int height, int width, int i, int j)
 {
   while (i >= height || j >= width) {
     if (i >= height) {
@@ -36,7 +36,7 @@ typedef struct move {
   tup[0] = i;
   tup[1] = j;
   return tup;
-}*/
+}
 
 game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bool unique)
 {
@@ -131,16 +131,18 @@ void game_undo(game g)
     move* m = queue_pop_tail(g->movments);
     if (m == NULL) abort();
     queue_push_tail(g->wasted, m);
-    /*if (m->i > g->height || m->j > g->width) abort();
+
+    if (m->i > g->height || m->j > g->width) abort();
     if (g->wrapping == true && (m->i >= g->height || m->j >= g->width)) {
-      uint* tup = changecoords(g->height, g->width, m->i, m->j);
+      uint* tup = changecoords2(g->height, g->width, m->i, m->j);
       m->i = tup[0];
       m->j = tup[1];
       free(tup);
     }
     if (g->tab[m->i][m->j] == S_IMMUTABLE_ONE || g->tab[m->i][m->j] == S_IMMUTABLE_ONE) {
       abort();
-    }*/
+    }
+
     g->tab[m->i][m->j] = m->squareBefore;
     // game_play_move(g, m->i, m->j, m->squareBefore);
   }
