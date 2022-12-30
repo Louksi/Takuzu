@@ -318,39 +318,57 @@ bool game_is_immutable(cgame g, uint i, uint j)
   }
   return false;
 }
-bool is_unique(cgame g, uint i, uint j)
+
+bool is_unique_row(cgame g, uint i)
 {
   for (int row = 0; row < g->height; row++) {
-    int col = 0;
+    int compteur = 0;
     if (i != row) {
-      while (col < g->width) {
-        if (g->tab[i][col] == g->tab[row][col]) {
-          col++;
-        }
-        else {
-          break;
+      for (int j = 0; j < g->width; j++) {
+        if (g->tab[i][j] == g->tab[row][j]) {
+          compteur++;
         }
       }
-      if (col == g->width) {
+      if (compteur == g->width) {
         return false;
       }
     }
   }
+  return true;
+}
 
+bool is_unique_col(cgame g, uint j)
+{
   for (int col = 0; col < g->width; col++) {
-    int row = 0;
+    int compteur = 0;
     if (j != col) {
-      while (row < g->height) {
-        if (g->tab[row][j] == g->tab[row][col]) {
-          col++;
-        }
-        else {
-          break;
+      for (int i = 0; i < g->height; i++) {
+        if (g->tab[i][j] == g->tab[i][col]) {
+          compteur++;
         }
       }
-      if (row == g->height) {
+      if (compteur == g->height) {
         return false;
       }
+    }
+  }
+  return true;
+}
+bool row_is_full(cgame g, uint i)
+{
+  for (int j = 0; j < g->width; j++) {
+    if (game_is_empty(g, i, j)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+bool col_is_full(cgame g, uint j)
+{
+  for (int i = 0; i < g->height; i++) {
+    if (game_is_empty(g, i, j)) {
+      return false;
     }
   }
   return true;
@@ -368,8 +386,8 @@ int game_has_error(cgame g, uint i, uint j)
   }
 
   int valueX = game_get_number(g, i, j);
-  int cptI = 0;
-  int cptJ = 0;
+  // int cptI = 0;
+  // int cptJ = 0;
 
   int valueY;
   int valueZ;
@@ -390,10 +408,16 @@ int game_has_error(cgame g, uint i, uint j)
     }
     card += 2;
   }
-  // printf("%d %d hi\n", i, j);
-  if (g->unique == true) {
-    if (!is_unique(g, i, j)) {
-      return ERROR_CODE;
+  if (game_is_unique(g)) {
+    if (col_is_full(g, j)) {
+      if (!is_unique_col(g, j)) {
+        return ERROR_CODE;
+      }
+    }
+    if (row_is_full(g, i)) {
+      if (!is_unique_row(g, i)) {
+        return ERROR_CODE;
+      }
     }
   }
 
