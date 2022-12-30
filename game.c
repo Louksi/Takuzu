@@ -19,22 +19,21 @@ void checkparams(cgame g, uint i, uint j)
   }
 }
 
-
 uint* changecoords(uint height, uint width, uint i, uint j)
 {
   while (i >= height || j >= width) {
     if (i >= height) {
       i = abs(i - (height - 1)) - 1;  // added -1 parce que sinon ça correspondait pas
     }
-    if (j >= width ) {
+    if (j >= width) {
       j = abs(j - (width - 1)) - 1;  // same here
     }
   }
   while (i < 0 || j < 0) {
-    if (i < 0 ) {
+    if (i < 0) {
       i = abs((height - i));  // added -1 parce que sinon ça correspondait pas
     }
-    if (j < 0 ) {
+    if (j < 0) {
       j = abs((width - j));  // same here
     }
   }
@@ -238,7 +237,7 @@ int game_get_number(cgame g, uint i, uint j)
 int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)
 {
   checkparams(g, i, j);
-  if (dist >= 3 || dist <0) {
+  if (dist >= 3 || dist < 0) {
     abort();
   }
 
@@ -262,7 +261,7 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)
 int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist)
 {
   checkparams(g, i, j);
-  if (dist >= 3 || dist < 0){
+  if (dist >= 3 || dist < 0) {
     abort();
   }
 
@@ -372,18 +371,6 @@ int game_has_error(cgame g, uint i, uint j)
   int cptI = 0;
   int cptJ = 0;
 
-  // modif kimia (le prof m'a dit qu'un truc comme ça ça marchait)
-  for (int indexhei = 0; indexhei < g->height; indexhei++) {
-    cptI += (game_get_number(g, indexhei, j) == valueX);  // ajoute 1 si true, 0 sinon
-  }
-  for (int indexwid = 0; indexwid < g->width; indexwid++) {
-    cptJ += (game_get_number(g, i, indexwid) == valueX);
-  }
-
-  if (cptI > g->height / 2 || cptJ > g->width / 2) {  // changé 3 par height ou width / 2 (game extended)
-    return ERROR_CODE;
-  }
-
   int valueY;
   int valueZ;
   direction dir[] = { UP, UP, UP, DOWN, DOWN, DOWN, LEFT, LEFT, LEFT, RIGHT, RIGHT, RIGHT };
@@ -407,7 +394,7 @@ int game_has_error(cgame g, uint i, uint j)
   if (g->unique == true) {
     if (!is_unique(g, i, j)) {
       return ERROR_CODE;
-    };
+    }
   }
 
   return 0;
@@ -473,7 +460,6 @@ bool game_is_over(cgame g)
   for (int i = 0; i < g->height; i++) {
     for (int j = 0; j < g->width; j++) {
       if (game_has_error(g, i, j) == ERROR_CODE) {
-        printf("error %d %d\n", i, j);
         return false;
       }
       int valueX = game_get_number(g, i, j);
@@ -490,13 +476,22 @@ bool game_is_over(cgame g)
       if (cptI > g->height / 2 || cptJ > g->width / 2) {  // changé 3 par height ou width / 2 (game extended)
         return false;
       }
-      if (g->unique == true) {
-        game_is_unique(g);
-      }
     }
   }
   // ça marche peut-être pas
+  /*
+  // modif kimia (le prof m'a dit qu'un truc comme ça ça marchait)
+  for (int indexhei = 0; indexhei < g->height; indexhei++) {
+    cptI += (game_get_number(g, indexhei, j) == valueX);  // ajoute 1 si true, 0 sinon
+  }
+  for (int indexwid = 0; indexwid < g->width; indexwid++) {
+    cptJ += (game_get_number(g, i, indexwid) == valueX);
+  }
 
+  if (cptI > g->height / 2 || cptJ > g->width / 2) {  // changé 3 par height ou width / 2 (game extended)
+    return ERROR_CODE;
+  }
+  */
   return true;
 }
 
