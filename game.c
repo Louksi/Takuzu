@@ -399,7 +399,6 @@ int game_has_error(cgame g, uint i, uint j)
   int card = 0;
 
   for (; cases < 6; cases++) {
-
     valueY = game_get_next_number(g, i, j, dir[card], distY);
 
     valueZ = game_get_next_number(g, i, j, dir[card + 1], distZ[cases]);
@@ -409,7 +408,6 @@ int game_has_error(cgame g, uint i, uint j)
     }
     card += 2;
   }
-
 
   // UNIQUE
   if (game_is_unique(g)) {
