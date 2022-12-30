@@ -325,7 +325,7 @@ bool is_unique_row(cgame g, uint i)
     int compteur = 0;
     if (i != row) {
       for (int j = 0; j < g->width; j++) {
-        if (game_get_number(g, i, j) == game_get_number(g, row, i)) {
+        if (game_get_number(g, i, j) == game_get_number(g, row, j)) {
           compteur++;
         }
       }
