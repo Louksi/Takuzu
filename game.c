@@ -517,10 +517,10 @@ void game_restart(game g)
       }
     }
   }
-  while (!queue_is_empty(g->movments)) {
-    queue_pop_tail(g->movments);
+  if (!queue_is_empty(g->movments)) {
+    queue_clear(g->movments);
   }
-  while (!queue_is_empty(g->wasted)) {
-    queue_pop_tail(g->wasted);
+  if (!queue_is_empty(g->wasted)) {
+    queue_clear(g->wasted);
   }
 }
