@@ -1,4 +1,3 @@
-
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -7,13 +6,37 @@
 #include "game_aux.h"
 #include "game_struct.h"
 
-// à ne pas laisser ici, mais je sais pas comment faire pour que ça marche
 typedef struct move {
   uint i;
   uint j;
   square squareBefore;
   square squarePlayed;
 } move;
+
+uint* changecoords(int height, int width, int i, int j)
+{
+  while (i >= height || j >= width) {
+    if (i >= height) {
+      i = abs(i - (height - 1)) - 1;  // added -1 parce que sinon ça correspondait pas
+    }
+    if (j >= width) {
+      j = abs(j - (width - 1)) - 1;  // same here
+    }
+  }
+
+  while (i < 0 || j < 0) {
+    if (i < 0) {
+      i = abs((height + i));
+    }
+    if (j < 0) {
+      j = abs((width + j));  // same here
+    }
+  }
+  uint* tup = (uint*)malloc(2 * sizeof(uint));
+  tup[0] = i;
+  tup[1] = j;
+  return tup;
+}
 
 game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bool unique)
 {
@@ -108,6 +131,16 @@ void game_undo(game g)
     move* m = queue_pop_tail(g->movments);
     if (m == NULL) abort();
     queue_push_tail(g->wasted, m);
+    if (m->i > g->height || m->j > g->width) abort();
+    if (g->wrapping == true && (m->i >= g->height || m->j >= g->width)) {
+      uint* tup = changecoords(g->height, g->width, m->i, m->j);
+      m->i = tup[0];
+      m->j = tup[1];
+      free(tup);
+    }
+    if (g->tab[m->i][m->j] == S_IMMUTABLE_ONE || g->tab[m->i][m->j] == S_IMMUTABLE_ONE) {
+      abort();
+    }
     g->tab[m->i][m->j] = m->squareBefore;
     // game_play_move(g, m->i, m->j, m->squareBefore);
   }
