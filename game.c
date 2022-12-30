@@ -23,7 +23,7 @@ void checkparams(cgame g, uint i, uint j)
 uint* changecoords(uint height, uint width, uint i, uint j)
 {
   while (i >= height || j >= width) {
-    if (i >= height && (i != height || i != 0)) {
+    if (i >= height) {
       i = abs(i - (height - 1)) - 1;  // added -1 parce que sinon ça correspondait pas
     }
     if (j >= width ) {
