@@ -135,36 +135,36 @@ bool test_game_get_next_square()
     return false;
   }
 
-/*
-  // check wrapping corners
-  i = 5;
-  j = 3;
-  dir = RIGHT;
-  dist = 1;
-  if (game_get_next_square(gtestext2, i, j, dir, dist) != game_get_square(gtestext2, i, j + dist)) {
-    game_delete(gtestext2);
-    return false;
-  }
+  /*
+    // check wrapping corners
+    i = 5;
+    j = 3;
+    dir = RIGHT;
+    dist = 1;
+    if (game_get_next_square(gtestext2, i, j, dir, dist) != game_get_square(gtestext2, i, j + dist)) {
+      game_delete(gtestext2);
+      return false;
+    }
 
-  i = 0;
-  if (game_get_next_square(gtestext2, i, j, dir, dist) != game_get_square(gtestext2, i, j + dist)) {
-    game_delete(gtestext2);
-    return false;
-  }
+    i = 0;
+    if (game_get_next_square(gtestext2, i, j, dir, dist) != game_get_square(gtestext2, i, j + dist)) {
+      game_delete(gtestext2);
+      return false;
+    }
 
-  j = 0;
-  dir = LEFT;
-  if (game_get_next_square(gtestext2, i, j, dir, dist) != game_get_square(gtestext2, i, j + dist)) {
-    game_delete(gtestext2);
-    return false;
-  }
+    j = 0;
+    dir = LEFT;
+    if (game_get_next_square(gtestext2, i, j, dir, dist) != game_get_square(gtestext2, i, j + dist)) {
+      game_delete(gtestext2);
+      return false;
+    }
 
-  i = 5;
-  if (game_get_next_square(gtestext2, i, j, dir, dist) != game_get_square(gtestext2, i, j + dist)) {
-    game_delete(gtestext2);
-    return false;
-  }
-*/
+    i = 5;
+    if (game_get_next_square(gtestext2, i, j, dir, dist) != game_get_square(gtestext2, i, j + dist)) {
+      game_delete(gtestext2);
+      return false;
+    }
+  */
 
   game_delete(gtestext1);
   game_delete(gtestext2);
@@ -254,36 +254,36 @@ bool test_game_get_next_number()
     game_delete(gtestext2);
     return false;
   }
-/*
-  // check wrapping corners
-  i = 5;
-  j = 3;
-  dir = RIGHT;
-  dist = 1;
-  if (game_get_next_number(gtestext2, i, j, dir, dist) != game_get_number(gtestext2, i, j + dist)) {
-    game_delete(gtestext2);
-    return false;
-  }
+  /*
+    // check wrapping corners
+    i = 5;
+    j = 3;
+    dir = RIGHT;
+    dist = 1;
+    if (game_get_next_number(gtestext2, i, j, dir, dist) != game_get_number(gtestext2, i, j + dist)) {
+      game_delete(gtestext2);
+      return false;
+    }
 
-  i = 0;
-  if (game_get_next_number(gtestext2, i, j, dir, dist) != game_get_number(gtestext2, i, j + dist)) {
-    game_delete(gtestext2);
-    return false;
-  }
+    i = 0;
+    if (game_get_next_number(gtestext2, i, j, dir, dist) != game_get_number(gtestext2, i, j + dist)) {
+      game_delete(gtestext2);
+      return false;
+    }
 
-  j = 0;
-  dir = LEFT;
-  if (game_get_next_number(gtestext2, i, j, dir, dist) != game_get_number(gtestext2, i, j + dist)) {
-    game_delete(gtestext2);
-    return false;
-  }
+    j = 0;
+    dir = LEFT;
+    if (game_get_next_number(gtestext2, i, j, dir, dist) != game_get_number(gtestext2, i, j + dist)) {
+      game_delete(gtestext2);
+      return false;
+    }
 
-  i = 5;
-  if (game_get_next_number(gtestext2, i, j, dir, dist) != game_get_number(gtestext2, i, j + dist)) {
-    game_delete(gtestext2);
-    return false;
-  }
-*/
+    i = 5;
+    if (game_get_next_number(gtestext2, i, j, dir, dist) != game_get_number(gtestext2, i, j + dist)) {
+      game_delete(gtestext2);
+      return false;
+    }
+  */
 
   game_delete(gtestext1);
   game_delete(gtestext2);
@@ -370,19 +370,17 @@ bool test_game_has_error()
   square playzero = S_ZERO;
   square playone = S_ONE;
 
-
-
   game_set_square(gtestext1, 1, 1, playzero);
   game_set_square(gtestext1, 1, 2, playzero);
   game_set_square(gtestext1, 1, 3, playzero);
   game_set_square(gtestext1, 0, 3, playzero);
   game_set_square(gtestext1, 2, 3, playzero);
-/*
-  game_set_square(gtestext1, 4, 0, playzero);
-  game_set_square(gtestext1, 4, 1, playone);
-  game_set_square(gtestext1, 4, 2, playzero);
-  game_set_square(gtestext1, 4, 3, playzero);
-*/
+  /*
+    game_set_square(gtestext1, 4, 0, playzero);
+    game_set_square(gtestext1, 4, 1, playone);
+    game_set_square(gtestext1, 4, 2, playzero);
+    game_set_square(gtestext1, 4, 3, playzero);
+  */
 
   if (game_has_error(gtestext1, 0, 0) == ERROR_CODE) {
     game_delete(gtestext1);
@@ -399,14 +397,14 @@ bool test_game_has_error()
     return false;
   }
 
-/*
-  printf(">haserror not same nb of w and b\n");
+  /*
+    printf(">haserror not same nb of w and b\n");
 
-  if (game_has_error(gtestext1, 4, 0) != ERROR_CODE) {
-    game_delete(gtestext1);
-    return false;
-  }
-*/
+    if (game_has_error(gtestext1, 4, 0) != ERROR_CODE) {
+      game_delete(gtestext1);
+      return false;
+    }
+  */
   game_delete(gtestext1);
 
   game gtestext2 = game_new_empty_ext(6, 4, true, true);
