@@ -245,7 +245,7 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)
   int ival[] = { i - dist, i + dist, i + 0, i + 0 };
   int jval[] = { j + 0, j + 0, j - dist, j + dist };
   // printf("%d %d %d %d\n", ival[dir] >= (g->height - 1), jval[dir] >= (g->width - 1), ival[dir] < 0, jval[dir] < 0);
-  if (ival[dir] >= (g->height - 1) || jval[dir] >= (g->width - 1) || ival[dir] < 0 || jval[dir] < 0) {
+  if (ival[dir] >= (g->height) || jval[dir] >= (g->width) || ival[dir] < 0 || jval[dir] < 0) {
     if (g->wrapping == false) {
       return -1;
     }
@@ -399,14 +399,17 @@ int game_has_error(cgame g, uint i, uint j)
   int card = 0;
 
   for (; cases < 6; cases++) {
+
     valueY = game_get_next_number(g, i, j, dir[card], distY);
 
     valueZ = game_get_next_number(g, i, j, dir[card + 1], distZ[cases]);
+
     if (valueX == valueY && valueX == valueZ && valueY == valueZ) {
       return ERROR_CODE;
     }
     card += 2;
   }
+
 
   // UNIQUE
   if (game_is_unique(g)) {
