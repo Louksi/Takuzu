@@ -111,19 +111,47 @@ bool test_game_undo()
 {
   game gtest = game_new_empty_ext(8, 4, false, false);
   ASSERT(gtest);
+
+  // TEST ONE UNDO
   game_play_move(gtest, 0, 1, S_ZERO);
   game_undo(gtest);
   if (game_get_square(gtest, 0, 1) != S_EMPTY) {
     game_delete(gtest);
     return false;
   }
+
+  // TEST TWO UNDO SAME PLACE
   game_play_move(gtest, 0, 1, S_ZERO);
   game_play_move(gtest, 0, 1, S_ONE);
   game_undo(gtest);
-  if (game_get_square(gtest, 0, 1) != S_ZERO) {
+  game_undo(gtest);
+  if (game_get_square(gtest, 0, 1) != S_EMPTY) {
     game_delete(gtest);
     return false;
   }
+
+  // TEST TWO UNDO DIFFERENT PLACE
+  game_play_move(gtest, 1, 1, S_ZERO);
+  game_play_move(gtest, 1, 2, S_ONE);
+  game_undo(gtest);
+  game_undo(gtest);
+
+  if (game_get_square(gtest, 1, 1) != S_EMPTY || game_get_square(gtest, 1, 2) != S_EMPTY) {
+    game_delete(gtest);
+    return false;
+  }
+
+  // TEST ONE UNDO ON 2 MOVES
+  game_play_move(gtest, 1, 1, S_ZERO);
+  game_play_move(gtest, 1, 1, S_ONE);
+  game_undo(gtest);
+
+  if (game_get_square(gtest, 1, 1) != S_ZERO) {
+    game_delete(gtest);
+    return false;
+  }
+
+  game_undo(gtest);
   game_delete(gtest);
   return true;
 }
@@ -133,6 +161,8 @@ bool test_game_redo()
   game gtest = game_new_empty_ext(8, 4, true, true);
   ASSERT(gtest);
   game_play_move(gtest, 0, 1, 1);
+  game_play_move(gtest, 0, 1, 2);
+  game_undo(gtest);
   game_play_move(gtest, 0, 1, 2);
   game_undo(gtest);
   game_redo(gtest);
