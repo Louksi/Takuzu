@@ -112,11 +112,25 @@ bool test_game_undo()
   game gtest = game_new_empty_ext(8, 4, false, false);
   ASSERT(gtest);
 
+  game gtest2 = game_new_empty_ext(8, 4, false, false);
+  ASSERT(gtest2);
+  game_undo(gtest2);
+  for (int i = 0; i < 8; i++) {
+    for (int j = 0; j < 4; j++) {
+      if (!game_is_empty(gtest, i, j)) {
+        game_delete(gtest);
+        game_delete(gtest2);
+        return false;
+      }
+    }
+  }
+
   // TEST ONE UNDO
   game_play_move(gtest, 0, 1, S_ZERO);
   game_undo(gtest);
   if (game_get_square(gtest, 0, 1) != S_EMPTY) {
     game_delete(gtest);
+    game_delete(gtest2);
     return false;
   }
 
@@ -127,6 +141,7 @@ bool test_game_undo()
   game_undo(gtest);
   if (game_get_square(gtest, 0, 1) != S_EMPTY) {
     game_delete(gtest);
+    game_delete(gtest2);
     return false;
   }
 
@@ -138,6 +153,7 @@ bool test_game_undo()
 
   if (game_get_square(gtest, 1, 1) != S_EMPTY || game_get_square(gtest, 1, 2) != S_EMPTY) {
     game_delete(gtest);
+    game_delete(gtest2);
     return false;
   }
 
@@ -148,11 +164,12 @@ bool test_game_undo()
 
   if (game_get_square(gtest, 1, 1) != S_ZERO) {
     game_delete(gtest);
+    game_delete(gtest2);
     return false;
   }
 
-  game_undo(gtest);
   game_delete(gtest);
+  game_delete(gtest2);
   return true;
 }
 
