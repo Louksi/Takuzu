@@ -123,7 +123,7 @@ bool game_is_unique(cgame g)
   if (g == NULL) abort();
   return g->unique;
 }
-
+/*
 void game_undo(game g)
 {
   if (g == NULL || g->movments == NULL || g->wasted == NULL) abort();
@@ -159,6 +159,29 @@ void game_redo(game g)
     game_play_move(g, m->i, m->j, m->squarePlayed);
     // g->tab[m->i][m->j] = m->squarePlayed;
     queue_push_head(g->movments, m);
+  }
+}
+*/
+
+void game_undo(game g)
+{
+  if (g == NULL) abort();
+  if (!queue_is_empty(g->movments)) {
+    move* m = queue_peek_tail(g->movments);
+    queue_push_tail(g->wasted, m);
+    queue_pop_tail(g->movments);
+    game_play_move(g, m->i, m->j, m->squareBefore);
+  }
+}
+
+void game_redo(game g)
+{
+  if (g == NULL) abort();
+  if (!queue_is_empty(g->wasted)) {
+    move* m = queue_peek_tail(g->wasted);
+    game_play_move(g, m->i, m->j, m->squarePlayed);
+    queue_push_tail(g->movments, m);
+    queue_pop_tail(g->wasted);
   }
 }
 

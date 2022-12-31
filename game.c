@@ -468,15 +468,22 @@ void game_play_move(game g, uint i, uint j, square s)
   if (g->tab[i][j] == S_IMMUTABLE_ONE || g->tab[i][j] == S_IMMUTABLE_ONE) {
     abort();
   }
-  move* m = (move*)malloc(sizeof(move));
+  /*move* m = (move*)malloc(sizeof(move));
   if (m == NULL) abort();
-  free(g->wasted);
-  // queue_clear_full(g->wasted, free);
+  //queue_clear_full(g->wasted, free);
   m->i = i;
   m->j = j;
   m->squareBefore = game_get_square(g, i, j);
   m->squarePlayed = s;
   queue_push_head(g->movments, m);
+  g->tab[i][j] = s;*/
+  move* m = (move*)malloc(sizeof(move));
+  m->i = i;
+  m->j = j;
+  m->squareBefore = game_get_square(g, i, j);
+  m->squarePlayed = s;
+  free(g->wasted);
+  queue_push_tail(g->movments, m);
   g->tab[i][j] = s;
 }
 
