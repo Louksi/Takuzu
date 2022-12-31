@@ -128,10 +128,10 @@ void game_undo(game g)
 {
   if (g == NULL || g->movments == NULL || g->wasted == NULL) abort();
   if (!queue_is_empty(g->movments)) {
-    move* m = queue_peek_tail(g->movments);
-    queue_pop_tail(g->movments);
+    move* m = queue_peek_head(g->movments);
+    queue_pop_head(g->movments);
     if (m == NULL) abort();
-    queue_push_tail(g->wasted, m);
+    queue_push_head(g->wasted, m);
 
     if (m->i > g->height || m->j > g->width) abort();
     if (g->wrapping == true && (m->i >= g->height || m->j >= g->width)) {
@@ -152,11 +152,11 @@ void game_redo(game g)
 {
   if (g == NULL || g->movments == NULL || g->wasted == NULL) abort();
   if (!queue_is_empty(g->wasted)) {
-    move* m = queue_peek_tail(g->wasted);
-    queue_pop_tail(g->wasted);
+    move* m = queue_peek_head(g->wasted);
+    queue_pop_head(g->wasted);
     if (m == NULL) abort();
     g->tab[m->i][m->j] = m->squarePlayed;
-    queue_push_tail(g->movments, m);
+    queue_push_head(g->movments, m);
   }
 }
 
