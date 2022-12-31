@@ -32,6 +32,12 @@ bool test_game_new_ext()
     game_delete(gtest);
     return false;
   }
+
+  if (gtest->movments == NULL || gtest->wasted == NULL) {
+    game_delete(gtest);
+    return false;
+  }
+
   for (int i = 0; i < gtest->height; i++) {
     for (int j = 0; j < gtest->width; j++) {
       if (game_get_square(gtest, i, j) != squareArray[i * gtest->width + j]) {
@@ -55,6 +61,10 @@ bool test_game_new_empty_ext()
   ASSERT(gtest);
 
   if (gtest->width != 4 || gtest->height != 5 || gtest->wrapping != true || gtest->unique != true) {
+    game_delete(gtest);
+    return false;
+  }
+  if (gtest->movments == NULL || gtest->wasted == NULL) {
     game_delete(gtest);
     return false;
   }
@@ -93,18 +103,36 @@ bool test_game_wrapping()
 {
   game gtest = game_new_empty_ext(8, 4, true, true);
   ASSERT(gtest);
-  uint wrapping = game_is_wrapping(gtest);
+  bool wrapping = game_is_wrapping(gtest);
+
+  game gtest2 = game_new_empty_ext(8, 4, false, true);
+  ASSERT(gtest2);
+  bool wrapping2 = game_is_wrapping(gtest2);
+
   game_delete(gtest);
-  return (wrapping == true);
+  game_delete(gtest2);
+  if (wrapping == false || wrapping2 == true) {
+    return false;
+  }
+  return true;
 }
 
 bool test_game_unique()
 {
   game gtest = game_new_empty_ext(8, 4, true, true);
   ASSERT(gtest);
-  uint unique = game_is_unique(gtest);
+  bool unique = game_is_unique(gtest);
+
+  game gtest2 = game_new_empty_ext(8, 4, false, false);
+  ASSERT(gtest2);
+  bool unique2 = game_is_unique(gtest2);
+
   game_delete(gtest);
-  return (unique == true);
+  game_delete(gtest2);
+  if (unique == false || unique2 == true) {
+    return false;
+  }
+  return true;
 }
 
 bool test_game_undo()
@@ -167,7 +195,7 @@ bool test_game_undo()
     game_delete(gtest2);
     return false;
   }
-
+  // misses 1 test
   game_delete(gtest);
   game_delete(gtest2);
   return true;
@@ -177,24 +205,59 @@ bool test_game_redo()
 {
   game gtest = game_new_empty_ext(8, 4, true, true);
   ASSERT(gtest);
-  game_play_move(gtest, 0, 1, 1);
-  game_play_move(gtest, 0, 1, 2);
+
+  // TEST ONE REDO
+  game_play_move(gtest, 0, 1, S_ZERO);
   game_undo(gtest);
-  game_play_move(gtest, 0, 1, 2);
+  game_redo(gtest);
+  if (game_get_square(gtest, 0, 1) != S_ZERO) {
+    game_delete(gtest);
+    return false;
+  }
+
+  // TEST TWO REDO SAME PLACE
+  game_play_move(gtest, 2, 5, S_ZERO);
+  game_play_move(gtest, 2, 5, S_ONE);
+  game_undo(gtest);
+  game_undo(gtest);
+  game_redo(gtest);
+  game_redo(gtest);
+  if (game_get_square(gtest, 2, 1) != S_ONE) {
+    game_delete(gtest);
+    return false;
+  }
+
+  // TEST TWO REDO DIFFERENT PLACE
+  game_play_move(gtest, 1, 1, S_ZERO);
+  game_play_move(gtest, 1, 2, S_ONE);
+  game_undo(gtest);
+  game_undo(gtest);
+  game_redo(gtest);
+  game_redo(gtest);
+
+  if (game_get_square(gtest, 1, 1) != S_ZERO || game_get_square(gtest, 1, 2) != S_ONE) {
+    game_delete(gtest);
+    return false;
+  }
+
+  // TEST ONE REDO ON 2 MOVES
+  game_play_move(gtest, 2, 2, S_ZERO);
+  game_play_move(gtest, 2, 2, S_ONE);
+  game_undo(gtest);
   game_undo(gtest);
   game_redo(gtest);
 
-  if (game_get_square(gtest, 0, 1) != 2) {
+  if (game_get_square(gtest, 2, 2) != S_ZERO) {
     game_delete(gtest);
     return false;
   }
-  game_undo(gtest);
-  game_undo(gtest);
+
   game_redo(gtest);
-  if (game_get_square(gtest, 0, 1) != 1) {
+  if (game_get_square(gtest, 2, 2) != S_ONE) {
     game_delete(gtest);
     return false;
   }
+
   game_delete(gtest);
   return true;
 }

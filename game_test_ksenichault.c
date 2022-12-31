@@ -42,9 +42,16 @@ bool test_game_play_move()
     game_delete(gtest);
     return false;
   }
-
+  if (queue_length(game_movments(gtest)) != 1 || queue_length(game_wasted(gtest)) != 0) {
+    game_delete(gtest);
+    return false;
+  }
   game_play_move(gtest, 1, 0, S_ZERO);
   if (game_get_square(gtest, 1, 0) != S_ZERO) {
+    game_delete(gtest);
+    return false;
+  }
+  if (queue_length(game_movments(gtest)) != 2 || queue_length(game_wasted(gtest)) != 0) {
     game_delete(gtest);
     return false;
   }
@@ -53,13 +60,44 @@ bool test_game_play_move()
     game_delete(gtest);
     return false;
   }
+  if (queue_length(game_movments(gtest)) != 3 || queue_length(game_wasted(gtest)) != 0) {
+    game_delete(gtest);
+    return false;
+  }
+
+  game gWrapped = game_new_empty_ext(4, 4, true, false);
+  ASSERT(gWrapped);
+
+  game_play_move(gWrapped, 6, 0, S_ONE);
+  if (game_get_square(gWrapped, 2, 0) != S_ONE) {
+    game_delete(gtest);
+    game_delete(gWrapped);
+    return false;
+  }
+  if (queue_length(game_movments(gWrapped)) != 1 || queue_length(game_wasted(gWrapped)) != 0) {
+    game_delete(gtest);
+    game_delete(gWrapped);
+    return false;
+  }
+  game_play_move(gWrapped, 0, 5, S_ZERO);
+  if (game_get_square(gWrapped, 0, 1) != S_ZERO) {
+    game_delete(gtest);
+    game_delete(gWrapped);
+    return false;
+  }
+  if (queue_length(game_movments(gWrapped)) != 2 || queue_length(game_wasted(gWrapped)) != 0) {
+    game_delete(gtest);
+    game_delete(gWrapped);
+    return false;
+  }
   game_delete(gtest);
+  game_delete(gWrapped);
   return true;
 }
 
 bool test_game_is_over()
 {
-  /*game gsol = game_default_solution();
+  game gsol = game_default_solution();
   game gtest = game_copy(gsol);
   game gtest2 = game_copy(gsol);
   ASSERT(gsol);
@@ -71,13 +109,10 @@ bool test_game_is_over()
   game_play_move(gtest2, 0, 0, S_ONE);
   game_play_move(gtest2, 3, 0, S_ZERO);
   game_play_move(gtest2, 3, 3, S_ONE);
-  int compt_h_zero = 0, compt_h_one = 0, compt_v_zero = 0, compt_v_one = 0;
+
   bool b = true, b2 = true;
-  if (game_is_over(gtest2)) {
-    game_delete(gsol);
-    game_delete(gtest);
-    game_delete(gtest2);
-    return false;
+  if (game_is_over(gtest) || game_is_over(gtest2)) {
+    b = false;
   }
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {
@@ -90,24 +125,20 @@ bool test_game_is_over()
       if (game_has_error(gtest2, i, j) && game_is_over(gtest2)) {
         b = false;
       }
-      if (game_get_square(gsol, i, j) == S_IMMUTABLE_ONE || game_get_square(gsol, i, j) == S_ONE) {
-        compt_h_one++;
-      }
-      if (game_get_square(gsol, i, j) == S_IMMUTABLE_ZERO || game_get_square(gsol, i, j) == S_ZERO) {
-        compt_h_zero++;
-      }
+      int valueX = game_get_number(gsol, i, j);
+      int cptI = 0;
+      int cptJ = 0;
 
-      if (game_get_square(gsol, j, i) == S_IMMUTABLE_ONE || game_get_square(gsol, j, i) == S_ONE) {
-        compt_v_one++;
+      for (int indexhei = 0; indexhei < game_nb_rows(gsol); indexhei++) {
+        cptI += (game_get_number(gsol, indexhei, j) == valueX);
       }
-      if (game_get_square(gsol, j, i) == S_IMMUTABLE_ZERO || game_get_square(gsol, j, i) == S_ZERO) {
-        compt_v_zero++;
+      for (int indexwid = 0; indexwid < game_nb_cols(gsol); indexwid++) {
+        cptJ += (game_get_number(gsol, i, indexwid) == valueX);
+      }
+      if (cptI > game_nb_rows(gsol) / 2 || cptJ > game_nb_cols(gsol) / 2) {
+        b2 = false;
       }
     }
-    if (compt_h_one != compt_h_zero || compt_v_one != compt_v_zero) {  // test if the nbr of 1==nbr of 2 on each line & column
-      b2 = false;
-    }
-    compt_h_one = 0, compt_h_zero = 0, compt_v_one = 0, compt_v_zero = 0;
   }
   if (game_is_over(gsol) && b2 == false) {  // the default sol = game won normally
     b = false;
@@ -115,27 +146,27 @@ bool test_game_is_over()
   if (!game_is_over(gsol)) {  // the default sol = game won normally
     b = false;
   }
-  square s[8] = { 0, 0, 0, 0, 2, 0, 0, 0 };*/
-  game isUnique = game_new_empty();
+  square s[8] = { 1, 2, 1, 2, 1, 2, 1, 2 };
+  game isUnique = game_new_ext(2, 4, s, false, true);
+  ASSERT(isUnique);
 
-  game_play_move(isUnique, 0, 0, 1);
-  game_play_move(isUnique, 0, 1, 2);
-  game_play_move(isUnique, 1, 0, 1);
-  game_play_move(isUnique, 1, 1, 2);
-  game_delete(isUnique);
-  /*if (game_is_over(isUnique)) {
-    game_delete(gsol);
-    game_delete(gtest);
-    game_delete(gtest2);
-    game_delete(isUnique);
-    return false;
+  if (game_is_over(isUnique)) {
+    b = false;
+  }
+
+  square s2[16] = { 1, 1, 2, 2, 1, 2, 2, 1, 2, 2, 1, 1, 2, 1, 1, 2 };
+  game isWrapped = game_new_ext(2, 8, s2, true, false);
+  ASSERT(isWrapped);
+
+  if (game_is_over(isWrapped)) {
+    b = false;
   }
   game_delete(gsol);
   game_delete(gtest);
   game_delete(gtest2);
-  game_delete(isUnique);*/
-  // return b;
-  return true;
+  game_delete(isUnique);
+  game_delete(isWrapped);
+  return b;
 }
 
 bool test_game_print()
@@ -144,6 +175,10 @@ bool test_game_print()
   ASSERT(gtest);
   game_print(gtest);
   game_delete(gtest);
+  game gtest2 = game_new_empty_ext(2, 4, true, true);
+  ASSERT(gtest2);
+  game_print(gtest2);
+  game_delete(gtest2);
   return true;
 }
 

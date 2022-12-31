@@ -49,6 +49,7 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
   newGame->wrapping = wrapping;
   newGame->unique = unique;
   newGame->movments = queue_new();
+  newGame->wasted = queue_new();
   if (newGame->movments == NULL) abort();
 
   newGame->wasted = queue_new();
@@ -123,17 +124,17 @@ bool game_is_unique(cgame g)
   if (g == NULL) abort();
   return g->unique;
 }
-/*
+
 void game_undo(game g)
 {
   if (g == NULL || g->movments == NULL || g->wasted == NULL) abort();
   if (!queue_is_empty(g->movments)) {
     move* m = queue_peek_head(g->movments);
-    queue_pop_head(g->movments);
     if (m == NULL) abort();
+    queue_pop_head(g->movments);
     queue_push_head(g->wasted, m);
 
-    if (m->i > g->height || m->j > g->width) abort();
+    /*if (m->i > g->height || m->j > g->width) abort();
     if (g->wrapping == true && (m->i >= g->height || m->j >= g->width)) {
       uint* tup = changecoords2(g->height, g->width, m->i, m->j);
       m->i = tup[0];
@@ -142,10 +143,9 @@ void game_undo(game g)
     }
     if (g->tab[m->i][m->j] == S_IMMUTABLE_ONE || g->tab[m->i][m->j] == S_IMMUTABLE_ONE) {
       abort();
-    }
+    }*/
 
-    // g->tab[m->i][m->j] = m->squareBefore;
-    game_play_move(g, m->i, m->j, m->squareBefore);
+    g->tab[m->i][m->j] = m->squareBefore;
   }
 }
 
@@ -156,32 +156,8 @@ void game_redo(game g)
     move* m = queue_peek_head(g->wasted);
     queue_pop_head(g->wasted);
     if (m == NULL) abort();
-    game_play_move(g, m->i, m->j, m->squarePlayed);
-    // g->tab[m->i][m->j] = m->squarePlayed;
-    queue_push_head(g->movments, m);
-  }
-}
-*/
-
-void game_undo(game g)
-{
-  if (g == NULL) abort();
-  if (!queue_is_empty(g->movments)) {
-    move* m = queue_peek_tail(g->movments);
-    queue_push_tail(g->wasted, m);
-    queue_pop_tail(g->movments);
-    g->tab[m->i][m->j] = m->squareBefore;
-  }
-}
-
-void game_redo(game g)
-{
-  if (g == NULL) abort();
-  if (!queue_is_empty(g->wasted)) {
-    move* m = queue_peek_tail(g->wasted);
     g->tab[m->i][m->j] = m->squarePlayed;
-    queue_push_tail(g->movments, m);
-    queue_pop_tail(g->wasted);
+    queue_push_head(g->movments, m);
   }
 }
 
