@@ -144,7 +144,8 @@ void game_undo(game g)
       abort();
     }
 
-    g->tab[m->i][m->j] = m->squareBefore;
+    // g->tab[m->i][m->j] = m->squareBefore;
+    game_play_move(g, m->i, m->j, m->squareBefore);
   }
 }
 
@@ -155,7 +156,8 @@ void game_redo(game g)
     move* m = queue_peek_head(g->wasted);
     queue_pop_head(g->wasted);
     if (m == NULL) abort();
-    g->tab[m->i][m->j] = m->squarePlayed;
+    game_play_move(g, m->i, m->j, m->squarePlayed);
+    // g->tab[m->i][m->j] = m->squarePlayed;
     queue_push_head(g->movments, m);
   }
 }
