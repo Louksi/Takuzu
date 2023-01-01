@@ -49,7 +49,6 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
   newGame->wrapping = wrapping;
   newGame->unique = unique;
   newGame->movments = queue_new();
-  newGame->wasted = queue_new();
   if (newGame->movments == NULL) abort();
 
   newGame->wasted = queue_new();
