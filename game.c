@@ -468,22 +468,14 @@ void game_play_move(game g, uint i, uint j, square s)
   if (g->tab[i][j] == S_IMMUTABLE_ONE || g->tab[i][j] == S_IMMUTABLE_ONE) {
     abort();
   }
-  /*move* m = (move*)malloc(sizeof(move));
+  move* m = (move*)malloc(sizeof(move));
   if (m == NULL) abort();
-  //queue_clear_full(g->wasted, free);
+  queue_clear_full(g->wasted, free);
   m->i = i;
   m->j = j;
   m->squareBefore = game_get_square(g, i, j);
   m->squarePlayed = s;
   queue_push_head(g->movments, m);
-  g->tab[i][j] = s;*/
-  move* m = (move*)malloc(sizeof(move));
-  m->i = i;
-  m->j = j;
-  m->squareBefore = game_get_square(g, i, j);
-  m->squarePlayed = s;
-  free(g->wasted);
-  queue_push_tail(g->movments, m);
   g->tab[i][j] = s;
 }
 
@@ -492,7 +484,7 @@ bool game_is_over(cgame g)
   if (g == NULL) abort();
   for (int i = 0; i < g->height; i++) {
     for (int j = 0; j < g->width; j++) {
-      if (game_has_error(g, i, j) == ERROR_CODE) {
+      if (game_is_empty(g, i, j) || game_has_error(g, i, j) == ERROR_CODE) {
         return false;
       }
       int valueX = game_get_number(g, i, j);
