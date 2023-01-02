@@ -25,5 +25,4 @@ typedef struct move {
   uint i;
   uint j;
   square squareBefore;
-  square squarePlayed;
 } move;

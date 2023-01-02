@@ -1,3 +1,4 @@
+#include <assert.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -140,14 +141,13 @@ void game_undo(game g)
 {
   if (g == NULL || g->movments == NULL || g->wasted == NULL) abort();
   if (!queue_is_empty(g->movments)) {
-    move* m = (move*)queue_pop_head(g->movments);
-    if (m == NULL) abort();
-
+    move* m = (move*)queue_pop_tail(g->movments);
+    assert(m);
     square s = game_get_square(g, m->i, m->j);
 
     g->tab[m->i][m->j] = m->squareBefore;
     m->squareBefore = s;
-    queue_push_head(g->wasted, m);
+    queue_push_tail(g->wasted, m);
   }
 }
 
@@ -157,12 +157,14 @@ void game_redo(game g)
 {
   if (g == NULL || g->movments == NULL || g->wasted == NULL) abort();
   if (!queue_is_empty(g->wasted)) {
-    move* m = (move*)queue_pop_head(g->wasted);
-    if (m == NULL) abort();
+    move* m = (move*)queue_pop_tail(g->wasted);
+    assert(m);
+
     square s = game_get_square(g, m->i, m->j);
-    g->tab[m->i][m->j] = m->squarePlayed;
+    g->tab[m->i][m->j] = m->squareBefore;
+
     m->squareBefore = s;
-    queue_push_head(g->movments, m);
+    queue_push_tail(g->movments, m);
   }
 }
 
