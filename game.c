@@ -12,6 +12,9 @@
 #define ERROR_CODE -8000
 #define MAXSIZE 10
 
+
+// ********** CHECK PARAMETERS **********
+
 void checkparams(cgame g, uint i, uint j)
 {
   if (g->wrapping == false) {
@@ -19,71 +22,7 @@ void checkparams(cgame g, uint i, uint j)
   }
 }
 
-uint* changecoords(int height, int width, int i, int j)
-{
-  while (i >= height || j >= width) {
-    if (i >= height) {
-      i = abs(i - (height - 1)) - 1;  // added -1 parce que sinon ça correspondait pas
-    }
-    if (j >= width) {
-      j = abs(j - (width - 1)) - 1;  // same here
-    }
-  }
-
-  while (i < 0 || j < 0) {
-    if (i < 0) {
-      i = abs((height + i));
-    }
-    if (j < 0) {
-      j = abs((width + j));  // same here
-    }
-  }
-  uint* tup = (uint*)malloc(2 * sizeof(uint));
-  tup[0] = i;
-  tup[1] = j;
-  return tup;
-}
-/*
-uint* changecoords(uint height, uint width, uint i, uint j)
-{
-  while (i >= height || j >= width) {
-    if (j >= width && (i == height || i == 0)) {
-      i = abs(i - height);
-      j = abs(j - width);
-    }
-    if (i >= height && (i != height || i != 0)) {
-      i = abs(i - (height - 1)) - 1;  // added -1 parce que sinon ça correspondait pas
-    }
-    if (j >= width && (i != height || i != 0)) {
-      j = abs(j - (width - 1)) - 1;  // same here
-    }
-  }
-  while (i < 0 || j < 0) {
-    if (j < width && (i == height || i == 0)) {
-      i = abs(i - height + 1);
-      j = abs(j + width);
-    }
-    if (i < 0 && (i != height || i != 0)) {
-      i = abs((height - i));  // added -1 parce que sinon ça correspondait pas
-    }
-    if (j < 0 && (i != height || i != 0)) {
-      j = abs((width - j));  // same here
-    }
-  }
-  uint* tup = (uint*)malloc(2 * sizeof(uint));
-  tup[0] = i;
-  tup[1] = j;
-  return tup;
-}
-*/
-
-struct move {
-  uint i;
-  uint j;
-  square squareBefore;
-  square squarePlayed;
-};
-typedef struct move move;
+// ********** CHECK POINTER **********
 
 void checkPtr(void* ptr)
 {
@@ -92,6 +31,36 @@ void checkPtr(void* ptr)
     abort();
   }
 }
+
+// ********** CHANGE COORDINATES **********
+
+uint* changecoords(int height, int width, int i, int j)
+{
+  while (i >= height || j >= width) {
+    if (i >= height) {
+      i = abs(i - (height - 1)) - 1;
+    }
+    if (j >= width) {
+      j = abs(j - (width - 1)) - 1;
+    }
+  }
+
+  while (i < 0 || j < 0) {
+    if (i < 0) {
+      i = abs((height + i));
+    }
+    if (j < 0) {
+      j = abs((width + j));
+    }
+  }
+
+  uint* tup = (uint*)malloc(2 * sizeof(uint));
+  tup[0] = i;
+  tup[1] = j;
+  return tup;
+}
+
+// ********** NEW **********
 
 game game_new(square* squares)
 {
@@ -120,12 +89,14 @@ game game_new(square* squares)
     for (int j = 0; j < size; j++) {
       square s = squares[i * size + j];
       if (s < S_EMPTY || s > S_IMMUTABLE_ONE) abort();
-      newGame->tab[i][j] = s;  // modified j*size + i en i*size+i
+      newGame->tab[i][j] = s;
     }
   }
 
   return newGame;
 }
+
+// ********** NEW EMPTY **********
 
 game game_new_empty(void)
 {
@@ -134,6 +105,8 @@ game game_new_empty(void)
 
   return newGame;
 }
+
+// ********** COPY **********
 
 game game_copy(cgame g)
 {
@@ -154,14 +127,15 @@ game game_copy(cgame g)
   return copy;
 }
 
+// ********** EQUAL **********
+
 bool game_equal(cgame g1, cgame g2)
 {
   if (g1 == NULL || g2 == NULL) abort();
 
   if (g1->height != g2->height || g1->width != g2->width) return false;
 
-  for (int i = 0; i < g1->height;
-       i++) {  // might have to inverse width and height later in case I made an oopsy and it doesn't work
+  for (int i = 0; i < g1->height;i++) {
     for (int j = 0; j < g1->width; j++) {
       if (g1->tab[i][j] != g2->tab[i][j]) return false;
     }
@@ -169,6 +143,8 @@ bool game_equal(cgame g1, cgame g2)
 
   return true;
 }
+
+// ********** DELETE **********
 
 void game_delete(game g)
 {
@@ -182,10 +158,13 @@ void game_delete(game g)
     }
     free(g->tab);
   }
+
   queue_free_full(g->movments, free);
   queue_free_full(g->wasted, free);
   free(g);
 }
+
+// ********** SET SQUARE **********
 
 void game_set_square(game g, uint i, uint j, square s)
 {
@@ -194,6 +173,8 @@ void game_set_square(game g, uint i, uint j, square s)
 
   g->tab[i][j] = s;
 }
+
+// ********** GET SQUARE **********
 
 square game_get_square(cgame g, uint i, uint j)
 {
@@ -208,6 +189,8 @@ square game_get_square(cgame g, uint i, uint j)
 
   return g->tab[i][j];
 }
+
+// ********** GET NUMBER **********
 
 int game_get_number(cgame g, uint i, uint j)
 {
@@ -235,6 +218,8 @@ int game_get_number(cgame g, uint i, uint j)
   }
 }
 
+// ********** GET NEXT SQUARE **********
+
 int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)
 {
   checkparams(g, i, j);
@@ -244,7 +229,7 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)
 
   int ival[] = { i - dist, i + dist, i + 0, i + 0 };
   int jval[] = { j + 0, j + 0, j - dist, j + dist };
-  // printf("%d %d %d %d\n", ival[dir] >= (g->height - 1), jval[dir] >= (g->width - 1), ival[dir] < 0, jval[dir] < 0);
+
   if (ival[dir] >= (g->height) || jval[dir] >= (g->width) || ival[dir] < 0 || jval[dir] < 0) {
     if (g->wrapping == false) {
       return -1;
@@ -255,9 +240,15 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)
       jval[dir] = tup[1];
       free(tup);
     }
+    else{
+      abort();
+    }
   }
+
   return g->tab[ival[dir]][jval[dir]];
 }
+
+// ********** GET NEXT NUMBER **********
 
 int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist)
 {
@@ -281,6 +272,8 @@ int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist)
   }
 }
 
+// ********** IS EMPTY **********
+
 bool game_is_empty(cgame g, uint i, uint j)
 {
   checkparams(g, i, j);
@@ -300,6 +293,8 @@ bool game_is_empty(cgame g, uint i, uint j)
   return false;
 }
 
+// ********** IS IMMUTABLE **********
+
 bool game_is_immutable(cgame g, uint i, uint j)
 {
   checkparams(g, i, j);
@@ -318,6 +313,8 @@ bool game_is_immutable(cgame g, uint i, uint j)
   }
   return false;
 }
+
+// ********** HAS ERROR **********
 
 bool is_unique_row(cgame g, uint i)
 {
@@ -354,6 +351,7 @@ bool is_unique_col(cgame g, uint j)
   }
   return true;
 }
+
 bool row_is_full(cgame g, uint i)
 {
   for (int j = 0; j < g->width; j++) {
@@ -376,18 +374,15 @@ bool col_is_full(cgame g, uint j)
 
 int game_has_error(cgame g, uint i, uint j)
 {
-  // TEST PARAMETRES
   checkparams(g, i, j);
   if (i < 0 || j < 0) {
     abort();
   }
 
-  // TEST VIDE
   if (game_is_empty(g, i, j)) {
     return 0;
   }
 
-  // TEST 3 A LA SUITE
   int valueX = game_get_number(g, i, j);
   int valueY;
   int valueZ;
@@ -409,7 +404,6 @@ int game_has_error(cgame g, uint i, uint j)
     card += 2;
   }
 
-  // UNIQUE
   if (game_is_unique(g)) {
     if (col_is_full(g, j)) {
       if (!is_unique_col(g, j)) {
@@ -426,6 +420,8 @@ int game_has_error(cgame g, uint i, uint j)
   return 0;
 }
 
+// ********** CHECK MOVE **********
+
 bool game_check_move(cgame g, uint i, uint j, square s)
 {
   if (g == NULL) {
@@ -440,8 +436,8 @@ bool game_check_move(cgame g, uint i, uint j, square s)
     j = tup[1];
     free(tup);
   }
-  if (g->wrapping == false &&
-      (i >= g->height || j >= g->width)) {  // added this condition bc otherwise, we're out of the grid, no good
+
+  if (g->wrapping == false && (i >= g->height || j >= g->width)) {
     return false;
   }
 
@@ -452,6 +448,8 @@ bool game_check_move(cgame g, uint i, uint j, square s)
   }
   return true;
 }
+
+// ********** PLAY MOVE **********
 
 void game_play_move(game g, uint i, uint j, square s)
 {
@@ -479,6 +477,8 @@ void game_play_move(game g, uint i, uint j, square s)
   g->tab[i][j] = s;
 }
 
+// ********** IS OVER **********
+
 bool game_is_over(cgame g)
 {
   if (g == NULL) abort();
@@ -491,7 +491,6 @@ bool game_is_over(cgame g)
       int cptI = 0;
       int cptJ = 0;
 
-      // modif kimia (le prof m'a dit qu'un truc comme ça ça marchait)
       for (int indexhei = 0; indexhei < g->height; indexhei++) {
         cptI += (game_get_number(g, indexhei, j) == valueX);  // ajoute 1 si true, 0 sinon
       }
@@ -505,6 +504,8 @@ bool game_is_over(cgame g)
   }
   return true;
 }
+
+// ********** RESTART **********
 
 void game_restart(game g)
 {

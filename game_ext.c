@@ -6,21 +6,16 @@
 #include "game_aux.h"
 #include "game_struct.h"
 
-typedef struct move {
-  uint i;
-  uint j;
-  square squareBefore;
-  square squarePlayed;
-} move;
+// ********** CHANGE COORDINATES **********
 
 uint* changecoords2(int height, int width, int i, int j)
 {
   while (i >= height || j >= width) {
     if (i >= height) {
-      i = abs(i - (height - 1)) - 1;  // added -1 parce que sinon ça correspondait pas
+      i = abs(i - (height - 1)) - 1;
     }
     if (j >= width) {
-      j = abs(j - (width - 1)) - 1;  // same here
+      j = abs(j - (width - 1)) - 1;
     }
   }
 
@@ -29,7 +24,7 @@ uint* changecoords2(int height, int width, int i, int j)
       i = abs((height + i));
     }
     if (j < 0) {
-      j = abs((width + j));  // same here
+      j = abs((width + j));
     }
   }
   uint* tup = (uint*)malloc(2 * sizeof(uint));
@@ -37,6 +32,8 @@ uint* changecoords2(int height, int width, int i, int j)
   tup[1] = j;
   return tup;
 }
+
+// ********** NEW EXTENDED **********
 
 game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bool unique)
 {
@@ -48,6 +45,7 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
   newGame->height = nb_rows;
   newGame->wrapping = wrapping;
   newGame->unique = unique;
+
   newGame->movments = queue_new();
   if (newGame->movments == NULL) abort();
 
@@ -61,6 +59,7 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
     newGame->tab[i] = (square*)calloc(newGame->width, sizeof(square));
     if (newGame->tab[i] == NULL) abort();
   }
+
   for (int i = 0; i < newGame->height; i++) {
     for (int j = 0; j < newGame->width; j++) {
       square s = squares[i * newGame->width + j];
@@ -71,6 +70,8 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
 
   return newGame;
 }
+
+// ********** NEW EMPTY EXTENDED **********
 
 game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping, bool unique)
 {
@@ -97,8 +98,11 @@ game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping, bool unique)
       newGame->tab[i][j] = S_EMPTY;
     }
   }
+
   return newGame;
 }
+
+// ********** NB ROWS **********
 
 uint game_nb_rows(cgame g)
 {
@@ -106,11 +110,15 @@ uint game_nb_rows(cgame g)
   return g->height;
 }
 
+// ********** NB COLUMNS **********
+
 uint game_nb_cols(cgame g)
 {
   if (g == NULL) abort();
   return g->width;
 }
+
+// ********** IS WRAPPING **********
 
 bool game_is_wrapping(cgame g)
 {
@@ -118,11 +126,15 @@ bool game_is_wrapping(cgame g)
   return g->wrapping;
 }
 
+// ********** IS UNIQUE **********
+
 bool game_is_unique(cgame g)
 {
   if (g == NULL) abort();
   return g->unique;
 }
+
+// ********** UNDO **********
 
 void game_undo(game g)
 {
@@ -135,6 +147,8 @@ void game_undo(game g)
   }
 }
 
+// ********** REDO **********
+
 void game_redo(game g)
 {
   if (g == NULL || g->movments == NULL || g->wasted == NULL) abort();
@@ -145,6 +159,8 @@ void game_redo(game g)
     queue_push_head(g->movments, m);
   }
 }
+
+// ********** CREATE QUEUES **********
 
 queue* game_movments(cgame g)
 {
