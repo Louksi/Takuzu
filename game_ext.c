@@ -130,20 +130,7 @@ void game_undo(game g)
   if (!queue_is_empty(g->movments)) {
     move* m = (move*)queue_pop_head(g->movments);
     if (m == NULL) abort();
-
     queue_push_head(g->wasted, m);
-
-    if (m->i > g->height || m->j > g->width) abort();
-    if (g->wrapping == true && (m->i >= g->height || m->j >= g->width)) {
-      uint* tup = changecoords2(g->height, g->width, m->i, m->j);
-      m->i = tup[0];
-      m->j = tup[1];
-      free(tup);
-    }
-    if (g->tab[m->i][m->j] == S_IMMUTABLE_ONE || g->tab[m->i][m->j] == S_IMMUTABLE_ONE) {
-      abort();
-    }
-
     g->tab[m->i][m->j] = m->squareBefore;
   }
 }
@@ -152,8 +139,7 @@ void game_redo(game g)
 {
   if (g == NULL || g->movments == NULL || g->wasted == NULL) abort();
   if (!queue_is_empty(g->wasted)) {
-    move* m = queue_peek_head(g->wasted);
-    queue_pop_head(g->wasted);
+    move* m = (move*)queue_pop_head(g->wasted);
     if (m == NULL) abort();
     g->tab[m->i][m->j] = m->squarePlayed;
     queue_push_head(g->movments, m);
