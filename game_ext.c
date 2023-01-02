@@ -142,12 +142,7 @@ void game_undo(game g)
   if (g == NULL || g->movments == NULL || g->wasted == NULL) abort();
   if (!queue_is_empty(g->movments)) {
     move* m = (move*)queue_pop_tail(g->movments);
-<<<<<<< HEAD
     assert(m);
-=======
-    if (m == NULL) abort();
-
->>>>>>> c71ca38ebcfa8182d48f83155d93882c4afc399a
     square s = game_get_square(g, m->i, m->j);
 
     g->tab[m->i][m->j] = m->squareBefore;
@@ -163,19 +158,12 @@ void game_redo(game g)
   if (g == NULL || g->movments == NULL || g->wasted == NULL) abort();
   if (!queue_is_empty(g->wasted)) {
     move* m = (move*)queue_pop_tail(g->wasted);
-<<<<<<< HEAD
     assert(m);
 
     square s = game_get_square(g, m->i, m->j);
     g->tab[m->i][m->j] = m->squareBefore;
 
     m->squareBefore = s;
-=======
-    if (m == NULL) abort();
-    square s = game_get_square(g, m->i, m->j);
-    g->tab[m->i][m->j] = m->squarePlayed;
-    m->squarePlayed = s;
->>>>>>> c71ca38ebcfa8182d48f83155d93882c4afc399a
     queue_push_tail(g->movments, m);
   }
 }
