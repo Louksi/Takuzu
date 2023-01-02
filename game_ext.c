@@ -148,9 +148,9 @@ void game_undo(game g)
     g->tab[m->i][m->j] = m->squarePlayed;
 
     char color;
-    if (data->squarePlayed == 0) color = 'e';
-    if (data->squarePlayed == 1) color = 'w';
-    if (data->squarePlayed == 2) color = 'b';
+    if (m->squarePlayed == 0) color = 'e';
+    if (m->squarePlayed == 1) color = 'w';
+    if (m->squarePlayed == 2) color = 'b';
 
     printf("> action: play move '%c' into square (%d,%d)\n", color, m->i, m->j);
 
@@ -171,9 +171,9 @@ void game_redo(game g)
     g->tab[m->i][m->j] = m->squarePlayed;
 
     char color;
-    if (data->squarePlayed == 0) color = 'e';
-    if (data->squarePlayed == 1) color = 'w';
-    if (data->squarePlayed == 2) color = 'b';
+    if (m->squarePlayed == 0) color = 'e';
+    if (m->squarePlayed == 1) color = 'w';
+    if (m->squarePlayed == 2) color = 'b';
 
     printf("> action: play move '%c' into square (%d,%d)\n", color, m->i, m->j);
 
