@@ -472,7 +472,7 @@ void game_play_move(game g, uint i, uint j, square s)
   m->j = j;
   m->squareBefore = game_get_square(g, i, j);
   m->squarePlayed = s;
-  queue_push_head(g->movments, m);
+  queue_push_tail(g->movments, m);
   game_set_square(g, i, j, s);
   queue_clear(g->wasted);
 }
