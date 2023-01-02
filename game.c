@@ -12,7 +12,6 @@
 #define ERROR_CODE -8000
 #define MAXSIZE 10
 
-
 // ********** CHECK PARAMETERS **********
 
 void checkparams(cgame g, uint i, uint j)
@@ -135,7 +134,7 @@ bool game_equal(cgame g1, cgame g2)
 
   if (g1->height != g2->height || g1->width != g2->width) return false;
 
-  for (int i = 0; i < g1->height;i++) {
+  for (int i = 0; i < g1->height; i++) {
     for (int j = 0; j < g1->width; j++) {
       if (g1->tab[i][j] != g2->tab[i][j]) return false;
     }
@@ -240,7 +239,7 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)
       jval[dir] = tup[1];
       free(tup);
     }
-    else{
+    else {
       abort();
     }
   }
