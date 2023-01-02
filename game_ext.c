@@ -128,9 +128,9 @@ void game_undo(game g)
 {
   if (g == NULL || g->movments == NULL || g->wasted == NULL) abort();
   if (!queue_is_empty(g->movments)) {
-    move* m = queue_peek_head(g->movments);
+    move* m = (move*)queue_pop_head(g->movments);
     if (m == NULL) abort();
-    queue_pop_head(g->movments);
+
     queue_push_head(g->wasted, m);
 
     if (m->i > g->height || m->j > g->width) abort();
