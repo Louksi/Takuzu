@@ -126,7 +126,7 @@ bool game_is_unique(cgame g)
 
 void game_undo(game g)
 {
-  /*if (g == NULL || g->movments == NULL || g->wasted == NULL) abort();
+  if (g == NULL || g->movments == NULL || g->wasted == NULL) abort();
   if (!queue_is_empty(g->movments)) {
     move* m = queue_peek_head(g->movments);
     if (m == NULL) abort();
@@ -144,16 +144,6 @@ void game_undo(game g)
       abort();
     }
 
-    g->tab[m->i][m->j] = m->squareBefore;
-  }*/
-
-  if (g == NULL || g->movments == NULL || g->wasted == NULL) abort();
-
-  if (!queue_is_empty(g->movments)) {
-    move* m = (move*)queue_pop_head(g->movments);
-    if (m == NULL) abort();
-
-    queue_push_head(g->wasted, m);
     g->tab[m->i][m->j] = m->squareBefore;
   }
 }
