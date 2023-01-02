@@ -145,7 +145,15 @@ void game_undo(game g)
 
     square s = game_get_square(g, m->i, m->j);
 
-    g->tab[m->i][m->j] = m->squareBefore;
+    g->tab[m->i][m->j] = m->squarePlayed;
+
+    char color;
+    if (data->squarePlayed == 0) color = 'e';
+    if (data->squarePlayed == 1) color = 'w';
+    if (data->squarePlayed == 2) color = 'b';
+
+    printf("> action: play move '%c' into square (%d,%d)\n", color, m->i, m->j);
+
     m->squareBefore = s;
     queue_push_tail(g->wasted, m);
   }
@@ -161,6 +169,14 @@ void game_redo(game g)
     if (m == NULL) abort();
     square s = game_get_square(g, m->i, m->j);
     g->tab[m->i][m->j] = m->squarePlayed;
+
+    char color;
+    if (data->squarePlayed == 0) color = 'e';
+    if (data->squarePlayed == 1) color = 'w';
+    if (data->squarePlayed == 2) color = 'b';
+
+    printf("> action: play move '%c' into square (%d,%d)\n", color, m->i, m->j);
+
     m->squareBefore = s;
     queue_push_tail(g->movments, m);
   }
