@@ -132,6 +132,14 @@ bool test_game_get_next_square()
     return false;
   }
 
+  i = 0;
+  dir = RIGHT;
+  dist = 1;
+  if (game_get_next_square(gtestext2, i, j, dir, dist) != game_get_square(gtestext2, 5, 0)) {
+    game_delete(gtestext2);
+    return false;
+  }
+
   game_delete(gtestext1);
   game_delete(gtestext2);
   return true;
@@ -218,6 +226,14 @@ bool test_game_get_next_number()
   dir = RIGHT;
   dist = 1;
   if (game_get_next_number(gtestext2, i, j, dir, dist) != game_get_number(gtestext2, i, j + dist)) {
+    game_delete(gtestext2);
+    return false;
+  }
+
+  i = 0;
+  dir = RIGHT;
+  dist = 1;
+  if (game_get_next_number(gtestext2, i, j, dir, dist) != game_get_number(gtestext2, 5, 0)) {
     game_delete(gtestext2);
     return false;
   }
