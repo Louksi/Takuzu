@@ -142,8 +142,12 @@ void game_undo(game g)
   if (!queue_is_empty(g->movments)) {
     move* m = (move*)queue_pop_head(g->movments);
     if (m == NULL) abort();
-    queue_push_head(g->wasted, m);
+
+    square s = game_get_square(g, m->i, m->j);
+
     g->tab[m->i][m->j] = m->squareBefore;
+    m->squareBefore = s;
+    queue_push_head(g->wasted, m);
   }
 }
 
@@ -155,7 +159,9 @@ void game_redo(game g)
   if (!queue_is_empty(g->wasted)) {
     move* m = (move*)queue_pop_head(g->wasted);
     if (m == NULL) abort();
+    square s = game_get_square(g, m->i, m->j);
     g->tab[m->i][m->j] = m->squarePlayed;
+    m->squareBefore = s;
     queue_push_head(g->movments, m);
   }
 }
