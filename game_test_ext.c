@@ -25,15 +25,20 @@ bool test_game_new_ext()
 
   game gtest = game_new_ext(2, 3, squareArray, false, false);
   ASSERT(gtest);
+  if (game_nb_rows(gtest) != 2 || game_nb_cols(gtest) != 3 || game_is_wrapping(gtest) != false ||
+      game_is_unique(gtest) != false) {
+    game_delete(gtest);
+    return false;
+  }
 
   /*if (gtest->movments == NULL || gtest->wasted == NULL) {
     game_delete(gtest);
     return false;
   }*/
 
-  for (int i = 0; i < game_nb_rows(gtest); i++) {
-    for (int j = 0; j < game_nb_cols(gtest); j++) {
-      if (game_get_square(gtest, i, j) != squareArray[i * game_nb_cols(gtest) + j]) {
+  for (int i = 0; i < 2; i++) {
+    for (int j = 0; j < 3; j++) {
+      if (game_get_square(gtest, i, j) != squareArray[i * 3 + j]) {
         game_delete(gtest);
         return false;
       }
@@ -47,12 +52,17 @@ bool test_game_new_empty_ext()
 {
   game gtest = game_new_empty_ext(5, 4, false, false);
   ASSERT(gtest);
+  if (game_nb_rows(gtest) != 5 || game_nb_cols(gtest) != 4 || game_is_wrapping(gtest) != false ||
+      game_is_unique(gtest) != false) {
+    game_delete(gtest);
+    return false;
+  }
   /*if (gtest->movments == NULL || gtest->wasted == NULL) {
     game_delete(gtest);
     return false;
   }*/
-  for (int i = 0; i < game_nb_rows(gtest); i++) {
-    for (int j = 0; j < game_nb_cols(gtest); j++) {
+  for (int i = 0; i < 5; i++) {
+    for (int j = 0; j < 4; j++) {
       if (!game_is_empty(gtest, i, j)) {
         game_delete(gtest);
         return false;
