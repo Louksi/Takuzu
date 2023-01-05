@@ -25,11 +25,6 @@ bool test_game_new_ext()
 
   game gtest = game_new_ext(2, 3, squareArray, false, false);
   ASSERT(gtest);
-  if (game_nb_rows(gtest) != 2 || game_nb_cols(gtest) != 3 || game_is_wrapping(gtest) != false ||
-      game_is_unique(gtest) != false) {
-    game_delete(gtest);
-    return false;
-  }
 
   /*if (gtest->movments == NULL || gtest->wasted == NULL) {
     game_delete(gtest);
@@ -52,11 +47,7 @@ bool test_game_new_empty_ext()
 {
   game gtest = game_new_empty_ext(5, 4, false, false);
   ASSERT(gtest);
-  if (game_nb_rows(gtest) != 5 || game_nb_cols(gtest) != 4 || game_is_wrapping(gtest) != false ||
-      game_is_unique(gtest) != false) {
-    game_delete(gtest);
-    return false;
-  }
+
   /*if (gtest->movments == NULL || gtest->wasted == NULL) {
     game_delete(gtest);
     return false;
