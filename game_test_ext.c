@@ -21,23 +21,34 @@
 bool test_game_new_ext()
 {
   // to do : modif squareArray et suite de la fonction
-  square squareArray[2 * 3] = { S_ONE, S_EMPTY, S_ZERO, S_ONE, S_EMPTY, S_EMPTY };
+  square squareArray[2 * 3] = { S_ONE, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY };
 
   game gtest = game_new_ext(2, 3, squareArray, false, false);
   ASSERT(gtest);
 
-  /*if (gtest->movments == NULL || gtest->wasted == NULL) {
+  bool isCorrectGame;
+
+  isCorrectGame = (game_get_square(gtest, 0, 0) == S_ONE);
+  isCorrectGame = (game_nb_rows(gtest) == 2 && game_nb_cols(gtest) == 3);
+
+  if (!isCorrectGame) {
     game_delete(gtest);
     return false;
-  }*/
-
-  for (int i = 0; i < 2; i++) {
-    for (int j = 0; j < 3; j++) {
-      if (game_get_square(gtest, i, j) != squareArray[i * 3 + j]) {
-        game_delete(gtest);
-        return false;
+  }
+  for (int x = 0; x < game_nb_rows(gtest); x++) {
+    for (int y = 0; y < game_nb_cols(gtest); y++) {
+      if (x != 0 && y != 0) {
+        isCorrectGame = game_is_empty(gtest, x, y);
+        if (!isCorrectGame) {
+          game_delete(gtest);
+          return false;
+        }
       }
     }
+  }
+  if (game_is_unique(gtest) == true || game_is_wrapping(gtest) == true) {
+    game_delete(gtest);
+    return false;
   }
   game_delete(gtest);
   return true;
