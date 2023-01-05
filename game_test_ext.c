@@ -5,6 +5,12 @@
 #include <string.h>
 
 #include "game_ext.h"
+#include "game_struct.h"
+
+/* ******* Test Define ******** */
+
+#define TEST_ROWS 5
+#define TEST_COLS 7
 
 /* ********** ASSERT ********** */
 
@@ -20,23 +26,22 @@
 
 bool test_game_new_ext()
 {
-  // to do : modif squareArray et suite de la fonction
-  square squareArray[2 * 3] = { S_ONE, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY };
+  square squareArray[TEST_ROWS * TEST_COLS] = { S_ONE, S_EMPTY };
 
-  game gtest = game_new_ext(2, 3, squareArray, false, false);
+  game gtest = game_new_ext(TEST_ROWS, TEST_COLS, squareArray, false, false);
   ASSERT(gtest);
 
   bool isCorrectGame;
 
   isCorrectGame = (game_get_square(gtest, 0, 0) == S_ONE);
-  isCorrectGame = (game_nb_rows(gtest) == 2 && game_nb_cols(gtest) == 3);
-
+  isCorrectGame = (game_nb_rows(gtest) == TEST_ROWS && game_nb_cols(gtest) == TEST_COLS);
+  isCorrectGame = (gtest->movments != NULL && gtest->wasted != NULL);
   if (!isCorrectGame) {
     game_delete(gtest);
     return false;
   }
-  for (int x = 0; x < game_nb_rows(gtest); x++) {
-    for (int y = 0; y < game_nb_cols(gtest); y++) {
+  for (int x = 0; x < TEST_ROWS; x++) {
+    for (int y = 0; y < TEST_COLS; y++) {
       if (x != 0 && y != 0) {
         isCorrectGame = game_is_empty(gtest, x, y);
         if (!isCorrectGame) {
@@ -46,7 +51,7 @@ bool test_game_new_ext()
       }
     }
   }
-  if (game_is_unique(gtest) == true || game_is_wrapping(gtest) == true) {
+  if (game_is_unique(gtest) || game_is_wrapping(gtest)) {
     game_delete(gtest);
     return false;
   }
