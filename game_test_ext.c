@@ -7,7 +7,6 @@
 #include "game.h"
 #include "game_aux.h"
 #include "game_ext.h"
-#include "game_struct.h"
 
 /* ********** ASSERT ********** */
 
@@ -28,28 +27,24 @@ bool test_game_new_ext()
 
   game gtest = game_new_ext(2, 3, squareArray, true, true);
   ASSERT(gtest);
-  if (gtest->width != 3 || gtest->height != 2 || gtest->wrapping != true || gtest->unique != true) {
-    game_delete(gtest);
-    return false;
-  }
-
-  if (gtest->movments == NULL || gtest->wasted == NULL) {
-    game_delete(gtest);
-    return false;
-  }
-
-  for (int i = 0; i < gtest->height; i++) {
-    for (int j = 0; j < gtest->width; j++) {
-      if (game_get_square(gtest, i, j) != squareArray[i * gtest->width + j]) {
-        game_delete(gtest);
-        return false;
-      }
-    }
-  }
   if (game_nb_rows(gtest) != 2 || game_nb_cols(gtest) != 3 || game_is_wrapping(gtest) != true ||
       game_is_unique(gtest) != true) {
     game_delete(gtest);
     return false;
+  }
+
+  /*if (gtest->movments == NULL || gtest->wasted == NULL) {
+    game_delete(gtest);
+    return false;
+  }*/
+
+  for (int i = 0; i < game_nb_rows(gtest); i++) {
+    for (int j = 0; j < game_nb_cols(gtest); j++) {
+      if (game_get_square(gtest, i, j) != squareArray[i * game_nb_cols(gtest) + j]) {
+        game_delete(gtest);
+        return false;
+      }
+    }
   }
   game_delete(gtest);
   return true;
@@ -59,17 +54,17 @@ bool test_game_new_empty_ext()
 {
   game gtest = game_new_empty_ext(5, 4, true, true);
   ASSERT(gtest);
-
-  if (gtest->width != 4 || gtest->height != 5 || gtest->wrapping != true || gtest->unique != true) {
+  if (game_nb_rows(gtest) != 5 || game_nb_cols(gtest) != 4 || game_is_wrapping(gtest) != true ||
+      game_is_unique(gtest) != true) {
     game_delete(gtest);
     return false;
   }
-  if (gtest->movments == NULL || gtest->wasted == NULL) {
+  /*if (gtest->movments == NULL || gtest->wasted == NULL) {
     game_delete(gtest);
     return false;
-  }
-  for (int i = 0; i < gtest->height; i++) {
-    for (int j = 0; j < gtest->width; j++) {
+  }*/
+  for (int i = 0; i < game_nb_rows(gtest); i++) {
+    for (int j = 0; j < game_nb_cols(gtest); j++) {
       if (!game_is_empty(gtest, i, j)) {
         game_delete(gtest);
         return false;
