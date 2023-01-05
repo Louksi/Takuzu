@@ -196,7 +196,7 @@ bool test_game_undo()
 
 bool test_game_redo()
 {
-  game gtest = game_new_empty_ext(8, 4, true, true);
+  game gtest = game_new_empty_ext(8, 4, false, false);
   ASSERT(gtest);
 
   // TEST ONE REDO
@@ -209,8 +209,8 @@ bool test_game_redo()
   }
 
   // TEST TWO REDO SAME PLACE
-  game_play_move(gtest, 2, 5, S_ZERO);
-  game_play_move(gtest, 2, 5, S_ONE);
+  game_play_move(gtest, 2, 1, S_ZERO);
+  game_play_move(gtest, 2, 1, S_ONE);
   game_undo(gtest);
   game_undo(gtest);
   game_redo(gtest);
