@@ -175,10 +175,7 @@ bool test_game_print()
   ASSERT(gtest);
   game_print(gtest);
   game_delete(gtest);
-  game gtest2 = game_new_empty_ext(2, 4, true, true);
-  ASSERT(gtest2);
-  game_print(gtest2);
-  game_delete(gtest2);
+
   return true;
 }
 

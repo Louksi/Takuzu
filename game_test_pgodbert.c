@@ -6,6 +6,7 @@
 
 #include "game.h"
 #include "game_aux.h"
+#include "game_ext.h"
 
 /* ********** ASSERT ********** */
 
@@ -52,17 +53,25 @@ bool test_game_new()
 
   isCorrectGame = (game_get_square(gtest, 0, 0) == S_ONE);
 
-  if (!isCorrectGame) return false;
-
+  if (!isCorrectGame) {
+    game_delete(gtest);
+    return false;
+  }
   for (int x = 0; x < DEFAULT_SIZE; x++) {
     for (int y = 0; y < DEFAULT_SIZE; y++) {
       if (x != 0 && y != 0) {
         isCorrectGame = game_is_empty(gtest, x, y);
-        if (!isCorrectGame) return false;
+        if (!isCorrectGame) {
+          game_delete(gtest);
+          return false;
+        }
       }
     }
   }
-
+  if (game_is_unique(gtest) == true || game_is_wrapping(gtest) == true) {
+    game_delete(gtest);
+    return false;
+  }
   game_delete(gtest);
   return true;
 }
