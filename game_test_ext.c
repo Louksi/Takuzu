@@ -61,15 +61,16 @@ bool test_game_new_ext()
 
 bool test_game_new_empty_ext()
 {
-  game gtest = game_new_empty_ext(5, 4, false, false);
+  game gtest = game_new_empty_ext(TEST_ROWS, TEST_COLS, false, false);
   ASSERT(gtest);
 
-  /*if (gtest->movments == NULL || gtest->wasted == NULL) {
+  if (gtest->movments == NULL || gtest->wasted == NULL) {
     game_delete(gtest);
     return false;
-  }*/
-  for (int i = 0; i < 5; i++) {
-    for (int j = 0; j < 4; j++) {
+  }
+
+  for (int i = 0; i < TEST_ROWS; i++) {
+    for (int j = 0; j < TEST_COLS; j++) {
       if (!game_is_empty(gtest, i, j)) {
         game_delete(gtest);
         return false;
