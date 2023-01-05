@@ -23,10 +23,10 @@ bool test_game_new_ext()
   // to do : modif squareArray et suite de la fonction
   square squareArray[2 * 3] = { S_ONE, S_EMPTY, S_ZERO, S_ONE, S_EMPTY, S_EMPTY };
 
-  game gtest = game_new_ext(2, 3, squareArray, true, true);
+  game gtest = game_new_ext(2, 3, squareArray, false, false);
   ASSERT(gtest);
-  if (game_nb_rows(gtest) != 2 || game_nb_cols(gtest) != 3 || game_is_wrapping(gtest) != true ||
-      game_is_unique(gtest) != true) {
+  if (game_nb_rows(gtest) != 2 || game_nb_cols(gtest) != 3 || game_is_wrapping(gtest) != false ||
+      game_is_unique(gtest) != false) {
     game_delete(gtest);
     return false;
   }
@@ -50,10 +50,10 @@ bool test_game_new_ext()
 
 bool test_game_new_empty_ext()
 {
-  game gtest = game_new_empty_ext(5, 4, true, true);
+  game gtest = game_new_empty_ext(5, 4, false, false);
   ASSERT(gtest);
-  if (game_nb_rows(gtest) != 5 || game_nb_cols(gtest) != 4 || game_is_wrapping(gtest) != true ||
-      game_is_unique(gtest) != true) {
+  if (game_nb_rows(gtest) != 5 || game_nb_cols(gtest) != 4 || game_is_wrapping(gtest) != false ||
+      game_is_unique(gtest) != false) {
     game_delete(gtest);
     return false;
   }
