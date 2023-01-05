@@ -71,7 +71,7 @@ game game_new(square* squares)
   int size = DEFAULT_SIZE;
   newGame->height = size;
   newGame->width = size;
-  newGame->wrapping = true;
+  newGame->wrapping = false;
   newGame->unique = false;
   newGame->wasted = queue_new();
   newGame->movments = queue_new();
@@ -517,9 +517,9 @@ void game_restart(game g)
     }
   }
   if (!queue_is_empty(g->movments)) {
-    queue_clear(g->movments);
+    queue_clear_full(g->movments, free);
   }
   if (!queue_is_empty(g->wasted)) {
-    queue_clear(g->wasted);
+    queue_clear_full(g->wasted, free);
   }
 }
