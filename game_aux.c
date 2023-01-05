@@ -39,7 +39,7 @@ void game_print(cgame g)
 
 game game_default(void)
 {
-  game g = game_new_empty();
+  game g = game_new_empty_ext(DEFAULT_SIZE, DEFAULT_SIZE, false, false);
   if (g == NULL) abort();
   int t[] = { 0, 1, S_IMMUTABLE_ONE,  0, 2, S_IMMUTABLE_ZERO, 2, 1, S_IMMUTABLE_ZERO,
               2, 4, S_IMMUTABLE_ZERO, 3, 1, S_IMMUTABLE_ZERO, 3, 2, S_IMMUTABLE_ONE,

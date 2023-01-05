@@ -175,14 +175,22 @@ bool test_game_print()
   ASSERT(gtest);
   game_print(gtest);
   game_delete(gtest);
-
+  game gtest2 = game_new_empty_ext(2, 4, true, true);
+  ASSERT(gtest2);
+  game_print(gtest2);
+  game_delete(gtest2);
   return true;
 }
 
 bool test_game_restart()
 {
-  game gtest = game_default_solution();
+  game gtest = game_default();
   ASSERT(gtest);
+  game_play_move(gtest, 0, 0, S_ZERO);
+  game_play_move(gtest, 1, 0, S_ZERO);
+  game_play_move(gtest, 1, 1, S_ONE);
+  game_play_move(gtest, 5, 3, S_ZERO);
+
   game_restart(gtest);
   ASSERT(gtest);
   // test if all the squares (except immutable) are empty
