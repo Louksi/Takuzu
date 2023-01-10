@@ -316,20 +316,32 @@ bool test_game_is_empty()
 
 bool test_game_is_immutable()
 {
-  game gtestext1 = game_new_empty_ext(6, 4, false, false);
+  game gtestext1 = game_new_empty_ext(6, 4, true, false);
   ASSERT(gtestext1);
 
-  uint j = 0, i = 2;
+  uint i = 0, j = 2;
+  square play = S_IMMUTABLE_ONE;
+  game_set_square(gtestext1, i, j, play);
+
   bool answr = game_is_immutable(gtestext1, i, j);
   if (answr == false) {
     game_delete(gtestext1);
     return EXIT_FAILURE;
   }
 
-  i = 0;
+  j = 0;
   bool answr2 = game_is_immutable(gtestext1, i, j);
 
   if (answr2 == true) {
+    game_delete(gtestext1);
+    return EXIT_FAILURE;
+  }
+
+  i = 6;
+  j = 2;
+  bool answr3 = game_is_immutable(gtestext1, i, j);
+
+  if (answr3 == false) {
     game_delete(gtestext1);
     return EXIT_FAILURE;
   }

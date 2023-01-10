@@ -212,9 +212,6 @@ int game_get_number(cgame g, uint i, uint j)
   else if (value == S_IMMUTABLE_ONE || value == S_ONE) {
     return 1;
   }
-  else {
-    abort();
-  }
 }
 
 // ********** GET NEXT SQUARE **********
@@ -239,9 +236,6 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)
       jval[dir] = tup[1];
       free(tup);
     }
-    else {
-      abort();
-    }
   }
 
   return g->tab[ival[dir]][jval[dir]];
@@ -265,9 +259,6 @@ int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist)
   }
   else if (value == S_IMMUTABLE_ONE || value == S_ONE) {
     return 1;
-  }
-  else {
-    abort();
   }
 }
 
