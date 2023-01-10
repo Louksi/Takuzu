@@ -27,23 +27,31 @@ bool test_dummy() { return 1; }
 
 bool test_game_get_number()
 {
-  game gtest = game_new_empty();
-  ASSERT(gtest);
-  bool result;
+  game gtest1 = game_new_empty();
+  game gtest2 = game_new_empty_ext(2, 4, true, true);
+
+  ASSERT(gtest1);
+  ASSERT(gtest2);
+  bool result1 = true, result2 = true, result3 = true;
 
   square play = S_ZERO;
   uint i = 0, j = 0;
-  game_set_square(gtest, i, j, play);
+  game_set_square(gtest1, i, j, play);
+  game_set_square(gtest2, 0, 2, play);
+  result1 = (game_get_number(gtest1, i, j) == 0);
+  result2 = (game_get_number(gtest2, 2, 2) == 0);  // test if changecoords okay
 
-  if (game_get_number(gtest, i, j) == 0) {
-    result = true;
+  game_set_square(gtest1, 2, 2, S_ZERO);
+  game_set_square(gtest1, 3, 2, S_ONE);
+  if (game_get_number(gtest1, 2, 2) != 0 || game_get_number(gtest1, 3, 2) != 1 || game_get_number(gtest1, 1, 2) != -1) {
+    result3 = false;
   }
-  else {
-    result = false;
+  game_delete(gtest1);
+  game_delete(gtest2);
+  if (result1 == false || result2 == false || result3 == false) {
+    return false;
   }
-
-  game_delete(gtest);
-  return result;
+  return true;
 }
 
 // ********** TEST GET NEXT SQUARE **********
