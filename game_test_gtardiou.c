@@ -5,7 +5,6 @@
 #include <string.h>
 
 #include "game.h"
-#include "game_aux.h"
 #include "game_ext.h"
 
 #define ERROR_CODE -8000
@@ -285,31 +284,31 @@ bool test_game_get_next_number()
 
 bool test_game_is_empty()
 {
-  game gtest = game_default();
-  ASSERT(gtest);
+  game gtestext1 = game_new_empty_ext(6, 4, false, false);
+  ASSERT(gtestext1);
 
   uint j = 0, i = 0;
   square play = S_EMPTY;
-  game_set_square(gtest, i, j, play);
+  game_set_square(gtestext1, i, j, play);
 
-  bool answr = game_is_empty(gtest, i, j);
+  bool answr = game_is_empty(gtestext1, i, j);
 
   if (answr == false) {
-    game_delete(gtest);
+    game_delete(gtestext1);
     return false;
   }
 
   play = S_ZERO;
-  game_set_square(gtest, i, j, play);
+  game_set_square(gtestext1, i, j, play);
 
-  bool answr2 = game_is_empty(gtest, i, j);
+  bool answr2 = game_is_empty(gtestext1, i, j);
 
   if (answr2 == true) {
-    game_delete(gtest);
+    game_delete(gtestext1);
     return false;
   }
 
-  game_delete(gtest);
+  game_delete(gtestext1);
   return true;
 }
 
@@ -317,25 +316,25 @@ bool test_game_is_empty()
 
 bool test_game_is_immutable()
 {
-  game gtest = game_default();
-  ASSERT(gtest);
+  game gtestext1 = game_new_empty_ext(6, 4, false, false);
+  ASSERT(gtestext1);
 
   uint j = 0, i = 2;
-  bool answr = game_is_immutable(gtest, i, j);
+  bool answr = game_is_immutable(gtestext1, i, j);
   if (answr == false) {
-    game_delete(gtest);
+    game_delete(gtestext1);
     return EXIT_FAILURE;
   }
 
   i = 0;
-  bool answr2 = game_is_immutable(gtest, i, j);
+  bool answr2 = game_is_immutable(gtestext1, i, j);
 
   if (answr2 == true) {
-    game_delete(gtest);
+    game_delete(gtestext1);
     return EXIT_FAILURE;
   }
 
-  game_delete(gtest);
+  game_delete(gtestext1);
   return true;
 }
 
