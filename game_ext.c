@@ -7,32 +7,6 @@
 #include "game_aux.h"
 #include "game_struct.h"
 
-// ********** CHANGE COORDINATES **********
-
-uint* changecoords2(int height, int width, int i, int j)
-{
-  while (i >= height || j >= width) {
-    if (i >= height) {
-      i = abs(i - (height - 1)) - 1;
-    }
-    if (j >= width) {
-      j = abs(j - (width - 1)) - 1;
-    }
-  }
-
-  while (i < 0 || j < 0) {
-    if (i < 0) {
-      i = abs((height + i));
-    }
-    if (j < 0) {
-      j = abs((width + j));
-    }
-  }
-  uint* tup = (uint*)malloc(2 * sizeof(uint));
-  tup[0] = i;
-  tup[1] = j;
-  return tup;
-}
 
 // ********** NEW EXTENDED **********
 
