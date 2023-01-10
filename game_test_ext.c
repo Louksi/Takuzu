@@ -5,6 +5,7 @@
 #include <string.h>
 
 #include "game_ext.h"
+#include "game_struct.h"
 
 /* ******* Test Define ******** */
 
@@ -34,7 +35,7 @@ bool test_game_new_ext()
 
   isCorrectGame = (game_get_square(gtest, 0, 0) == S_ONE);
   isCorrectGame = (game_nb_rows(gtest) == TEST_ROWS && game_nb_cols(gtest) == TEST_COLS);
-  //isCorrectGame = (gtest->movments != NULL && gtest->wasted != NULL);
+  isCorrectGame = (gtest->movments != NULL && gtest->wasted != NULL);
   if (!isCorrectGame) {
     game_delete(gtest);
     return false;
@@ -63,10 +64,10 @@ bool test_game_new_empty_ext()
   game gtest = game_new_empty_ext(TEST_ROWS, TEST_COLS, false, false);
   ASSERT(gtest);
 
- /* if (gtest->movments == NULL || gtest->wasted == NULL) {
+  if (gtest->movments == NULL || gtest->wasted == NULL) {
     game_delete(gtest);
     return false;
-  }*/
+  }
 
   for (int i = 0; i < TEST_ROWS; i++) {
     for (int j = 0; j < TEST_COLS; j++) {
