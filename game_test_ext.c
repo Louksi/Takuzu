@@ -51,6 +51,10 @@ bool test_game_new_ext()
       }
     }
   }
+  if (game_nb_cols(gtest) != TEST_COLS || game_nb_rows(gtest) != TEST_ROWS) {
+    game_delete(gtest);
+    return false;
+  }
   if (game_is_unique(gtest) || game_is_wrapping(gtest)) {
     game_delete(gtest);
     return false;
@@ -76,6 +80,11 @@ bool test_game_new_empty_ext()
         return false;
       }
     }
+  }
+
+  if (game_nb_cols(gtest) != TEST_COLS || game_nb_rows(gtest) != TEST_ROWS) {
+    game_delete(gtest);
+    return false;
   }
 
   game_delete(gtest);
@@ -209,13 +218,19 @@ bool test_game_redo()
 
   // TEST ONE REDO
   game_play_move(gtest, 0, 1, S_ZERO);
+  move* m = (move*)malloc(sizeof(move));
+  m = queue_peek_tail(gtest->movments);
   game_undo(gtest);
   game_redo(gtest);
   if (game_get_square(gtest, 0, 1) != S_ZERO) {
     game_delete(gtest);
     return false;
   }
-
+  if (queue_peek_tail(gtest->movments) != m) {
+    game_delete(gtest);
+    return false;
+  }
+  free(m);
   // TEST TWO REDO SAME PLACE
   game_play_move(gtest, 2, 1, S_ZERO);
   game_play_move(gtest, 2, 1, S_ONE);
