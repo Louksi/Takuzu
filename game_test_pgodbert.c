@@ -108,7 +108,7 @@ bool test_game_copy()
   correctWrap = (gtest->wrapping == gtestCopy->wrapping);
   correctUnique = (gtest->unique == gtestCopy->unique);
 
-  if (sameHeight && sameWidth && sameGrid && correctWrap && correctUnique && test_result)
+  if (sameHeight && sameWidth && sameGrid && correctWrap && correctUnique)
     test_result = true;
   else
     test_result = false;
