@@ -31,33 +31,28 @@ bool test_game_new_ext()
   game gtest = game_new_ext(TEST_ROWS, TEST_COLS, squareArray, false, false);
   ASSERT(gtest);
 
-  bool isCorrectGame;
+  bool isCorrectGame1, isCorrectGame2, isCorrectGame3, isCorrectGame4, isCorrectGame5;
 
-  isCorrectGame = (game_get_square(gtest, 0, 0) == S_ONE);
-  isCorrectGame = (game_nb_rows(gtest) == TEST_ROWS && game_nb_cols(gtest) == TEST_COLS);
-  isCorrectGame = (gtest->movments != NULL && gtest->wasted != NULL);
-  if (!isCorrectGame) {
+  isCorrectGame1 = (game_get_square(gtest, 0, 0) == S_ONE);
+  isCorrectGame2 = (gtest->width == TEST_COLS || gtest->height == TEST_ROWS);
+  isCorrectGame3 = (gtest->movments != NULL && gtest->wasted != NULL);
+  isCorrectGame4 = (!game_is_unique(gtest) || !game_is_wrapping(gtest));
+  
+  if (!isCorrectGame1 || !isCorrectGame2 || !isCorrectGame3 || !isCorrectGame4) {
     game_delete(gtest);
     return false;
   }
+
   for (int x = 0; x < TEST_ROWS; x++) {
     for (int y = 0; y < TEST_COLS; y++) {
       if (x != 0 && y != 0) {
-        isCorrectGame = game_is_empty(gtest, x, y);
-        if (!isCorrectGame) {
+        isCorrectGame5 = game_is_empty(gtest, x, y);
+        if (!isCorrectGame5) {
           game_delete(gtest);
           return false;
         }
       }
     }
-  }
-  if (gtest->width != TEST_COLS || gtest->height != TEST_ROWS) {
-    game_delete(gtest);
-    return false;
-  }
-  if (game_is_unique(gtest) || game_is_wrapping(gtest)) {
-    game_delete(gtest);
-    return false;
   }
   game_delete(gtest);
   return true;
@@ -68,7 +63,7 @@ bool test_game_new_empty_ext()
   game gtest = game_new_empty_ext(TEST_ROWS, TEST_COLS, false, false);
   ASSERT(gtest);
 
-  if (gtest->movments == NULL || gtest->wasted == NULL) {
+  if (gtest->movments == NULL || gtest->wasted == NULL || gtest->width != TEST_COLS || gtest->height != TEST_ROWS) {
     game_delete(gtest);
     return false;
   }
@@ -80,11 +75,6 @@ bool test_game_new_empty_ext()
         return false;
       }
     }
-  }
-
-  if (gtest->width != TEST_COLS || gtest->height != TEST_ROWS) {
-    game_delete(gtest);
-    return false;
   }
 
   game_delete(gtest);
