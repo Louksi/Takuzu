@@ -37,7 +37,7 @@ bool test_game_new_ext()
   isCorrectGame2 = (gtest->width == TEST_COLS || gtest->height == TEST_ROWS);
   isCorrectGame3 = (gtest->movments != NULL && gtest->wasted != NULL);
   isCorrectGame4 = (!game_is_unique(gtest) || !game_is_wrapping(gtest));
-  
+
   if (!isCorrectGame1 || !isCorrectGame2 || !isCorrectGame3 || !isCorrectGame4) {
     game_delete(gtest);
     return false;
