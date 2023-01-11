@@ -100,6 +100,7 @@ bool test_game_is_over()
   game gsol = game_default_solution();
   game gtest = game_copy(gsol);
   game gtest2 = game_copy(gsol);
+
   ASSERT(gsol);
   ASSERT(gtest);
   ASSERT(gtest2);
@@ -151,7 +152,7 @@ bool test_game_is_over()
   ASSERT(isUnique);
 
   if (game_is_over(isUnique)) {
-    b = false;
+    return false;
   }
 
   square s2[16] = { 1, 1, 2, 2, 1, 2, 2, 1, 2, 2, 1, 1, 2, 1, 1, 2 };

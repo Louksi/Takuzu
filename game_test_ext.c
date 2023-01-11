@@ -51,7 +51,7 @@ bool test_game_new_ext()
       }
     }
   }
-  if (game_nb_cols(gtest) != TEST_COLS || game_nb_rows(gtest) != TEST_ROWS) {
+  if (gtest->width != TEST_COLS || gtest->height != TEST_ROWS) {
     game_delete(gtest);
     return false;
   }
@@ -82,7 +82,7 @@ bool test_game_new_empty_ext()
     }
   }
 
-  if (game_nb_cols(gtest) != TEST_COLS || game_nb_rows(gtest) != TEST_ROWS) {
+  if (gtest->width != TEST_COLS || gtest->height != TEST_ROWS) {
     game_delete(gtest);
     return false;
   }
