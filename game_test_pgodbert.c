@@ -102,7 +102,7 @@ bool test_game_copy()
 
   bool test_result;
 
-  if (game_equal(gtest, gtestCopy))
+  if (game_equal(gtest, gtestCopy) && gtest->wrapping == gtestCopy->wrapping && gtest->unique == gtestCopy->unique)
     test_result = true;
   else
     test_result = false;
