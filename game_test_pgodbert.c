@@ -100,15 +100,22 @@ bool test_game_copy()
   game gtestCopy = game_copy(gtest);
   ASSERT(gtestCopy);
 
-  bool sameHeight, sameWidth, sameGrid, correctWrap, correctUnique, test_result;
+  //   bool sameHeight, sameWidth, sameGrid, correctWrap, correctUnique, test_result;
 
-  sameHeight = (gtest->height == gtestCopy->height);
-  sameWidth = (gtest->width == gtestCopy->width);
-  sameGrid = game_equal(gtest, gtestCopy);
-  correctWrap = (gtest->wrapping == gtestCopy->wrapping);
-  correctUnique = (gtest->unique == gtestCopy->unique);
+  //   sameHeight = (gtest->height == gtestCopy->height);
+  //   sameWidth = (gtest->width == gtestCopy->width);
+  //   sameGrid = game_equal(gtest, gtestCopy);
+  //   correctWrap = (gtest->wrapping == gtestCopy->wrapping);
+  //   correctUnique = (gtest->unique == gtestCopy->unique);
 
-  if (sameHeight && sameWidth && sameGrid && correctWrap && correctUnique)
+  //   if (sameHeight && sameWidth && sameGrid && correctWrap && correctUnique)
+  //     test_result = true;
+  //   else
+  //     test_result = false;
+
+  bool test_result;
+
+  if (game_equal(gtest, gtestCopy))
     test_result = true;
   else
     test_result = false;
