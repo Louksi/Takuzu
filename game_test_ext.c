@@ -4,7 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-//#include "game.h"
+// #include "game.h"
 #include "game_ext.h"
 #include "game_struct.h"
 
@@ -66,7 +66,7 @@ bool test_game_new_ext()
 
 bool test_game_new_empty_ext()
 {
-  game gtest = game_new_empty_ext(TEST_ROWS, TEST_COLS, false, false);
+  game gtest = game_new_empty_ext(3, 4, false, false);
   ASSERT(gtest);
 
   /*if (gtest->movments == NULL || gtest->wasted == NULL || gtest->width != TEST_COLS || gtest->height != TEST_ROWS) {
