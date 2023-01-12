@@ -99,6 +99,7 @@ bool test_game_copy()
   ASSERT(gtest);
   game gtestCopy = game_copy(gtest);
   ASSERT(gtestCopy);
+  bool test_result;
 
   if (!(gtest->height == gtestCopy->height) || !(gtest->width == gtestCopy->width) || !game_equal(gtest, gtestCopy) || !(gtest->wrapping == gtestCopy->wrapping) || !(gtest->unique == gtestCopy->unique))
       test_result = false;
