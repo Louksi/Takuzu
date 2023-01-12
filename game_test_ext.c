@@ -64,7 +64,7 @@ bool test_game_new_ext()
   return true;
 }
 
-bool test_game_new_empty_ext()
+bool test_game_new_empty_ext() //just cuz
 {
   game gtest = game_new_empty_ext(TEST_ROWS, TEST_COLS, true, true);
   ASSERT(gtest);
