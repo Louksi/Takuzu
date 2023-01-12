@@ -38,7 +38,7 @@ bool test_game_get_number()
   game_set_square(gtest, i, j, play);
   game_set_square(gtestext1, 0, 2, play);
   bool answr1 = (game_get_number(gtest, i, j) == 0);
-  bool answr2 = true;
+  bool answr2 = (game_get_number(gtestext1, 6, 2) == 0);
 
   // bool answr3;
   // game_set_square(gtest1, 2, 2, S_ZERO);
@@ -48,7 +48,13 @@ bool test_game_get_number()
   // }
   // || answr3
 
-  if ((answr1 || answr2) == false) {
+  if ((answr1 == false)) {
+    game_delete(gtest);
+    game_delete(gtestext1);
+    return false;
+  }
+
+  if ((answr2 == false)) {
     game_delete(gtest);
     game_delete(gtestext1);
     return false;
