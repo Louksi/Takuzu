@@ -327,8 +327,7 @@ bool test_game_has_error()
   ASSERT(gtestext1);
   bool answr1 = (game_has_error(gtestext1, 0, 0) != ERROR_CODE);
   bool answr2 = (game_has_error(gtestext1, 1, 1) == ERROR_CODE);
-  bool answr3 = (game_has_error(gtestext1, 0, 3) == ERROR_CODE);
-
+  bool answr3 = (game_has_error(gtestext1, 1, 3) == ERROR_CODE);
   if (!answr1 || !answr2 || !answr3) {
     game_delete(gtestext1);
     return false;
