@@ -203,14 +203,14 @@ int game_get_number(cgame g, uint i, uint j)
   }
 
   square value = g->tab[i][j];
-  if (value == S_EMPTY) {
-    return -1;
-  }
-  else if (value == S_IMMUTABLE_ZERO || value == S_ZERO) {
+  if (value == S_IMMUTABLE_ZERO || value == S_ZERO) {
     return 0;
   }
   else if (value == S_IMMUTABLE_ONE || value == S_ONE) {
     return 1;
+  }
+  else {
+    return -1;
   }
 }
 

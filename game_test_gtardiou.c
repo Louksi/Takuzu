@@ -4,7 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-//include "game.h"
+// include "game.h"
 #include "game_ext.h"
 
 #define ERROR_CODE -8000
@@ -28,27 +28,27 @@ bool test_dummy() { return 1; }
 bool test_game_get_number()
 {
   game gtest1 = game_new_empty();
-  game gtest2 = game_new_empty_ext(2, 4, true, true);
-
   ASSERT(gtest1);
+  game gtest2 = game_new_empty_ext(2, 4, true, true);
   ASSERT(gtest2);
-  bool result1 = true, result2 = true, result3 = true;
 
   square play = S_ZERO;
   uint i = 0, j = 0;
   game_set_square(gtest1, i, j, play);
   game_set_square(gtest2, 0, 2, play);
-  result1 = (game_get_number(gtest1, i, j) == 0);
-  result2 = (game_get_number(gtest2, 2, 2) == 0);  // test if changecoords okay
+  bool answr1 = (game_get_number(gtest1, i, j) == 0);
+  bool answr2 = (game_get_number(gtest2, 2, 2) == 0);  // test if changecoords okay
 
+  bool answr3;
   game_set_square(gtest1, 2, 2, S_ZERO);
   game_set_square(gtest1, 3, 2, S_ONE);
   if (game_get_number(gtest1, 2, 2) != 0 || game_get_number(gtest1, 3, 2) != 1 || game_get_number(gtest1, 1, 2) != -1) {
-    result3 = false;
+    answr3 = false;
   }
+
   game_delete(gtest1);
   game_delete(gtest2);
-  if (result1 == false || result2 == false || result3 == false) {
+  if ((answr1 || answr2 || answr3) == false) {
     return false;
   }
   return true;
@@ -62,106 +62,61 @@ bool test_game_get_next_square()
   ASSERT(gtestext1);
   game gtestext2 = game_new_empty_ext(6, 4, true, false);
   ASSERT(gtestext2);
-
   square playzero = S_ZERO;
   square playone = S_ONE;
 
   uint i = 1, j = 1;
   direction dir = RIGHT;
   int dist = 1;
-
   game_set_square(gtestext1, i, j, playzero);
   game_set_square(gtestext1, i, j + dist, playone);
-
-  if (game_get_next_square(gtestext1, i, j, dir, dist) != game_get_square(gtestext1, i, j + dist)) {
-    game_delete(gtestext1);
-    return false;
-  }
+  bool answr1 = (game_get_next_square(gtestext1, i, j, dir, dist) == game_get_square(gtestext1, i, j + dist));
 
   j = 3;
-
-  if (game_get_next_square(gtestext1, i, j, dir, dist) != -1) {
-    game_delete(gtestext1);
-    return false;
-  }
-
-  if (game_get_next_square(gtestext2, i, j, dir, dist) != game_get_square(gtestext2, i, j + dist)) {
-    game_delete(gtestext2);
-    return false;
-  }
+  bool answr2 = (game_get_next_square(gtestext1, i, j, dir, dist) == -1);
+  bool answr3 = (game_get_next_square(gtestext2, i, j, dir, dist) == game_get_square(gtestext2, i, j + dist));
 
   dist = 2;
   i = 0;
   j = 0;
   dir = UP;
-
-  if (game_get_next_square(gtestext1, i, j, dir, dist) != -1) {
-    game_delete(gtestext1);
-    return false;
-  }
-
-  if (game_get_next_square(gtestext2, i, j, dir, dist) != game_get_square(gtestext2, i - dist, j)) {
-    game_delete(gtestext2);
-    return false;
-  }
+  bool answr4 = (game_get_next_square(gtestext1, i, j, dir, dist) == -1);
+  bool answr5 = (game_get_next_square(gtestext2, i, j, dir, dist) == game_get_square(gtestext2, i - dist, j));
 
   dir = LEFT;
-
-  if (game_get_next_square(gtestext1, i, j, dir, dist) != -1) {
-    game_delete(gtestext1);
-    return false;
-  }
-
-  if (game_get_next_square(gtestext2, i, j, dir, dist) != game_get_square(gtestext2, i, j - dist)) {
-    game_delete(gtestext2);
-    return false;
-  }
+  bool answr6 = (game_get_next_square(gtestext1, i, j, dir, dist) == -1);
+  bool answr7 = (game_get_next_square(gtestext2, i, j, dir, dist) == game_get_square(gtestext2, i, j - dist));
 
   i = 5;
   dir = DOWN;
+  bool answr8 = (game_get_next_square(gtestext1, i, j, dir, dist) == -1);
+  bool answr9 = (game_get_next_square(gtestext2, i, j, dir, dist) == game_get_square(gtestext2, i + dist, j));
 
-  if (game_get_next_square(gtestext1, i, j, dir, dist) != -1) {
+  j = 3;
+  dir = RIGHT;
+  dist = 1;
+  bool answr10 = (game_get_next_square(gtestext2, i, j, dir, dist) == game_get_square(gtestext2, 0, 0));
+
+  i = 0;
+  j = 0;
+  dir = LEFT;
+  dist = 1;
+  bool answr11 = (game_get_next_square(gtestext2, i, j, dir, dist) == game_get_square(gtestext2, 5, 3));
+
+  j = 3;
+  dir = RIGHT;
+  dist = 1;
+  bool answr12 = (game_get_next_square(gtestext2, i, j, dir, dist) == game_get_square(gtestext2, 5, 0));
+
+  i = 5;
+  j = 0;
+  dir = LEFT;
+  dist = 1;
+  bool answr13 = (game_get_next_square(gtestext2, i, j, dir, dist) == game_get_square(gtestext2, 0, 3));
+
+  if ((answr1 || answr2 || answr3 || answr4 || answr5 || answr6 || answr7 || answr8 || answr9 || answr10 || answr11 ||
+       answr12 || answr13) == false) {
     game_delete(gtestext1);
-    return false;
-  }
-
-  if (game_get_next_square(gtestext2, i, j, dir, dist) != game_get_square(gtestext2, i + dist, j)) {
-    game_delete(gtestext2);
-    return false;
-  }
-
-  i = 5;
-  j = 3;
-  dir = RIGHT;
-  dist = 1;
-  if (game_get_next_square(gtestext2, i, j, dir, dist) != game_get_square(gtestext2, 0, 0)) {
-    game_delete(gtestext2);
-    return false;
-  }
-
-  i = 0;
-  j = 0;
-  dir = LEFT;
-  dist = 1;
-  if (game_get_next_square(gtestext2, i, j, dir, dist) != game_get_square(gtestext2, 5, 3)) {
-    game_delete(gtestext2);
-    return false;
-  }
-
-  i = 0;
-  j = 3;
-  dir = RIGHT;
-  dist = 1;
-  if (game_get_next_square(gtestext2, i, j, dir, dist) != game_get_square(gtestext2, 5, 0)) {
-    game_delete(gtestext2);
-    return false;
-  }
-
-  i = 5;
-  j = 0;
-  dir = LEFT;
-  dist = 1;
-  if (game_get_next_square(gtestext2, i, j, dir, dist) != game_get_square(gtestext2, 0, 3)) {
     game_delete(gtestext2);
     return false;
   }
@@ -179,17 +134,14 @@ bool test_game_get_next_number()
   ASSERT(gtestext1);
   game gtestext2 = game_new_empty_ext(6, 4, true, false);
   ASSERT(gtestext2);
-
   square playzero = S_ZERO;
   square playone = S_ONE;
 
   uint i = 1, j = 1;
   direction dir = RIGHT;
   int dist = 1;
-
   game_set_square(gtestext1, i, j, playzero);
   game_set_square(gtestext1, i, j + dist, playone);
-
   bool answr1 = (game_get_next_number(gtestext1, i, j, dir, dist) == game_get_number(gtestext1, i, j + dist));
 
   j = 3;
@@ -212,7 +164,6 @@ bool test_game_get_next_number()
   bool answr8 = (game_get_next_number(gtestext1, i, j, dir, dist) == -1);
   bool answr9 = (game_get_next_number(gtestext2, i, j, dir, dist) == game_get_number(gtestext2, i + dist, j));
 
-  i = 5;
   j = 3;
   dir = RIGHT;
   dist = 1;
@@ -224,7 +175,6 @@ bool test_game_get_next_number()
   dist = 1;
   bool answr11 = (game_get_next_number(gtestext2, i, j, dir, dist) == game_get_number(gtestext2, 5, 3));
 
-  i = 0;
   j = 3;
   dir = RIGHT;
   dist = 1;
@@ -257,20 +207,13 @@ bool test_game_is_empty()
   uint j = 0, i = 0;
   square play = S_EMPTY;
   game_set_square(gtestext1, i, j, play);
-
-  bool answr = game_is_empty(gtestext1, i, j);
-
-  if (answr == false) {
-    game_delete(gtestext1);
-    return false;
-  }
+  bool answr1 = game_is_empty(gtestext1, i, j);
 
   play = S_ZERO;
   game_set_square(gtestext1, i, j, play);
-
   bool answr2 = game_is_empty(gtestext1, i, j);
 
-  if (answr2 == true) {
+  if (answr1 == false || answr2 == true) {
     game_delete(gtestext1);
     return false;
   }
@@ -324,62 +267,33 @@ bool test_game_is_immutable()
 
 bool test_game_has_error()
 {
-  game gtestext1 = game_new_empty_ext(6, 4, false, false);
+  square array1[24] = { S_EMPTY, S_EMPTY, S_EMPTY, S_ONE,   S_EMPTY, S_ONE,   S_ONE,   S_ONE,
+                        S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
+                        S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY };
+  game gtestext1 = game_new_ext(6, 4, array1, false, false);
   ASSERT(gtestext1);
 
-  square playzero = S_ZERO;
-  square playone = S_ONE;
+  bool answr1 = (game_has_error(gtestext1, 0, 0) != ERROR_CODE);
+  bool answr2 = (game_has_error(gtestext1, 1, 1) == ERROR_CODE);
+  bool answr3 = (game_has_error(gtestext1, 0, 3) == ERROR_CODE);
 
-  game_set_square(gtestext1, 1, 1, playzero);
-  game_set_square(gtestext1, 1, 2, playzero);
-  game_set_square(gtestext1, 1, 3, playzero);
-  game_set_square(gtestext1, 0, 3, playzero);
-  game_set_square(gtestext1, 2, 3, playzero);
-
-  if (game_has_error(gtestext1, 0, 0) == ERROR_CODE) {
-    game_delete(gtestext1);
-    return false;
-  }
-
-  if (game_has_error(gtestext1, 1, 1) != ERROR_CODE) {
-    game_delete(gtestext1);
-    return false;
-  }
-
-  if (game_has_error(gtestext1, 0, 3) != ERROR_CODE) {
+  if ((answr1 || answr2 || answr3) == false) {
     game_delete(gtestext1);
     return false;
   }
 
   game_delete(gtestext1);
 
-  game gtestext2 = game_new_empty_ext(6, 4, true, true);
+  square array2[24] = { S_EMPTY, S_EMPTY, S_ZERO,  S_EMPTY, S_ZERO, S_EMPTY, S_ZERO, S_ZERO, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
+                        S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_ZERO, S_ONE,   S_ZERO, S_ONE,  S_ZERO,  S_ONE,   S_ZERO,  S_ONE };
+  game gtestext2 = game_new_ext(6, 4, array2, true, true);
   ASSERT(gtestext2);
 
-  game_set_square(gtestext2, 1, 0, playzero);
-  game_set_square(gtestext2, 1, 2, playzero);
-  game_set_square(gtestext2, 1, 3, playzero);
-  game_set_square(gtestext2, 0, 2, playzero);
-  game_set_square(gtestext2, 4, 0, playzero);
-  game_set_square(gtestext2, 4, 1, playone);
-  game_set_square(gtestext2, 4, 2, playzero);
-  game_set_square(gtestext2, 4, 3, playone);
-  game_set_square(gtestext2, 5, 0, playzero);
-  game_set_square(gtestext2, 5, 1, playone);
-  game_set_square(gtestext2, 5, 2, playzero);
-  game_set_square(gtestext2, 5, 3, playone);
+  bool answr4 = (game_has_error(gtestext2, 1, 0) != ERROR_CODE);
+  bool answr5 = (game_has_error(gtestext2, 0, 2) == ERROR_CODE);
+  bool answr6 = (game_has_error(gtestext2, 4, 0) == ERROR_CODE);
 
-  if (game_has_error(gtestext2, 1, 0) != ERROR_CODE) {
-    game_delete(gtestext2);
-    return false;
-  }
-
-  if (game_has_error(gtestext2, 0, 2) != ERROR_CODE) {
-    game_delete(gtestext2);
-    return false;
-  }
-
-  if (game_has_error(gtestext2, 4, 0) != ERROR_CODE) {
+  if ((answr4 || answr5 || answr6) == false) {
     game_delete(gtestext2);
     return false;
   }
@@ -394,36 +308,25 @@ bool test_game_check_move()
 {
   game gtestext1 = game_new_empty_ext(4, 4, false, false);
   ASSERT(gtestext1);
-
   game gtestext2 = game_new_empty_ext(4, 4, true, false);
   ASSERT(gtestext2);
 
   uint i = 9, j = 9;
   square play = S_ONE;
-
-  if (game_check_move(gtestext1, i, j, play) != false) {
-    game_delete(gtestext1);
-    return false;
-  }
-
-  if (game_check_move(gtestext2, i, j, play) != true) {
-    game_delete(gtestext1);
-    return false;
-  }
+  bool answr1 = (game_check_move(gtestext1, i, j, play) == false);
+  bool answr2 = (game_check_move(gtestext2, i, j, play) == true);
 
   i = 0, j = 1;
   square playimmut = S_IMMUTABLE_ONE;
   game_set_square(gtestext1, i, j, playimmut);
-
-  if (game_check_move(gtestext1, i, j, play) != false) {
-    game_delete(gtestext1);
-    return false;
-  }
+  bool answr3 = (game_check_move(gtestext1, i, j, play) == false);
 
   i = 3;
+  bool answr4 = (game_check_move(gtestext1, i, j, playimmut) == false);
 
-  if (game_check_move(gtestext1, i, j, playimmut) != false) {
+  if ((answr1 || answr2 || answr3 || answr4) == false) {
     game_delete(gtestext1);
+    game_delete(gtestext2);
     return false;
   }
 
