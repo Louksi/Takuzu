@@ -95,22 +95,21 @@ bool test_game_new_empty()
 
 bool test_game_copy()
 {
-    game gtest = game_new_empty();
-    ASSERT(gtest);
-    game gtestCopy = game_copy(gtest);
-    ASSERT(gtestCopy);
+    game old = game_new_empty();
+    ASSERT(old);
+    game new = game_copy(old);
+    ASSERT(new);
     bool test_result;
 
     if ((game_nb_cols(old) != game_nb_cols(new)) || (game_nb_rows(old) != game_nb_rows(new)) || (game_is_wrapping(old) != game_is_wrapping(new)) ||
-     (game_is_unique(old) != game_is_unique(new))) {
+     (game_is_unique(old) != game_is_unique(new)))
         test_result = false;
     else
         test_result = true;
 
-    }
     
-    game_delete(gtest);
-    game_delete(gtestCopy);
+    game_delete(old);
+    game_delete(new);
     return test_result;
 //   game old = game_default();
 //   game new = game_copy(old);
