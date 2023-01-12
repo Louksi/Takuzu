@@ -125,8 +125,8 @@ bool test_game_copy()
     return false;
   }
 
-  if ((old->height != new->height) || (old->width != new->width) || (old->wrapping != new->wrapping) ||
-      (old->unique != new->unique)) {
+  if ((game_nb_cols(old) != game_nb_cols(new)) || (game_nb_rows(old) != game_nb_rows(new)) || (game_is_wrapping(old) != game_is_wrapping(new)) ||
+      (game_is_unique(old) != game_is_unique(new))) {
     game_delete(old);
     game_delete(new);
     return false;
