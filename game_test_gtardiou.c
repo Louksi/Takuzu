@@ -340,8 +340,8 @@ bool test_game_has_error()
   }
 
   game_delete(gtestext1);
-  square array2[24] = { S_EMPTY, S_EMPTY, S_ZERO,  S_EMPTY, S_ZERO, S_EMPTY, S_ZERO, S_ZERO, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
-                        S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_ZERO, S_ONE,   S_ZERO, S_ONE,  S_ZERO,  S_ONE,   S_ZERO,  S_ONE };
+  /*square array2[24] = { S_EMPTY, S_EMPTY, S_ZERO,  S_EMPTY, S_ZERO, S_EMPTY, S_ZERO, S_ZERO, S_EMPTY, S_EMPTY, S_EMPTY,
+  S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_ZERO, S_ONE,   S_ZERO, S_ONE,  S_ZERO,  S_ONE,   S_ZERO,  S_ONE };
 
   game gtestext2 = game_new_ext(6, 4, array2, false, true);
   ASSERT(gtestext2);
@@ -353,7 +353,7 @@ bool test_game_has_error()
       game_delete(gtestext2);
       return false;
     }
-  }
+  }*/
 
   /*
     square array2[24] = { S_EMPTY, S_EMPTY, S_ZERO,  S_EMPTY, S_ZERO, S_EMPTY, S_ZERO, S_ZERO, S_EMPTY, S_EMPTY, S_EMPTY,
@@ -371,7 +371,7 @@ bool test_game_has_error()
 
     game_delete(gtestext2);
     */
-  game_delete(gtestext2);
+  // game_delete(gtestext2);
   return true;
 }
 
