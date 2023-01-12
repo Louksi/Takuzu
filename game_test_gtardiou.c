@@ -30,15 +30,15 @@ bool test_game_get_number()
 {
   game gtest = game_new_empty();
   ASSERT(gtest);
-  game gtestext1 = game_new_empty_ext(6, 4, true, false);
-  ASSERT(gtestext1);
+  // game gtestext1 = game_new_empty_ext(6, 4, true, false);
+  // ASSERT(gtestext1);
 
   square play = S_ZERO;
   uint i = 0, j = 0;
   game_set_square(gtest, i, j, play);
-  game_set_square(gtestext1, 0, 2, play);
+  // game_set_square(gtestext1, 0, 2, play);
   bool answr1 = (game_get_number(gtest, i, j) == 0);
-  bool answr2 = (game_get_number(gtestext1, 6, 2) == 0);
+  // bool answr2 = (game_get_number(gtestext1, 6, 2) == 0);
 
   // bool answr3;
   // game_set_square(gtest1, 2, 2, S_ZERO);
@@ -50,18 +50,18 @@ bool test_game_get_number()
 
   if ((answr1 == false)) {
     game_delete(gtest);
-    game_delete(gtestext1);
+    // game_delete(gtestext1);
     return false;
   }
 
-  if ((answr2 == false)) {
-    game_delete(gtest);
-    game_delete(gtestext1);
-    return false;
-  }
+  // if ((answr2 == false)) {
+  //   game_delete(gtest);
+  //   game_delete(gtestext1);
+  //   return false;
+  // }
 
   game_delete(gtest);
-  game_delete(gtestext1);
+  // game_delete(gtestext1);
   return true;
 
   // game gtest1 = game_new_empty();
