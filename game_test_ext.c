@@ -10,8 +10,8 @@
 
 /* ******* Test Define ******** */
 
-#define TEST_ROWS 5
-#define TEST_COLS 7
+#define TEST_ROWS 6
+#define TEST_COLS 8
 
 /* ********** ASSERT ********** */
 
@@ -66,10 +66,10 @@ bool test_game_new_ext()
 
 bool test_game_new_empty_ext()
 {
-  game gtest = game_new_empty_ext(3, 4, true, true);
+  game gtest = game_new_empty_ext(TEST_ROWS, TEST_COLS, true, true);
   ASSERT(gtest);
 
-  /*if (game_nb_cols(gtest) != TEST_COLS || game_nb_rows(gtest) != TEST_ROWS) {
+  if (game_nb_cols(gtest) != TEST_COLS || game_nb_rows(gtest) != TEST_ROWS) {
     game_delete(gtest);
     return false;
   }
@@ -81,7 +81,7 @@ bool test_game_new_empty_ext()
         return false;
       }
     }
-  }*/
+  }
 
   game_delete(gtest);
   return true;
