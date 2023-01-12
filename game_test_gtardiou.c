@@ -332,6 +332,7 @@ bool test_game_is_immutable()
   uint i = 0, j = 2;
   square play = S_IMMUTABLE_ONE;
   game_set_square(gtestext1, i, j, play);
+  bool answr = game_is_immutable(gtestext1, i, j);
 
   j = 0;
   bool answr2 = game_is_immutable(gtestext1, i, j);
@@ -346,7 +347,6 @@ bool test_game_is_immutable()
 
   j = 6;
   bool answr4 = game_is_immutable(gtestext1, i, j);
-
 
   i = 6;
   j = 2;
