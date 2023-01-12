@@ -330,7 +330,7 @@ bool test_game_has_error()
   bool answr3 = (game_has_error(gtestext1, 1, 3) == ERROR_CODE);
 
   // printf("%d %d %d\n", answr1, answr2, answr3);
-  if (answr1 == false || answr2 == false || answr3 == false) {
+  if ((answr1 || answr2 || answr3) == false) {
     game_delete(gtestext1);
     return false;
   }
