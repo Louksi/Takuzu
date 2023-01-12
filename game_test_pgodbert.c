@@ -107,6 +107,8 @@ bool test_game_copy()
     else
         test_result = true;
 
+    }
+    
     game_delete(gtest);
     game_delete(gtestCopy);
     return test_result;
