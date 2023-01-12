@@ -325,10 +325,9 @@ bool test_game_has_error()
   game gtestext1 = game_new_ext(6, 4, array1, false, false);
 
   ASSERT(gtestext1);
-
-  bool answr1 = (game_has_error(gtestext1, 1, 1) != ERROR_CODE);
-  bool answr2 = (game_has_error(gtestext1, 0, 0) == ERROR_CODE);
-  bool answr3 = (game_has_error(gtestext1, 0, 1) == ERROR_CODE);
+  bool answr1 = (game_has_error(gtestext1, 0, 0) != ERROR_CODE);
+  bool answr2 = (game_has_error(gtestext1, 1, 1) == ERROR_CODE);
+  bool answr3 = (game_has_error(gtestext1, 0, 3) == ERROR_CODE);
 
   if (!answr1 || !answr2 || !answr3) {
     game_delete(gtestext1);
