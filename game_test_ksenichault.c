@@ -4,11 +4,11 @@
 #include <stdlib.h>
 #include <string.h>
 
-//#include "game.h"
-//#include "game_aux.h"
+// #include "game.h"
+// #include "game_aux.h"
 #include "game_ext.h"
 #include "game_struct.h"
-//#include "queue.h"
+// #include "queue.h"
 
 /* ********** ASSERT ********** */
 
@@ -168,6 +168,14 @@ bool test_game_is_over()
     }
   }
   */
+
+  square s[8] = { 1, 2, 1, 2, 1, 2, 1, 2 };
+  game isUnique = game_new_ext(2, 4, s, false, true);
+  ASSERT(isUnique);
+  if (game_is_unique(isUnique) && game_is_over(isUnique)) {
+    b = false;
+  }
+
   square s2[16] = { 1, 1, 2, 2, 1, 2, 2, 1, 2, 2, 1, 1, 2, 1, 1, 2 };
   game isWrapped = game_new_ext(2, 8, s2, true, false);
   ASSERT(isWrapped);
@@ -178,7 +186,7 @@ bool test_game_is_over()
   game_delete(gsol);
   game_delete(gtest);
   game_delete(gtest2);
-  //game_delete(isUnique);
+  game_delete(isUnique);
   game_delete(isWrapped);
   return b;
 }
