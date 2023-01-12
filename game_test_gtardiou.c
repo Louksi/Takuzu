@@ -5,6 +5,7 @@
 #include <string.h>
 
 // include "game.h"
+#include "game_aux.h"
 #include "game_ext.h"
 
 #define ERROR_CODE -8000
