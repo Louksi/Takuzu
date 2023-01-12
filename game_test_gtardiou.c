@@ -335,20 +335,10 @@ bool test_game_has_error()
     return false;
   }
 
-  /*game_delete(gtestext1);
-  bool answr1 = (game_has_error(gtestext1, 0, 0) != ERROR_CODE);
-  bool answr2 = (game_has_error(gtestext1, 1, 1) == ERROR_CODE);
-  bool answr3 = (game_has_error(gtestext1, 0, 3) != ERROR_CODE);
-  printf("%d %d %d\n",answr1, answr2,answr3)
-  if ((answr1 || answr2 || answr3) == false) {
-    game_delete(gtestext1);
-    return false;
-  }*/
-
   game_delete(gtestext1);
 
-  /*square array2[24] = { S_EMPTY, S_EMPTY, S_ZERO,  S_EMPTY, S_ZERO, S_EMPTY, S_ZERO, S_ZERO, S_EMPTY, S_EMPTY, S_EMPTY,
-  S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_ZERO, S_ONE,   S_ZERO, S_ONE,  S_ZERO,  S_ONE,   S_ZERO,  S_ONE };
+  square array2[24] = { S_EMPTY, S_EMPTY, S_ZERO,  S_EMPTY, S_ZERO, S_EMPTY, S_ZERO, S_ZERO, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
+                        S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_ZERO, S_ONE,   S_ZERO, S_ONE,  S_ZERO,  S_ONE,   S_ZERO,  S_ONE };
 
   game gtestext2 = game_new_ext(6, 4, array2, false, true);
   ASSERT(gtestext2);
@@ -356,11 +346,11 @@ bool test_game_has_error()
     bool answr4 = (game_has_error(gtestext2, 1, 2) != ERROR_CODE);
     bool answr5 = (game_has_error(gtestext2, 4, 2) == ERROR_CODE);
     bool answr6 = (game_has_error(gtestext2, 4, 0) == ERROR_CODE);
-    if (!answr4 || !answr5 || !answr6) {
+    if ((answr4 || answr5 || answr6) == false) {
       game_delete(gtestext2);
       return false;
     }
-  }*/
+  }
 
   /*
     square array2[24] = { S_EMPTY, S_EMPTY, S_ZERO,  S_EMPTY, S_ZERO, S_EMPTY, S_ZERO, S_ZERO, S_EMPTY, S_EMPTY, S_EMPTY,
