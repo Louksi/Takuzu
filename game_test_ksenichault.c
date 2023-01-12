@@ -95,8 +95,6 @@ bool test_game_play_move()
   return true;
 }
 
-
-
 bool test_game_is_over()
 {
   game gsol = game_default_solution();

@@ -3,7 +3,8 @@
 #include <stdlib.h>
 
 #include "game.h"
-#include "game_aux.h"
+
+//#include "game_aux.h"
 #include "queue.h"
 
 // ********** GAME STRUCTURE **********

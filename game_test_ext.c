@@ -4,11 +4,9 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "game.h"
 #include "game_ext.h"
 #include "game_struct.h"
-#include "game.h"
-
-
 
 /* ******* Test Define ******** */
 
@@ -42,7 +40,7 @@ bool test_game_new_ext()
   bool isCorrectGame1, isCorrectGame4, isCorrectGame5;
 
   isCorrectGame1 = (game_get_square(gtest, 0, 0) == S_ONE);
-  //isCorrectGame3 = (gtest->movments != NULL && gtest->wasted != NULL);
+  // isCorrectGame3 = (gtest->movments != NULL && gtest->wasted != NULL);
   isCorrectGame4 = (!game_is_unique(gtest) || !game_is_wrapping(gtest));
 
   if (!isCorrectGame1 || !isCorrectGame4) {
@@ -61,7 +59,7 @@ bool test_game_new_ext()
       }
     }
   }
-  
+
   game_delete(gtest);
   return true;
 }
