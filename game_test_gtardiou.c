@@ -319,12 +319,11 @@ bool test_game_is_immutable()
 
 bool test_game_has_error()
 {
-  /*square array1[24] = { S_EMPTY, S_EMPTY, S_EMPTY, S_ONE,   S_EMPTY, S_ONE,   S_ONE,   S_ONE,
+  square array1[24] = { S_EMPTY, S_EMPTY, S_EMPTY, S_ONE,   S_EMPTY, S_ONE,   S_ONE,   S_ONE,
                         S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
                         S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY };
   game gtestext1 = game_new_ext(6, 4, array1, false, false);
-  */
-  game gtestext1 = game_new_empty();
+
   game_set_square(gtestext1, 0, 0, S_ZERO);
   game_set_square(gtestext1, 0, 1, S_ZERO);
   game_set_square(gtestext1, 0, 2, S_ZERO);
