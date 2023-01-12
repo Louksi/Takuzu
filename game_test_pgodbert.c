@@ -107,10 +107,28 @@ bool test_game_copy()
   else
     test_result = true;
 
-    
+  if (!test_result) {
     game_delete(old);
     game_delete(new);
-    return test_result;
+    return false;
+  }
+
+  game old2 = game_new_empty_ext(4, 2, true, true);
+  ASSERT(old2);
+  game new2 = game_copy(old2);
+  ASSERT(new2);
+
+  if ((game_nb_cols(old2) != game_nb_cols(new2)) || (game_nb_rows(old2) != game_nb_rows(new2)) ||
+      (game_is_wrapping(old2) != game_is_wrapping(new2)) || (game_is_unique(old2) != game_is_unique(new2)))
+    test_result = false;
+  else
+    test_result = true;
+
+  game_delete(old);
+  game_delete(new);
+  game_delete(old2);
+  game_delete(new2);
+  return test_result;
 }
 
 bool test_game_equal()
