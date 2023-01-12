@@ -288,7 +288,6 @@ bool game_is_empty(cgame g, uint i, uint j)
 bool game_is_immutable(cgame g, uint i, uint j)
 {
   checkparams(g, i, j);
-  printf("\nstart %d, %d\n", i, j);
 
   if (g->wrapping == true && (i >= g->height || j >= g->width)) {
     uint* tup = changecoords(g->height, g->width, i, j);
@@ -296,7 +295,6 @@ bool game_is_immutable(cgame g, uint i, uint j)
     j = tup[1];
     free(tup);
   }
-  printf("end %d, %d\n", i, j);
 
   square value = g->tab[i][j];
 
