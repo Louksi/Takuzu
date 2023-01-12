@@ -324,10 +324,6 @@ bool test_game_has_error()
                         S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY };
   game gtestext1 = game_new_ext(6, 4, array1, false, false);
 
-  game_set_square(gtestext1, 0, 0, S_ZERO);
-  game_set_square(gtestext1, 0, 1, S_ZERO);
-  game_set_square(gtestext1, 0, 2, S_ZERO);
-
   ASSERT(gtestext1);
 
   bool answr1 = (game_has_error(gtestext1, 1, 1) != ERROR_CODE);
@@ -340,6 +336,7 @@ bool test_game_has_error()
   }
 
   game_delete(gtestext1);
+
   /*square array2[24] = { S_EMPTY, S_EMPTY, S_ZERO,  S_EMPTY, S_ZERO, S_EMPTY, S_ZERO, S_ZERO, S_EMPTY, S_EMPTY, S_EMPTY,
   S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_ZERO, S_ONE,   S_ZERO, S_ONE,  S_ZERO,  S_ONE,   S_ZERO,  S_ONE };
 
