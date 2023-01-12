@@ -36,13 +36,12 @@ int main(void)
   uint i, j;
   square toPlace;
   bool isCommandValid = false;
-  game g = game_default();
+  square s[8] = { 1, 2, 1, 2, 1, 2, 1, 0 };
+  game gtest = game_new_ext(2, 4, s, false, true);
+  game g = game_new_ext(2, 4, s, false, true);
+  square squareArray[2 * 3] = { S_ONE, S_ZERO, S_ZERO, S_ZERO, S_ONE, S_ZERO };
 
-  // square s[8] = { 0, 0, 0, 0, 3, 0, 0, 0 };
-  // game g=game_new_empty_ext(6, 4, true, true);
-  // game isUnique = game_new_empty();
-  // game_delete(isUnique);
-
+  game_print(gtest);
   while (!game_is_over(g)) {
     game_print(g);
     /*printf("%d\n", game_get_next_square(g, 0, 0, UP, 1));
