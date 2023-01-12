@@ -174,6 +174,7 @@ bool test_game_get_next_number()
   square playzero = S_ZERO;
   square playone = S_ONE;
 
+  // Check a valid and basic next number
   uint i = 1, j = 1;
   direction dir = RIGHT;
   int dist = 1;
@@ -281,12 +282,12 @@ bool test_game_is_immutable()
   game_set_square(gtestext1, i, j, play2);
 
   bool answr3 = game_is_immutable(gtestext1, i, j);
+
+  // Check with wrapping: in a row, then in a column
+
+  j = 6;
+  bool answr4 = game_is_immutable(gtestext1, i, j);
   /*
-    // Check with wrapping: in a row, then in a column
-
-    j = 6;
-    bool answr4 = game_is_immutable(gtestext1, i, j);
-
     i = 6;
     j = 2;
     bool answr5 = game_is_immutable(gtestext1, i, j);
@@ -296,7 +297,7 @@ bool test_game_is_immutable()
       return EXIT_FAILURE;
     } */
 
-  if ((answr || answr3) == false || answr2 == true) {
+  if ((answr || answr3 || answr4) == false || answr2 == true) {
     game_delete(gtestext1);
     return EXIT_FAILURE;
   }
