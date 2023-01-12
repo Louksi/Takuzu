@@ -319,17 +319,23 @@ bool test_game_is_immutable()
 
 bool test_game_has_error()
 {
-  square array1[24] = { S_EMPTY, S_EMPTY, S_EMPTY, S_ONE,   S_EMPTY, S_ONE,   S_ONE,   S_ONE,
+  /*square array1[24] = { S_EMPTY, S_EMPTY, S_EMPTY, S_ONE,   S_EMPTY, S_ONE,   S_ONE,   S_ONE,
                         S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
                         S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY };
   game gtestext1 = game_new_ext(6, 4, array1, false, false);
+  */
+  game gtestext1 = game_new_empty();
+  game_set_square(gtestext1, 0, 0, S_ZERO);
+  game_set_square(gtestext1, 0, 1, S_ZERO);
+  game_set_square(gtestext1, 0, 2, S_ZERO);
+
   ASSERT(gtestext1);
 
-  bool answr1 = (game_has_error(gtestext1, 0, 0) != ERROR_CODE);
-  bool answr2 = (game_has_error(gtestext1, 1, 1) == ERROR_CODE);
-  bool answr3 = (game_has_error(gtestext1, 0, 3) == ERROR_CODE);
+  bool answr1 = (game_has_error(gtestext1, 1, 1) != ERROR_CODE);
+  bool answr2 = (game_has_error(gtestext1, 0, 0) == ERROR_CODE);
+  bool answr3 = (game_has_error(gtestext1, 0, 1) == ERROR_CODE);
 
-  if ((answr1 || answr2 || answr3) == false) {
+  if (!answr1 || !answr2 || !answr3) {
     game_delete(gtestext1);
     return false;
   }
@@ -338,13 +344,18 @@ bool test_game_has_error()
   square array2[24] = { S_EMPTY, S_EMPTY, S_ZERO,  S_EMPTY, S_ZERO, S_EMPTY, S_ZERO, S_ZERO, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
                         S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_ZERO, S_ONE,   S_ZERO, S_ONE,  S_ZERO,  S_ONE,   S_ZERO,  S_ONE };
 
-  game gtestext2 = game_new_ext(6, 4, array2, true, true);
+  game gtestext2 = game_new_ext(6, 4, array2, false, true);
   ASSERT(gtestext2);
-  if (game_is_unique(gtestext2) &&
-      (!game_has_error(gtestext2, 0, 2) || !game_has_error(gtestext2, 1, 0) || !game_has_error(gtestext2, 4, 0))) {
-    game_delete(gtestext2);
-    return false;
+  if (game_is_unique(gtestext2)) {
+    bool answr4 = (game_has_error(gtestext2, 1, 2) != ERROR_CODE);
+    bool answr5 = (game_has_error(gtestext2, 4, 2) == ERROR_CODE);
+    bool answr6 = (game_has_error(gtestext2, 4, 0) == ERROR_CODE);
+    if (!answr4 || !answr5 || !answr6) {
+      game_delete(gtestext2);
+      return false;
+    }
   }
+
   /*
     square array2[24] = { S_EMPTY, S_EMPTY, S_ZERO,  S_EMPTY, S_ZERO, S_EMPTY, S_ZERO, S_ZERO, S_EMPTY, S_EMPTY, S_EMPTY,
     S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_ZERO, S_ONE,   S_ZERO, S_ONE,  S_ZERO,  S_ONE,   S_ZERO,  S_ONE }; game
@@ -361,6 +372,7 @@ bool test_game_has_error()
 
     game_delete(gtestext2);
     */
+  game_delete(gtestext2);
   return true;
 }
 
