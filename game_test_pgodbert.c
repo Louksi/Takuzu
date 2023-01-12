@@ -95,20 +95,46 @@ bool test_game_new_empty()
 
 bool test_game_copy()
 {
-  game gtest = game_new_empty();
-  ASSERT(gtest);
-  game gtestCopy = game_copy(gtest);
-  ASSERT(gtestCopy);
-  bool test_result;
+//   game gtest = game_new_empty();
+//   ASSERT(gtest);
+//   game gtestCopy = game_copy(gtest);
+//   ASSERT(gtestCopy);
+//   bool test_result;
 
-  if (!(gtest->height == gtestCopy->height) || !(gtest->width == gtestCopy->width) || !game_equal(gtest, gtestCopy) || !(gtest->wrapping == gtestCopy->wrapping) || !(gtest->unique == gtestCopy->unique))
-      test_result = false;
-  else
-      test_result = true;
+//   if (!(gtest->height == gtestCopy->height) || !(gtest->width == gtestCopy->width) || !game_equal(gtest, gtestCopy) || !(gtest->wrapping == gtestCopy->wrapping) || !(gtest->unique == gtestCopy->unique))
+//       test_result = false;
+//   else
+//       test_result = true;
 
-  game_delete(gtest);
-  game_delete(gtestCopy);
-  return test_result;
+//   game_delete(gtest);
+//   game_delete(gtestCopy);
+//   return test_result;
+  game old = game_default();
+  game new = game_copy(old);
+
+  if (new == NULL) {
+    game_delete(old);
+    game_delete(new);
+    return false;
+  }
+
+  if (!game_equal(old, new)) {
+    game_delete(old);
+    game_delete(new);
+    return false;
+  }
+
+  if ((old->height != new->height) || (old->width != new->width) || (old->wrapping != new->wrapping) ||
+      (old->unique != new->unique)) {
+    game_delete(old);
+    game_delete(new);
+    return false;
+  }
+
+  game_delete(old);
+  game_delete(new);
+  return true;
+
 }
 
 bool test_game_equal()
