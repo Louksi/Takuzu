@@ -7,7 +7,6 @@
 #include "game_aux.h"
 #include "game_struct.h"
 
-
 // ********** NEW EXTENDED **********
 
 game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bool unique)

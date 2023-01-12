@@ -31,6 +31,11 @@ bool test_game_new_ext()
   game gtest = game_new_ext(TEST_ROWS, TEST_COLS, squareArray, false, false);
   ASSERT(gtest);
 
+  if (gtest->width != TEST_COLS || gtest->height != TEST_ROWS) {
+    game_delete(gtest);
+    return false;
+  }
+
   bool isCorrectGame1, isCorrectGame2, isCorrectGame3, isCorrectGame4, isCorrectGame5;
 
   isCorrectGame1 = (game_get_square(gtest, 0, 0) == S_ONE);
@@ -54,6 +59,7 @@ bool test_game_new_ext()
       }
     }
   }
+
   game_delete(gtest);
   return true;
 }

@@ -345,11 +345,21 @@ bool test_game_is_immutable()
     return EXIT_FAILURE;
   }
 
-  i = 6;
-  j = 2;
+  // Check with wrapping: in a row, then in a column
+
+  j = 6;
   bool answr3 = game_is_immutable(gtestext1, i, j);
 
   if (answr3 == false) {
+    game_delete(gtestext1);
+    return EXIT_FAILURE;
+  }
+
+  i = 6;
+  j = 2;
+  bool answr4 = game_is_immutable(gtestext1, i, j);
+
+  if (answr4 == false) {
     game_delete(gtestext1);
     return EXIT_FAILURE;
   }
