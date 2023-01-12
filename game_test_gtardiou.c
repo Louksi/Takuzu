@@ -296,7 +296,7 @@ bool test_game_is_immutable()
       return EXIT_FAILURE;
     } */
 
-  if ((answr || answr3) || answr2 == true) {
+  if ((answr || answr3) == false || answr2 == true) {
     game_delete(gtestext1);
     return EXIT_FAILURE;
   }
