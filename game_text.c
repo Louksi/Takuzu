@@ -39,7 +39,7 @@ int main(void)
   square s[8] = { 1, 2, 1, 2, 1, 2, 1, 0 };
   game gtest = game_new_ext(2, 4, s, false, true);
   game g = game_new_ext(2, 4, s, false, true);
-  square squareArray[2 * 3] = { S_ONE, S_ZERO, S_ZERO, S_ZERO, S_ONE, S_ZERO };
+  // square squareArray[2 * 3] = { S_ONE, S_ZERO, S_ZERO, S_ZERO, S_ONE, S_ZERO };
 
   game_print(gtest);
   while (!game_is_over(g)) {
