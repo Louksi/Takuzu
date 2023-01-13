@@ -150,9 +150,10 @@ bool test_game_is_over()
   square s[16] = { S_ZERO, S_ONE,  S_ZERO, S_ONE,  S_ZERO, S_ONE, S_ZERO, S_ONE,
                    S_ONE,  S_ZERO, S_ONE,  S_ZERO, S_ONE,  S_ONE, S_ZERO, S_ONE };
   game isUnique = game_new_ext(4, 4, s, false, true);
+  game isNotUnique = game_new_ext(4, 4, s, false, false);
   ASSERT(isUnique);
 
-  if (game_is_over(isUnique)) {
+  if (game_is_over(isUnique) && game_is_over(isNotUnique)) {
     b = false;
   }
 
