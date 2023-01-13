@@ -150,31 +150,29 @@ bool test_game_is_over()
   square s[16] = { S_ZERO, S_ONE,  S_ZERO, S_ONE,  S_ZERO, S_ONE, S_ZERO, S_ONE,
                    S_ONE,  S_ZERO, S_ONE,  S_ZERO, S_ONE,  S_ONE, S_ZERO, S_ONE };
   game isUnique = game_new_ext(4, 4, s, false, true);
-  game isNotUnique = game_new_ext(4, 4, s, false, false);
   ASSERT(isUnique);
 
-  if (game_is_over(isUnique) && game_is_over(isNotUnique)) {
+  if (game_is_over(isUnique)) {
     b = false;
   }
 
-  /*for (int i = 0; i < game_nb_rows(isUnique); i++) {
+  for (int i = 0; i < game_nb_rows(isUnique); i++) {
+    if (row_is_full(isUnique, i)) {
+      if (!is_unique_row(isUnique, i) && game_is_over(isUnique)) {
+        return false;
+      }
+    }
+
     for (int j = 0; j < game_nb_cols(isUnique); j++) {
-      if (game_is_unique(isUnique)) {
-        if (col_is_full(isUnique, j)) {
-          if (!is_unique_col(isUnique, j) && game_is_over(isUnique)) {
-            return false;
-          }
-        }
-        if (row_is_full(isUnique, i)) {
-          if (!is_unique_row(isUnique, i) && game_is_over(isUnique)) {
-            return false;
-          }
+      if (col_is_full(isUnique, j)) {
+        if (!is_unique_col(isUnique, j) && game_is_over(isUnique)) {
+          return false;
         }
       }
     }
   }
 
-
+  /*
   square s[8] = { 1, 2, 1, 2, 1, 2, 1, 2 };
   game isUnique = game_new_ext(2, 4, s, false, true);
   ASSERT(isUnique);
