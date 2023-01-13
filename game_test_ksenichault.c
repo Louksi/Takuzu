@@ -147,7 +147,8 @@ bool test_game_is_over()
   if (!game_is_over(gsol)) {  // the default sol = game won normally
     b = false;
   }
-  square s[9] = { 1, 2, 1, 2, 1, 2, 1, 2, 2, 1, 2, 1, 2, 2, 1, 2 };
+  square s[16] = { S_ZERO, S_ONE,  S_ZERO, S_ONE,  S_ZERO, S_ONE, S_ZERO, S_ONE,
+                   S_ONE,  S_ZERO, S_ONE,  S_ZERO, S_ONE,  S_ONE, S_ZERO, S_ONE };
   game isUnique = game_new_ext(4, 4, s, false, true);
   ASSERT(isUnique);
 
