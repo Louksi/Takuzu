@@ -152,7 +152,7 @@ bool test_game_is_over()
   game isUnique = game_new_ext(4, 4, s, false, true);
   ASSERT(isUnique);
 
-  if (game_is_unique(isUnique) && game_is_over(isUnique)) {
+  if (game_is_over(isUnique)) {
     b = false;
   }
 
