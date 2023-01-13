@@ -147,11 +147,15 @@ bool test_game_is_over()
   if (!game_is_over(gsol)) {  // the default sol = game won normally
     b = false;
   }
-  /*square s[8] = { 1, 2, 1, 2, 1, 2, 1, 2 };
-  game isUnique = game_new_ext(2, 4, s, false, true);
+  square s[9] = { 1, 2, 1, 2, 1, 2, 1, 2, 2, 1, 2, 1, 2, 2, 1, 2 };
+  game isUnique = game_new_ext(4, 4, s, false, true);
   ASSERT(isUnique);
 
-  for (int i = 0; i < game_nb_rows(isUnique); i++) {
+  if (game_is_unique(isUnique) && game_is_over(isUnique)) {
+    b = false;
+  }
+
+  /*for (int i = 0; i < game_nb_rows(isUnique); i++) {
     for (int j = 0; j < game_nb_cols(isUnique); j++) {
       if (game_is_unique(isUnique)) {
         if (col_is_full(isUnique, j)) {
@@ -167,14 +171,14 @@ bool test_game_is_over()
       }
     }
   }
-  */
+
 
   square s[8] = { 1, 2, 1, 2, 1, 2, 1, 2 };
   game isUnique = game_new_ext(2, 4, s, false, true);
   ASSERT(isUnique);
   if (game_is_unique(isUnique) && game_is_over(isUnique)) {
     b = false;
-  }
+  }*/
 
   square s2[16] = { 1, 1, 2, 2, 1, 2, 2, 1, 2, 2, 1, 1, 2, 1, 1, 2 };
   game isWrapped = game_new_ext(2, 8, s2, true, false);
