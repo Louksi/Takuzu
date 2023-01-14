@@ -48,7 +48,7 @@ bool test_game_get_number()
   // }
   // || answr3
 
-  if ((answr1 == false)) {
+  if (answr1 == false) {
     game_delete(gtest);
     // game_delete(gtestext1);
     return false;
@@ -319,7 +319,46 @@ bool test_game_is_immutable()
 
 bool test_game_has_error()
 {
-  square array1[24] = { S_EMPTY, S_EMPTY, S_EMPTY, S_ONE,   S_EMPTY, S_ONE,   S_ONE,   S_ONE,
+
+  square array[36] = {S_EMPTY, S_ONE,   S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
+                      S_ONE ,  S_ONE,   S_ONE  , S_EMPTY, S_EMPTY, S_ONE,
+                      S_EMPTY, S_ONE,   S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
+                      S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
+                      S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
+                      S_EMPTY, S_ONE  , S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY};
+
+  square arrayUnique[36] = {S_ZERO, S_ZERO, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
+                            S_ONE , S_ONE,  S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
+                            S_ZERO, S_ZERO, S_ONE ,  S_ZERO,  S_ONE,   S_ONE,
+                            S_ZERO, S_ZERO, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
+                            S_ONE , S_ONE,  S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
+                            S_ZERO, S_ZERO, S_ONE,   S_ZERO , S_ONE,   S_ONE};
+
+  game testBasic = game_new_ext(6, 6, array, false, false);
+  game testUnique = game_new_ext(6, 6, arrayUnique, false, true);
+  game testWrap = game_new_ext(6, 6, array, true, false);
+
+  int basicResult=5;//these values were determined by a hand computed pass, verified by multiple test pass through our function
+  int uniqueResult = 20;
+  int wrapResult=7;
+  int basicCount = 0;
+  int uniqueCount = 0;
+  int wrapCount = 0;
+
+  for(int i=0; i<game_nb_rows(testBasic); i++)
+  {
+    for(int j=0; j<game_nb_cols(testBasic); j++)
+    {
+        basicCount += (int)(game_has_error(testBasic, i, j) == ERROR_CODE);
+        uniqueCount += (int)(game_has_error(testUnique, i, j) == ERROR_CODE);
+        wrapCount += (int)(game_has_error(testWrap, i, j) == ERROR_CODE);
+    }
+  }
+  printf("basic : %d | unique : %d | wrap = %d\n", basicCount, uniqueCount, wrapCount);
+
+  return (basicCount == basicResult && uniqueCount == uniqueResult && wrapCount == wrapResult);
+
+  /*square array1[24] = { S_EMPTY, S_EMPTY, S_EMPTY, S_ONE,   S_EMPTY, S_ONE,   S_ONE,   S_ONE,
                         S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
                         S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY };
   game gtestext1 = game_new_ext(6, 4, array1, false, false);
@@ -350,7 +389,7 @@ bool test_game_has_error()
       game_delete(gtestext2);
       return false;
     }
-  }
+  }*/
 
   /*
     square array2[24] = { S_EMPTY, S_EMPTY, S_ZERO,  S_EMPTY, S_ZERO, S_EMPTY, S_ZERO, S_ZERO, S_EMPTY, S_EMPTY, S_EMPTY,
@@ -369,7 +408,7 @@ bool test_game_has_error()
     game_delete(gtestext2);
     */
   // game_delete(gtestext2);
-  return true;
+  //return true;
 }
 
 
