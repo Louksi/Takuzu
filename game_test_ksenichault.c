@@ -97,6 +97,36 @@ bool test_game_play_move()
 
 bool test_game_is_over()
 {
+    game testSample1 = game_default_solution();
+    game testSample2 = game_default();
+    game testSample3 = game_copy(testSample1);
+    game_play_move(testSample3, 0 ,0, S_ONE);
+
+    square gridUnique[16] = {S_ONE, S_ZERO, S_ZERO, S_ONE,
+                             S_ONE, S_ZERO, S_ZERO, S_ONE,
+                             S_ZERO,S_ONE , S_ONE, S_ZERO,
+                             S_ZERO,S_ONE , S_ONE, S_ZERO};
+
+    game testSample4 = game_new_ext(4, 4, gridUnique, false, true);
+
+    if(!game_is_over(testSample1) || game_is_over(testSample2) || game_is_over(testSample3) || game_is_over(testSample4))
+    {
+        game_delete(testSample1);
+        game_delete(testSample2);
+        game_delete(testSample3);
+        game_delete(testSample4);
+
+        return false;
+    }
+
+    game_delete(testSample1);
+    game_delete(testSample2);
+    game_delete(testSample3);
+    game_delete(testSample4);
+
+    return true;
+}
+/*
   game gsol = game_default_solution();
   game gtest = game_copy(gsol);
   game gtest2 = game_copy(gsol);
@@ -157,7 +187,7 @@ bool test_game_is_over()
     b = false;
   }
 
-  /*for (int i = 0; i < game_nb_rows(isUnique); i++) {
+  for (int i = 0; i < game_nb_rows(isUnique); i++) {
     for (int j = 0; j < game_nb_cols(isUnique); j++) {
       if (game_is_unique(isUnique)) {
         if (col_is_full(isUnique, j)) {
@@ -179,7 +209,7 @@ bool test_game_is_over()
   ASSERT(isUnique);
   if (game_is_unique(isUnique) && game_is_over(isUnique)) {
     b = false;
-  }*/
+  }
 
   square s2[16] = { 1, 1, 2, 2, 1, 2, 2, 1, 2, 2, 1, 1, 2, 1, 1, 2 };
   game isWrapped = game_new_ext(2, 8, s2, true, false);
@@ -193,8 +223,7 @@ bool test_game_is_over()
   game_delete(gtest2);
   game_delete(isUnique);
   game_delete(isWrapped);
-  return b;
-}
+  return b;*/
 
 bool test_game_print()
 {

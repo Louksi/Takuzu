@@ -319,7 +319,6 @@ bool test_game_is_immutable()
 
 bool test_game_has_error()
 {
-
   square arrayCommon[36] = {S_EMPTY, S_ONE,   S_EMPTY, S_ZERO, S_EMPTY, S_EMPTY,
                             S_ONE ,  S_ONE,   S_ONE  , S_ZERO, S_EMPTY, S_ONE,
                             S_EMPTY, S_ONE,   S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
