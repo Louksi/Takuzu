@@ -411,6 +411,7 @@ int game_has_error(cgame g, uint i, uint j)
   return 0;
 }
 
+
 // ********** CHECK MOVE **********
 
 bool game_check_move(cgame g, uint i, uint j, square s)

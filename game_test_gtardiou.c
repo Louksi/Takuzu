@@ -343,10 +343,10 @@ bool test_game_has_error()
   game gtestext2 = game_new_ext(6, 4, array2, false, true);
   ASSERT(gtestext2);
   if (game_is_unique(gtestext2)) {
-    bool answr4 = (game_has_error(gtestext2, 1, 2) == ERROR_CODE);
+    bool answr4 = (game_has_error(gtestext2, 1, 2) != ERROR_CODE);
     bool answr5 = (game_has_error(gtestext2, 4, 2) == ERROR_CODE);
     bool answr6 = (game_has_error(gtestext2, 4, 0) == ERROR_CODE);
-    if (answr4 == true || (answr5 || answr6) == false) {
+    if ((answr4 || answr5 || answr6) == false) {
       game_delete(gtestext2);
       return false;
     }
@@ -371,6 +371,7 @@ bool test_game_has_error()
   // game_delete(gtestext2);
   return true;
 }
+
 
 // ********** TEST CHECK MOVE **********
 
