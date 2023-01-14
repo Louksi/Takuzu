@@ -334,9 +334,9 @@ bool test_game_has_error()
                             S_ONE , S_ONE,  S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
                             S_ZERO, S_ZERO, S_ONE,   S_ZERO , S_ONE,   S_ONE};
 
-  game testBasic = game_new_ext(6, 6, arrayCommon, false, false);
-  game testUnique = game_new_ext(6, 6, arrayUnique, false, true);
-  game testWrap = game_new_ext(6, 6, arrayCommon, true, false);
+  cgame testBasic = game_new_ext(6, 6, arrayCommon, false, false);
+  cgame testUnique = game_new_ext(6, 6, arrayUnique, false, true);
+  cgame testWrap = game_new_ext(6, 6, arrayCommon, true, false);
 
   ASSERT(testBasic);
   ASSERT(testUnique);
@@ -360,9 +360,9 @@ bool test_game_has_error()
   }
   printf("basic : %d | unique : %d | wrap : %d\n", basicCount, uniqueCount, wrapCount);
 
-  game_delete(testBasic);
-  game_delete(testUnique);
-  game_delete(testWrap);
+  game_delete((game)testBasic);
+  game_delete((game)testUnique);
+  game_delete((game)testWrap);
 
   bool b = (basicCount == basicResult && uniqueCount == uniqueResult && wrapCount == wrapResult);
 
