@@ -320,16 +320,16 @@ bool test_game_is_immutable()
 bool test_game_has_error()
 {
 
-  square arrayCommon[36] = {S_EMPTY, S_ONE,   S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
-                      S_ONE ,  S_ONE,   S_ONE  , S_EMPTY, S_EMPTY, S_ONE,
-                      S_EMPTY, S_ONE,   S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
-                      S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
-                      S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
-                      S_EMPTY, S_ONE  , S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY};
+  square arrayCommon[36] = {S_EMPTY, S_ONE,   S_EMPTY, S_ZERO, S_EMPTY, S_EMPTY,
+                            S_ONE ,  S_ONE,   S_ONE  , S_ZERO, S_EMPTY, S_ONE,
+                            S_EMPTY, S_ONE,   S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
+                            S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
+                            S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
+                            S_EMPTY, S_ONE  , S_EMPTY, S_ZERO, S_EMPTY, S_EMPTY};
 
-  square arrayUnique[36] = {S_ZERO, S_ZERO, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
+  square arrayUnique[36] = {S_ONE,  S_ONE,  S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
                             S_ONE , S_ONE,  S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
-                            S_ZERO, S_ZERO, S_ONE ,  S_ZERO,  S_ONE,   S_ONE,
+                            S_ZERO, S_ZERO, S_ONE,   S_ZERO,  S_ONE,   S_ONE,
                             S_ZERO, S_ZERO, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
                             S_ONE , S_ONE,  S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
                             S_ZERO, S_ZERO, S_ONE,   S_ZERO , S_ONE,   S_ONE};
@@ -342,9 +342,9 @@ bool test_game_has_error()
   ASSERT(testUnique);
   ASSERT(testWrap);
 
-  int basicResult=5;//these values were determined by a hand computed pass, verified by multiple test pass through our function
+  int basicResult=7;//these values were determined by a hand computed pass, verified by multiple test pass through our function
   int uniqueResult = 20;
-  int wrapResult=7;
+  int wrapResult=10;
   int basicCount = 0;
   int uniqueCount = 0;
   int wrapCount = 0;
