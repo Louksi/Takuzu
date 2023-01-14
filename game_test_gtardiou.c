@@ -338,6 +338,10 @@ bool test_game_has_error()
   game testUnique = game_new_ext(6, 6, arrayUnique, false, true);
   game testWrap = game_new_ext(6, 6, array, true, false);
 
+  ASSERT(testBasic);
+  ASSERT(testUnique);
+  ASSERT(testWrap);
+
   int basicResult=5;//these values were determined by a hand computed pass, verified by multiple test pass through our function
   int uniqueResult = 20;
   int wrapResult=7;
@@ -355,6 +359,10 @@ bool test_game_has_error()
     }
   }
   printf("basic : %d | unique : %d | wrap : %d\n", basicCount, uniqueCount, wrapCount);
+
+  game_delete(testBasic);
+  game_delete(testUnique);
+  game_delete(testWrap);
 
   return (basicCount == basicResult && uniqueCount == uniqueResult && wrapCount == wrapResult);
 }
