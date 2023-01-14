@@ -364,9 +364,9 @@ bool test_game_has_error()
   game_delete(testUnique);
   game_delete(testWrap);
 
-  bool b = (basicCount == basicResult && uniqueCount == uniqueResult && wrapCount == wrapResult);
-  printf("%d", b);
-  return true;
+  bool b = (basicCount == basicResult);// && uniqueCount == uniqueResult && wrapCount == wrapResult);
+
+  return b;
 }
   /*square array1[24] = { S_EMPTY, S_EMPTY, S_EMPTY, S_ONE,   S_EMPTY, S_ONE,   S_ONE,   S_ONE,
                         S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
