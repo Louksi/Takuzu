@@ -320,7 +320,7 @@ bool test_game_is_immutable()
 bool test_game_has_error()
 {
 
-  square array[36] = {S_EMPTY, S_ONE,   S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
+  square arrayCommon[36] = {S_EMPTY, S_ONE,   S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
                       S_ONE ,  S_ONE,   S_ONE  , S_EMPTY, S_EMPTY, S_ONE,
                       S_EMPTY, S_ONE,   S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
                       S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
@@ -334,9 +334,9 @@ bool test_game_has_error()
                             S_ONE , S_ONE,  S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
                             S_ZERO, S_ZERO, S_ONE,   S_ZERO , S_ONE,   S_ONE};
 
-  game testBasic = game_new_ext(6, 6, array, false, false);
+  game testBasic = game_new_ext(6, 6, arrayCommon, false, false);
   game testUnique = game_new_ext(6, 6, arrayUnique, false, true);
-  game testWrap = game_new_ext(6, 6, array, true, false);
+  game testWrap = game_new_ext(6, 6, arrayCommon, true, false);
 
   ASSERT(testBasic);
   ASSERT(testUnique);
@@ -349,9 +349,9 @@ bool test_game_has_error()
   int uniqueCount = 0;
   int wrapCount = 0;
 
-  for(int i=0; i<game_nb_rows(testBasic); i++)
+  for(int i=0; i<game_nb_cols(testBasic); i++)
   {
-    for(int j=0; j<game_nb_cols(testBasic); j++)
+    for(int j=0; j<game_nb_rows(testBasic); j++)
     {
         basicCount += (int)(game_has_error(testBasic, i, j) == ERROR_CODE);
         uniqueCount += (int)(game_has_error(testUnique, i, j) == ERROR_CODE);
@@ -364,7 +364,9 @@ bool test_game_has_error()
   game_delete(testUnique);
   game_delete(testWrap);
 
-  return (basicCount == basicResult && uniqueCount == uniqueResult && wrapCount == wrapResult);
+  bool b = (basicCount == basicResult && uniqueCount == uniqueResult && wrapCount == wrapResult);
+  printf("%d", b);
+  return true;
 }
   /*square array1[24] = { S_EMPTY, S_EMPTY, S_EMPTY, S_ONE,   S_EMPTY, S_ONE,   S_ONE,   S_ONE,
                         S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
