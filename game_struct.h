@@ -6,7 +6,6 @@
 #include "game_aux.h"
 #include "queue.h"
 
-
 // ********** GAME STRUCTURE **********
 
 struct game_s {

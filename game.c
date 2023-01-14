@@ -394,23 +394,20 @@ int game_has_error(cgame g, uint i, uint j)
     }
     card += 2;
   }
-/*
+
   if (game_is_unique(g)) {
-    printf("doing is unique check\n");
     if (col_is_full(g, j)) {
       if (!is_unique_col(g, j)) {
-        printf("error on column\n");
         return ERROR_CODE;
       }
     }
     if (row_is_full(g, i)) {
       if (!is_unique_row(g, i)) {
-        printf("error on row\n");
         return ERROR_CODE;
       }
     }
   }
- */
+
   return 0;
 }
 
@@ -494,23 +491,6 @@ bool game_is_over(cgame g)
       if (cptI > g->height / 2 || cptJ > g->width / 2) {  // changé 3 par height ou width / 2 (game extended)
         return false;
       }
-
-      if (game_is_unique(g)) {
-        printf("doing is unique check\n");
-        if (col_is_full(g, j)) {
-          if (!is_unique_col(g, j)) {
-            printf("error on column\n");
-            return ERROR_CODE;
-          }
-        }
-        if (row_is_full(g, i)) {
-          if (!is_unique_row(g, i)) {
-            printf("error on row\n");
-            return ERROR_CODE;
-          }
-        }
-      }
-
     }
   }
   return true;
