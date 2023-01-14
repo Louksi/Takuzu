@@ -353,9 +353,9 @@ bool test_game_has_error()
   {
     for(int j=0; j<game_nb_rows(testBasic); j++)
     {
-        basicCount += (int)(game_has_error(testBasic, i, j) == ERROR_CODE);
-        uniqueCount += (int)(game_has_error(testUnique, i, j) == ERROR_CODE);
-        wrapCount += (int)(game_has_error(testWrap, i, j) == ERROR_CODE);
+        basicCount += (int)(game_has_error(testBasic, i, j) != 0);
+        uniqueCount += (int)(game_has_error(testUnique, i, j) != 0);
+        wrapCount += (int)(game_has_error(testWrap, i, j) != 0);
     }
   }
   printf("basic : %d | unique : %d | wrap : %d\n", basicCount, uniqueCount, wrapCount);
@@ -364,7 +364,7 @@ bool test_game_has_error()
   game_delete(testUnique);
   game_delete(testWrap);
 
-  bool b = (basicCount == basicResult);// && uniqueCount == uniqueResult && wrapCount == wrapResult);
+  bool b = (basicCount == basicResult && uniqueCount == uniqueResult && wrapCount == wrapResult);
 
   return b;
 }
