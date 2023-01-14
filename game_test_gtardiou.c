@@ -354,7 +354,7 @@ bool test_game_has_error()
         //wrapCount += (int)(game_has_error(testWrap, i, j) == ERROR_CODE);
     }
   }
-  printf("basic : %d | unique : %d \n", basicCount, uniqueCount);
+  printf("basic : %d | unique : %d\n", basicCount, uniqueCount);
 
   return (basicCount == basicResult && uniqueCount == uniqueResult);
 
