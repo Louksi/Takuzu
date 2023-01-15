@@ -138,9 +138,8 @@ bool test_game_get_next_square()
   bool answr20 = (game_get_next_square(gtestext, 3, 3, RIGHT, 1) == game_get_square(gtestext, 0, 0));
   // bool answr21 = (game_get_next_square(gtestext, 0, 0, LEFT, 1) == game_get_square(gtestext, 3, 3));
   // bool answr22 = (game_get_next_square(gtestext, 3, 0, LEFT, 1) == game_get_square(gtestext, 0, 3));
-
-  if ((answr11 || answr12 || answr13 || answr14 || answr15 || answr16 || answr17 || answr18 || answr19 || answr20 || answr21 ||
-       answr22) == false) {
+  // || answr21 || answr22
+  if ((answr11 || answr12 || answr13 || answr14 || answr15 || answr16 || answr17 || answr18 || answr19 || answr20) == false) {
     game_delete(gtestext);
     return false;
   }
