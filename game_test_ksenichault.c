@@ -97,34 +97,31 @@ bool test_game_play_move()
 
 bool test_game_is_over()
 {
-    game testSample1 = game_default_solution();
-    game testSample2 = game_default();
-    game testSample3 = game_copy(testSample1);
-    game_play_move(testSample3, 0 ,0, S_ONE);
+  game testSample1 = game_default_solution();
+  game testSample2 = game_default();
+  game testSample3 = game_copy(testSample1);
+  game_play_move(testSample3, 0, 0, S_ONE);
 
-    square gridUnique[16] = {S_ONE, S_ZERO, S_ZERO, S_ONE,
-                             S_ONE, S_ZERO, S_ZERO, S_ONE,
-                             S_ZERO,S_ONE , S_ONE, S_ZERO,
-                             S_ZERO,S_ONE , S_ONE, S_ZERO};
+  square gridUnique[16] = { S_ONE,  S_ZERO, S_ZERO, S_ONE,  S_ONE,  S_ZERO, S_ZERO, S_ONE,
+                            S_ZERO, S_ONE,  S_ONE,  S_ZERO, S_ZERO, S_ONE,  S_ONE,  S_ZERO };
 
-    game testSample4 = game_new_ext(4, 4, gridUnique, false, true);
+  game testSample4 = game_new_ext(4, 4, gridUnique, false, true);
 
-    if(!game_is_over(testSample1) || game_is_over(testSample2) || game_is_over(testSample3) || game_is_over(testSample4))
-    {
-        game_delete(testSample1);
-        game_delete(testSample2);
-        game_delete(testSample3);
-        game_delete(testSample4);
-
-        return false;
-    }
-
+  if (!game_is_over(testSample1) || game_is_over(testSample2) || game_is_over(testSample3) || game_is_over(testSample4)) {
     game_delete(testSample1);
     game_delete(testSample2);
     game_delete(testSample3);
     game_delete(testSample4);
 
-    return true;
+    return false;
+  }
+
+  game_delete(testSample1);
+  game_delete(testSample2);
+  game_delete(testSample3);
+  game_delete(testSample4);
+
+  return true;
 }
 /*
   game gsol = game_default_solution();

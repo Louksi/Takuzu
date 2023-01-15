@@ -319,19 +319,15 @@ bool test_game_is_immutable()
 
 bool test_game_has_error()
 {
-  square arrayCommon[36] = {S_EMPTY, S_ONE,   S_EMPTY, S_ZERO, S_EMPTY, S_EMPTY,
-                            S_ONE ,  S_ONE,   S_ONE  , S_ZERO, S_EMPTY, S_ONE,
-                            S_EMPTY, S_ONE,   S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
-                            S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
-                            S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
-                            S_EMPTY, S_ONE  , S_EMPTY, S_ZERO, S_EMPTY, S_EMPTY};
+  square arrayCommon[36] = { S_EMPTY, S_ONE,   S_EMPTY, S_ZERO,  S_EMPTY, S_EMPTY, S_ONE,   S_ONE,   S_ONE,
+                             S_ZERO,  S_EMPTY, S_ONE,   S_EMPTY, S_ONE,   S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
+                             S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
+                             S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_ONE,   S_EMPTY, S_ZERO,  S_EMPTY, S_EMPTY };
 
-  square arrayUnique[36] = {S_ONE,  S_ONE,  S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
-                            S_ONE , S_ONE,  S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
-                            S_ZERO, S_ZERO, S_ONE,   S_ZERO,  S_ONE,   S_ONE,
-                            S_ZERO, S_ZERO, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
-                            S_ONE , S_ONE,  S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
-                            S_ZERO, S_ZERO, S_ONE,   S_ZERO , S_ONE,   S_ONE};
+  square arrayUnique[36] = { S_ONE,   S_ONE,   S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_ONE,  S_ONE, S_EMPTY,
+                             S_EMPTY, S_EMPTY, S_EMPTY, S_ZERO,  S_ZERO,  S_ONE,   S_ZERO, S_ONE, S_ONE,
+                             S_ZERO,  S_ZERO,  S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_ONE,  S_ONE, S_EMPTY,
+                             S_EMPTY, S_EMPTY, S_EMPTY, S_ZERO,  S_ZERO,  S_ONE,   S_ZERO, S_ONE, S_ONE };
 
   cgame testBasic = game_new_ext(6, 6, arrayCommon, false, false);
   cgame testUnique = game_new_ext(6, 6, arrayUnique, false, true);
@@ -341,20 +337,19 @@ bool test_game_has_error()
   ASSERT(testUnique);
   ASSERT(testWrap);
 
-  int basicResult=7;//these values were determined by a hand computed pass, verified by multiple test pass through our function
+  int basicResult =
+      7;  // these values were determined by a hand computed pass, verified by multiple test pass through our function
   int uniqueResult = 20;
-  int wrapResult=10;
+  int wrapResult = 10;
   int basicCount = 0;
   int uniqueCount = 0;
   int wrapCount = 0;
 
-  for(int i=0; i<game_nb_cols(testBasic); i++)
-  {
-    for(int j=0; j<game_nb_rows(testBasic); j++)
-    {
-        basicCount += (int)(game_has_error(testBasic, i, j) != 0);
-        uniqueCount += (int)(game_has_error(testUnique, i, j) != 0);
-        wrapCount += (int)(game_has_error(testWrap, i, j) != 0);
+  for (int i = 0; i < game_nb_cols(testBasic); i++) {
+    for (int j = 0; j < game_nb_rows(testBasic); j++) {
+      basicCount += (int)(game_has_error(testBasic, i, j) != 0);
+      uniqueCount += (int)(game_has_error(testUnique, i, j) != 0);
+      wrapCount += (int)(game_has_error(testWrap, i, j) != 0);
     }
   }
   printf("basic : %d | unique : %d | wrap : %d\n", basicCount, uniqueCount, wrapCount);
@@ -367,59 +362,57 @@ bool test_game_has_error()
 
   return b;
 }
-  /*square array1[24] = { S_EMPTY, S_EMPTY, S_EMPTY, S_ONE,   S_EMPTY, S_ONE,   S_ONE,   S_ONE,
-                        S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
-                        S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY };
-  game gtestext1 = game_new_ext(6, 4, array1, false, false);
-  ASSERT(gtestext1);
+/*square array1[24] = { S_EMPTY, S_EMPTY, S_EMPTY, S_ONE,   S_EMPTY, S_ONE,   S_ONE,   S_ONE,
+                      S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
+                      S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY };
+game gtestext1 = game_new_ext(6, 4, array1, false, false);
+ASSERT(gtestext1);
 
-  bool answr1 = (game_has_error(gtestext1, 0, 0) != ERROR_CODE);
-  bool answr2 = (game_has_error(gtestext1, 1, 1) == ERROR_CODE);
-  bool answr3 = (game_has_error(gtestext1, 1, 3) == ERROR_CODE);
+bool answr1 = (game_has_error(gtestext1, 0, 0) != ERROR_CODE);
+bool answr2 = (game_has_error(gtestext1, 1, 1) == ERROR_CODE);
+bool answr3 = (game_has_error(gtestext1, 1, 3) == ERROR_CODE);
 
-  // printf("%d %d %d\n", answr1, answr2, answr3);
-  if ((answr1 || answr2 || answr3) == false) {
-    game_delete(gtestext1);
+// printf("%d %d %d\n", answr1, answr2, answr3);
+if ((answr1 || answr2 || answr3) == false) {
+  game_delete(gtestext1);
+  return false;
+}
+
+game_delete(gtestext1);
+
+square array2[24] = { S_EMPTY, S_EMPTY, S_ZERO,  S_EMPTY, S_ZERO, S_EMPTY, S_ZERO, S_ZERO, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
+                      S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_ZERO, S_ONE,   S_ZERO, S_ONE,  S_ZERO,  S_ONE,   S_ZERO,  S_ONE };
+
+game gtestext2 = game_new_ext(6, 4, array2, false, true);
+ASSERT(gtestext2);
+if (game_is_unique(gtestext2)) {
+  bool answr4 = (game_has_error(gtestext2, 1, 2) != ERROR_CODE);
+  bool answr5 = (game_has_error(gtestext2, 4, 2) == ERROR_CODE);
+  bool answr6 = (game_has_error(gtestext2, 4, 0) == ERROR_CODE);
+  if ((answr4 || answr5 || answr6) == false) {
+    game_delete(gtestext2);
+    return false;
+  }
+}*/
+
+/*
+  square array2[24] = { S_EMPTY, S_EMPTY, S_ZERO,  S_EMPTY, S_ZERO, S_EMPTY, S_ZERO, S_ZERO, S_EMPTY, S_EMPTY, S_EMPTY,
+  S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_ZERO, S_ONE,   S_ZERO, S_ONE,  S_ZERO,  S_ONE,   S_ZERO,  S_ONE }; game
+  gtestext2 = game_new_ext(6, 4, array2, true, true); ASSERT(gtestext2);
+
+  bool answr4 = (game_has_error(gtestext2, 1, 0) != ERROR_CODE);
+  bool answr5 = (game_has_error(gtestext2, 0, 2) == ERROR_CODE);
+  bool answr6 = (game_has_error(gtestext2, 4, 0) == ERROR_CODE);
+
+  if ((answr4 || answr5 || answr6) == false) {
+    game_delete(gtestext2);
     return false;
   }
 
-  game_delete(gtestext1);
-
-  square array2[24] = { S_EMPTY, S_EMPTY, S_ZERO,  S_EMPTY, S_ZERO, S_EMPTY, S_ZERO, S_ZERO, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
-                        S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_ZERO, S_ONE,   S_ZERO, S_ONE,  S_ZERO,  S_ONE,   S_ZERO,  S_ONE };
-
-  game gtestext2 = game_new_ext(6, 4, array2, false, true);
-  ASSERT(gtestext2);
-  if (game_is_unique(gtestext2)) {
-    bool answr4 = (game_has_error(gtestext2, 1, 2) != ERROR_CODE);
-    bool answr5 = (game_has_error(gtestext2, 4, 2) == ERROR_CODE);
-    bool answr6 = (game_has_error(gtestext2, 4, 0) == ERROR_CODE);
-    if ((answr4 || answr5 || answr6) == false) {
-      game_delete(gtestext2);
-      return false;
-    }
-  }*/
-
-  /*
-    square array2[24] = { S_EMPTY, S_EMPTY, S_ZERO,  S_EMPTY, S_ZERO, S_EMPTY, S_ZERO, S_ZERO, S_EMPTY, S_EMPTY, S_EMPTY,
-    S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_ZERO, S_ONE,   S_ZERO, S_ONE,  S_ZERO,  S_ONE,   S_ZERO,  S_ONE }; game
-    gtestext2 = game_new_ext(6, 4, array2, true, true); ASSERT(gtestext2);
-
-    bool answr4 = (game_has_error(gtestext2, 1, 0) != ERROR_CODE);
-    bool answr5 = (game_has_error(gtestext2, 0, 2) == ERROR_CODE);
-    bool answr6 = (game_has_error(gtestext2, 4, 0) == ERROR_CODE);
-
-    if ((answr4 || answr5 || answr6) == false) {
-      game_delete(gtestext2);
-      return false;
-    }
-
-    game_delete(gtestext2);
-    */
-  // game_delete(gtestext2);
-  //return true;
-
-
+  game_delete(gtestext2);
+  */
+// game_delete(gtestext2);
+// return true;
 
 // ********** TEST CHECK MOVE **********
 
