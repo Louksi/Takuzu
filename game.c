@@ -41,9 +41,9 @@ uint* changecoords(int height, int width, int i, int j)
       i = abs(i - (height - 1)) - 1;
     }
     if (j >= width) {
-      if (i == 0 || i == height - 1) {
-        i = abs(i - (height - 1));
-      }
+      // if (i == 0 || i == height - 1) {
+      //   i = abs(i - (height - 1));
+      // }
       j = abs(j - (width - 1)) - 1;
     }
   }
@@ -53,9 +53,9 @@ uint* changecoords(int height, int width, int i, int j)
       i = abs((height + i));
     }
     if (j < 0) {
-      if (i == 0 || i == height - 1) {
-        i = abs(i - (height - 1));
-      }
+      // if (i == 0 || i == height - 1) {
+      //   i = abs(i - (height - 1));
+      // }
       j = abs((width + j));
     }
   }
