@@ -95,6 +95,81 @@ bool test_game_get_number()
 
 bool test_game_get_next_square()
 {
+  square array[16] = { S_ZERO,  S_ONE,   S_ZERO, S_ZERO,  S_EMPTY, S_ONE, S_ZERO, S_EMPTY,
+                       S_EMPTY, S_EMPTY, S_ZERO, S_EMPTY, S_ONE,   S_ONE, S_ONE,  S_EMPTY };
+  game gtestbasic = game_new_ext(4, 4, array, false, false);
+  ASSERT(gtestbasic);
+
+  // check on valid parameters with wrap=FALSE
+  bool answr1 = (game_get_next_square(gtestbasic, 1, 1, RIGHT, 1) == game_get_square(gtestbasic, 1, 2));  // should be TRUE
+  // printf('answr1: %d\n', (int) answr1);
+
+  bool answr2 = (game_get_next_square(gtestbasic, 1, 1, LEFT, 1) == game_get_square(gtestbasic, 1, 0));  // should be TRUE
+  // printf('answr2: %d\n', (int) answr2);
+
+  bool answr3 = (game_get_next_square(gtestbasic, 1, 1, UP, 1) == game_get_square(gtestbasic, 0, 1));  // should be TRUE
+  // printf('answr3: %d\n', (int) answr3);
+
+  bool answr4 = (game_get_next_square(gtestbasic, 1, 1, DOWN, 1) == game_get_square(gtestbasic, 2, 1));  // should be TRUE
+  // printf('answr3: %d\n', (int) answr3);
+
+  // check out of the grid with wrap=FALSE
+  bool answr5 = (game_get_next_square(gtestbasic, 1, 0, LEFT, 1) == -1);  // should be TRUE
+  // printf('answr4: %d\n', (int) answr4);
+
+  bool answr6 = (game_get_next_square(gtestbasic, 1, 0, UP, 2) == -1);  // should be TRUE
+  // printf('answr5: %d\n', (int) answr5);
+
+  bool answr7 = (game_get_next_square(gtestbasic, 3, 3, RIGHT, 1) == -1);  // should be TRUE
+  // printf('answr6: %d\n', (int) answr6);
+
+  bool answr8 = (game_get_next_square(gtestbasic, 3, 3, DOWN, 1) == -1);  // should be TRUE
+  // printf('answr7: %d\n', (int) answr7);
+
+  if ((answr1 || answr2 || answr3 || answr4 || answr5 || answr6 || answr7 || answr8) == false) {
+    game_delete(gtestbasic);
+    return false;
+  }
+  game_delete(gtestbasic);
+
+  game gtestext = game_new_ext(4, 4, array, true, false);
+  ASSERT(gtestext);
+
+  // check on valid parameters with wrap=TRUE
+  answr1 = (game_get_next_square(gtestext, 1, 1, RIGHT, 1) == game_get_square(gtestext, 1, 2));  // should be TRUE
+
+  answr2 = (game_get_next_square(gtestext, 1, 1, LEFT, 1) == game_get_square(gtestext, 1, 0));  // should be TRUE
+  // printf('answr2: %d\n', (int) answr2);
+
+  answr3 = (game_get_next_square(gtestext, 1, 1, UP, 1) == game_get_square(gtestext, 0, 1));  // should be TRUE
+  // printf('answr3: %d\n', (int) answr3);
+
+  answr4 = (game_get_next_square(gtestext, 1, 1, DOWN, 1) == game_get_square(gtestext, 2, 1));  // should be TRUE
+  // printf('answr3: %d\n', (int) answr3);
+
+  // check wrapping
+  answr5 = (game_get_next_square(gtestext, 1, 0, LEFT, 1) == game_get_square(gtestext, 1, 3));  // should be TRUE
+  // printf('answr4: %d\n', (int) answr4);
+
+  answr6 = (game_get_next_square(gtestext, 1, 0, UP, 2) == game_get_square(gtestext, 3, 0));  // should be TRUE
+  // printf('answr5: %d\n', (int) answr5);
+
+  answr7 = (game_get_next_square(gtestext, 3, 3, RIGHT, 1) == game_get_square(gtestext, 3, 0));  // should be TRUE
+  // printf('answr6: %d\n', (int) answr6);
+
+  answr8 = (game_get_next_square(gtestext, 3, 3, DOWN, 1) == game_get_square(gtestext, 0, 3));  // should be TRUE
+  // printf('answr7: %d\n', (int) answr7);
+
+  if ((answr1 || answr2 || answr3 || answr4 || answr5 || answr6 || answr7 || answr8) == false) {
+    game_delete(gtestext);
+    return false;
+  }
+  game_delete(gtestext);
+
+  return true;
+}
+
+/*
   game gtestext1 = game_new_empty_ext(6, 4, false, false);
   ASSERT(gtestext1);
   game gtestext2 = game_new_empty_ext(6, 4, true, false);
@@ -130,7 +205,7 @@ bool test_game_get_next_square()
   dir = DOWN;
   bool answr8 = (game_get_next_square(gtestext1, i, j, dir, dist) == -1);
   // bool answr9 = (game_get_next_square(gtestext2, i, j, dir, dist) == game_get_square(gtestext2, i + dist, j));
-  /*
+/////////
     // Check if we can go to the other corner (wrap' = true)
 
     j = 3;
@@ -154,7 +229,7 @@ bool test_game_get_next_square()
     dir = LEFT;
     dist = 1;
     bool answr13 = (game_get_next_square(gtestext2, i, j, dir, dist) == game_get_square(gtestext2, 0, 3));
-  */
+  ///////////////
   //|| answr3 || answr5 || answr7  || answr9 || answr10 || answr11 || answr12 || answr13
 
   if ((answr1 || answr2 || answr4 || answr6 || answr8) == false) {
@@ -167,6 +242,8 @@ bool test_game_get_next_square()
   // game_delete(gtestext2);
   return true;
 }
+
+*/
 
 // ********** TEST GET NEXT NUMBER **********
 
