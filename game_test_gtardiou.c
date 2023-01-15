@@ -130,34 +130,35 @@ bool test_game_get_next_square()
   dir = DOWN;
   bool answr8 = (game_get_next_square(gtestext1, i, j, dir, dist) == -1);
   bool answr9 = (game_get_next_square(gtestext2, i, j, dir, dist) == game_get_square(gtestext2, i + dist, j));
-  /*
-    // Check if we can go to the other corner (wrap' = true)
 
-    j = 3;
-    dir = RIGHT;
-    dist = 1;
-    bool answr10 = (game_get_next_square(gtestext2, i, j, dir, dist) == game_get_square(gtestext2, 0, 0));
+  // Check if we can go to the other corner (wrap' = true)
 
-    i = 0;
-    j = 0;
-    dir = LEFT;
-    dist = 1;
-    bool answr11 = (game_get_next_square(gtestext2, i, j, dir, dist) == game_get_square(gtestext2, 5, 3));
+  j = 3;
+  dir = RIGHT;
+  dist = 1;
+  bool answr10 = (game_get_next_square(gtestext2, i, j, dir, dist) == game_get_square(gtestext2, 0, 0));
 
-    j = 3;
-    dir = RIGHT;
-    dist = 1;
-    bool answr12 = (game_get_next_square(gtestext2, i, j, dir, dist) == game_get_square(gtestext2, 5, 0));
+  i = 0;
+  j = 0;
+  dir = LEFT;
+  dist = 1;
+  bool answr11 = (game_get_next_square(gtestext2, i, j, dir, dist) == game_get_square(gtestext2, 5, 3));
 
-    i = 5;
-    j = 0;
-    dir = LEFT;
-    dist = 1;
-    bool answr13 = (game_get_next_square(gtestext2, i, j, dir, dist) == game_get_square(gtestext2, 0, 3));
+  j = 3;
+  dir = RIGHT;
+  dist = 1;
+  bool answr12 = (game_get_next_square(gtestext2, i, j, dir, dist) == game_get_square(gtestext2, 5, 0));
 
-    || answr3 || answr5 || answr7  || answr9 || answr10 || answr11 || answr12 || answr13
-  */
-  if ((answr1 || answr2 || answr3 || answr4 || answr5 || answr6 || answr7 || answr8 || answr9) == false) {
+  i = 5;
+  j = 0;
+  dir = LEFT;
+  dist = 1;
+  bool answr13 = (game_get_next_square(gtestext2, i, j, dir, dist) == game_get_square(gtestext2, 0, 3));
+
+  //|| answr3 || answr5 || answr7  || answr9 || answr10 || answr11 || answr12 || answr13
+
+  if ((answr1 || answr2 || answr3 || answr4 || answr5 || answr6 || answr7 || answr8 || answr9 || answr10 || answr11 ||
+       answr12 || answr13) == false) {
     game_delete(gtestext1);
     // game_delete(gtestext2);
     return false;
