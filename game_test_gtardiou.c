@@ -136,8 +136,11 @@ bool test_game_get_next_square()
   // check wrapping corners
   bool answr9 = (game_get_next_square(gtestext, 0, 3, RIGHT, 1) == game_get_square(gtestext, 3, 0));
   bool answr10 = (game_get_next_square(gtestext, 3, 3, RIGHT, 1) == game_get_square(gtestext, 0, 0));
+  bool answr11 = (game_get_next_square(gtestext, 0, 0, LEFT, 1) == game_get_square(gtestext, 3, 3));
+  bool answr12 = (game_get_next_square(gtestext, 3, 0, RIGHT, 1) == game_get_square(gtestext, 0, 3));
 
-  if ((answr1 || answr2 || answr3 || answr4 || answr5 || answr6 || answr7 || answr8 || answr9 || answr10) == false) {
+  if ((answr1 || answr2 || answr3 || answr4 || answr5 || answr6 || answr7 || answr8 || answr9 || answr10 || answr11 ||
+       answr12) == false) {
     game_delete(gtestext);
     return false;
   }
@@ -226,6 +229,62 @@ bool test_game_get_next_square()
 
 bool test_game_get_next_number()
 {
+  square array[16] = { S_ZERO,  S_ONE,   S_ZERO, S_ZERO,  S_EMPTY, S_ONE, S_ZERO, S_EMPTY,
+                       S_EMPTY, S_EMPTY, S_ZERO, S_EMPTY, S_ONE,   S_ONE, S_ONE,  S_EMPTY };
+  game gtestbasic = game_new_ext(4, 4, array, false, false);
+  ASSERT(gtestbasic);
+
+  // check on valid parameters with wrap=FALSE
+  bool answr1 = (game_get_next_number(gtestbasic, 1, 1, RIGHT, 1) == game_get_number(gtestbasic, 1, 2));
+  bool answr2 = (game_get_next_number(gtestbasic, 1, 1, LEFT, 1) == game_get_number(gtestbasic, 1, 0));
+  bool answr3 = (game_get_next_number(gtestbasic, 1, 1, UP, 1) == game_get_number(gtestbasic, 0, 1));
+  bool answr4 = (game_get_next_number(gtestbasic, 1, 1, DOWN, 1) == game_get_number(gtestbasic, 2, 1));
+
+  // check out of the grid with wrap=FALSE
+  bool answr5 = (game_get_next_number(gtestbasic, 1, 0, LEFT, 1) == -1);
+  bool answr6 = (game_get_next_number(gtestbasic, 1, 0, UP, 2) == -1);
+  bool answr7 = (game_get_next_number(gtestbasic, 3, 3, RIGHT, 1) == -1);
+  bool answr8 = (game_get_next_number(gtestbasic, 3, 3, DOWN, 1) == -1);
+
+  if ((answr1 || answr2 || answr3 || answr4 || answr5 || answr6 || answr7 || answr8) == false) {
+    game_delete(gtestbasic);
+    return false;
+  }
+  game_delete(gtestbasic);
+
+  game gtestext = game_new_ext(4, 4, array, true, false);
+  ASSERT(gtestext);
+
+  // check on valid parameters with wrap=TRUE
+  answr1 = (game_get_next_number(gtestext, 1, 1, RIGHT, 1) == game_get_number(gtestext, 1, 2));
+  answr2 = (game_get_next_number(gtestext, 1, 1, LEFT, 1) == game_get_number(gtestext, 1, 0));
+  answr3 = (game_get_next_number(gtestext, 1, 1, UP, 1) == game_get_number(gtestext, 0, 1));
+  answr4 = (game_get_next_number(gtestext, 1, 1, DOWN, 1) == game_get_number(gtestext, 2, 1));
+
+  // check wrapping basic
+  answr5 = (game_get_next_number(gtestext, 1, 0, LEFT, 1) == game_get_number(gtestext, 1, 3));
+  answr6 = (game_get_next_number(gtestext, 1, 0, UP, 2) == game_get_number(gtestext, 3, 0));
+  answr7 = (game_get_next_number(gtestext, 3, 3, RIGHT, 1) == game_get_number(gtestext, 3, 0));
+  answr8 = (game_get_next_number(gtestext, 3, 3, DOWN, 1) == game_get_number(gtestext, 0, 3));
+
+  // check wrapping corners
+  bool answr9 = (game_get_next_number(gtestext, 0, 3, RIGHT, 1) == game_get_number(gtestext, 3, 0));
+  bool answr10 = (game_get_next_number(gtestext, 3, 3, RIGHT, 1) == game_get_number(gtestext, 0, 0));
+  bool answr11 = (game_get_next_number(gtestext, 0, 0, LEFT, 1) == game_get_number(gtestext, 3, 3));
+  bool answr12 = (game_get_next_number(gtestext, 3, 0, RIGHT, 1) == game_get_number(gtestext, 0, 3));
+
+  if ((answr1 || answr2 || answr3 || answr4 || answr5 || answr6 || answr7 || answr8 || answr9 || answr10 || answr11 ||
+       answr12) == false) {
+    game_delete(gtestext);
+    return false;
+  }
+  game_delete(gtestext);
+
+  return true;
+}
+
+/*
+{
   game gtestext1 = game_new_empty_ext(6, 4, false, false);
   ASSERT(gtestext1);
   // game gtestext2 = game_new_empty_ext(6, 4, true, false);
@@ -261,7 +320,7 @@ bool test_game_get_next_number()
   dir = DOWN;
   bool answr8 = (game_get_next_number(gtestext1, i, j, dir, dist) == -1);
   // bool answr9 = (game_get_next_number(gtestext2, i, j, dir, dist) == game_get_number(gtestext2, i + dist, j));
-  /*
+
     // Check if we can go to the other corner (wrap' = true)
     j = 3;
     dir = RIGHT;
@@ -286,7 +345,7 @@ bool test_game_get_next_number()
     bool answr13 = (game_get_next_number(gtestext2, i, j, dir, dist) == game_get_number(gtestext2, 0, 3));
 
    answr3 || answr5 || answr7 || answr9 || answr10 || answr11 || answr12 || answr13
-    */
+
   if ((answr1 || answr2 || answr4 || answr6 || answr8) == false) {
     game_delete(gtestext1);
     // game_delete(gtestext2);
@@ -297,6 +356,7 @@ bool test_game_get_next_number()
   // game_delete(gtestext2);
   return true;
 }
+*/
 
 // ********** TEST IS EMPTY **********
 
