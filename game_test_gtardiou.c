@@ -160,12 +160,12 @@ bool test_game_get_next_square()
   if ((answr1 || answr2 || answr3 || answr4 || answr5 || answr6 || answr7 || answr8 || answr9 || answr10 || answr11 ||
        answr12 || answr13) == false) {
     game_delete(gtestext1);
-    // game_delete(gtestext2);
+    game_delete(gtestext2);
     return false;
   }
 
   game_delete(gtestext1);
-  // game_delete(gtestext2);
+  game_delete(gtestext2);
   return true;
 }
 
