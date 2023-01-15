@@ -122,26 +122,25 @@ bool test_game_get_next_square()
   ASSERT(gtestext);
 
   // check on valid parameters with wrap=TRUE
-  answr1 = (game_get_next_square(gtestext, 1, 1, RIGHT, 1) == game_get_square(gtestext, 1, 2));
-  answr2 = (game_get_next_square(gtestext, 1, 1, LEFT, 1) == game_get_square(gtestext, 1, 0));
-  answr3 = (game_get_next_square(gtestext, 1, 1, UP, 1) == game_get_square(gtestext, 0, 1));
-  answr4 = (game_get_next_square(gtestext, 1, 1, DOWN, 1) == game_get_square(gtestext, 2, 1));
+  bool answr11 = (game_get_next_square(gtestext, 1, 1, RIGHT, 1) == game_get_square(gtestext, 1, 2));
+  bool answr12 = (game_get_next_square(gtestext, 1, 1, LEFT, 1) == game_get_square(gtestext, 1, 0));
+  bool answr13 = (game_get_next_square(gtestext, 1, 1, UP, 1) == game_get_square(gtestext, 0, 1));
+  bool answr14 = (game_get_next_square(gtestext, 1, 1, DOWN, 1) == game_get_square(gtestext, 2, 1));
 
   // check wrapping basic
-  answr5 = (game_get_next_square(gtestext, 1, 0, LEFT, 1) == game_get_square(gtestext, 1, 3));
-  answr6 = (game_get_next_square(gtestext, 1, 0, UP, 2) == game_get_square(gtestext, 3, 0));
-  printf("\n\n\n");
-  answr7 = (game_get_next_square(gtestext, 2, 3, RIGHT, 1) == game_get_square(gtestext, 2, 0));
-  answr8 = (game_get_next_square(gtestext, 2, 3, DOWN, 2) == game_get_square(gtestext, 0, 3));
+  bool answr15 = (game_get_next_square(gtestext, 1, 0, LEFT, 1) == game_get_square(gtestext, 1, 3));
+  bool answr16 = (game_get_next_square(gtestext, 1, 0, UP, 2) == game_get_square(gtestext, 3, 0));
+  bool answr17 = (game_get_next_square(gtestext, 2, 3, RIGHT, 1) == game_get_square(gtestext, 2, 0));
+  bool answr18 = (game_get_next_square(gtestext, 2, 3, DOWN, 2) == game_get_square(gtestext, 0, 3));
 
   // check wrapping corners
-  bool answr9 = (game_get_next_square(gtestext, 0, 3, RIGHT, 1) == game_get_square(gtestext, 3, 0));
-  bool answr10 = (game_get_next_square(gtestext, 3, 3, RIGHT, 1) == game_get_square(gtestext, 0, 0));
-  bool answr11 = (game_get_next_square(gtestext, 0, 0, LEFT, 1) == game_get_square(gtestext, 3, 3));
-  bool answr12 = (game_get_next_square(gtestext, 3, 0, LEFT, 1) == game_get_square(gtestext, 0, 3));
+  bool answr19 = (game_get_next_square(gtestext, 0, 3, RIGHT, 1) == game_get_square(gtestext, 3, 0));
+  bool answr20 = (game_get_next_square(gtestext, 3, 3, RIGHT, 1) == game_get_square(gtestext, 0, 0));
+  bool answr21 = (game_get_next_square(gtestext, 0, 0, LEFT, 1) == game_get_square(gtestext, 3, 3));
+  bool answr22 = (game_get_next_square(gtestext, 3, 0, LEFT, 1) == game_get_square(gtestext, 0, 3));
 
-  if ((answr1 || answr2 || answr3 || answr4 || answr5 || answr6 || answr7 || answr8 || answr9 || answr10 || answr11 ||
-       answr12) == false) {
+  if ((answr11 || answr12 || answr13 || answr14 || answr15 || answr16 || answr17 || answr18 || answr19 || answr20 || answr21 ||
+       answr22) == false) {
     game_delete(gtestext);
     return false;
   }
