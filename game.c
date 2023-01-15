@@ -35,11 +35,15 @@ void checkPtr(void* ptr)
 
 uint* changecoords(int height, int width, int i, int j)
 {
+  printf("   start changecoords i= %d j = %d   |  ", i, j);
   while (i >= height || j >= width) {
     if (i >= height) {
       i = abs(i - (height - 1)) - 1;
     }
     if (j >= width) {
+      if (i == 0 || i == height - 1) {
+        i = abs(i - (height - 1));
+      }
       j = abs(j - (width - 1)) - 1;
     }
   }
@@ -49,10 +53,13 @@ uint* changecoords(int height, int width, int i, int j)
       i = abs((height + i));
     }
     if (j < 0) {
+      if (i == 0 || i == height - 1) {
+        i = abs(i - (height - 1));
+      }
       j = abs((width + j));
     }
   }
-
+  printf(" end changecoords i= %d j= %d\n", i, j);
   uint* tup = (uint*)malloc(2 * sizeof(uint));
   tup[0] = i;
   tup[1] = j;
@@ -179,12 +186,16 @@ square game_get_square(cgame g, uint i, uint j)
 {
   checkparams(g, i, j);
 
+  printf("    start get square: i=%d, j=%d   | ", i, j);
+
   if (g->wrapping == true && (i >= g->height || j >= g->width)) {
     uint* tup = changecoords(g->height, g->width, i, j);
     i = tup[0];
     j = tup[1];
     free(tup);
   }
+
+  printf("end get square i:%d, j:%d, = %d\n", i, j, g->tab[i][j]);
 
   return g->tab[i][j];
 }
@@ -223,6 +234,8 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)
     abort();
   }
 
+  printf("    start get next square: i=%d, j=%d   | ", i, j);
+
   int ival[] = { i - dist, i + dist, i + 0, i + 0 };
   int jval[] = { j + 0, j + 0, j - dist, j + dist };
 
@@ -238,6 +251,7 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)
     }
   }
 
+  printf(" end get next square i:%d, j:%d, enum= %d\n", i, j, g->tab[ival[dir]][jval[dir]]);
   return g->tab[ival[dir]][jval[dir]];
 }
 

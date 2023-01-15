@@ -123,21 +123,47 @@ bool test_game_get_next_square()
 
   // check on valid parameters with wrap=TRUE
   answr1 = (game_get_next_square(gtestext, 1, 1, RIGHT, 1) == game_get_square(gtestext, 1, 2));
+  // printf("ANSWR1  Expected: 1 : %d, Received: %d\n", game_get_square(gtestext, 1, 2), game_get_next_square(gtestext, 1, 1,
+  // RIGHT, 1));
   answr2 = (game_get_next_square(gtestext, 1, 1, LEFT, 1) == game_get_square(gtestext, 1, 0));
+  // printf("ANSWR2  Expected: -0 : %d, Received: %d\n", game_get_square(gtestext, 1, 0), game_get_next_square(gtestext, 1, 1,
+  // LEFT, 1));
   answr3 = (game_get_next_square(gtestext, 1, 1, UP, 1) == game_get_square(gtestext, 0, 1));
+  // printf("ANSWR3  Expected: 2 : %d, Received: %d\n", game_get_square(gtestext, 0, 1), game_get_next_square(gtestext, 1, 1,
+  // UP, 1));
   answr4 = (game_get_next_square(gtestext, 1, 1, DOWN, 1) == game_get_square(gtestext, 2, 1));
+  // printf("ANSWR4  Expected: 0 : %d, Received: %d\n", game_get_square(gtestext, 2, 1), game_get_next_square(gtestext, 1, 1,
+  // DOWN, 1));
 
   // check wrapping basic
   answr5 = (game_get_next_square(gtestext, 1, 0, LEFT, 1) == game_get_square(gtestext, 1, 3));
+  // printf("ANSWR5  Expected: 0 : %d, Received: %d\n", game_get_square(gtestext, 1, 3), game_get_next_square(gtestext, 1, 0,
+  // LEFT, 1));
   answr6 = (game_get_next_square(gtestext, 1, 0, UP, 2) == game_get_square(gtestext, 3, 0));
-  answr7 = (game_get_next_square(gtestext, 3, 3, RIGHT, 1) == game_get_square(gtestext, 3, 0));
-  answr8 = (game_get_next_square(gtestext, 3, 3, DOWN, 1) == game_get_square(gtestext, 0, 3));
+  printf("\n\n\n");
+  // printf("ANSWR6  Expected: 2 : %d, Received: %d\n", game_get_square(gtestext, 3, 0), game_get_next_square(gtestext, 1, 0,
+  // UP, 2));
+  answr7 = (game_get_next_square(gtestext, 2, 3, RIGHT, 1) == game_get_square(gtestext, 2, 0));
+  printf("ANSWR7  Expected: 0 : %d, Received: %d\n\n\n", game_get_square(gtestext, 2, 0),
+         game_get_next_square(gtestext, 2, 3, RIGHT, 1));
+  answr8 = (game_get_next_square(gtestext, 2, 3, DOWN, 2) == game_get_square(gtestext, 0, 3));
+  // printf("ANSWR8  Expected: 1 : %d, Received: %d\n", game_get_square(gtestext, 0, 3), game_get_next_square(gtestext, 3, 3,
+  // DOWN, 1));
 
   // check wrapping corners
   bool answr9 = (game_get_next_square(gtestext, 0, 3, RIGHT, 1) == game_get_square(gtestext, 3, 0));
+  // printf("ANSWR9  Expected: 2 : %d, Received: %d\n", game_get_square(gtestext, 3, 0), game_get_next_square(gtestext, 0, 3,
+  // RIGHT, 1));
   bool answr10 = (game_get_next_square(gtestext, 3, 3, RIGHT, 1) == game_get_square(gtestext, 0, 0));
+  // printf("ANSWR10  Expected: 1 : %d, Received: %d\n", game_get_square(gtestext, 0, 0), game_get_next_square(gtestext, 3, 3,
+  // RIGHT, 1));
   bool answr11 = (game_get_next_square(gtestext, 0, 0, LEFT, 1) == game_get_square(gtestext, 3, 3));
-  bool answr12 = (game_get_next_square(gtestext, 3, 0, RIGHT, 1) == game_get_square(gtestext, 0, 3));
+  // printf("ANSWR11  Expected: 0 : %d, Received: %d\n", game_get_square(gtestext, 3, 3), game_get_next_square(gtestext, 0, 0,
+  // LEFT, 1));
+  printf("\n\n\n");
+  bool answr12 = (game_get_next_square(gtestext, 3, 0, LEFT, 1) == game_get_square(gtestext, 0, 3));
+  // printf("ANSWR12  Expected: 1 : %d, Received: %d\n", game_get_square(gtestext, 0, 3), game_get_next_square(gtestext, 3, 0,
+  // LEFT, 1));
 
   if ((answr1 || answr2 || answr3 || answr4 || answr5 || answr6 || answr7 || answr8 || answr9 || answr10 || answr11 ||
        answr12) == false) {
