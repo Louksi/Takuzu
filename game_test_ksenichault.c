@@ -97,116 +97,7 @@ bool test_game_play_move()
 
 bool test_game_is_over()
 {
-  game h = game_new_empty_ext(DEFAULT_SIZE, DEFAULT_SIZE, false, false);
-
-  if (game_is_over(h) != false) {
-    game_delete(h);
-    return EXIT_FAILURE;
-  }
-  game_delete(h);
-
-  game g = game_default_solution();
-
-  if (game_is_over(g) == false) {
-    game_delete(g);
-    return EXIT_FAILURE;
-  }
-
-  game_delete(g);
-
-  square tab[36] = {S_ZERO,
-                    S_IMMUTABLE_ONE,
-                    S_IMMUTABLE_ONE,
-                    S_ZERO,
-                    S_ZERO,
-                    S_IMMUTABLE_ONE,
-                    S_ZERO,
-                    S_ONE,
-                    S_IMMUTABLE_ONE,
-                    S_ZERO,
-                    S_ZERO,
-                    S_ONE,
-                    S_IMMUTABLE_ZERO,
-                    S_ZERO,
-                    S_ONE,
-                    S_IMMUTABLE_ONE,
-                    S_IMMUTABLE_ONE,
-                    S_ZERO,
-                    S_ONE,
-                    S_ONE,
-                    S_ZERO,
-                    S_ZERO,
-                    S_ZERO,
-                    S_ONE,
-                    S_ONE,
-                    S_IMMUTABLE_ZERO,
-                    S_IMMUTABLE_ZERO,
-                    S_ONE,
-                    S_ONE,
-                    S_IMMUTABLE_ZERO,
-                    S_IMMUTABLE_ONE,
-                    S_ZERO,
-                    S_ZERO,
-                    S_ONE,
-                    S_ONE,
-                    S_ZERO};
-
-  game false_3 = game_new_ext(DEFAULT_SIZE, DEFAULT_SIZE, tab, false, false);
-  if (game_is_over(false_3)) {
-    game_delete(false_3);
-    return EXIT_FAILURE;
-  }
-
-  game_delete(false_3);
-
-  square tab_unique[36] = {S_ONE,
-                           S_ZERO,
-                           S_ZERO,
-                           S_IMMUTABLE_ONE,
-                           S_ONE,
-                           S_IMMUTABLE_ZERO,
-                           S_ONE,
-                           S_ZERO,
-                           S_ZERO,
-                           S_ONE,
-                           S_IMMUTABLE_ONE,
-                           S_IMMUTABLE_ZERO,
-                           S_ZERO,
-                           S_IMMUTABLE_ONE,
-                           S_ONE,
-                           S_ZERO,
-                           S_IMMUTABLE_ZERO,
-                           S_ONE,
-                           S_ONE,
-                           S_ZERO,
-                           S_ZERO,
-                           S_ONE,
-                           S_IMMUTABLE_ONE,
-                           S_IMMUTABLE_ZERO,
-                           S_ZERO,
-                           S_IMMUTABLE_ONE,
-                           S_ONE,
-                           S_ZERO,
-                           S_IMMUTABLE_ZERO,
-                           S_ONE,
-                           S_ZERO,
-                           S_IMMUTABLE_ONE,
-                           S_ONE,
-                           S_ZERO,
-                           S_IMMUTABLE_ZERO,
-                           S_ONE};
-
-  game game_unique = game_new_ext(6, 6, tab_unique, false, true);
-
-  if (game_is_over(game_unique)) {
-    game_delete(game_unique);
-    return EXIT_FAILURE;
-  }
-  game_delete(game_unique);
-  return EXIT_SUCCESS;
-}
-
-    /*game testSample1 = game_default_solution();
+    game testSample1 = game_default_solution();
     game testSample2 = game_default();
     game testSample3 = game_copy(testSample1);
     game_play_move(testSample3, 0 ,0, S_ONE);
@@ -234,7 +125,7 @@ bool test_game_is_over()
     game_delete(testSample4);
 
     return true;
-}/*
+}
 /*
   game gsol = game_default_solution();
   game gtest = game_copy(gsol);
