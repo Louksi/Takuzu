@@ -230,7 +230,7 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)
     if (!game_is_wrapping(g)) {
       return -1;
     }
-    else {
+    if (game_is_wrapping(g)) {
       uint* tup = changecoords(g->height, g->width, ival[dir], jval[dir]);
       ival[dir] = tup[0];
       jval[dir] = tup[1];
