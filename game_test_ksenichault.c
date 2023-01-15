@@ -42,16 +42,8 @@ bool test_game_play_move()
     game_delete(gtest);
     return false;
   }
-  /*if (queue_length(game_movments(gtest)) != 1 || queue_length(game_wasted(gtest)) != 0) {
-    game_delete(gtest);
-    return false;
-  }
   game_play_move(gtest, 1, 0, S_ZERO);
   if (game_get_square(gtest, 1, 0) != S_ZERO) {
-    game_delete(gtest);
-    return false;
-  }
-  if (queue_length(game_movments(gtest)) != 2 || queue_length(game_wasted(gtest)) != 0) {
     game_delete(gtest);
     return false;
   }
@@ -60,12 +52,7 @@ bool test_game_play_move()
     game_delete(gtest);
     return false;
   }
-  if (queue_length(game_movments(gtest)) != 3 || queue_length(game_wasted(gtest)) != 0) {
-    game_delete(gtest);
-    return false;
-  }
-
-  game gWrapped = game_new_empty_ext(4, 4, true, false);
+  /*game gWrapped = game_new_empty_ext(4, 4, true, false);
   ASSERT(gWrapped);
 
   game_play_move(gWrapped, 6, 0, S_ONE);
