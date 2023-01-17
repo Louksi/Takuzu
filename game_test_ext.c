@@ -214,8 +214,7 @@ bool test_game_redo()
 
   // TEST ONE REDO
   game_play_move(gtest, 0, 1, S_ZERO);
-  move* m = (move*)malloc(sizeof(move));
-  m = queue_peek_tail(gtest->movments);
+  move* m = queue_peek_tail(gtest->movments);
   game_undo(gtest);
   game_redo(gtest);
   if (game_get_square(gtest, 0, 1) != S_ZERO) {
@@ -226,7 +225,7 @@ bool test_game_redo()
     game_delete(gtest);
     return false;
   }
-  free(m);
+
   // TEST TWO REDO SAME PLACE
   game_play_move(gtest, 2, 1, S_ZERO);
   game_play_move(gtest, 2, 1, S_ONE);
