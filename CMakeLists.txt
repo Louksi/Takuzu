@@ -14,7 +14,7 @@ set(CMAKE_VERBOSE_MAKEFILE on)
 include(CTest)
 enable_testing()
 
-set(CMAKE_C_FLAGS "-std=c99 -g -Wall --coverage")
+set(CMAKE_C_FLAGS "-std=c99 -g -Wall")
 link_directories(${CMAKE_SOURCE_DIR})
 
 # *********** Game Executables ************
