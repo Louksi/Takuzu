@@ -222,8 +222,7 @@ int game_get_number(cgame g, uint i, uint j)
 
 int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)
 {
-  checkparams(g, i, j);
-  if (dist >= 3 || dist < 0) {
+  if (g == NULL || dist >= 3 || dist < 0) {
     abort();
   }
   int ival[] = { i - dist, i + dist, i + 0, i + 0 };
