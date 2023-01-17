@@ -378,6 +378,19 @@ int game_has_error(cgame g, uint i, uint j)
   }
 
   int valueX = game_get_number(g, i, j);
+  int cptI = 0;
+  int cptJ = 0;
+
+  for (int indexhei = 0; indexhei < g->height; indexhei++) {
+    cptI += (game_get_number(g, indexhei, j) == valueX);  // ajoute 1 si true, 0 sinon
+  }
+  for (int indexwid = 0; indexwid < g->width; indexwid++) {
+    cptJ += (game_get_number(g, i, indexwid) == valueX);
+  }
+  if (cptI > g->height / 2 || cptJ > g->width / 2) {  // changé 3 par height ou width / 2 (game extended)
+    return ERROR_CODE;
+  }
+
   int valueY;
   int valueZ;
   direction dir[] = { UP, UP, UP, DOWN, DOWN, DOWN, LEFT, LEFT, LEFT, RIGHT, RIGHT, RIGHT };
