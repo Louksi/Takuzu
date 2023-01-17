@@ -5,3 +5,22 @@ Heyo les boys :3
 	commit de Gabriel
 
 AMOGUS.  ( oui, c'est le commit de Paul godbert, what a surprise )
+
+
+TODO
+
+- Catch bug 22 *.*
+- Interoperability:
+		verify all tests and game_text are working with libgame.a given by teachers
+			-> no warnings nor errors
+			-> copyright mention
+		verify game_text.o can link to OUR game library
+			-> no warnings nor errors
+			-> copyright mention
+- Clean code from all Comments
+- Verify all the indentation,
+									name of variables,
+									name of functions,
+									unused variables or code block,
+- Try to make the functions smaller when it's possible (no duplicata)
+- Add comments so that anyone can understand what it does
