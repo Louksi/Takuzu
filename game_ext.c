@@ -12,13 +12,14 @@
 
 // ********** NEW EXTENDED **********
 
-game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bool unique)
+game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping,
+                  bool unique)  // function the same as game_new, but add the ability to modify the parameters
 {
   if (squares == NULL) abort();
   game newGame = (game)malloc(sizeof(struct game_s));
   if (newGame == NULL) abort();
 
-  newGame->width = nb_cols;
+  newGame->width = nb_cols;  // init all the params
   newGame->height = nb_rows;
   newGame->wrapping = wrapping;
   newGame->unique = unique;
@@ -29,18 +30,19 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
   newGame->wasted = queue_new();
   if (newGame->wasted == NULL) abort();
 
-  newGame->tab = (square**)malloc(newGame->height * sizeof(square*));
+  newGame->tab = (square**)malloc(newGame->height * sizeof(square*));  // dynamic allocation of the game rows
   if (newGame->tab == NULL) abort();
 
   for (int i = 0; i < newGame->height; i++) {
-    newGame->tab[i] = (square*)calloc(newGame->width, sizeof(square));
+    newGame->tab[i] = (square*)calloc(newGame->width, sizeof(square));  // dynamic allocation of the game columns
     if (newGame->tab[i] == NULL) abort();
   }
 
-  for (int i = 0; i < newGame->height; i++) {
+  for (int i = 0; i < newGame->height; i++) {  // nested loop initialising the game grid
     for (int j = 0; j < newGame->width; j++) {
-      square s = squares[i * newGame->width + j];
-      if (s < S_EMPTY || s > S_IMMUTABLE_ONE) abort();
+      square s = squares[i * newGame->width + j];  // i*newGame->width + j : conversion form an (x,y) position in the game grid
+                                                   // to an index in the "squares" tab
+      if (s < S_EMPTY || s > S_IMMUTABLE_ONE) abort();  // quick check to see if the square is valid
       newGame->tab[i][j] = s;
     }
   }
@@ -50,29 +52,30 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
 
 // ********** NEW EMPTY EXTENDED **********
 
-game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping, bool unique)
+game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping,
+                        bool unique)  // create an empty game, allowing you to chose some of the extended params
 {
   game newGame = (game)malloc(sizeof(struct game_s));
 
   if (newGame == NULL) abort();
 
-  newGame->width = nb_cols;
+  newGame->width = nb_cols;  // init of all the parameters necessary to the good behaviour of the game structure
   newGame->height = nb_rows;
   newGame->wrapping = wrapping;
   newGame->unique = unique;
   newGame->movments = queue_new();
   newGame->wasted = queue_new();
 
-  newGame->tab = (square**)malloc(newGame->height * sizeof(square*));
+  newGame->tab = (square**)malloc(newGame->height * sizeof(square*));  // dynamic allocation of the game rows
   if (newGame->tab == NULL) abort();
 
   for (int i = 0; i < newGame->height; i++) {
-    newGame->tab[i] = (square*)malloc(newGame->width * sizeof(square));
+    newGame->tab[i] = (square*)malloc(newGame->width * sizeof(square));  // dynamic allowcation of the game cols
     if (newGame->tab[i] == NULL) abort();
   }
   for (int i = 0; i < newGame->height; i++) {
     for (int j = 0; j < newGame->width; j++) {
-      newGame->tab[i][j] = S_EMPTY;
+      newGame->tab[i][j] = S_EMPTY;  // filling the game with EMPTY squares
     }
   }
 

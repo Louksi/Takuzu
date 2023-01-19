@@ -14,7 +14,8 @@
 
 // ********** CHECK PARAMETERS **********
 
-void checkparams(cgame g, uint i, uint j)
+void checkparams(cgame g, uint i, uint j)  // check if the coordinates passed in parameter of the function are within the range
+                                           // of the grid (in order to avoid steping out of the grid)
 {
   if (g->wrapping == false) {
     if (g == NULL || i > g->height || j > g->width) abort();
@@ -33,16 +34,13 @@ void checkPtr(void* ptr)
 
 // ********** CHANGE COORDINATES **********
 
-uint* changecoords(int height, int width, int i, int j)
+uint* changecoords(int height, int width, int i, int j)  // this function handle the actual wrapping mathematical opperations
 {
   while (i >= height || j >= width) {
     if (i >= height) {
       i = abs(i - (height - 1)) - 1;
     }
     if (j >= width) {
-      // if (i == 0 || i == height - 1) {
-      //   i = abs(i - (height - 1));
-      // }
       j = abs(j - (width - 1)) - 1;
     }
   }
@@ -52,9 +50,6 @@ uint* changecoords(int height, int width, int i, int j)
       i = abs((height + i));
     }
     if (j < 0) {
-      // if (i == 0 || i == height - 1) {
-      //   i = abs(i - (height - 1));
-      // }
       j = abs((width + j));
     }
   }

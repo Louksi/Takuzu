@@ -8,7 +8,8 @@
 #include "game_ext.h"
 #include "game_struct.h"
 
-void game_print(cgame g)
+void game_print(cgame g)  // this function print the game in its ascii format (hence, in the terminal) in order to provide
+                          // somewhat of an interface to the player
 {
   if (g == NULL) abort();
 
@@ -20,14 +21,15 @@ void game_print(cgame g)
   printf("\n");
 
   printf("   ");
-  printf("%.*s\n", game_nb_cols(g), "-----------");  // black magic stuff
-
-  char c[5] = { ' ', 'w', 'b', 'W', 'B' };
+  printf("%.*s\n", game_nb_cols(g), "-----------");  // black magic stuff adding the correct amount of "-" on the bottom of the
+                                                     // game ascii representation The way it works is : you take a string
+                                                     // composed of 10 "-" and the expression %.*S substrack what's not needed
+  char c[5] = { ' ', 'w', 'b', 'W', 'B' };  // char tab that make correspond the square enum with theirascii representation
 
   for (int i = 0; i < game_nb_rows(g); i++) {
     printf("%d |", i);
     for (int j = 0; j < game_nb_cols(g); j++) {
-      printf("%c", c[game_get_square(g, i, j)]);
+      printf("%c", c[game_get_square(g, i, j)]);  // print out the correct char depending on the squareat position (i,j)
     }
 
     printf("|\n");
@@ -53,18 +55,18 @@ game game_default(void)
 
 game game_default_solution(void)
 {
-  square t[] = { S_ZERO,
-                 S_IMMUTABLE_ONE,
-                 S_IMMUTABLE_ZERO,
-                 S_ONE,
+  square t[] = { S_ZERO,            //   012345
+                 S_IMMUTABLE_ONE,   //   ------
+                 S_IMMUTABLE_ZERO,  // 0 |wBWbwb|
+                 S_ONE,             // 1 |wbbwbw|
+                 S_ZERO,            // 2 |bWwbWb|
+                 S_ONE,             // 3 |bWBwwb|
+                 S_ZERO,            // 4 |wbBwbW|
+                 S_ONE,             // 5 |bwwbbW|
+                 S_ONE,             //  --------
                  S_ZERO,
                  S_ONE,
-                 S_ZERO,
-                 S_ONE,
-                 S_ONE,
-                 S_ZERO,
-                 S_ONE,
-                 S_ZERO,
+                 S_ZERO,  // above is what the default solution looks like once in game
                  S_ONE,
                  S_IMMUTABLE_ZERO,
                  S_ZERO,
@@ -89,12 +91,7 @@ game game_default_solution(void)
                  S_ONE,
                  S_ONE,
                  S_IMMUTABLE_ZERO };
-  /* int t[]={S_ZERO,S_IMMUTABLE_ONE,S_IMMUTABLE_ZERO,S_ONE,S_ZERO,S_ONE,
-          S_ZERO, S_ONE, S_ONE, S_ZERO, S_ONE, S_ZERO,
-          S_ONE, S_IMMUTABLE_ZERO, S_ZERO, S_ONE, S_IMMUTABLE_ZERO, S_ONE,
-          S_ONE, S_IMMUTABLE_ZERO, S_IMMUTABLE_ONE, S_ZERO, S_ZERO, S_ONE,
-          S_ZERO, S_ONE, S_IMMUTABLE_ONE, S_ZERO, S_ONE,S_IMMUTABLE_ZERO,
-          S_ONE,S_ZERO,S_ZERO,S_ONE,S_ONE,S_IMMUTABLE_ZERO};*/
+
   game g = game_new(t);
   if (g == NULL) abort();
   return g;
