@@ -181,28 +181,27 @@ bool test_game_is_empty()
 
 bool test_game_is_immutable()
 {
+  // creates a game withe wrapping=TRUE
   game gtestext1 = game_new_empty_ext(6, 4, true, false);
   ASSERT(gtestext1);
 
-  // Check with Immutable_One, Empty and Immutable_Zero
-
+  // checks immutability with all true IMMUTABLE squares (answer should be TRUE)
   uint i = 0, j = 2;
   square play = S_IMMUTABLE_ONE;
   game_set_square(gtestext1, i, j, play);
   bool answr = game_is_immutable(gtestext1, i, j);
 
-  j = 0;
-  bool answr2 = game_is_immutable(gtestext1, i, j);
-
   j = 3;
   square play2 = S_IMMUTABLE_ZERO;
   game_set_square(gtestext1, i, j, play2);
 
+  bool answr2 = game_is_immutable(gtestext1, i, j);
+
+  // checks immutability with an EMPTY square (answer should be FALSE)
+  j = 0;
   bool answr3 = game_is_immutable(gtestext1, i, j);
 
-  // Check with wrapping: in a row, then in a column
-
-  if ((answr || answr3) == false || answr2 == true) {
+  if ((answr || answr2) == false || answr3 == true) {
     game_delete(gtestext1);
     return EXIT_FAILURE;
   }
@@ -215,6 +214,8 @@ bool test_game_is_immutable()
 
 bool test_game_has_error()
 {
+  // creates specific arrays and games for the purpose of the test.
+  // those arrays are built so that all error cases are tested
   square arrayCommon[36] = { S_EMPTY, S_ONE,   S_EMPTY, S_ZERO,  S_EMPTY, S_EMPTY, S_ONE,   S_ONE,   S_ONE,
                              S_ZERO,  S_EMPTY, S_ONE,   S_EMPTY, S_ONE,   S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
                              S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
@@ -233,14 +234,16 @@ bool test_game_has_error()
   ASSERT(testUnique);
   ASSERT(testWrap);
 
-  int basicResult =
-      7;  // these values were determined by a hand computed pass, verified by multiple test pass through our function
+  // these values were determined by a hand computed pass, verified by multiple test pass through our function
+  int basicResult = 7;
   int uniqueResult = 20;
   int wrapResult = 10;
   int basicCount = 0;
   int uniqueCount = 0;
   int wrapCount = 0;
 
+  // we range the game and each time an error is spotted, we add one to the count of the associated game
+  // at the end, xResult and xCount should be equal to pass the test
   for (int i = 0; i < game_nb_cols(testBasic); i++) {
     for (int j = 0; j < game_nb_rows(testBasic); j++) {
       basicCount += (int)(game_has_error(testBasic, i, j) != 0);
@@ -248,7 +251,9 @@ bool test_game_has_error()
       wrapCount += (int)(game_has_error(testWrap, i, j) != 0);
     }
   }
-  printf("basic : %d | unique : %d | wrap : %d\n", basicCount, uniqueCount, wrapCount);
+  // we left this comment because it helps visualizing what we meant by the error counter,
+  // feel free to uncomment it while testing this function
+  // printf("basic : %d | unique : %d | wrap : %d\n", basicCount, uniqueCount, wrapCount);
 
   game_delete((game)testBasic);
   game_delete((game)testUnique);
@@ -263,21 +268,25 @@ bool test_game_has_error()
 
 bool test_game_check_move()
 {
+  // creates a basic game, and one with wrapping set to TRUE
   game gtestext1 = game_new_empty_ext(4, 4, false, false);
   ASSERT(gtestext1);
   game gtestext2 = game_new_empty_ext(4, 4, true, false);
   ASSERT(gtestext2);
 
+  // try playing a move out of the grid
   uint i = 9, j = 9;
   square play = S_ONE;
   bool answr1 = (game_check_move(gtestext1, i, j, play) == false);
   bool answr2 = (game_check_move(gtestext2, i, j, play) == true);
 
+  // tries playing a move on an IMMUTABLE square
   i = 0, j = 1;
   square playimmut = S_IMMUTABLE_ONE;
   game_set_square(gtestext1, i, j, playimmut);
   bool answr3 = (game_check_move(gtestext1, i, j, play) == false);
 
+  // tries playing an IMMUTABLE move
   i = 3;
   bool answr4 = (game_check_move(gtestext1, i, j, playimmut) == false);
 
