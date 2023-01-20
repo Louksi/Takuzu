@@ -22,9 +22,9 @@ void game_print(cgame g)  // this function print the game in its ascii format (h
 
   printf("   ");
   printf("%.*s\n", game_nb_cols(g), "-----------");  // black magic stuff adding the correct amount of "-" on the bottom of the
-                                                     // game ascii representation The way it works is : you take a string
-                                                     // composed of 10 "-" and the expression %.*S substrack what's not needed
-  char c[5] = { ' ', 'w', 'b', 'W', 'B' };  // char tab that make correspond the square enum with theirascii representation
+                                                     // game ascii representation. The way it works is : you take a string
+                                                     // composed of 10 "-" and the expression %.*S substract what's not needed
+  char c[5] = { ' ', 'w', 'b', 'W', 'B' };  // char tab that make correspond the square enum with their ascii representation
 
   for (int i = 0; i < game_nb_rows(g); i++) {
     printf("%d |", i);

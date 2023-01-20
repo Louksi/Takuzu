@@ -42,7 +42,7 @@ bool test_game_new()
   for (int x = 0; x < DEFAULT_SIZE; x++) {
     for (int y = 0; y < DEFAULT_SIZE; y++) {
       if (x != 0 && y != 0) {
-        isCorrectGame = game_is_empty(gtest, x, y);
+        isCorrectGame = game_is_empty(gtest, x, y);  // test if the square is Empty, if it is, then an error is detected
         if (!isCorrectGame) {
           game_delete(gtest);
           return false;
