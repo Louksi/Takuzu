@@ -23,8 +23,7 @@
     }                                                                                 \
   } while (0)
 
-/* *********** TEST *********** */
-
+/* ********** GAME_NEW_EXT ******** */
 bool test_game_new_ext()
 {
   square squareArray[TEST_ROWS * TEST_COLS] = { S_ONE, S_EMPTY };
@@ -40,7 +39,6 @@ bool test_game_new_ext()
   bool isCorrectGame1, isCorrectGame4, isCorrectGame5;
 
   isCorrectGame1 = (game_get_square(gtest, 0, 0) == S_ONE);
-  // isCorrectGame3 = (gtest->movments != NULL && gtest->wasted != NULL);
   isCorrectGame4 = (!game_is_unique(gtest) || !game_is_wrapping(gtest));
 
   if (!isCorrectGame1 || !isCorrectGame4) {
@@ -64,7 +62,9 @@ bool test_game_new_ext()
   return true;
 }
 
-bool test_game_new_empty_ext()  // just cuz
+/* ********** GAME_NEW_EMPTY_EXT ******** */
+
+bool test_game_new_empty_ext()
 {
   game gtest = game_new_empty_ext(TEST_ROWS, TEST_COLS, true, true);
   ASSERT(gtest);
@@ -87,6 +87,8 @@ bool test_game_new_empty_ext()  // just cuz
   return true;
 }
 
+/* ********** GAME_NB_ROWS******** */
+
 bool test_game_nb_rows()
 {
   game gtest = game_new_empty_ext(8, 4, true, true);
@@ -96,6 +98,8 @@ bool test_game_nb_rows()
   return (rows == 8);
 }
 
+/* ********** GAME_NB_COLS ******** */
+
 bool test_game_nb_cols()
 {
   game gtest = game_new_empty_ext(8, 4, true, true);
@@ -104,6 +108,8 @@ bool test_game_nb_cols()
   game_delete(gtest);
   return (cols == 4);
 }
+
+/* ********** GAME_WRAPPING ******** */
 
 bool test_game_wrapping()
 {
@@ -123,6 +129,8 @@ bool test_game_wrapping()
   return true;
 }
 
+/* ********** GAME_UNIQUE ******** */
+
 bool test_game_unique()
 {
   game gtest = game_new_empty_ext(8, 4, true, true);
@@ -140,6 +148,8 @@ bool test_game_unique()
   }
   return true;
 }
+
+/* ********** GAME_UNDO ******** */
 
 bool test_game_undo()
 {
@@ -206,6 +216,8 @@ bool test_game_undo()
   game_delete(gtest2);
   return true;
 }
+
+/* ********** GAME_REDO ******** */
 
 bool test_game_redo()
 {

@@ -36,22 +36,18 @@ int main(void)
   uint i, j;
   square toPlace;
   bool isCommandValid = false;
-  square s[8] = { 1, 2, 1, 2, 1, 2, 1, 0 };
-  game gtest = game_new_ext(2, 4, s, false, true);
-  game g = game_new_ext(2, 4, s, false, true);
-  // square squareArray[2 * 3] = { S_ONE, S_ZERO, S_ZERO, S_ZERO, S_ONE, S_ZERO };
 
-  game_print(gtest);
+  //|**********************************************************************|
+  //|********game definition section, feel free to change it :)************|
+  //|*******just keep in mind that the g is called by "g" bellow***********|
+  //|**********************************************************************|
+
+  game g = game_default();  // by default, the game is loaded with the default grid, seen as a exemple
+
+  //**************************GAME'S CORE LOOP :****************************
+
   while (!game_is_over(g)) {
     game_print(g);
-    /*printf("%d\n", game_get_next_square(g, 0, 0, UP, 1));
-    printf("%d\n", game_get_next_square(g, 0, 0, LEFT, 1));
-    printf("%d\n", game_get_next_square(g, 0, 7, UP, 1));
-    printf("%d\n", game_get_next_square(g, 0, 7, RIGHT, 1));
-    printf("%d\n", game_get_next_square(g, 3, 0, DOWN, 1));
-    printf("%d\n", game_get_next_square(g, 3, 0, LEFT, 1));
-    printf("%d\n", game_get_next_square(g, 3, 7, DOWN, 1));
-    printf("%d\n", game_get_next_square(g, 3, 7, RIGHT, 1));*/
     display_errors(g);
 
     printf("> ? [h for help]\n");

@@ -179,7 +179,7 @@ square game_get_square(cgame g, uint i, uint j)
 {
   checkparams(g, i, j);
 
-  if (g->wrapping == true && (i >= g->height || j >= g->width)) {
+  if (g->wrapping == true && (i >= (g->height - 1) || j >= (g->width - 1))) {
     uint* tup = changecoords(g->height, g->width, i, j);
     i = tup[0];
     j = tup[1];
@@ -194,7 +194,7 @@ int game_get_number(cgame g, uint i, uint j)
 {
   checkparams(g, i, j);
 
-  if (g->wrapping == true && (i >= g->height || j >= g->width)) {
+  if (g->wrapping == true && (i >= (g->height - 1) || j >= (g->width - 1))) {
     uint* tup = changecoords(g->height, g->width, i, j);
     i = tup[0];
     j = tup[1];
@@ -266,7 +266,7 @@ bool game_is_empty(cgame g, uint i, uint j)
 {
   checkparams(g, i, j);
 
-  if (g->wrapping == true && (i >= g->height || j >= g->width)) {
+  if (g->wrapping == true && (i >= (g->height - 1) || j >= (g->width - 1))) {
     uint* tup = changecoords(g->height, g->width, i, j);
     i = tup[0];
     j = tup[1];
@@ -287,7 +287,7 @@ bool game_is_immutable(cgame g, uint i, uint j)
 {
   checkparams(g, i, j);
 
-  if (g->wrapping == true && (i >= g->height || j >= g->width)) {
+  if (g->wrapping == true && (i >= (g->height - 1) || j >= (g->width - 1))) {
     uint* tup = changecoords(g->height, g->width, i, j);
     i = tup[0];
     j = tup[1];
@@ -458,7 +458,7 @@ void game_play_move(game g, uint i, uint j, square s)
   if (s != S_EMPTY && s != S_ONE && s != S_ZERO) {
     abort();
   }
-  if (g->wrapping == true && (i >= g->height || j >= g->width)) {
+  if (g->wrapping == true && (i >= (g->height - 1) || j >= (g->width - 1))) {
     uint* tup = changecoords(g->height, g->width, i, j);
     i = tup[0];
     j = tup[1];

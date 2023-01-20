@@ -4,8 +4,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-// #include "game.h"
-// #include "game_aux.h"
 #include "game_ext.h"
 #include "game_struct.h"
 
@@ -23,25 +21,7 @@
 
 bool test_dummy() { return true; }
 
-/* ************ ToDo List *********** */
-
-/*
-game_new *DONE
-
-game_new_empty *DONE
-
-game_copy *DONE
-
-game_equal *DONE
-
-game_delete *DONE
-
-game_set_square *DONE
-
-game_get_square *DONE
-*/
-
-/* ********** Test functions ******** */
+/* ********** GAME_NEW ******** */
 
 bool test_game_new()
 {
@@ -77,6 +57,7 @@ bool test_game_new()
   game_delete(gtest);
   return true;
 }
+/* ********** GAME_NEW_EMPTY ******** */
 
 bool test_game_new_empty()
 {
@@ -92,6 +73,8 @@ bool test_game_new_empty()
   game_delete(gtest);
   return true;
 }
+
+/* ********** GAME_COPY ******** */
 
 bool test_game_copy()
 {
@@ -131,6 +114,8 @@ bool test_game_copy()
   return test_result;
 }
 
+/* ********** GAME_EQUAL ******** */
+
 bool test_game_equal()
 {
   square array[DEFAULT_SIZE * DEFAULT_SIZE] = { S_ONE, S_EMPTY };
@@ -157,6 +142,8 @@ bool test_game_equal()
   return test_result;
 }
 
+/* ********** GAME_DELETE ******** */
+
 bool test_game_delete()
 {
   game gtest = game_new_empty();
@@ -164,6 +151,8 @@ bool test_game_delete()
   game_delete(gtest);
   return true;
 }
+
+/* ********** GAME_SET_SQUARE ******** */
 
 bool test_game_set_square()
 {
@@ -185,6 +174,8 @@ bool test_game_set_square()
   game_delete(gtest);
   return test_result;
 }
+
+/* ********** GAME_GET_SQUARE ******** */
 
 bool test_game_get_square()
 {
@@ -254,7 +245,7 @@ int main(int argc, char* argv[])
     exit(EXIT_FAILURE);
   }
 
-  // print test result
+  // print of the tests results :
   if (ok) {
     fprintf(stderr, "Test \"%s\" finished: SUCCESS\n", argv[1]);
     return EXIT_SUCCESS;
