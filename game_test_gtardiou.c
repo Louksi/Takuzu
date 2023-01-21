@@ -274,38 +274,20 @@ bool test_game_check_move()
   // Tries playing a move out of the grid
   uint i = 9, j = 9;
   square play = S_ONE;
-  bool answr1 = game_check_move(gtestext1, i, j, play);  // should be FALSE
-  bool answr2 = game_check_move(gtestext2, i, j, play);  // should be TRUE
+  bool answr1 = (game_check_move(gtestext1, i, j, play) == false);
+  bool answr2 = (game_check_move(gtestext2, i, j, play) == true);
 
   // Tries playing a move on an IMMUTABLE square
   i = 0, j = 1;
   square playimmut = S_IMMUTABLE_ONE;
   game_set_square(gtestext1, i, j, playimmut);
-  bool answr3 = game_check_move(gtestext1, i, j, play);  // should be FALSE
+  bool answr3 = (game_check_move(gtestext1, i, j, play) == false);
 
   // Tries playing an IMMUTABLE move
   i = 3;
-  bool answr4 = game_check_move(gtestext1, i, j, playimmut);  // should be FALSE
+  bool answr4 = (game_check_move(gtestext1, i, j, playimmut) == false);
 
-  if (answr1 == true) {
-    game_delete(gtestext1);
-    game_delete(gtestext2);
-    return false;
-  }
-
-  if (answr2 == false) {
-    game_delete(gtestext1);
-    game_delete(gtestext2);
-    return false;
-  }
-
-  if (answr3 == true) {
-    game_delete(gtestext1);
-    game_delete(gtestext2);
-    return false;
-  }
-
-  if (answr4 == true) {
+  if ((answr1 || answr2 || answr3 || answr4) == false) {
     game_delete(gtestext1);
     game_delete(gtestext2);
     return false;
