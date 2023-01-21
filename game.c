@@ -14,8 +14,8 @@
 
 // ********** CHECK PARAMETERS **********
 
-void checkparams(cgame g, uint i, uint j)  // check if the coordinates passed in parameter of the function are within the range
-                                           // of the grid (in order to avoid steping out of the grid)
+void checkparams(cgame g, uint i, uint j)  // Checks if the coordinates passed in parameter of the function are within
+                                           // the range of the grid (in order to avoid steping out of the grid)
 {
   if (g->wrapping == false) {
     if (g == NULL || i > g->height || j > g->width) abort();
@@ -24,7 +24,7 @@ void checkparams(cgame g, uint i, uint j)  // check if the coordinates passed in
 
 // ********** CHECK POINTER **********
 
-void checkPtr(void* ptr)  // check if the pointer is actually functional or unusable
+void checkPtr(void* ptr)  // Checks if the pointer is actually functional or unusable
 {
   if (ptr == NULL) {
     fprintf(stderr, "not enough memory and/or bad argument");
@@ -34,7 +34,8 @@ void checkPtr(void* ptr)  // check if the pointer is actually functional or unus
 
 // ********** CHANGE COORDINATES **********
 
-uint* changecoords(int height, int width, int i, int j)  // this function handle the actual wrapping mathematical opperations
+uint* changecoords(int height, int width, int i, int j)  // This function handles the actual wrapping mathematical opperations,
+                                                         // basically it changes the coordinates if they are out of the grid
 {
   while (i >= height || j >= width) {
     if (i >= height) {
@@ -53,7 +54,7 @@ uint* changecoords(int height, int width, int i, int j)  // this function handle
       j = abs((width + j));
     }
   }
-  uint* tup = (uint*)malloc(2 * sizeof(uint));
+  uint* tup = (uint*)malloc(2 * sizeof(uint));  // Here we send the new coordinates i and j
   tup[0] = i;
   tup[1] = j;
   return tup;
@@ -190,12 +191,12 @@ square game_get_square(cgame g, uint i, uint j)
 
 // ********** GET NUMBER **********
 
-int game_get_number(cgame g, uint i, uint j)  // Just like Get Square, this function retrieve the square at
+int game_get_number(cgame g, uint i, uint j)  // Just like Get Square, this function retrieves the square at
                                               // given coordinates, and translates its value to the associated number
 {
   checkparams(g, i, j);
 
-  // change of coords of i and j if necessary when wrapping=true
+  // Change of coords if necessary and wrapping=TRUE
   if (g->wrapping == true && (i >= (g->height - 1) || j >= (g->width - 1))) {
     uint* tup = changecoords(g->height, g->width, i, j);
     i = tup[0];
@@ -236,7 +237,7 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)  // 
     if (!game_is_wrapping(g)) {
       return -1;
     }
-    // change of coords of i and j ifwrapping=true
+    // Change of coords if wrapping=TRUE
     if (game_is_wrapping(g)) {
       uint* tup = changecoords(g->height, g->width, ival[dir], jval[dir]);
       ival[dir] = tup[0];
@@ -258,7 +259,7 @@ int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist)  // 
     abort();
   }
 
-  // gets the square value from get_next_square function then translates it into its associated number
+  // Gets the square value from get_next_square function, then translates it into its associated number
   square value = game_get_next_square(g, i, j, dir, dist);
   if (value == S_IMMUTABLE_ZERO || value == S_ZERO) {
     return 0;
@@ -273,11 +274,11 @@ int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist)  // 
 
 // ********** IS EMPTY **********
 
-bool game_is_empty(cgame g, uint i, uint j)  // checks if the given square is empty or not
+bool game_is_empty(cgame g, uint i, uint j)  // Checks if the given square is empty or not
 {
   checkparams(g, i, j);
 
-  // change of coords of i and j if necessary when wrapping=true
+  // Change of coords if necessary and wrapping=TRUE
   if (g->wrapping == true && (i >= (g->height - 1) || j >= (g->width - 1))) {
     uint* tup = changecoords(g->height, g->width, i, j);
     i = tup[0];
@@ -286,7 +287,6 @@ bool game_is_empty(cgame g, uint i, uint j)  // checks if the given square is em
   }
 
   square value = g->tab[i][j];
-
   if (value == S_EMPTY) return true;
 
   return false;
@@ -294,11 +294,11 @@ bool game_is_empty(cgame g, uint i, uint j)  // checks if the given square is em
 
 // ********** IS IMMUTABLE **********
 
-bool game_is_immutable(cgame g, uint i, uint j)  // checks if the given square is immutable or not
+bool game_is_immutable(cgame g, uint i, uint j)  // Checks if the given square is immutable or not
 {
   checkparams(g, i, j);
 
-  // change of coords of i and j if necessary when wrapping=true
+  // Change of coords if necessary and wrapping=TRUE
   if (g->wrapping == true && (i >= (g->height - 1) || j >= (g->width - 1))) {
     uint* tup = changecoords(g->height, g->width, i, j);
     i = tup[0];
@@ -307,7 +307,6 @@ bool game_is_immutable(cgame g, uint i, uint j)  // checks if the given square i
   }
 
   square value = g->tab[i][j];
-
   if (value == S_IMMUTABLE_ZERO || value == S_IMMUTABLE_ONE) return true;
 
   return false;
@@ -315,10 +314,10 @@ bool game_is_immutable(cgame g, uint i, uint j)  // checks if the given square i
 
 // ********** HAS ERROR **********
 
-// the functions is_unique_row / col and row / col_is_full are used in the function has_error
+// The functions is_unique_row / col and row / col_is_full are used in the function has_error
 // for a better legibility, we created those functions.
 
-bool is_unique_row(cgame g, uint i)  // checks if the given row (coordinate i) is unique or not
+bool is_unique_row(cgame g, uint i)  // Checks if the given row (coordinate i) is unique or not
 {
   for (int row = 0; row < g->height; row++) {
     if (i == row) continue;  // This line replaces an if condition such as " if (i != row) { ... } ", it helps readability
@@ -333,7 +332,7 @@ bool is_unique_row(cgame g, uint i)  // checks if the given row (coordinate i) i
   return true;
 }
 
-bool is_unique_col(cgame g, uint j)  // checks if the given column (coordinate j) is unique or not
+bool is_unique_col(cgame g, uint j)  // Checks if the given column (coordinate j) is unique or not
 {
   for (int col = 0; col < g->width; col++) {
     if (j == col) continue;  // Just like above, it replaces an if condition for better readability
@@ -348,7 +347,7 @@ bool is_unique_col(cgame g, uint j)  // checks if the given column (coordinate j
   return true;
 }
 
-bool row_is_full(cgame g, uint i)  // checks if the given row is complete: if there are no EMPTY square
+bool row_is_full(cgame g, uint i)  // Checks if the given row is complete: if there are no EMPTY square
 {
   for (int j = 0; j < g->width; j++) {
     if (game_is_empty(g, i, j)) return false;
@@ -356,7 +355,7 @@ bool row_is_full(cgame g, uint i)  // checks if the given row is complete: if th
   return true;
 }
 
-bool col_is_full(cgame g, uint j)  // checks if the given row is complete: if there are no EMPTY square
+bool col_is_full(cgame g, uint j)  // Checks if the given row is complete: if there are no EMPTY square
 {
   for (int i = 0; i < g->height; i++) {
     if (game_is_empty(g, i, j)) return false;
@@ -373,7 +372,7 @@ int game_has_error(cgame g, uint i, uint j)  // This is the main has_error funct
     abort();
   }
 
-  if (game_is_empty(g, i, j)) {  // if the square is EMPTY, there is obviously no error possible
+  if (game_is_empty(g, i, j)) {  // If the square is EMPTY, there is obviously no error possible
     return 0;
   }
 
@@ -384,12 +383,12 @@ int game_has_error(cgame g, uint i, uint j)  // This is the main has_error funct
   int cptJ = 0;
 
   for (int indexhei = 0; indexhei < g->height; indexhei++) {
-    cptI += (game_get_number(g, indexhei, j) == valueX);  // adds 1 to the count if the condition is true, 0 otherwise
+    cptI += (game_get_number(g, indexhei, j) == valueX);  // Adds 1 to the count if the condition is true, 0 otherwise
   }
   for (int indexwid = 0; indexwid < g->width; indexwid++) {
     cptJ += (game_get_number(g, i, indexwid) == valueX);
   }
-  if (cptI > g->height / 2 || cptJ > g->width / 2) {  // checks if the count is larger than half of the height/width
+  if (cptI > g->height / 2 || cptJ > g->width / 2) {  // Checks if the count is larger than half of the height/width
     return ERROR_CODE;
   }
 
@@ -398,17 +397,17 @@ int game_has_error(cgame g, uint i, uint j)  // This is the main has_error funct
   int valueZ;
   // This array is the set of directions we use in the following loop
   direction dir[12] = { UP, UP, UP, DOWN, DOWN, DOWN, LEFT, LEFT, LEFT, RIGHT, RIGHT, RIGHT };
-  int distY = 1;  // we set the distance of the 2nd square we need to get at  1  so that we won't have to modify it every time
-  int distZ[6] = { 2, 1, 2, 2, 1, 2 };  // this is the set of distances we use to get the value of the 3rd square (in the loop)
-  int cases = 0;                        // cases is the number of cases we've already done. There are 6 to go
-  int card = 0;                         // card stands for cardinal. It is used to index two by two the array  dir
+  int distY = 1;  // We set the distance of the 2nd square we need to get at  1  so that we won't have to modify it every time
+  int distZ[6] = { 2, 1, 2, 2, 1, 2 };  // This is the set of distances we use to get the value of the 3rd square (in the loop)
+  int cases = 0;                        // Cases is the number of cases we've already done. There are 6 to go
+  int card = 0;                         // Card stands for cardinal. It is used to index two by two the array  dir
 
   for (; cases < 6; cases++) {
-    // computes the value (number) of the two squares next to the one given
+    // Computes the value (number) of the two squares next to the one given
     valueY = game_get_next_number(g, i, j, dir[card], distY);
     valueZ = game_get_next_number(g, i, j, dir[card + 1], distZ[cases]);
 
-    // finally we check here if the three squares are identical
+    // Finally we check here if the three squares are identical
     if (valueX == valueY && valueX == valueZ && valueY == valueZ) {
       return ERROR_CODE;
     }
@@ -434,20 +433,20 @@ int game_has_error(cgame g, uint i, uint j)  // This is the main has_error funct
 
 // ********** CHECK MOVE **********
 
-bool game_check_move(cgame g, uint i, uint j, square s)  // checks if the play is legal or not
+bool game_check_move(cgame g, uint i, uint j, square s)  // Checks if the play is legal or not
 {
   if (g == NULL) {
     abort();
   }
 
-  // here we check if the given coordinates are correct
+  // Here we check if the given coordinates are correct
   if (i < 0 || j < 0) return false;
 
   if (g->wrapping == false && (i >= g->height || j >= g->width)) {
     return false;
   }
 
-  // change of coords of i and j if necessary when wrapping=true
+  // Change of coords if necessary and wrapping=TRUE
   if (g->wrapping == true && (i >= g->height || j >= g->width)) {
     uint* tup = changecoords(g->height, g->width, i, j);
     i = tup[0];
@@ -455,7 +454,7 @@ bool game_check_move(cgame g, uint i, uint j, square s)  // checks if the play i
     free(tup);
   }
 
-  // if the coordinates are correct, we check if the square is not an IMMUTABLE one
+  // If the coordinates are correct, we check if the square is not an IMMUTABLE one
   square value = g->tab[i][j];
 
   if (value == S_IMMUTABLE_ZERO || value == S_IMMUTABLE_ONE || s == S_IMMUTABLE_ZERO || s == S_IMMUTABLE_ONE) return false;
@@ -472,7 +471,7 @@ void game_play_move(game g, uint i, uint j, square s)
     abort();
   }
 
-  // change of coords of i and j if necessary when wrapping=true
+  // Change of coords of i and j if necessary when wrapping=TRUE
   if (g->wrapping == true && (i >= (g->height - 1) || j >= (g->width - 1))) {
     uint* tup = changecoords(g->height, g->width, i, j);
     i = tup[0];
@@ -480,12 +479,12 @@ void game_play_move(game g, uint i, uint j, square s)
     free(tup);
   }
 
-  // can't play if the square is an immutable
+  // Can't play if the square is an IMMUTABLE
   if (g->tab[i][j] == S_IMMUTABLE_ONE || g->tab[i][j] == S_IMMUTABLE_ONE) {
     abort();
   }
 
-  // allocate a new move and fill it with the previous square at the coords i, j
+  // Allocates a new move and fill it with the previous square at the coords i, j
   move* m = (move*)malloc(sizeof(move));
   if (m == NULL) abort();
 
@@ -493,11 +492,11 @@ void game_play_move(game g, uint i, uint j, square s)
   m->j = j;
   m->squareBefore = game_get_square(g, i, j);
 
-  // add the move to the queue of the previous moves, and clear the queue of the redo moves
+  // Adds the move to the queue of the previous moves, and clear the queue of the redo moves
   queue_push_tail(g->movments, m);
   queue_clear_full(g->wasted, free);
 
-  // play the move
+  // Plays the move
   game_set_square(g, i, j, s);
 }
 
@@ -509,8 +508,23 @@ bool game_is_over(cgame g)
 
   for (int i = 0; i < g->height; i++) {
     for (int j = 0; j < g->width; j++) {
-      // if a square is empty or has error
+      // If a square is empty or has error
       if (game_is_empty(g, i, j) || game_has_error(g, i, j) == ERROR_CODE) {
+        return false;
+      }
+
+      // test if there is as much white as black on the line and column
+      int valueX = game_get_number(g, i, j);
+      int cptI = 0;
+      int cptJ = 0;
+
+      for (int indexhei = 0; indexhei < g->height; indexhei++) {
+        cptI += (game_get_number(g, indexhei, j) == valueX);  // add 1 if true, 0 otherwise
+      }
+      for (int indexwid = 0; indexwid < g->width; indexwid++) {
+        cptJ += (game_get_number(g, i, indexwid) == valueX);  // add 1 if true, 0 otherwise
+      }
+      if (cptI > g->height / 2 || cptJ > g->width / 2) {
         return false;
       }
     }
@@ -524,16 +538,16 @@ void game_restart(game g)
 {
   if (g == NULL) abort();
 
-  // free the grid
+  // Frees the grid
   for (int i = 0; i < game_nb_rows(g); i++) {
     for (int j = 0; j < game_nb_cols(g); j++) {
       if (game_get_square(g, i, j) != S_IMMUTABLE_ONE && game_get_square(g, i, j) != S_IMMUTABLE_ZERO) {
-        game_set_square(g, i, j, S_EMPTY);  // if the square is not empty and not an immutable, we replace it by an empty square
+        game_set_square(g, i, j, S_EMPTY);  // If the square is not EMPTY and not IMMUTABLE, we replace it by an empty square
       }
     }
   }
-  // free the queues
 
+  // Frees the queues
   if (!queue_is_empty(g->movments)) {
     queue_clear_full(g->movments, free);
   }
