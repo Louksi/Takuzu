@@ -116,6 +116,8 @@ bool test_game_restart()
   // restart the game
   game_restart(gtest);
   ASSERT(gtest);
+
+  // verify that the queue movments was emptied and that calling undo does nothing
   game_undo(gtest);
   // test if all the squares (except immutable squares) are empty
   for (int i = 0; i < DEFAULT_SIZE; i++) {
@@ -128,7 +130,10 @@ bool test_game_restart()
       }
     }
   }
+
+  // verify that the queue wasted was emptied and that calling redo does nothing
   game_redo(gtest);
+  // test if all the squares (except immutable squares) are empty
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {
       if (game_get_square(gtest, i, j) != S_IMMUTABLE_ZERO && game_get_square(gtest, i, j) != S_IMMUTABLE_ONE) {
