@@ -24,33 +24,37 @@
   } while (0)
 
 /* ********** GAME_NEW_EXT ******** */
+
 bool test_game_new_ext()
 {
   square squareArray[TEST_ROWS * TEST_COLS] = { S_ONE, S_EMPTY };
 
-  game gtest = game_new_ext(TEST_ROWS, TEST_COLS, squareArray, false, false);
+  game gtest = game_new_ext(TEST_ROWS, TEST_COLS, squareArray, false,
+                            false);  // the grid is empty except on square (0,0) where it is 'b'
   ASSERT(gtest);
 
+  // test nb_cols and nb_rows
   if (game_nb_cols(gtest) != TEST_COLS || game_nb_rows(gtest) != TEST_ROWS) {
     game_delete(gtest);
     return false;
   }
 
-  bool isCorrectGame1, isCorrectGame4, isCorrectGame5;
+  bool isCorrectGame1, isCorrectGame2, isCorrectGame3;
 
-  isCorrectGame1 = (game_get_square(gtest, 0, 0) == S_ONE);
-  isCorrectGame4 = (!game_is_unique(gtest) || !game_is_wrapping(gtest));
+  // other tests on the game
+  isCorrectGame1 = (game_get_square(gtest, 0, 0) == S_ONE);               // test if (0,0) is 'b'
+  isCorrectGame2 = (!game_is_unique(gtest) || !game_is_wrapping(gtest));  // test unique and wrapping parameters
 
-  if (!isCorrectGame1 || !isCorrectGame4) {
+  if (!isCorrectGame1 || !isCorrectGame2) {
     game_delete(gtest);
     return false;
   }
-
+  // test that every square except (0,0) is empty
   for (int x = 0; x < TEST_ROWS; x++) {
     for (int y = 0; y < TEST_COLS; y++) {
       if (x != 0 && y != 0) {
-        isCorrectGame5 = game_is_empty(gtest, x, y);
-        if (!isCorrectGame5) {
+        isCorrectGame3 = game_is_empty(gtest, x, y);
+        if (!isCorrectGame3) {
           game_delete(gtest);
           return false;
         }
@@ -69,11 +73,19 @@ bool test_game_new_empty_ext()
   game gtest = game_new_empty_ext(TEST_ROWS, TEST_COLS, true, true);
   ASSERT(gtest);
 
+  // test nb_cols and nb_rows
   if (game_nb_cols(gtest) != TEST_COLS || game_nb_rows(gtest) != TEST_ROWS) {
     game_delete(gtest);
     return false;
   }
 
+  // test unique and wrapping parameters
+  if (!game_is_unique(gtest) || !game_is_wrapping(gtest)) {
+    game_delete(gtest);
+    return false;
+  }
+
+  // test if the grid is empty
   for (int i = 0; i < TEST_ROWS; i++) {
     for (int j = 0; j < TEST_COLS; j++) {
       if (!game_is_empty(gtest, i, j)) {
