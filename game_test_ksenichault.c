@@ -102,7 +102,36 @@ bool test_game_print()
 
 /* ********** GAME_RESTART ******** */
 
-bool test_game_restart() { return true; }
+bool test_game_restart()
+{
+  game gtest = game_default();
+  ASSERT(gtest);
+
+  // play a few moves
+  game_play_move(gtest, 0, 0, S_ZERO);
+  game_play_move(gtest, 1, 0, S_ZERO);
+  game_play_move(gtest, 1, 1, S_ONE);
+  game_play_move(gtest, 5, 3, S_ZERO);
+
+  // restart the game
+  game_restart(gtest);
+  ASSERT(gtest);
+
+  // test if all the squares (except immutable squares) are empty
+  for (int i = 0; i < DEFAULT_SIZE; i++) {
+    for (int j = 0; j < DEFAULT_SIZE; j++) {
+      if (game_get_square(gtest, i, j) != S_IMMUTABLE_ZERO && game_get_square(gtest, i, j) != S_IMMUTABLE_ONE) {
+        if (game_get_square(gtest, i, j) != S_EMPTY) {
+          game_delete(gtest);
+          return false;
+        }
+      }
+    }
+  }
+
+  game_delete(gtest);
+  return true;
+}
 
 /* ********** GAME_DEFAULT ******** */
 
