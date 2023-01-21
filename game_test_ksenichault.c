@@ -81,8 +81,10 @@ bool test_game_is_over()
   game testSample5 = game_new_empty_ext(4, 4, false, true);
   game_play_move(testSample5, 0, 0, S_ZERO);
   if (game_is_over(testSample5)) {
+    game_delete(testSample5);
     return false;
   }
+  game_delete(testSample5);
   return true;
 }
 
