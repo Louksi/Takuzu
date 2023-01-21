@@ -168,7 +168,15 @@ bool test_game_undo()
       }
     }
   }
-
+  game_play_move(gtest, 0, 1, S_ZERO);
+  game_undo(gtest);
+  game_redo(gtest);
+  if (game_get_square(gtest, 0, 1) != S_ZERO) {
+    game_delete(gtest);
+    game_delete(gtest2);
+    return false;
+  }
+  game_undo(gtest);
   // TEST ONE UNDO
   game_play_move(gtest, 0, 1, S_ZERO);
   game_undo(gtest);
