@@ -6,6 +6,7 @@
 
 #include "game_ext.h"
 #include "game_struct.h"
+#include "queue.h"
 
 /* ********** ASSERT ********** */
 
@@ -127,6 +128,16 @@ bool test_game_restart()
         }
       }
     }
+  }
+
+  // test if the queues are empty
+  if (!queue_is_empty(gtest->wasted)) {
+    game_delete(gtest);
+    return false;
+  }
+  if (!queue_is_empty(gtest->movments)) {
+    game_delete(gtest);
+    return false;
   }
 
   game_delete(gtest);
