@@ -195,6 +195,7 @@ int game_get_number(cgame g, uint i, uint j)  // Just like Get Square, this func
 {
   checkparams(g, i, j);
 
+  // change of coords of i and j if necessary when wrapping=true
   if (g->wrapping == true && (i >= (g->height - 1) || j >= (g->width - 1))) {
     uint* tup = changecoords(g->height, g->width, i, j);
     i = tup[0];
@@ -216,8 +217,8 @@ int game_get_number(cgame g, uint i, uint j)  // Just like Get Square, this func
 
 // ********** GET NEXT SQUARE **********
 
-int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)  // Retrieves the value of a square from
-                                                                             // an initial one, and given direction and distance
+int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)  // Retrieves the value of a square from an
+                                                                             // initial one, and given direction and distance
 {
   if (g == NULL || dist >= 3 || dist < 0) {
     abort();
@@ -235,6 +236,7 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)  // 
     if (!game_is_wrapping(g)) {
       return -1;
     }
+    // change of coords of i and j ifwrapping=true
     if (game_is_wrapping(g)) {
       uint* tup = changecoords(g->height, g->width, ival[dir], jval[dir]);
       ival[dir] = tup[0];
@@ -256,8 +258,8 @@ int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist)  // 
     abort();
   }
 
-  square value = game_get_next_square(g, i, j, dir, dist);  // gets the square value from get_next_square function
-                                                            // then translates it into its associated number
+  // gets the square value from get_next_square function then translates it into its associated number
+  square value = game_get_next_square(g, i, j, dir, dist);
   if (value == S_IMMUTABLE_ZERO || value == S_ZERO) {
     return 0;
   }
@@ -275,6 +277,7 @@ bool game_is_empty(cgame g, uint i, uint j)  // checks if the given square is em
 {
   checkparams(g, i, j);
 
+  // change of coords of i and j if necessary when wrapping=true
   if (g->wrapping == true && (i >= (g->height - 1) || j >= (g->width - 1))) {
     uint* tup = changecoords(g->height, g->width, i, j);
     i = tup[0];
@@ -295,6 +298,7 @@ bool game_is_immutable(cgame g, uint i, uint j)  // checks if the given square i
 {
   checkparams(g, i, j);
 
+  // change of coords of i and j if necessary when wrapping=true
   if (g->wrapping == true && (i >= (g->height - 1) || j >= (g->width - 1))) {
     uint* tup = changecoords(g->height, g->width, i, j);
     i = tup[0];
@@ -310,6 +314,7 @@ bool game_is_immutable(cgame g, uint i, uint j)  // checks if the given square i
 }
 
 // ********** HAS ERROR **********
+
 // the functions is_unique_row / col and row / col_is_full are used in the function has_error
 // for a better legibility, we created those functions.
 
@@ -320,7 +325,7 @@ bool is_unique_row(cgame g, uint i)  // checks if the given row (coordinate i) i
     int count = 0;
     for (int j = 0; j < g->width; j++) {
       if (game_get_number(g, i, j) == game_get_number(g, row, j)) {
-        count++;
+        count++;  // Here we are incrementing count every time the numbers are equal at same incices in the two rows
       }
     }
     if (count == g->width) return false;
@@ -335,7 +340,7 @@ bool is_unique_col(cgame g, uint j)  // checks if the given column (coordinate j
     int count = 0;
     for (int i = 0; i < g->height; i++) {
       if (game_get_number(g, i, j) == game_get_number(g, i, col)) {
-        count++;
+        count++;  // Same, we are incrementing count every time the numbers are equal at same incices in the two columns
       }
     }
     if (count == g->height) return false;
@@ -391,19 +396,20 @@ int game_has_error(cgame g, uint i, uint j)  // This is the main has_error funct
   // Here we check if there are three squares withe the same value in a row / column. There are 6 different cases to check.
   int valueY;
   int valueZ;
-  direction dir[12] = { UP, UP, UP, DOWN, DOWN, DOWN, LEFT, LEFT, LEFT, RIGHT, RIGHT, RIGHT };  // This is the set of directions
-                                                                                                // we use in the following loop
-  int distY = 1;  // we set the distance of the 2nd square to get at 1 so that we won't have to modify it every time
+  // This array is the set of directions we use in the following loop
+  direction dir[12] = { UP, UP, UP, DOWN, DOWN, DOWN, LEFT, LEFT, LEFT, RIGHT, RIGHT, RIGHT };
+  int distY = 1;  // we set the distance of the 2nd square we need to get at  1  so that we won't have to modify it every time
   int distZ[6] = { 2, 1, 2, 2, 1, 2 };  // this is the set of distances we use to get the value of the 3rd square (in the loop)
-  int cases = 0;                        // cases is the number of cases we'vealready done. There are 6 to go
-  int card = 0;                         // card stands for cardinal. It is used to index the array dir, two by two.
+  int cases = 0;                        // cases is the number of cases we've already done. There are 6 to go
+  int card = 0;                         // card stands for cardinal. It is used to index two by two the array  dir
 
   for (; cases < 6; cases++) {
+    // computes the value (number) of the two squares next to the one given
     valueY = game_get_next_number(g, i, j, dir[card], distY);
-
     valueZ = game_get_next_number(g, i, j, dir[card + 1], distZ[cases]);
 
-    if (valueX == valueY && valueX == valueZ && valueY == valueZ) {  // finally we check here if the three squares are identical
+    // finally we check here if the three squares are identical
+    if (valueX == valueY && valueX == valueZ && valueY == valueZ) {
       return ERROR_CODE;
     }
     card += 2;
@@ -441,6 +447,7 @@ bool game_check_move(cgame g, uint i, uint j, square s)  // checks if the play i
     return false;
   }
 
+  // change of coords of i and j if necessary when wrapping=true
   if (g->wrapping == true && (i >= g->height || j >= g->width)) {
     uint* tup = changecoords(g->height, g->width, i, j);
     i = tup[0];

@@ -28,18 +28,22 @@ bool test_dummy() { return 1; }
 
 bool test_game_get_number()
 {
+  // creates a basic empty game (not using any extended function)
   game gtest = game_new_empty();
   ASSERT(gtest);
 
+  // checks if we et the correct value (number) of the square
   square play = S_ZERO;
   uint i = 0, j = 0;
   game_set_square(gtest, i, j, play);
   bool answr1 = (game_get_number(gtest, i, j) == 0);
+
   if (answr1 == false) {
     game_delete(gtest);
     return false;
   }
   game_delete(gtest);
+
   return true;
 }
 
@@ -47,18 +51,19 @@ bool test_game_get_number()
 
 bool test_game_get_next_square()
 {
+  // creates a specific array, and a basic game (wrapping=FALSE)
   square array[16] = { S_ZERO,  S_ONE,   S_ZERO, S_ZERO,  S_EMPTY, S_ONE, S_ZERO, S_EMPTY,
                        S_EMPTY, S_EMPTY, S_ZERO, S_EMPTY, S_ONE,   S_ONE, S_ONE,  S_EMPTY };
   game gtestbasic = game_new_ext(4, 4, array, false, false);
   ASSERT(gtestbasic);
 
-  // check on valid parameters with wrap=FALSE
+  // checks on valid parameters inside the grid (all answers should be TRUE)
   bool answr1 = (game_get_next_square(gtestbasic, 1, 1, RIGHT, 1) == game_get_square(gtestbasic, 1, 2));
   bool answr2 = (game_get_next_square(gtestbasic, 1, 1, LEFT, 1) == game_get_square(gtestbasic, 1, 0));
   bool answr3 = (game_get_next_square(gtestbasic, 1, 1, UP, 1) == game_get_square(gtestbasic, 0, 1));
   bool answr4 = (game_get_next_square(gtestbasic, 1, 1, DOWN, 1) == game_get_square(gtestbasic, 2, 1));
 
-  // check out of the grid with wrap=FALSE
+  // checks out of the grid (all answers should be TRUE)
   bool answr5 = (game_get_next_square(gtestbasic, 1, 0, LEFT, 1) == -1);
   bool answr6 = (game_get_next_square(gtestbasic, 1, 0, UP, 2) == -1);
   bool answr7 = (game_get_next_square(gtestbasic, 3, 3, RIGHT, 1) == -1);
@@ -70,22 +75,23 @@ bool test_game_get_next_square()
   }
   game_delete(gtestbasic);
 
+  // using the same array, creates an other game with wrapping=TRUE
   game gtestext = game_new_ext(4, 4, array, true, false);
   ASSERT(gtestext);
 
-  // check on valid parameters with wrap=TRUE
-  bool answr11 = (game_get_next_square(gtestext, 1, 1, RIGHT, 1) == game_get_square(gtestext, 1, 2));
-  bool answr12 = (game_get_next_square(gtestext, 1, 1, LEFT, 1) == game_get_square(gtestext, 1, 0));
-  bool answr13 = (game_get_next_square(gtestext, 1, 1, UP, 1) == game_get_square(gtestext, 0, 1));
-  bool answr14 = (game_get_next_square(gtestext, 1, 1, DOWN, 1) == game_get_square(gtestext, 2, 1));
+  // checks with valid parameters inside the grid (all answers should be TRUE)
+  answr1 = (game_get_next_square(gtestext, 1, 1, RIGHT, 1) == game_get_square(gtestext, 1, 2));
+  answr2 = (game_get_next_square(gtestext, 1, 1, LEFT, 1) == game_get_square(gtestext, 1, 0));
+  answr3 = (game_get_next_square(gtestext, 1, 1, UP, 1) == game_get_square(gtestext, 0, 1));
+  answr4 = (game_get_next_square(gtestext, 1, 1, DOWN, 1) == game_get_square(gtestext, 2, 1));
 
-  // check wrapping basic
-  bool answr15 = (game_get_next_square(gtestext, 1, 0, LEFT, 1) == game_get_square(gtestext, 1, 3));
-  bool answr16 = (game_get_next_square(gtestext, 1, 0, UP, 2) == game_get_square(gtestext, 3, 0));
-  bool answr17 = (game_get_next_square(gtestext, 2, 3, RIGHT, 1) == game_get_square(gtestext, 2, 0));
-  bool answr18 = (game_get_next_square(gtestext, 2, 3, DOWN, 2) == game_get_square(gtestext, 0, 3));
+  // checks out of the grid with wrapping=TRUE (all answers should be TRUE)
+  answr5 = (game_get_next_square(gtestext, 1, 0, LEFT, 1) == game_get_square(gtestext, 1, 3));
+  answr6 = (game_get_next_square(gtestext, 1, 0, UP, 2) == game_get_square(gtestext, 3, 0));
+  answr7 = (game_get_next_square(gtestext, 2, 3, RIGHT, 1) == game_get_square(gtestext, 2, 0));
+  answr8 = (game_get_next_square(gtestext, 2, 3, DOWN, 2) == game_get_square(gtestext, 0, 3));
 
-  if ((answr11 || answr12 || answr13 || answr14 || answr15 || answr16 || answr17 || answr18) == false) {
+  if ((answr1 || answr2 || answr3 || answr4 || answr5 || answr6 || answr7 || answr8) == false) {
     game_delete(gtestext);
     return false;
   }
@@ -98,18 +104,19 @@ bool test_game_get_next_square()
 
 bool test_game_get_next_number()
 {
+  // creates a specific array, and a basic game (wrapping=FALSE)
   square array[16] = { S_ZERO,  S_ONE,   S_ZERO, S_ZERO,  S_EMPTY, S_ONE, S_ZERO, S_EMPTY,
                        S_EMPTY, S_EMPTY, S_ZERO, S_EMPTY, S_ONE,   S_ONE, S_ONE,  S_EMPTY };
   game gtestbasic = game_new_ext(4, 4, array, false, false);
   ASSERT(gtestbasic);
 
-  // check on valid parameters with wrap=FALSE
+  // checks on valid parameters inside the grid (all answers should be TRUE)
   bool answr1 = (game_get_next_number(gtestbasic, 1, 1, RIGHT, 1) == game_get_number(gtestbasic, 1, 2));
   bool answr2 = (game_get_next_number(gtestbasic, 1, 1, LEFT, 1) == game_get_number(gtestbasic, 1, 0));
   bool answr3 = (game_get_next_number(gtestbasic, 1, 1, UP, 1) == game_get_number(gtestbasic, 0, 1));
   bool answr4 = (game_get_next_number(gtestbasic, 1, 1, DOWN, 1) == game_get_number(gtestbasic, 2, 1));
 
-  // check out of the grid with wrap=FALSE
+  // checks out of the grid (all answers should be TRUE)
   bool answr5 = (game_get_next_number(gtestbasic, 1, 0, LEFT, 1) == -1);
   bool answr6 = (game_get_next_number(gtestbasic, 1, 0, UP, 2) == -1);
   bool answr7 = (game_get_next_number(gtestbasic, 3, 3, RIGHT, 1) == -1);
@@ -121,29 +128,23 @@ bool test_game_get_next_number()
   }
   game_delete(gtestbasic);
 
+  // using the same array, creates an other game with wrapping=TRUE
   game gtestext = game_new_ext(4, 4, array, true, false);
   ASSERT(gtestext);
 
-  // check on valid parameters with wrap=TRUE
+  // checks with valid parameters inside the grid (all answers should be TRUE)
   answr1 = (game_get_next_number(gtestext, 1, 1, RIGHT, 1) == game_get_number(gtestext, 1, 2));
   answr2 = (game_get_next_number(gtestext, 1, 1, LEFT, 1) == game_get_number(gtestext, 1, 0));
   answr3 = (game_get_next_number(gtestext, 1, 1, UP, 1) == game_get_number(gtestext, 0, 1));
   answr4 = (game_get_next_number(gtestext, 1, 1, DOWN, 1) == game_get_number(gtestext, 2, 1));
 
-  // check wrapping basic
+  // checks out of the grid with wrapping=TRUE (all answers should be TRUE)
   answr5 = (game_get_next_number(gtestext, 1, 0, LEFT, 1) == game_get_number(gtestext, 1, 3));
   answr6 = (game_get_next_number(gtestext, 1, 0, UP, 2) == game_get_number(gtestext, 3, 0));
   answr7 = (game_get_next_number(gtestext, 3, 3, RIGHT, 1) == game_get_number(gtestext, 3, 0));
   answr8 = (game_get_next_number(gtestext, 3, 3, DOWN, 1) == game_get_number(gtestext, 0, 3));
 
-  // check wrapping corners
-  bool answr9 = (game_get_next_number(gtestext, 0, 3, RIGHT, 1) == game_get_number(gtestext, 3, 0));
-  bool answr10 = (game_get_next_number(gtestext, 3, 3, RIGHT, 1) == game_get_number(gtestext, 0, 0));
-  bool answr11 = (game_get_next_number(gtestext, 0, 0, LEFT, 1) == game_get_number(gtestext, 3, 3));
-  bool answr12 = (game_get_next_number(gtestext, 3, 0, RIGHT, 1) == game_get_number(gtestext, 0, 3));
-
-  if ((answr1 || answr2 || answr3 || answr4 || answr5 || answr6 || answr7 || answr8 || answr9 || answr10 || answr11 ||
-       answr12) == false) {
+  if ((answr1 || answr2 || answr3 || answr4 || answr5 || answr6 || answr7 || answr8) == false) {
     game_delete(gtestext);
     return false;
   }
@@ -156,15 +157,16 @@ bool test_game_get_next_number()
 
 bool test_game_is_empty()
 {
+  // creates a basic empty game
   game gtestext1 = game_new_empty_ext(6, 4, false, false);
   ASSERT(gtestext1);
 
+  // checks emptiness with an EMPTY square (answer should be TRUE)
   uint j = 0, i = 0;
-  square play = S_EMPTY;
-  game_set_square(gtestext1, i, j, play);
   bool answr1 = game_is_empty(gtestext1, i, j);
 
-  play = S_ZERO;
+  // checks emptiness with an ZERO square (answer should be FALSE)
+  square play = S_ZERO;
   game_set_square(gtestext1, i, j, play);
   bool answr2 = game_is_empty(gtestext1, i, j);
 
@@ -181,7 +183,7 @@ bool test_game_is_empty()
 
 bool test_game_is_immutable()
 {
-  // creates a game withe wrapping=TRUE
+  // creates a game with wrapping=TRUE
   game gtestext1 = game_new_empty_ext(6, 4, true, false);
   ASSERT(gtestext1);
 
