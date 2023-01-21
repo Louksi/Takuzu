@@ -220,7 +220,6 @@ bool test_game_undo()
   }
 
   game_delete(gtest);
-  game_delete(gtest2);
   return true;
 }
 
