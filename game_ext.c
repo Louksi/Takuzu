@@ -149,17 +149,3 @@ void game_redo(game g)
     queue_push_tail(g->movments, m);  // put in g->movments the move that was just redone
   }
 }
-
-// ********** GET QUEUES **********
-
-queue* game_movments(cgame g)
-{
-  if (g == NULL) abort();
-  return g->movments;
-}
-
-queue* game_wasted(cgame g)
-{
-  if (g == NULL) abort();
-  return g->wasted;
-}

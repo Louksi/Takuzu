@@ -221,9 +221,8 @@ int game_get_number(cgame g, uint i, uint j)  // Just like Get Square, this func
 int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)  // Retrieves the value of a square from an
                                                                              // initial one, and given direction and distance
 {
-  if (g == NULL || dist >= 3 || dist < 0) {
-    abort();
-  }
+  if (g == NULL || dist >= 3 || dist < 0) abort();
+
 
   // These arrays computes the value of i and j depending on the given direction and distance.
   // For instance with direction UP, we need to substract the distance to our coordinate i ( -> i - dist ),
@@ -255,9 +254,8 @@ int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist)  // 
                                                                              // an initial one, direction and distance
 {
   checkparams(g, i, j);
-  if (dist >= 3 || dist < 0) {
-    abort();
-  }
+  if (dist >= 3 || dist < 0) abort();
+
 
   // Gets the square value from get_next_square function, then translates it into its associated number
   square value = game_get_next_square(g, i, j, dir, dist);
@@ -435,9 +433,7 @@ int game_has_error(cgame g, uint i, uint j)  // This is the main has_error funct
 
 bool game_check_move(cgame g, uint i, uint j, square s)  // Checks if the play is legal or not
 {
-  if (g == NULL) {
-    abort();
-  }
+  if (g == NULL) abort();
 
   // Here we check if the given coordinates are correct
   if (i < 0 || j < 0) return false;
@@ -467,9 +463,8 @@ bool game_check_move(cgame g, uint i, uint j, square s)  // Checks if the play i
 void game_play_move(game g, uint i, uint j, square s)
 {
   checkparams(g, i, j);
-  if (s != S_EMPTY && s != S_ONE && s != S_ZERO) {
-    abort();
-  }
+  if (s != S_EMPTY && s != S_ONE && s != S_ZERO) abort();
+
 
   // Change of coords of i and j if necessary when wrapping=TRUE
   if (g->wrapping == true && (i >= (g->height - 1) || j >= (g->width - 1))) {
