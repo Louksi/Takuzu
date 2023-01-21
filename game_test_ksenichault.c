@@ -4,11 +4,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-// #include "game.h"
-// #include "game_aux.h"
 #include "game_ext.h"
 #include "game_struct.h"
-// #include "queue.h"
 
 /* ********** ASSERT ********** */
 
@@ -28,9 +25,11 @@ bool test_dummy() { return true; }
 
 bool test_game_play_move()
 {
+  // test for a default game
   game gtest = game_default();
   ASSERT(gtest);
 
+  // play a few moves and verify if the value in the square was updated
   game_play_move(gtest, 0, 0, S_ONE);
   if (game_get_square(gtest, 0, 0) != S_ONE) {
     game_delete(gtest);
@@ -46,7 +45,27 @@ bool test_game_play_move()
     game_delete(gtest);
     return false;
   }
+
+  // test for an empty game with wrapped = true
+  // to check if the change of coords is well executed
+  game gWrapped = game_new_empty_ext(4, 4, true, false);
+  ASSERT(gWrapped);
+
+  game_play_move(gWrapped, 6, 0, S_ONE);
+  if (game_get_square(gWrapped, 2, 0) != S_ONE) {
+    game_delete(gtest);
+    game_delete(gWrapped);
+    return false;
+  }
+
+  game_play_move(gWrapped, 0, 5, S_ZERO);
+  if (game_get_square(gWrapped, 0, 1) != S_ZERO) {
+    game_delete(gtest);
+    game_delete(gWrapped);
+    return false;
+  }
   game_delete(gtest);
+  game_delete(gWrapped);
   return true;
 }
 
@@ -85,14 +104,18 @@ bool test_game_is_over()
 
 bool test_game_print()
 {
+  // print a game with new_empty
   game gtest = game_new_empty();
   ASSERT(gtest);
   game_print(gtest);
   game_delete(gtest);
+
+  // print a game with new_empty_ext
   game gtest2 = game_new_empty_ext(2, 4, true, true);
   ASSERT(gtest2);
   game_print(gtest2);
   game_delete(gtest2);
+
   return true;
 }
 
@@ -102,14 +125,18 @@ bool test_game_restart()
 {
   game gtest = game_default();
   ASSERT(gtest);
+
+  // play a few moves
   game_play_move(gtest, 0, 0, S_ZERO);
   game_play_move(gtest, 1, 0, S_ZERO);
   game_play_move(gtest, 1, 1, S_ONE);
   game_play_move(gtest, 5, 3, S_ZERO);
 
+  // restart the game
   game_restart(gtest);
   ASSERT(gtest);
-  // test if all the squares (except immutable) are empty
+
+  // test if all the squares (except immutable squares) are empty
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {
       if (game_get_square(gtest, i, j) != S_IMMUTABLE_ZERO && game_get_square(gtest, i, j) != S_IMMUTABLE_ONE) {
@@ -120,6 +147,8 @@ bool test_game_restart()
       }
     }
   }
+
+  // test if the queues are empty
   if (!queue_is_empty(gtest->wasted)) {
     game_delete(gtest);
     return false;
@@ -128,6 +157,7 @@ bool test_game_restart()
     game_delete(gtest);
     return false;
   }
+
   game_delete(gtest);
   return true;
 }
@@ -137,12 +167,15 @@ bool test_game_restart()
 bool test_game_default()
 {
   game gtest = game_default();
-  int tab[] = { 0, 1, S_IMMUTABLE_ONE,  0, 2, S_IMMUTABLE_ZERO, 2, 1, S_IMMUTABLE_ZERO,
-                2, 4, S_IMMUTABLE_ZERO, 3, 1, S_IMMUTABLE_ZERO, 3, 2, S_IMMUTABLE_ONE,
-                4, 2, S_IMMUTABLE_ONE,  4, 5, S_IMMUTABLE_ZERO, 5, 5, S_IMMUTABLE_ZERO };
+
+  // tab filled with the coords (i,j) and the square supposed to be at (i,j)
+  int default_tab[] = { 0, 1, S_IMMUTABLE_ONE,  0, 2, S_IMMUTABLE_ZERO, 2, 1, S_IMMUTABLE_ZERO,
+                        2, 4, S_IMMUTABLE_ZERO, 3, 1, S_IMMUTABLE_ZERO, 3, 2, S_IMMUTABLE_ONE,
+                        4, 2, S_IMMUTABLE_ONE,  4, 5, S_IMMUTABLE_ZERO, 5, 5, S_IMMUTABLE_ZERO };
   ASSERT(gtest);
   for (int i = 0; i < 9; i++) {
-    if (game_get_square(gtest, tab[0 + 3 * i], tab[1 + 3 * i]) != tab[2 + 3 * i]) {
+    if (game_get_square(gtest, default_tab[0 + 3 * i], default_tab[1 + 3 * i]) !=
+        default_tab[2 + 3 * i]) {  // compare the default game squares with the default_tab
       game_delete(gtest);
       return false;
     }
@@ -155,6 +188,7 @@ bool test_game_default()
 
 bool test_game_default_solution()
 {
+  // creates a default_solution game and a default game to compare the 2
   game gdefault = game_default_solution();
   game gtest = game_default();
   ASSERT(gdefault);
@@ -163,7 +197,7 @@ bool test_game_default_solution()
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {
       if (game_get_square(gtest, i, j) == S_IMMUTABLE_ONE || game_get_square(gtest, i, j) == S_IMMUTABLE_ZERO) {
-        if (game_get_square(gtest, i, j) != game_get_square(gdefault, i, j)) {
+        if (game_get_square(gtest, i, j) != game_get_square(gdefault, i, j)) {  // test if the immutable squares are well placed
           game_delete(gdefault);
           game_delete(gtest);
           return false;
@@ -171,7 +205,7 @@ bool test_game_default_solution()
       }
 
       else if (game_get_square(gdefault, i, j) == S_EMPTY ||
-               game_has_error(gdefault, i, j)) {  // test if there is an empty square, if yes, false
+               game_has_error(gdefault, i, j)) {  // test if the squares are empty or have an error
         game_delete(gdefault);
         game_delete(gtest);
         return false;
