@@ -113,10 +113,12 @@ bool test_game_nb_cols()
 
 bool test_game_wrapping()
 {
+  // test for wrapping = true
   game gtest = game_new_empty_ext(8, 4, true, true);
   ASSERT(gtest);
   bool wrapping = game_is_wrapping(gtest);
 
+  // test for wrapping = false
   game gtest2 = game_new_empty_ext(8, 4, false, true);
   ASSERT(gtest2);
   bool wrapping2 = game_is_wrapping(gtest2);
@@ -133,10 +135,12 @@ bool test_game_wrapping()
 
 bool test_game_unique()
 {
+  // test for unique = true
   game gtest = game_new_empty_ext(8, 4, true, true);
   ASSERT(gtest);
   bool unique = game_is_unique(gtest);
 
+  // test for unique = false
   game gtest2 = game_new_empty_ext(8, 4, false, false);
   ASSERT(gtest2);
   bool unique2 = game_is_unique(gtest2);
@@ -156,50 +160,45 @@ bool test_game_undo()
   game gtest = game_new_empty_ext(8, 4, false, false);
   ASSERT(gtest);
 
-  game gtest2 = game_new_empty_ext(8, 4, false, false);
-  ASSERT(gtest2);
-  game_undo(gtest2);
+  // 1st case: if queue empty, the function does nothing
+  game_undo(gtest);
   for (int i = 0; i < 8; i++) {
     for (int j = 0; j < 4; j++) {
       if (!game_is_empty(gtest, i, j)) {
         game_delete(gtest);
-        game_delete(gtest2);
         return false;
       }
     }
   }
 
-  // test if undo() moves the undo move into the queue wasted
+  // 2nd case: test if the function moves the undone move into the queue wasted
   game_play_move(gtest, 0, 1, S_ZERO);
   game_undo(gtest);
   game_redo(gtest);
   if (game_get_square(gtest, 0, 1) != S_ZERO) {
     game_delete(gtest);
-    game_delete(gtest2);
     return false;
   }
   game_undo(gtest);
-  // TEST ONE UNDO
+
+  // 3rd case: test if the function works for one undo
   game_play_move(gtest, 0, 1, S_ZERO);
   game_undo(gtest);
   if (game_get_square(gtest, 0, 1) != S_EMPTY) {
     game_delete(gtest);
-    game_delete(gtest2);
     return false;
   }
-
-  // TEST TWO UNDO SAME PLACE
+  // 4th case: test if the function works for two undo at the same square
   game_play_move(gtest, 0, 1, S_ZERO);
   game_play_move(gtest, 0, 1, S_ONE);
   game_undo(gtest);
   game_undo(gtest);
   if (game_get_square(gtest, 0, 1) != S_EMPTY) {
     game_delete(gtest);
-    game_delete(gtest2);
     return false;
   }
 
-  // TEST TWO UNDO DIFFERENT PLACE
+  // 5th case: test if the function works for two undo at different squares
   game_play_move(gtest, 1, 1, S_ZERO);
   game_play_move(gtest, 1, 2, S_ONE);
   game_undo(gtest);
@@ -207,21 +206,19 @@ bool test_game_undo()
 
   if (game_get_square(gtest, 1, 1) != S_EMPTY || game_get_square(gtest, 1, 2) != S_EMPTY) {
     game_delete(gtest);
-    game_delete(gtest2);
     return false;
   }
 
-  // TEST ONE UNDO ON 2 MOVES
+  // 6th case: test if the function works for one undo and gets the squareBefore
   game_play_move(gtest, 1, 1, S_ZERO);
   game_play_move(gtest, 1, 1, S_ONE);
   game_undo(gtest);
 
   if (game_get_square(gtest, 1, 1) != S_ZERO) {
     game_delete(gtest);
-    game_delete(gtest2);
     return false;
   }
-  // misses 1 test
+
   game_delete(gtest);
   game_delete(gtest2);
   return true;
@@ -233,7 +230,18 @@ bool test_game_redo()
 {
   game gtest = game_new_empty_ext(8, 4, false, false);
   ASSERT(gtest);
+  // 1st case: if queue empty, the function does nothing
+  game_redo(gtest);
+  for (int i = 0; i < 8; i++) {
+    for (int j = 0; j < 4; j++) {
+      if (!game_is_empty(gtest, i, j)) {
+        game_delete(gtest);
+        return false;
+      }
+    }
+  }
 
+  // 2nd case: test if the function moves the redone move into the queue movments
   game_play_move(gtest, 0, 1, S_ZERO);
   game_undo(gtest);
   game_redo(gtest);
@@ -243,7 +251,7 @@ bool test_game_redo()
     return false;
   }
 
-  // TEST ONE REDO
+  // 3rd case: test if the function works for one redo
   game_play_move(gtest, 0, 1, S_ZERO);
 
   game_undo(gtest);
@@ -253,7 +261,7 @@ bool test_game_redo()
     return false;
   }
 
-  // TEST TWO REDO SAME PLACE
+  // 4th case: test if the function works for two redo at the same square
   game_play_move(gtest, 2, 1, S_ZERO);
   game_play_move(gtest, 2, 1, S_ONE);
   game_undo(gtest);
@@ -265,7 +273,7 @@ bool test_game_redo()
     return false;
   }
 
-  // TEST TWO REDO DIFFERENT PLACE
+  // 5th case: test if the function works for two redo at different squares
   game_play_move(gtest, 1, 1, S_ZERO);
   game_play_move(gtest, 1, 2, S_ONE);
   game_undo(gtest);
@@ -278,7 +286,7 @@ bool test_game_redo()
     return false;
   }
 
-  // TEST ONE REDO ON 2 MOVES
+  // 6th case: test if the function works for one redo and gets the squareBefore
   game_play_move(gtest, 2, 2, S_ZERO);
   game_play_move(gtest, 2, 2, S_ONE);
   game_undo(gtest);
