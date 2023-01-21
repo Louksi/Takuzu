@@ -113,24 +113,23 @@ bool test_game_get_next_square()
                      S_ONE,
                      S_ONE,
                      S_IMMUTABLE_ZERO };
-  game gwrap = game_new_ext(DEFAULT_SIZE, DEFAULT_SIZE, tab, true, false);
+  game gwrapped = game_new_ext(DEFAULT_SIZE, DEFAULT_SIZE, tab, true, false);
 
-  if (game_get_next_square(gwrap, 0, 0, UP, 1) !=
-      game_get_square(gwrap, game_nb_rows(gwrap) - 1,
-                      0)) {  // test si le jeu est wrapping et que l'on passe de en haut de la grille à en bas
+  answr1 = (game_get_next_square(gwrapped, 1, 1, RIGHT, 1) == game_get_square(gwrapped, 1, 2));
+  answr2 = (game_get_next_square(gwrapped, 1, 1, LEFT, 1) == game_get_square(gwrapped, 1, 0));
+  answr3 = (game_get_next_square(gwrapped, 1, 1, UP, 1) == game_get_square(gwrapped, 0, 1));
+  answr4 = (game_get_next_square(gwrapped, 1, 1, DOWN, 1) == game_get_square(gwrapped, 2, 1));
 
-    game_delete(gwrap);
+  // Checks out of the grid with wrapping=TRUE (all answers should be TRUE)
+  answr5 = (game_get_next_square(gwrapped, 1, 0, LEFT, 1) == game_get_square(gwrapped, 1, 5));
+  answr6 = (game_get_next_square(gwrapped, 1, 0, UP, 2) == game_get_square(gwrapped, 3, 0));
+  answr7 = (game_get_next_square(gwrapped, 2, 5, RIGHT, 1) == game_get_square(gwrapped, 2, 0));
+  answr8 = (game_get_next_square(gwrapped, 4, 5, DOWN, 2) == game_get_square(gwrapped, 0, 5));
+  if ((!answr1 || !answr2 || !answr3 || !answr4 || !answr5 || !answr6 || !answr7 || !answr8)) {
+    game_delete(gwrapped);
     return false;
   }
-  if (game_get_next_square(gwrap, 0, game_nb_cols(gwrap) - 1, RIGHT, 2) !=
-      game_get_square(gwrap, 0,
-                      1)) {  // test si le jeu est wrapping et que l'on passe de la droite à la gauche de la grille
-    game_delete(gwrap);
-
-    return false;
-  }
-
-  game_delete(gwrap);
+  game_delete(gwrapped);
   return true;
 }
 
