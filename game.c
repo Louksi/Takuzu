@@ -223,7 +223,6 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)  // 
 {
   if (g == NULL || dist >= 3 || dist < 0) abort();
 
-
   // These arrays computes the value of i and j depending on the given direction and distance.
   // For instance with direction UP, we need to substract the distance to our coordinate i ( -> i - dist ),
   // whereas the coordinate j will not change ( -> j + 0 ).
@@ -255,7 +254,6 @@ int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist)  // 
 {
   checkparams(g, i, j);
   if (dist >= 3 || dist < 0) abort();
-
 
   // Gets the square value from get_next_square function, then translates it into its associated number
   square value = game_get_next_square(g, i, j, dir, dist);
@@ -464,7 +462,6 @@ void game_play_move(game g, uint i, uint j, square s)
 {
   checkparams(g, i, j);
   if (s != S_EMPTY && s != S_ONE && s != S_ZERO) abort();
-
 
   // Change of coords of i and j if necessary when wrapping=TRUE
   if (g->wrapping == true && (i >= (g->height - 1) || j >= (g->width - 1))) {
