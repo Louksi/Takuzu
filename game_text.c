@@ -29,7 +29,7 @@ void display_help(void)
   printf("- press \'q\' to quit\n");
 }
 
-// main loop
+// Main loop
 int main(void)
 {
   char commandName;
@@ -38,13 +38,13 @@ int main(void)
   bool isCommandValid = false;
 
   //|**********************************************************************|
-  //|********game definition section, feel free to change it :)************|
-  //|*******just keep in mind that the g is called by "g" bellow***********|
+  //|******** game definition section, feel free to change it :)   ************|
+  //|******** just keep in mind that the g is called by "g" bellow ***********|
   //|**********************************************************************|
 
-  game g = game_default();  // by default, the game is loaded with the default grid, seen as a exemple
+  game g = game_default();  // By default, the game is loaded with the default grid, seen as a exemple
 
-  //**************************GAME'S CORE LOOP :****************************
+  //************************** GAME'S CORE LOOP : ****************************
 
   while (!game_is_over(g)) {
     game_print(g);
