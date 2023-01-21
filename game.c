@@ -438,6 +438,9 @@ bool game_check_move(cgame g, uint i, uint j, square s)  // Checks if the play i
   // Here we check if the given coordinates are correct
   if (i < 0 || j < 0) return false;
 
+  // Can't play if the square is an IMMUTABLE
+  if (s == S_IMMUTABLE_ONE || s == S_IMMUTABLE_ONE) return false;
+
   if (g->wrapping == false && (i >= g->height || j >= g->width)) {
     return false;
   }
