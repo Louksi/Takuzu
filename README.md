@@ -7,7 +7,7 @@
 ## PROJECT DESCRIPTION
 ---
 
-### This is project is an implementation of the board game Takuzu :
+### This project is an implementation of the board game Takuzu :
 
 <sub> RULES : Given a grid of squares, you must fill it with zeros and ones. Some squares are initially provided as clues and are immutable. You must complete the remaining empty squares, according to the following rules.
 
@@ -16,7 +16,8 @@
 
 Some game also include an extra rule (named uniqueness), stating that no two rows or two columns may contain the same exact sequence of zeros and ones. (A row and a column can match, though.) But we will not consider ths rule here.
 
-Moreover, we will limit our game to square grid of size 6x6.
+Moreover, we will limit our game to square grid of size 10x10.
+Please note that the number of rows and columns may be different, but they must be even numbers.
 
 This puzzle is known under several names including Takuzu, Tohu-Wa-Vohu, Binairo or Unruly. There are some variations in the symbols used for this game, as for instance X and O letters, white and black colours, though 0 and 1 are the most common symbols used.
 
@@ -52,7 +53,7 @@ this V2 adds a lot of features to the existing like :
 - The ability to chose the precise size of the grid
 - The ability to undo & redo moves
 - The ability to make the grid wrap around it-self (in a torus fashion)
-- The ability to take in account the rule stating that each and every lines must be different from one-another
+- The ability to take in account the rule stating that each and every lines and columns must be different from one-another
 
 ## HOW TO USE IT
 ---
