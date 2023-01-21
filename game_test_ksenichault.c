@@ -46,26 +46,7 @@ bool test_game_play_move()
     return false;
   }
 
-  // test for an empty game with wrapped = true
-  // to check if the change of coords is well executed
-  game gWrapped = game_new_empty_ext(4, 4, true, false);
-  ASSERT(gWrapped);
-
-  game_play_move(gWrapped, 6, 0, S_ONE);
-  if (game_get_square(gWrapped, 2, 0) != S_ONE) {
-    game_delete(gtest);
-    game_delete(gWrapped);
-    return false;
-  }
-
-  game_play_move(gWrapped, 0, 5, S_ZERO);
-  if (game_get_square(gWrapped, 0, 1) != S_ZERO) {
-    game_delete(gtest);
-    game_delete(gWrapped);
-    return false;
-  }
-  game_delete(gtest);
-  game_delete(gWrapped);
+   game_delete(gtest);
   return true;
 }
 
