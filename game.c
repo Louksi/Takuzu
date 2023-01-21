@@ -230,18 +230,22 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)  // 
   int ival[] = { i - dist, i + dist, i + 0, i + 0 };
   int jval[] = { j + 0, j + 0, j - dist, j + dist };
 
+  if (game_is_wrapping(g)) {
+    if (ival[dir] >= (g->height) || jval[dir] >= (g->width) || ival[dir] < 0 || jval[dir] < 0){
+      uint* tup = changecoords(g->height, g->width, ival[dir], jval[dir]);
+      ival[dir] = tup[0];
+      jval[dir] = tup[1];
+      free(tup);
+    }
+  }
+  
   if (ival[dir] >= (g->height) || jval[dir] >= (g->width) || ival[dir] < 0 || jval[dir] < 0) {
     // The following instructions are executed if the computed coordinates are out of the grid
     if (!game_is_wrapping(g)) {
       return -1;
     }
     // Change of coords if wrapping=TRUE
-    if (game_is_wrapping(g)) {
-      uint* tup = changecoords(g->height, g->width, ival[dir], jval[dir]);
-      ival[dir] = tup[0];
-      jval[dir] = tup[1];
-      free(tup);
-    }
+    
   }
 
   return g->tab[ival[dir]][jval[dir]];
