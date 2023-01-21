@@ -513,21 +513,6 @@ bool game_is_over(cgame g)
       if (game_is_empty(g, i, j) || game_has_error(g, i, j) == ERROR_CODE) {
         return false;
       }
-
-      // test if there is as much white as black on the line and column
-      int valueX = game_get_number(g, i, j);
-      int cptI = 0;
-      int cptJ = 0;
-
-      for (int indexhei = 0; indexhei < g->height; indexhei++) {
-        cptI += (game_get_number(g, indexhei, j) == valueX);  // add 1 if true, 0 otherwise
-      }
-      for (int indexwid = 0; indexwid < g->width; indexwid++) {
-        cptJ += (game_get_number(g, i, indexwid) == valueX);  // add 1 if true, 0 otherwise
-      }
-      if (cptI > g->height / 2 || cptJ > g->width / 2) {
-        return false;
-      }
     }
   }
   return true;
