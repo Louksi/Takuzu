@@ -240,7 +240,6 @@ bool test_game_redo()
   game_undo(gtest);
   if (game_get_square(gtest, 0, 1) != S_EMPTY) {
     game_delete(gtest);
-    game_delete(gtest2);
     return false;
   }
 
