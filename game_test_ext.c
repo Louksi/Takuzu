@@ -168,6 +168,8 @@ bool test_game_undo()
       }
     }
   }
+
+  // test if undo() moves the undo move into the queue wasted
   game_play_move(gtest, 0, 1, S_ZERO);
   game_undo(gtest);
   game_redo(gtest);
@@ -231,6 +233,16 @@ bool test_game_redo()
 {
   game gtest = game_new_empty_ext(8, 4, false, false);
   ASSERT(gtest);
+
+  game_play_move(gtest, 0, 1, S_ZERO);
+  game_undo(gtest);
+  game_redo(gtest);
+  game_undo(gtest);
+  if (game_get_square(gtest, 0, 1) != S_EMPTY) {
+    game_delete(gtest);
+    game_delete(gtest2);
+    return false;
+  }
 
   // TEST ONE REDO
   game_play_move(gtest, 0, 1, S_ZERO);
