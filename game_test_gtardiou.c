@@ -51,40 +51,29 @@ bool test_game_get_number()
 
 bool test_game_get_next_square()
 {
-  game g = game_default();
+  // Creates a specific array, and a basic game (wrapping=FALSE)
+  square array[16] = { S_ZERO,  S_ONE,   S_ZERO, S_ZERO,  S_EMPTY, S_ONE, S_ZERO, S_EMPTY,
+                       S_EMPTY, S_EMPTY, S_ZERO, S_EMPTY, S_ONE,   S_ONE, S_ONE,  S_EMPTY };
+  game gtestbasic = game_new_ext(4, 4, array, false, false);
+  ASSERT(gtestbasic);
 
-  /* =================Non-wrapping part =====================*/
+  // Checks on valid parameters inside the grid (all answers should be TRUE)
+  bool answr1 = (game_get_next_number(gtestbasic, 1, 1, RIGHT, 1) == game_get_number(gtestbasic, 1, 2));
+  bool answr2 = (game_get_next_number(gtestbasic, 1, 1, LEFT, 1) == game_get_number(gtestbasic, 1, 0));
+  bool answr3 = (game_get_next_number(gtestbasic, 1, 1, UP, 1) == game_get_number(gtestbasic, 0, 1));
+  bool answr4 = (game_get_next_number(gtestbasic, 1, 1, DOWN, 1) == game_get_number(gtestbasic, 2, 1));
 
-  game_set_square(g, 1, 0, S_ONE);
-  if (game_get_next_square(g, 0, 0, DOWN, 1) != game_get_square(g, 1, 0)) {  // test de la valeur du nombre sur une case blanche
+  // Checks out of the grid (all answers should be TRUE)
+  bool answr5 = (game_get_next_number(gtestbasic, 1, 0, LEFT, 1) == -1);
+  bool answr6 = (game_get_next_number(gtestbasic, 1, 0, UP, 2) == -1);
+  bool answr7 = (game_get_next_number(gtestbasic, 3, 3, RIGHT, 1) == -1);
+  bool answr8 = (game_get_next_number(gtestbasic, 3, 3, DOWN, 1) == -1);
 
-    game_delete(g);
+  if ((answr1 || answr2 || answr3 || answr4 || answr5 || answr6 || answr7 || answr8) == false) {
+    game_delete(gtestbasic);
     return false;
   }
-
-  game_set_square(g, DEFAULT_SIZE - 2, 0, S_ZERO);
-
-  if (game_get_next_square(g, DEFAULT_SIZE - 1, 0, UP, 1) !=
-      game_get_square(g, DEFAULT_SIZE - 2, 0)) {  // test de la valeur du nombre sur une case noire
-
-    game_delete(g);
-    return false;
-  }
-
-  game_set_square(g, 1, 1, S_EMPTY);
-  if (game_get_next_square(g, 2, 1, UP, 1) != game_get_square(g, 1, 1)) {  // test de la valeur du nombre sur une case vide
-
-    game_delete(g);
-    return false;
-  }
-
-  if (game_get_next_square(g, 0, 0, LEFT, 1) != -1) {
-    game_delete(g);
-
-    return false;
-  }
-
-  game_delete(g);
+  game_delete(gtestbasic);
 
   /* ================ WRAPPING PART =================*/
 
