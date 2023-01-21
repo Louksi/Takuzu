@@ -119,14 +119,17 @@ bool game_is_unique(cgame g)
 void game_undo(game g)
 {
   if (g == NULL || g->movments == NULL || g->wasted == NULL) abort();
-  if (!queue_is_empty(g->movments)) {
-    move* m = (move*)queue_pop_tail(g->movments);
+  if (!queue_is_empty(g->movments)) {              // if g->movments not empty (if it's empty, the function does nothing)
+    move* m = (move*)queue_pop_tail(g->movments);  // get the last move played stored in g->movments
     assert(m);
-    square s = game_get_square(g, m->i, m->j);
 
-    g->tab[m->i][m->j] = m->squareBefore;
-    m->squareBefore = s;
-    queue_push_tail(g->wasted, m);
+    square s = game_get_square(g, m->i, m->j);  // get the current square
+
+    g->tab[m->i][m->j] = m->squareBefore;  // put back the square that was there before
+
+    m->squareBefore = s;  // store the current square
+
+    queue_push_tail(g->wasted, m);  // put in g->wasted the move that was just undone
   }
 }
 
@@ -135,19 +138,19 @@ void game_undo(game g)
 void game_redo(game g)
 {
   if (g == NULL || g->movments == NULL || g->wasted == NULL) abort();
-  if (!queue_is_empty(g->wasted)) {
-    move* m = (move*)queue_pop_tail(g->wasted);
+  if (!queue_is_empty(g->wasted)) {              // if g->wasted not empty (if it's empty, the function does nothing)
+    move* m = (move*)queue_pop_tail(g->wasted);  // get the last move played stored in g->wasted
     assert(m);
 
-    square s = game_get_square(g, m->i, m->j);
-    g->tab[m->i][m->j] = m->squareBefore;
+    square s = game_get_square(g, m->i, m->j);  // get the current square
+    g->tab[m->i][m->j] = m->squareBefore;       // put back the square that was there before
 
-    m->squareBefore = s;
-    queue_push_tail(g->movments, m);
+    m->squareBefore = s;              // store the current square
+    queue_push_tail(g->movments, m);  // put in g->movments the move that was just redone
   }
 }
 
-// ********** CREATE QUEUES **********
+// ********** GET QUEUES **********
 
 queue* game_movments(cgame g)
 {

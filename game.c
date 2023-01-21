@@ -464,24 +464,34 @@ void game_play_move(game g, uint i, uint j, square s)
   if (s != S_EMPTY && s != S_ONE && s != S_ZERO) {
     abort();
   }
+
+  // change of coords of i and j if necessary when wrapping=true
   if (g->wrapping == true && (i >= (g->height - 1) || j >= (g->width - 1))) {
     uint* tup = changecoords(g->height, g->width, i, j);
     i = tup[0];
     j = tup[1];
     free(tup);
   }
+
+  // can't play if the square is an immutable
   if (g->tab[i][j] == S_IMMUTABLE_ONE || g->tab[i][j] == S_IMMUTABLE_ONE) {
     abort();
   }
+
+  // allocate a new move and fill it with the previous square at the coords i, j
   move* m = (move*)malloc(sizeof(move));
   if (m == NULL) abort();
 
   m->i = i;
   m->j = j;
   m->squareBefore = game_get_square(g, i, j);
+
+  // add the move to the queue of the previous moves, and clear the queue of the redo moves
   queue_push_tail(g->movments, m);
-  game_set_square(g, i, j, s);
   queue_clear_full(g->wasted, free);
+
+  // play the move
+  game_set_square(g, i, j, s);
 }
 
 // ********** IS OVER **********
@@ -489,22 +499,26 @@ void game_play_move(game g, uint i, uint j, square s)
 bool game_is_over(cgame g)
 {
   if (g == NULL) abort();
+
   for (int i = 0; i < g->height; i++) {
     for (int j = 0; j < g->width; j++) {
+      // if a square is empty or has error
       if (game_is_empty(g, i, j) || game_has_error(g, i, j) == ERROR_CODE) {
         return false;
       }
+
+      // test if there is as much white as black on the line and column
       int valueX = game_get_number(g, i, j);
       int cptI = 0;
       int cptJ = 0;
 
       for (int indexhei = 0; indexhei < g->height; indexhei++) {
-        cptI += (game_get_number(g, indexhei, j) == valueX);  // ajoute 1 si true, 0 sinon
+        cptI += (game_get_number(g, indexhei, j) == valueX);  // add 1 if true, 0 otherwise
       }
       for (int indexwid = 0; indexwid < g->width; indexwid++) {
-        cptJ += (game_get_number(g, i, indexwid) == valueX);
+        cptJ += (game_get_number(g, i, indexwid) == valueX);  // add 1 if true, 0 otherwise
       }
-      if (cptI > g->height / 2 || cptJ > g->width / 2) {  // changé 3 par height ou width / 2 (game extended)
+      if (cptI > g->height / 2 || cptJ > g->width / 2) {
         return false;
       }
     }
@@ -517,13 +531,17 @@ bool game_is_over(cgame g)
 void game_restart(game g)
 {
   if (g == NULL) abort();
-  for (int i = 0; i < g->height; i++) {
-    for (int j = 0; j < g->width; j++) {
-      if (g->tab[i][j] != S_IMMUTABLE_ONE && g->tab[i][j] != S_IMMUTABLE_ZERO) {
-        g->tab[i][j] = S_EMPTY;
+
+  // free the grid
+  for (int i = 0; i < game_nb_rows(g); i++) {
+    for (int j = 0; j < game_nb_cols(g); j++) {
+      if (game_get_square(g, i, j) != S_IMMUTABLE_ONE && game_get_square(g, i, j) != S_IMMUTABLE_ZERO) {
+        game_set_square(g, i, j, S_EMPTY);  // if the square is not empty and not an immutable, we replace it by an empty square
       }
     }
   }
+  // free the queues
+
   if (!queue_is_empty(g->movments)) {
     queue_clear_full(g->movments, free);
   }

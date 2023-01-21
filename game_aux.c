@@ -4,7 +4,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-//#include "game.h"
 #include "game_ext.h"
 #include "game_struct.h"
 
@@ -35,7 +34,7 @@ void game_print(cgame g)  // this function print the game in its ascii format (h
     printf("|\n");
   }
   printf("   ");
-  printf("%.*s\n", game_nb_cols(g), "-----------");  // black magic stuff : second itteration
+  printf("%.*s\n", game_nb_cols(g), "-----------");  // black magic stuff : second iteration
   printf("print ended\n");
 }
 
@@ -55,44 +54,44 @@ game game_default(void)
 
 game game_default_solution(void)
 {
-  square t[] = { S_ZERO,            //   012345
-                 S_IMMUTABLE_ONE,   //   ------
-                 S_IMMUTABLE_ZERO,  // 0 |wBWbwb|
-                 S_ONE,             // 1 |wbbwbw|
-                 S_ZERO,            // 2 |bWwbWb|
-                 S_ONE,             // 3 |bWBwwb|
-                 S_ZERO,            // 4 |wbBwbW|
-                 S_ONE,             // 5 |bwwbbW|
-                 S_ONE,             //  --------
-                 S_ZERO,
-                 S_ONE,
-                 S_ZERO,  // above is what the default solution looks like once in game
-                 S_ONE,
-                 S_IMMUTABLE_ZERO,
-                 S_ZERO,
-                 S_ONE,
-                 S_IMMUTABLE_ZERO,
-                 S_ONE,
-                 S_ONE,
-                 S_IMMUTABLE_ZERO,
-                 S_IMMUTABLE_ONE,
-                 S_ZERO,
-                 S_ZERO,
-                 S_ONE,
-                 S_ZERO,
-                 S_ONE,
-                 S_IMMUTABLE_ONE,
-                 S_ZERO,
-                 S_ONE,
-                 S_IMMUTABLE_ZERO,
-                 S_ONE,
-                 S_ZERO,
-                 S_ZERO,
-                 S_ONE,
-                 S_ONE,
-                 S_IMMUTABLE_ZERO };
+  square default_tab[] = { S_ZERO,            //   012345
+                           S_IMMUTABLE_ONE,   //   ------
+                           S_IMMUTABLE_ZERO,  // 0 |wBWbwb|
+                           S_ONE,             // 1 |wbbwbw|
+                           S_ZERO,            // 2 |bWwbWb|
+                           S_ONE,             // 3 |bWBwwb|
+                           S_ZERO,            // 4 |wbBwbW|
+                           S_ONE,             // 5 |bwwbbW|
+                           S_ONE,             //  --------
+                           S_ZERO,
+                           S_ONE,
+                           S_ZERO,  // above is what the default solution looks like once in game
+                           S_ONE,
+                           S_IMMUTABLE_ZERO,
+                           S_ZERO,
+                           S_ONE,
+                           S_IMMUTABLE_ZERO,
+                           S_ONE,
+                           S_ONE,
+                           S_IMMUTABLE_ZERO,
+                           S_IMMUTABLE_ONE,
+                           S_ZERO,
+                           S_ZERO,
+                           S_ONE,
+                           S_ZERO,
+                           S_ONE,
+                           S_IMMUTABLE_ONE,
+                           S_ZERO,
+                           S_ONE,
+                           S_IMMUTABLE_ZERO,
+                           S_ONE,
+                           S_ZERO,
+                           S_ZERO,
+                           S_ONE,
+                           S_ONE,
+                           S_IMMUTABLE_ZERO };
 
-  game g = game_new(t);
+  game g = game_new(default_tab);
   if (g == NULL) abort();
   return g;
 }
