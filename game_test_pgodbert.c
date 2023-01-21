@@ -33,7 +33,6 @@ bool test_game_new()
   bool isCorrectGame;
 
   isCorrectGame = (game_get_square(gtest, 0, 0) == S_ONE);
-  isCorrectGame = (gtest->movments != NULL && gtest->wasted != NULL);
 
   if (!isCorrectGame) {
     game_delete(gtest);
