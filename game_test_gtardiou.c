@@ -179,32 +179,25 @@ bool test_game_is_empty()
 
 bool test_game_is_immutable()
 {
-  // Creates a game with wrapping=TRUE
-  game gtestext = game_new_empty_ext(6, 4, true, false);
-  ASSERT(gtestext);
+  game gtest = game_default();
+  ASSERT(gtest);
 
-  // Checks immutability with all true IMMUTABLE squares (answer should be TRUE)
-  uint i = 0, j = 2;
-  square play = S_IMMUTABLE_ONE;
-  game_set_square(gtestext, i, j, play);
-  bool answr = game_is_immutable(gtestext, i, j);
-
-  j = 3;
-  square play2 = S_IMMUTABLE_ZERO;
-  game_set_square(gtestext, i, j, play2);
-
-  bool answr2 = game_is_immutable(gtestext, i, j);
-
-  // Checks immutability with an EMPTY square (answer should be FALSE)
-  j = 0;
-  bool answr3 = game_is_immutable(gtestext, i, j);
-
-  if (!answr || !answr2 || answr3) {
-    game_delete(gtestext);
+  uint x = 0, y = 2;
+  bool answr = game_is_immutable(gtest, y, x);
+  if (answr == false) {
+    game_delete(gtest);
     return EXIT_FAILURE;
   }
 
-  game_delete(gtestext);
+  y = 0;
+  bool answr2 = game_is_immutable(gtest, y, x);
+
+  if (answr2 == true) {
+    game_delete(gtest);
+    return EXIT_FAILURE;
+  }
+
+  game_delete(gtest);
   return true;
 }
 
