@@ -280,7 +280,7 @@ bool test_game_check_move()
   i = 3;
   bool answr4 = (game_check_move(gtestext1, i, j, playimmut) == false);
 
-  if ((answr1 || answr2 || answr3 || answr4) == false) {
+  if (!(answr1 || answr2 || answr3 || answr4)) {
     game_delete(gtestext1);
     game_delete(gtestext2);
     return false;
