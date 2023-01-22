@@ -38,10 +38,6 @@ target_link_libraries(game_test_gtardiou game -L.)
 target_link_libraries(game_test_ksenichault game -L.)
 target_link_libraries(game_test_ext game -L.)
 
-
-target_link_libraries(test_queue game -L.)
-
-
 # ************* Pol tests *************
 
 add_test(test_pgodbert_dummy ./game_test_pgodbert dummy)
