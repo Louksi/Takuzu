@@ -299,47 +299,7 @@ bool test_game_check_move()
   bool answr8 = (game_check_move(gtestext2, i, j, playimmut) == false);
   bool answr9 = (game_check_move(gtestext2, i, 5, playimmut) == false);  // checks the wrapping
 
-  if (answr1 == false) {
-    game_delete(gtestext1);
-    game_delete(gtestext2);
-    return false;
-  }
-  if (answr2 == false) {
-    game_delete(gtestext1);
-    game_delete(gtestext2);
-    return false;
-  }
-  if (answr3 == false) {
-    game_delete(gtestext1);
-    game_delete(gtestext2);
-    return false;
-  }
-  if (answr4 == false) {
-    game_delete(gtestext1);
-    game_delete(gtestext2);
-    return false;
-  }
-  if (answr5 == false) {
-    game_delete(gtestext1);
-    game_delete(gtestext2);
-    return false;
-  }
-  if (answr6 == false) {
-    game_delete(gtestext1);
-    game_delete(gtestext2);
-    return false;
-  }
-  if (answr7 == false) {
-    game_delete(gtestext1);
-    game_delete(gtestext2);
-    return false;
-  }
-  if (answr8 == false) {
-    game_delete(gtestext1);
-    game_delete(gtestext2);
-    return false;
-  }
-  if (answr9 == false) {
+  if ((answr1 || answr2 || answr3 || answr4 || answr5 || answr6 || answr7 || answr8 || answr9) == false) {
     game_delete(gtestext1);
     game_delete(gtestext2);
     return false;
