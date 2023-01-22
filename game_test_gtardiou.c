@@ -272,54 +272,41 @@ bool test_game_has_error()
 bool test_game_check_move()
 {
   // Creates a basic EMPTY game, and one with wrapping set to False
-  game gtestext1 = game_new_empty_ext(4, 4, false, false);
-  ASSERT(gtestext1);
-  // game gtestext2 = game_new_empty_ext(4, 4, true, false);
-  // ASSERT(gtestext2);
+  game gtestext = game_new_empty_ext(4, 4, false, false);
+  ASSERT(gtestext);
 
   // Tries playing a move in and out of the grid
   uint i = 9, j = 9;
   square play = S_ONE;
-  bool answr1 = (game_check_move(gtestext1, 0, 0, play) == true);
-  bool answr2 = (game_check_move(gtestext1, i, j, play) == false);
-  //   bool answr3 = (game_check_move(gtestext2, i, j, play) == true);
+  bool answr1 = (game_check_move(gtestext, 0, 0, play) == true);
+  bool answr2 = (game_check_move(gtestext, i, j, play) == false);
 
   if ((!answr1 || !answr2 /*|| !answr3*/)) {
-    game_delete(gtestext1);
-    // game_delete(gtestext2);
+    game_delete(gtestext);
     return false;
   }
 
   // Tries playing a move on an IMMUTABLE square
   i = 0, j = 1;
   square playimmut = S_IMMUTABLE_ONE;
-  game_set_square(gtestext1, i, j, playimmut);  // sets an immutable square in the two created games
-  // game_set_square(gtestext2, i, j, playimmut);
-  answr1 = (game_check_move(gtestext1, i, j, play) == false);
-  //  answr2 = (game_check_move(gtestext2, i, j, play) == false);
-  //   answr3 = (game_check_move(gtestext2, i, 5, play) == false);  // checks the wrapping
+  game_set_square(gtestext, i, j, playimmut);  // sets an immutable square in the created game
+  answr1 = (game_check_move(gtestext, i, j, play) == false);
 
-  if ((!answr1 || !answr2 /*|| !answr3*/)) {
-    game_delete(gtestext1);
-    // game_delete(gtestext2);
+  if ((!answr1 || !answr2)) {
+    game_delete(gtestext);
     return false;
   }
 
   // Tries playing an IMMUTABLE move
   i = 3;
-  answr1 = (game_check_move(gtestext1, i, j, playimmut) == false);
-  // answr2 = (game_check_move(gtestext2, i, j, playimmut) == false);
-  //   answr3 = (game_check_move(gtestext2, i, 5, playimmut) == false);  // checks the wrapping
-  // || answr2 || answr3 || answr5 || answr6 || answr8 || answr9
+  answr1 = (game_check_move(gtestext, i, j, playimmut) == false);
 
-  if ((!answr1 /*|| !answr2 || !answr3*/)) {
-    game_delete(gtestext1);
-    // game_delete(gtestext2);
+  if ((!answr1)) {
+    game_delete(gtestext);
     return false;
   }
 
-  game_delete(gtestext1);
-  // game_delete(gtestext2);
+  game_delete(gtestext);
   return true;
 }
 
