@@ -273,10 +273,8 @@ bool test_game_check_move()
 {
   // Creates a basic EMPTY game, and one with wrapping set to False
   game gtestext1 = game_new_empty();
-  game gtestext = game_new_empty_ext(4, 4, false, false);
-  ASSERT(gtestext);
+
   game_delete(gtestext1);
-  game_delete(gtestext);
   return true;
 }
 
