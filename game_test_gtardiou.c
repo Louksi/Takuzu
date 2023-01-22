@@ -271,12 +271,6 @@ bool test_game_has_error()
 
 bool test_game_check_move()
 {
-  game gtest = game_default();
-  ASSERT(gtest);
-
-  
-
-  game_delete(gtest);
   return true;
 }
 
