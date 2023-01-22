@@ -285,7 +285,7 @@ bool test_game_check_move()
     game_delete(gtestext);
     return false;
   }
- 
+
   // Tries playing a move on an IMMUTABLE square
   i = 0, j = 1;
   square playimmut = S_IMMUTABLE_ONE;
