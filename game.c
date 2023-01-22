@@ -451,7 +451,7 @@ bool game_check_move(cgame g, uint i, uint j, square s)  // Checks if the play i
   }
 
   // If the coordinates are correct, we check if the square is not an IMMUTABLE one
-  square value = game_get_square(g, i, j);
+  game_get_square(g, i, j);
 
   if (game_is_immutable(g, i, j)) return false;
   return true;
