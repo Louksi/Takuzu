@@ -180,7 +180,7 @@ bool test_game_is_empty()
 bool test_game_is_immutable()
 {
   // Creates a game with wrapping=TRUE
-  game gtestext = game_new_empty_ext(6, 4, true, false);
+  game gtestext = game_new_empty_ext(6, 4, false, false);
   ASSERT(gtestext);
 
   // Checks immutability with all true IMMUTABLE squares (answer should be TRUE)
@@ -207,7 +207,7 @@ bool test_game_is_immutable()
 
   if (!answr || !answr2 || answr3 || answr4 || answr5) {
     game_delete(gtestext);
-    return EXIT_FAILURE;
+    return false;
   }
 
   game_delete(gtestext);
