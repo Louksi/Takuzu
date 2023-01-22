@@ -433,11 +433,6 @@ int game_has_error(cgame g, uint i, uint j)  // This is the main has_error funct
 
 bool game_check_move(cgame g, uint i, uint j, square s)  // Checks if the play is legal or not
 {
-  if (g == NULL) abort();
-
-  // Can't play a move if it is an IMMUTABLE
-  if (s == S_IMMUTABLE_ONE || s == S_IMMUTABLE_ONE) return false;
-
   return true;
 }
 
