@@ -288,7 +288,7 @@ bool test_game_check_move()
   i = 0, j = 1;
   square playimmut = S_IMMUTABLE_ONE;
   game_set_square(gtestext1, i, j, playimmut);  // sets an immutable square in the two created games
-  game_set_square(gtestext2, i, j, playimmut);
+  // game_set_square(gtestext2, i, j, playimmut);
   bool answr4 = (game_check_move(gtestext1, i, j, play) == false);
   // bool answr5 = (game_check_move(gtestext2, i, j, play) == false);
   // bool answr6 = (game_check_move(gtestext2, i, 5, play) == false);  // checks the wrapping
