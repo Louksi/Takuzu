@@ -28,7 +28,6 @@ add_executable(game_test_gtardiou game_test_gtardiou.c)
 add_executable(game_test_ksenichault game_test_ksenichault.c)
 add_executable(game_test_ext game_test_ext.c)
 
-add_executable(test_queue test_queue.c)
 # *********** Libs linking ************
 
 add_library(game game.c game_aux.c game_ext.c queue.c)
