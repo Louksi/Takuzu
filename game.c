@@ -438,22 +438,6 @@ bool game_check_move(cgame g, uint i, uint j, square s)  // Checks if the play i
   // Can't play a move if it is an IMMUTABLE
   if (s == S_IMMUTABLE_ONE || s == S_IMMUTABLE_ONE) return false;
 
-  // Here we check if the given coordinates are correct
-  if (i < 0 || j < 0) return false;
-  if (!game_is_wrapping(g) && (i >= g->height || j >= g->width)) return false;
-
-  // Change of coords if necessary and wrapping=TRUE
-  if (game_is_wrapping(g) && (i >= g->height || j >= g->width)) {
-    uint* tup = changecoords(g->height, g->width, i, j);
-    i = tup[0];
-    j = tup[1];
-    free(tup);
-  }
-
-  // If the coordinates are correct, we check if the square is not an IMMUTABLE one
-  // game_get_square(g, i, j);
-
-  if (game_is_immutable(g, i, j)) return false;
   return true;
 }
 
