@@ -199,7 +199,13 @@ bool test_game_is_immutable()
   j = 0;
   bool answr3 = game_is_immutable(gtestext, i, j);
 
-  if (!answr || !answr2 || answr3) {
+  game_set_square(gtestext, 1, 1, S_ZERO);
+  bool answr4 = game_is_immutable(gtestext, 1, 1);
+
+  game_set_square(gtestext, 2, 2, S_ONE);
+  bool answr5 = game_is_immutable(gtestext, 2, 2);
+
+  if (!answr || !answr2 || answr3 || answr4 || answr5) {
     game_delete(gtestext);
     return EXIT_FAILURE;
   }
