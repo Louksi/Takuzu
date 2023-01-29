@@ -440,10 +440,10 @@ bool game_check_move(cgame g, uint i, uint j, square s)  // Checks if the play i
 
   // Here we check if the given coordinates are correct
   if (i < 0 || j < 0) return false;
-  if (g->wrapping == false && (i >= g->height || j >= g->width)) return false;
+  if (!game_is_wrapping(g) && (i >= g->height || j >= g->width)) return false;
 
   // Change of coords if necessary and wrapping=TRUE
-  if (g->wrapping == true && (i >= g->height || j >= g->width)) {
+  if (game_is_wrapping(g) && (i >= g->height || j >= g->width)) {
     uint* tup = changecoords(g->height, g->width, i, j);
     i = tup[0];
     j = tup[1];
@@ -451,10 +451,7 @@ bool game_check_move(cgame g, uint i, uint j, square s)  // Checks if the play i
   }
 
   // If the coordinates are correct, we check if the square is not an IMMUTABLE one
-  square value = g->tab[i][j];
-
-  if (value == S_IMMUTABLE_ZERO || value == S_IMMUTABLE_ONE || s == S_IMMUTABLE_ZERO || s == S_IMMUTABLE_ONE) return false;
-
+  if (game_is_immutable(g, i, j)) return false;
   return true;
 }
 
