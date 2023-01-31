@@ -20,7 +20,7 @@ void game_print(cgame g)  // This function prints the game in its ascii format (
   printf("\n");
 
   printf("   ");
-  printf("%.*s\n", game_nb_cols(g), "-----------");  // Black magic stuff adding the correct amount of "-" on the bottom of the
+  printf("%.*s\n", game_nb_cols(g), "-----------");  // Black magic stuff adding the correct amount of "-" on the top of the
                                                      // game ascii representation. The way it works is : you take a string
                                                      // composed of 10 "-" and the expression %.*S substract what's not needed
   char c[5] = { ' ', 'w', 'b', 'W', 'B' };  // char tab that makes correspond the square enum with their ascii representation
