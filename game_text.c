@@ -5,6 +5,7 @@
 #include "game.h"
 #include "game_aux.h"
 #include "game_ext.h"
+#include "game_tools.h"
 
 // I/O functions:
 
@@ -30,19 +31,25 @@ void display_help(void)
 }
 
 // Main loop
-int main(void)
+int main(int argc, char* argv[])
 {
-  char commandName;
-  uint i, j;
-  square toPlace;
-  bool isCommandValid = false;
-
   //|**********************************************************************|
   //|******** game definition section, feel free to change it :)   ************|
   //|******** just keep in mind that the g is called by "g" bellow ***********|
   //|**********************************************************************|
+  game g;
+  if (argc > 1) {
+    g = game_load(argv[1]);
+  }
+  else {
+    g = game_default();  // By default, the game is loaded with the default grid, seen as a exemple
+  }
 
-  game g = game_default();  // By default, the game is loaded with the default grid, seen as a exemple
+  char commandName;
+  uint i, j;
+  square toPlace;
+  bool isCommandValid = false;
+  char filename[256];
 
   //************************** GAME'S CORE LOOP : ****************************
 
@@ -74,7 +81,13 @@ int main(void)
       printf("> action: redo\n");
     }
     else {
-      if (commandName == 'w') {
+      if (commandName == 's') {
+        isCommandValid = true;
+        if (isCommandValid) isCommandValid = (scanf("%s", filename) == 1);
+        game_save(g, filename);
+      }
+
+      else if (commandName == 'w') {
         toPlace = S_ZERO;
         isCommandValid = true;
       }
