@@ -38,19 +38,19 @@ int main(int argc, char* argv[])
   //|******** just keep in mind that the g is called by "g" bellow ***********|
   //|**********************************************************************|
   game g;
-  if (argc > 1) {
-    g = game_load(argv[1]);
-  }
-  else {
-    g = game_default();  // By default, the game is loaded with the default grid, seen as a exemple
-  }
+  /*   if (argc > 1) {
+      g = game_load(argv[1]);
+    }
+    else {
+      g = game_default();  // By default, the game is loaded with the default grid, seen as a exemple
+    } */
 
   char commandName;
   uint i, j;
   square toPlace;
   bool isCommandValid = false;
   char filename[256];
-
+  g = game_default();  // By default, the game is loaded with the default grid, seen as a exemple
   //************************** GAME'S CORE LOOP : ****************************
 
   while (!game_is_over(g)) {
@@ -80,14 +80,14 @@ int main(int argc, char* argv[])
       game_redo(g);
       printf("> action: redo\n");
     }
+    else if (commandName == 's') {
+      isCommandValid = true;
+      if (isCommandValid) isCommandValid = (scanf("%s", filename) == 1);
+      game_save(g, filename);
+      printf("> action: saved\n");
+    }
     else {
-      if (commandName == 's') {
-        isCommandValid = true;
-        if (isCommandValid) isCommandValid = (scanf("%s", filename) == 1);
-        game_save(g, filename);
-      }
-
-      else if (commandName == 'w') {
+      if (commandName == 'w') {
         toPlace = S_ZERO;
         isCommandValid = true;
       }
