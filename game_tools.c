@@ -4,9 +4,37 @@
 #include <string.h>
 
 #include "game.h"
+#include "game_aux.h"
+#include "game_ext.h"
 #include "game_struct.h"
 
-game game_load(char* filename);
+static square FindIndex(const char a[], int size, char value)
+{
+  square index = 0;
+
+  while (index < size && a[index] != value) ++index;
+
+  return (index == size ? -1 : index);
+}
+
+game game_load(char* filename)
+{
+  FILE* fileStream = fopen(filename, "r");
+  if (fileStream == NULL) {
+    exit(EXIT_FAILURE);
+    fprintf(stderr, "this file do not exist");
+  }
+
+  int height, width, wrapping, unique;
+  const char letterList[5] = { 'e', 'w', 'b', 'W', 'B' };
+
+  fscanf(fileStream, "%d %d %d %d", &height, &width, &wrapping, &unique);
+
+  game loadedGame = game_new_empty_ext(height, width, (bool)wrapping, (bool)unique);
+
+  fclose(fileStream);
+  return loadedGame;
+}
 
 void game_save(cgame g, char* filename)
 {

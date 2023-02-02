@@ -34,23 +34,23 @@ void display_help(void)
 int main(int argc, char* argv[])
 {
   //|**********************************************************************|
-  //|******** game definition section, feel free to change it :)   ************|
-  //|******** just keep in mind that the g is called by "g" bellow ***********|
+  //|******** game definition section, feel free to change it :)   ********|
+  //|******** just keep in mind that the g is called by "g" bellow ********|
   //|**********************************************************************|
   game g;
-  /*   if (argc > 1) {
-      g = game_load(argv[1]);
-    }
-    else {
-      g = game_default();  // By default, the game is loaded with the default grid, seen as a exemple
-    } */
+  if (argc > 1) {
+    g = game_load(argv[1]);
+  }
+  else {
+    g = game_default();  // By default, the game is loaded with the default grid, seen as an exemple
+  }
 
   char commandName;
   uint i, j;
   square toPlace;
   bool isCommandValid = false;
   char filename[256];
-  g = game_default();  // By default, the game is loaded with the default grid, seen as a exemple
+  // g = game_default();  // By default, the game is loaded with the default grid, seen as an exemple
   //************************** GAME'S CORE LOOP : ****************************
 
   while (!game_is_over(g)) {
