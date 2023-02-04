@@ -32,6 +32,15 @@ game game_load(char* filename)
 
   game loadedGame = game_new_empty_ext(height, width, (bool)wrapping, (bool)unique);
 
+  /*
+  // Gabbz lil comments, delete after reading :)
+  // Dont' wanna pressure you during the Jam so I'm writing this shit here   > v <
+  // I wrote my tests assuming you will upgrade this function so that the actual game is loaded instead of an empty
+  // I know you did this in order that the function works even if you haven't completed it entierly yet.
+  // Just want you to know that my test failing is NORMAL haha
+  // Anyway, don't hesitate to ask for help if ya need. Have fun mate! :)
+  */
+
   fclose(fileStream);
   return loadedGame;
 }
