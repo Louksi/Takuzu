@@ -27,6 +27,7 @@ add_executable(game_test_pgodbert game_test_pgodbert.c)
 add_executable(game_test_gtardiou game_test_gtardiou.c)
 add_executable(game_test_ksenichault game_test_ksenichault.c)
 add_executable(game_test_ext game_test_ext.c)
+add_executable(game_test_tools game_test_tools.c)
 
 # *********** Libs linking ************
 
@@ -36,6 +37,7 @@ target_link_libraries(game_test_pgodbert game -L.)
 target_link_libraries(game_test_gtardiou game -L.)
 target_link_libraries(game_test_ksenichault game -L.)
 target_link_libraries(game_test_ext game -L.)
+target_link_libraries(game_test_tools game -L.)
 
 # ************* Pol tests *************
 
@@ -69,7 +71,8 @@ add_test(test_ksenichault_print ./game_test_ksenichault print)
 add_test(test_ksenichault_default ./game_test_ksenichault default)
 add_test(test_ksenichault_default_solution ./game_test_ksenichault default_solution)
 
-##
+# ************* Extended tests *************
+
 add_test(test_game_new_ext ./game_test_ext new_ext)
 add_test(test_game_new_empty_ext ./game_test_ext new_empty_ext)
 add_test(test_game_nb_rows ./game_test_ext nb_rows)
@@ -78,3 +81,8 @@ add_test(test_game_wrapping ./game_test_ext wrapping)
 add_test(test_game_unique ./game_test_ext unique)
 add_test(test_game_undo ./game_test_ext undo)
 add_test(test_game_redo ./game_test_ext redo)
+
+# ************* Tools tests *************
+
+add_test(test_game_load ./game_test_tools load)
+add_test(test_game_save ./game_test_tools save)
