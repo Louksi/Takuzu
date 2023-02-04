@@ -10,7 +10,7 @@
 
 #define ERROR_CODE -8000
 
-// ********** ASSERT **********
+/* ********** ASSERT ******** */
 
 #define ASSERT(expr)                                                                  \
   do {                                                                                \
@@ -20,11 +20,11 @@
     }                                                                                 \
   } while (0)
 
-// ********** TEST DUMMY **********
+/* ********** DUMMY ******** */
 
 bool test_dummy() { return 1; }
 
-// ********** TEST GET NUMBER **********
+/* ********** GAME_GET_NUMBER ******** */
 
 bool test_game_get_number()
 {
@@ -47,7 +47,7 @@ bool test_game_get_number()
   return true;
 }
 
-// ********** TEST GET NEXT SQUARE **********
+/* ********** GAME_GET_NEXT_SQUARE ******** */
 
 bool test_game_get_next_square()
 {
@@ -96,7 +96,7 @@ bool test_game_get_next_square()
   return true;
 }
 
-// ********** TEST GET NEXT NUMBER **********
+/* ********** GAME_GET_NEXT_NUMBER ******** */
 
 bool test_game_get_next_number()
 {
@@ -149,7 +149,7 @@ bool test_game_get_next_number()
   return true;
 }
 
-// ********** TEST IS EMPTY **********
+/* ********** GAME_IS_EMPTY ******** */
 
 bool test_game_is_empty()
 {
@@ -175,7 +175,7 @@ bool test_game_is_empty()
   return true;
 }
 
-// ********** TEST IS IMMUTABLE **********
+/* ********** GAME_IS_IMMUTABLE ******** */
 
 bool test_game_is_immutable()
 {
@@ -214,7 +214,7 @@ bool test_game_is_immutable()
   return true;
 }
 
-// ********** TEST HAS ERROR **********
+/* ********** GAME_HAS_ERROR ******** */
 
 bool test_game_has_error()
 {
@@ -267,7 +267,7 @@ bool test_game_has_error()
   return b;
 }
 
-// ********** TEST CHECK MOVE **********
+/* ********** GAME_CHECK_MOVE ******** */
 
 bool test_game_check_move()
 {
@@ -310,7 +310,7 @@ bool test_game_check_move()
   return true;
 }
 
-// ********** USAGE **********
+/* ********** USAGE ******** */
 
 void usage(int argc, char* argv[])
 {
@@ -318,7 +318,7 @@ void usage(int argc, char* argv[])
   exit(EXIT_FAILURE);
 }
 
-// ********** MAIN ROUTINE **********
+/* ********** MAIN ROUTINE ******** */
 
 int main(int argc, char* argv[])
 {
