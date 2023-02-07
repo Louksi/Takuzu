@@ -24,7 +24,6 @@ game game_load(char* filename)
     exit(EXIT_FAILURE);
     fprintf(stderr, "this file do not exist");
   }
-
   int height, width, wrapping, unique;
   const char letterList[5] = { 'e', 'w', 'b', 'W', 'B' };
 
@@ -36,7 +35,7 @@ game game_load(char* filename)
     for (int j = 0; j < width; j++) {
       if (!feof(fileStream)){
         char c;
-        fscanf(fileStream," %c ", &c); //the spaces are ignored
+        fscanf(fileStream,"%c", &c); //see for spaces???
         game_set_square(loadedGame, i, j, FindIndex(letterList, 5, c));
       }
     }
