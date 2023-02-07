@@ -35,7 +35,8 @@ game game_load(char* filename)
   for (int i = 0; i < height; i++) {
     for (int j = 0; j < width; j++) {
       if (!feof(fileStream)){
-        char c = fgetc(fileStream);
+        char c;
+        fscanf(fileStream," %c ", &c); //the spaces are ignored
         game_set_square(loadedGame, i, j, FindIndex(letterList, 5, c));
       }
     }
