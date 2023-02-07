@@ -31,7 +31,16 @@ game game_load(char* filename)
   fscanf(fileStream, "%d %d %d %d", &height, &width, &wrapping, &unique);
 
   game loadedGame = game_new_empty_ext(height, width, (bool)wrapping, (bool)unique);
-
+  fgetc(fileStream); // get rid of the \n
+  for (int i = 0; i < height; i++) {
+    for (int j = 0; j < width; j++) {
+      if (!feof(fileStream)){
+        char c = fgetc(fileStream);
+        game_set_square(loadedGame, i, j, FindIndex(letterList, 5, c));
+      }
+    }
+    fgetc(fileStream);  // get rid of the \n
+  }
   /*
   // Gabbz lil comments, delete after reading :)
   // Dont' wanna pressure you during the Jam so I'm writing this shit here   > v <

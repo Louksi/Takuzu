@@ -84,5 +84,5 @@ add_test(test_game_redo ./game_test_ext redo)
 
 # ************* Tools tests *************
 
-add_test(test_game_load ./game_test_tools load)
-add_test(test_game_save ./game_test_tools save)
+add_test(test_game_load ./game_test_tools game_load)
+add_test(test_game_save ./game_test_tools game_save)

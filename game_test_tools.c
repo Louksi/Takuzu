@@ -19,7 +19,6 @@ bool test_game_load()
 
   // Checks that all the initialization parameters are correct
   bool answr1 = (game_nb_rows(gfile) == 6 || game_nb_cols(gfile) == 6 || game_is_wrapping(gfile) == false || game_is_unique(gfile) == false);
-
   // Checks if the game is well initialized (values of each box of the grid)
   square arrayDefault[36] = {S_EMPTY, S_IMMUTABLE_ONE,  S_IMMUTABLE_ZERO, S_EMPTY, S_EMPTY,          S_EMPTY,
                              S_EMPTY, S_EMPTY,          S_EMPTY,          S_EMPTY, S_EMPTY,          S_EMPTY,
@@ -55,13 +54,13 @@ bool test_game_save()
   // The access function checks if we can access a file according to the given mode argument. Here, the argument 'F_OK' is the mode that checks if the file exists
   // We can replace 'F_OK' by for instance 'R_OK': if the file can be read, or 'W_OK': if we can write to the file.
   // In order to use this function, we included unistd.h
-  bool answr1 = (access("file.txt", F_OK) == 0);
+  bool answr1 = (access("tmpsave.txt", F_OK) == 0);
 
   // Plays a move and saves, and creates a similar new game
   // Then checks if the saved game is equal to the new one
   game gcopy = game_copy(gtest);
   game_play_move(gtest, 0, 0, S_ONE);
-  game_play_move(gcopy, 1, 0, S_ONE);
+  game_play_move(gcopy, 0, 0, S_ONE);
   game_save(gtest, "tmpsave.txt");
   game gload = game_load("tmpsave.txt");
 
