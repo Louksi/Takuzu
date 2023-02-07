@@ -28,7 +28,7 @@ game game_load(char* filename)
   const char letterList[5] = { 'e', 'w', 'b', 'W', 'B' };
 
   fscanf(fileStream, "%d %d %d %d", &height, &width, &wrapping, &unique);
-
+ 
   game loadedGame = game_new_empty_ext(height, width, (bool)wrapping, (bool)unique);
   fgetc(fileStream);  // get rid of the \n
   for (int i = 0; i < height; i++) {
