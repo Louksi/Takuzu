@@ -2,14 +2,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
 #include <unistd.h>
 
-#include "game_tools.h"
 #include "game_aux.h"
 #include "game_ext.h"
-
-
+#include "game_tools.h"
 
 /* ********** GAME_LOAD ******** */
 bool test_game_load()
@@ -18,18 +15,19 @@ bool test_game_load()
   game gfile = game_load("file_default.txt");
 
   // Checks that all the initialization parameters are correct
-  bool answr1 = (game_nb_rows(gfile) == 6 || game_nb_cols(gfile) == 6 || game_is_wrapping(gfile) == false || game_is_unique(gfile) == false);
+  bool answr1 = (game_nb_rows(gfile) == 6 || game_nb_cols(gfile) == 6 || game_is_wrapping(gfile) == false ||
+                 game_is_unique(gfile) == false);
   // Checks if the game is well initialized (values of each box of the grid)
-  square arrayDefault[36] = {S_EMPTY, S_IMMUTABLE_ONE,  S_IMMUTABLE_ZERO, S_EMPTY, S_EMPTY,          S_EMPTY,
-                             S_EMPTY, S_EMPTY,          S_EMPTY,          S_EMPTY, S_EMPTY,          S_EMPTY,
-                             S_EMPTY, S_IMMUTABLE_ZERO, S_EMPTY,          S_EMPTY, S_IMMUTABLE_ZERO, S_EMPTY,
-                             S_EMPTY, S_IMMUTABLE_ZERO, S_IMMUTABLE_ONE,  S_EMPTY, S_EMPTY,          S_EMPTY,
-                             S_EMPTY, S_EMPTY,          S_IMMUTABLE_ONE,  S_EMPTY, S_EMPTY,          S_IMMUTABLE_ZERO,
-                             S_EMPTY, S_EMPTY,          S_EMPTY,          S_EMPTY, S_EMPTY,          S_IMMUTABLE_ZERO};
+  square arrayDefault[36] = { S_EMPTY, S_IMMUTABLE_ONE,  S_IMMUTABLE_ZERO, S_EMPTY, S_EMPTY,          S_EMPTY,
+                              S_EMPTY, S_EMPTY,          S_EMPTY,          S_EMPTY, S_EMPTY,          S_EMPTY,
+                              S_EMPTY, S_IMMUTABLE_ZERO, S_EMPTY,          S_EMPTY, S_IMMUTABLE_ZERO, S_EMPTY,
+                              S_EMPTY, S_IMMUTABLE_ZERO, S_IMMUTABLE_ONE,  S_EMPTY, S_EMPTY,          S_EMPTY,
+                              S_EMPTY, S_EMPTY,          S_IMMUTABLE_ONE,  S_EMPTY, S_EMPTY,          S_IMMUTABLE_ZERO,
+                              S_EMPTY, S_EMPTY,          S_EMPTY,          S_EMPTY, S_EMPTY,          S_IMMUTABLE_ZERO };
   game galt = game_new_ext(6, 6, arrayDefault, false, false);
   bool answr2 = game_equal(gfile, galt);
 
-  if ((!answr1 || !answr2)){
+  if ((!answr1 || !answr2)) {
     game_delete(gfile);
     game_delete(galt);
     return false;
@@ -43,17 +41,16 @@ bool test_game_load()
 bool test_game_save()
 {
   // Creates a game and saves it into 'tmpsave.txt' file
-  square arrayTest[16] = {S_EMPTY, S_IMMUTABLE_ONE,  S_IMMUTABLE_ZERO, S_EMPTY,
-                             S_EMPTY, S_EMPTY,          S_EMPTY,          S_EMPTY,
-                             S_EMPTY, S_IMMUTABLE_ZERO, S_EMPTY,          S_EMPTY,
-                             S_EMPTY, S_IMMUTABLE_ZERO, S_IMMUTABLE_ONE,  S_EMPTY};
+  square arrayTest[16] = { S_EMPTY, S_IMMUTABLE_ONE,  S_IMMUTABLE_ZERO, S_EMPTY,          S_EMPTY, S_EMPTY,
+                           S_EMPTY, S_EMPTY,          S_EMPTY,          S_IMMUTABLE_ZERO, S_EMPTY, S_EMPTY,
+                           S_EMPTY, S_IMMUTABLE_ZERO, S_IMMUTABLE_ONE,  S_EMPTY };
   game gtest = game_new_ext(4, 4, arrayTest, true, false);
   game_save(gtest, "tmpsave.txt");
 
   // Checks if the file exists
-  // The access function checks if we can access a file according to the given mode argument. Here, the argument 'F_OK' is the mode that checks if the file exists
-  // We can replace 'F_OK' by for instance 'R_OK': if the file can be read, or 'W_OK': if we can write to the file.
-  // In order to use this function, we included unistd.h
+  // The access function checks if we can access a file according to the given mode argument. Here, the argument 'F_OK' is the
+  // mode that checks if the file exists We can replace 'F_OK' by for instance 'R_OK': if the file can be read, or 'W_OK': if we
+  // can write to the file. In order to use this function, we included unistd.h
   bool answr1 = (access("tmpsave.txt", F_OK) == 0);
 
   // Plays a move and saves, and creates a similar new game
@@ -66,7 +63,7 @@ bool test_game_save()
 
   bool answr2 = game_equal(gload, gcopy);
 
-  if ((!answr1 || !answr2)){
+  if ((!answr1 || !answr2)) {
     game_delete(gtest);
     game_delete(gcopy);
     game_delete(gload);
