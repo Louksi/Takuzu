@@ -63,6 +63,10 @@ void game_save(cgame g, char* filename)
     exit(EXIT_FAILURE);
   }
 
+// comment: file name takes one word, it cannot take a group of words separated by spaces like 'blabla bla bla' 
+//          this results in an error. I'll try fixing it if you want
+// - Gabz
+
   FILE* fileStream = fopen(filename, "w");
   if (fileStream == NULL) exit(EXIT_FAILURE);
   char squareToAscii[5] = { 'e', 'w', 'b', 'W', 'B' };
