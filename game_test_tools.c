@@ -12,7 +12,7 @@
 bool test_game_load()
 {
   // Loads one of the given files: file_default.txt
-  game gfile = game_load("file_default.txt");
+  game gfile = game_load("../file_default.txt");
 
   // Checks that all the initialization parameters are correct
   bool answr1 = (game_nb_rows(gfile) == 6 || game_nb_cols(gfile) == 6 || game_is_wrapping(gfile) == false ||

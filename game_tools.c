@@ -28,7 +28,7 @@ game game_load(char* filename)
   const char letterList[5] = { 'e', 'w', 'b', 'W', 'B' };
 
   fscanf(fileStream, "%d %d %d %d", &height, &width, &wrapping, &unique);
- 
+
   game loadedGame = game_new_empty_ext(height, width, (bool)wrapping, (bool)unique);
   fgetc(fileStream);  // get rid of the \n
   for (int i = 0; i < height; i++) {
@@ -62,10 +62,6 @@ void game_save(cgame g, char* filename)
             "game_save(param1, param2) where param 1 is a valid cgame and param2 is a filename.\n");
     exit(EXIT_FAILURE);
   }
-
-// comment: file name takes one word, it cannot take a group of words separated by spaces like 'blabla bla bla' 
-//          this results in an error. I'll try fixing it if you want
-// - Gabz
 
   FILE* fileStream = fopen(filename, "w");
   if (fileStream == NULL) exit(EXIT_FAILURE);
