@@ -68,9 +68,9 @@ void game_save(cgame g, char* filename)
   char squareToAscii[5] = { 'e', 'w', 'b', 'W', 'B' };
   int wrapping = (int)g->wrapping;
   int unique = (int)g->unique;
-  fprintf(fileStream, "%d %d %d %d\n", g->width, g->height, wrapping, unique);
-  for (int i = 0; i < g->width; i++) {
-    for (int j = 0; j < g->height; j++) {
+  fprintf(fileStream, "%d %d %d %d\n", g->height, g->width, wrapping, unique);
+  for (int i = 0; i < g->height; i++) {
+    for (int j = 0; j < g->width; j++) {
       fprintf(fileStream, "%c", squareToAscii[game_get_square(g, i, j)]);
     }
     fprintf(fileStream, "\n");
