@@ -78,6 +78,30 @@ void game_save(cgame g, char* filename)
   fclose(fileStream);
 }
 
+/*void game_solver(game g, int i, int j, game newGame){
+  if (i==game_nb_rows(g) && j==game_nb_cols(g)){
+    if (game_is_over(newGame)){
+      game_print(newGame);
+    }
+  }
+  if (!game_is_immutable(g, i, j)){
+    game_set_square(newGame,i,j,S_ZERO);
+    if ((i+1) < game_nb_rows(g)){
+      game_solver(g,i+1,j,newGame);
+    }
+    if ((j+1) < game_nb_rows(g)){
+      game_solver(g,i,j+1,newGame);
+    }
+
+    game_set_square(newGame,i,j,S_ONE);
+    if ((i+1) < game_nb_rows(g)){
+      game_solver(g,i+1,j,newGame);
+    }
+    if ((j+1) < game_nb_rows(g)){
+      game_solver(g,i,j+1,newGame);
+    }
+  }
+}*/
 bool game_solve(game g);
 
 uint game_nb_solutions(cgame g);

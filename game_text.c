@@ -30,6 +30,36 @@ void display_help(void)
   printf("- press \'q\' to quit\n");
 }
 
+void game_solver(game g, int i, int j, game newGame){
+  if (i==(game_nb_rows(g)-1) && j==(game_nb_cols(g)-1)){
+    //printf("hiii %d %d\n",i,j);
+    game_print(newGame);
+    if (game_is_over(newGame)){
+      game_print(newGame);
+    }
+  }
+  if (!game_is_immutable(g, i, j)){
+    game_set_square(newGame,i,j,S_ZERO);
+  }
+  if ((i+1) < game_nb_rows(g)){
+    game_solver(g,i+1,j,newGame);
+  }
+  if ((j+1) < game_nb_cols(g)){
+    game_solver(g,i,j+1,newGame);
+  }
+
+  if (!game_is_immutable(g, i, j)){
+    game_set_square(newGame,i,j,S_ONE);
+  }
+
+  if ((i+1) < game_nb_rows(g)){
+    game_solver(g,i+1,j,newGame);
+  }
+  if ((j+1) < game_nb_cols(g)){
+    game_solver(g,i,j+1,newGame);
+  }
+}
+
 // Main loop
 int main(int argc, char* argv[])
 {
@@ -44,7 +74,8 @@ int main(int argc, char* argv[])
   else {
     g = game_default();  // By default, the game is loaded with the default grid, seen as an exemple
   }
-
+  game new=game_copy(g);
+  game_solver(g,0,0,new);
   char commandName;
   uint i, j;
   square toPlace;
