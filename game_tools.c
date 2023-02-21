@@ -77,3 +77,7 @@ void game_save(cgame g, char* filename)
   }
   fclose(fileStream);
 }
+
+bool game_solve(game g);
+
+uint game_nb_solutions(cgame g);
