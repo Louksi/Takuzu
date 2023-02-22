@@ -30,33 +30,36 @@ void display_help(void)
   printf("- press \'q\' to quit\n");
 }
 
-void game_solver(game g, int i, int j, game newGame){
-  if (i==(game_nb_rows(g)-1) && j==(game_nb_cols(g)-1)){
-    //printf("hiii %d %d\n",i,j);
+void game_solver(game g, int i, int j, game newGame)
+{
+  if (game_is_over(newGame)) {
     game_print(newGame);
-    if (game_is_over(newGame)){
-      game_print(newGame);
+    return;
+  }
+
+  else {
+    if (i >= game_nb_rows(g)) {
+      game_solver(g, 0, j + 1, game_copy(newGame));  // gets to the start of the next line
     }
-  }
-  if (!game_is_immutable(g, i, j)){
-    game_set_square(newGame,i,j,S_ZERO);
-  }
-  if ((i+1) < game_nb_rows(g)){
-    game_solver(g,i+1,j,newGame);
-  }
-  if ((j+1) < game_nb_cols(g)){
-    game_solver(g,i,j+1,newGame);
-  }
 
-  if (!game_is_immutable(g, i, j)){
-    game_set_square(newGame,i,j,S_ONE);
-  }
+    // if j >=nb_cols, we stop the program (we reached the end of the grid and the game is not a solution)
+    else if (j >= game_nb_cols(g)) {
+      return;
+    }
 
-  if ((i+1) < game_nb_rows(g)){
-    game_solver(g,i+1,j,newGame);
-  }
-  if ((j+1) < game_nb_cols(g)){
-    game_solver(g,i,j+1,newGame);
+    else if (game_is_immutable(g, i, j)) {
+      game_solver(g, i + 1, j, game_copy(newGame));  // if immutable go to the next square
+    }
+
+    else {
+      // sets the square to zero
+      game_set_square(newGame, i, j, S_ZERO);
+      game_solver(g, i + 1, j, game_copy(newGame));
+
+      // sets the square to one
+      game_set_square(newGame, i, j, S_ONE);
+      game_solver(g, i + 1, j, game_copy(newGame));
+    }
   }
 }
 
@@ -72,10 +75,10 @@ int main(int argc, char* argv[])
     g = game_load(argv[1]);
   }
   else {
-    g = game_default();  // By default, the game is loaded with the default grid, seen as an exemple
+    g = game_new_empty_ext(4, 4, false, false);  // By default, the game is loaded with the default grid, seen as an exemple
   }
-  game new=game_copy(g);
-  game_solver(g,0,0,new);
+  game new = game_copy(g);
+  game_solver(g, 0, 0, new);
   char commandName;
   uint i, j;
   square toPlace;
