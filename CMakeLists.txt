@@ -20,6 +20,7 @@ link_directories(${CMAKE_SOURCE_DIR})
 # *********** Game Executables ************
 
 add_executable(game_text game_text.c)
+add_executable(game_solve game_solve.c) #a changeeeeer
 
 # *********** tests Executables ***********
 
@@ -33,6 +34,7 @@ add_executable(game_test_tools game_test_tools.c)
 
 add_library(game game.c game_aux.c game_ext.c queue.c game_tools.c)
 target_link_libraries(game_text game -L.)
+target_link_libraries(game_solve game -L.)
 target_link_libraries(game_test_pgodbert game -L.)
 target_link_libraries(game_test_gtardiou game -L.)
 target_link_libraries(game_test_ksenichault game -L.)
