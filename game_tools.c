@@ -102,6 +102,67 @@ void game_save(cgame g, char* filename)
     }
   }
 }*/
-bool game_solve(game g);
 
-uint game_nb_solutions(cgame g);
+void game_solver(game* g, int i, int j, game* newGame, int* compteur, bool* stopSearch, bool allSolutions)
+{
+  if (game_is_over(*newGame)) {
+    (*compteur)++;
+    if (!allSolutions) { //case where we want only 1 sol
+      *g = *newGame; //we update the game g with the solution stored in newGame
+      *stopSearch = true; //we update the bool to stop the function
+      return;
+    }
+    return;
+  }
+  else if (*stopSearch) { //case where we put the bool stopSearch at true to stop all recursive calls
+    return;
+  }
+  else {
+    if (i >= game_nb_rows(*g)) {
+      game_solver(g, 0, j + 1, game_copy(newGame), compteur, stopSearch, allSolutions);  // gets to the start of the next line
+    }
+
+    // if j >=nb_cols, we stop the program (we reached the end of the grid and the game is not a solution)
+    else if (j >= game_nb_cols(*g)) {
+      return;
+    }
+
+    else if (game_is_immutable(*g, i, j)) {
+      game_solver(g, i + 1, j, game_copy(newGame), compteur, stopSearch, allSolutions);  // if immutable go to the next square
+    }
+
+    else {
+      // sets the square to zero
+      game_set_square(*newGame, i, j, S_ZERO);
+      game_solver(g, i + 1, j, game_copy(newGame), compteur, stopSearch, allSolutions);
+
+      // sets the square to one
+      game_set_square(*newGame, i, j, S_ONE);
+      game_solver(g, i + 1, j, game_copy(newGame), compteur, stopSearch, allSolutions);
+    }
+  }
+}
+
+bool game_solve(game g)
+{
+  game new = game_copy(g);
+  int compteur = 0;
+  bool stopSearch = false;
+  game_solver(&g, 0, 0, &new, &compteur, &stopSearch, false);
+  printf("solution: \n");
+  game_print(g);
+  printf("ended solution\n");
+  if (game_is_over(g)) {  // if no sol, g unchanged
+    return true;
+  }
+  return false;
+}
+
+uint game_nb_solutions(cgame g)
+{
+  game new = game_copy(g);
+  int compteur = 0;
+  bool stopSearch = false;
+  game_solver(&new, 0, 0, &new, &compteur, &stopSearch, true);
+  return compteur;
+}

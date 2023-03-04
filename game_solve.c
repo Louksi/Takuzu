@@ -31,7 +31,7 @@ void display_help(void)
   printf("- press \'q\' to quit\n");
 }
 
-void game_solver(game g, int i, int j, game newGame, int * compteur)
+/*void game_solver(game g, int i, int j, game newGame, int * compteur)
 {
   // game_print(newGame);
   // printf("hello%d %d\n", i, j);
@@ -69,7 +69,7 @@ void game_solver(game g, int i, int j, game newGame, int * compteur)
     }
   }
 }
-
+*/
 // Main loop
 int main(int argc, char* argv[])
 {
@@ -78,36 +78,37 @@ int main(int argc, char* argv[])
   //|******** just keep in mind that the g is called by "g" bellow ********|
   //|**********************************************************************|
   game g;
-  if (argc < 3){
+  if (argc < 3) {
     return EXIT_FAILURE;
   }
   if (argc >= 4) {
-    char * option = argv[2];
-    char * input = argv[3];
-    char * output = argv[4];
-  } 
-  
-    char * option = argv[2];
-    char * input = argv[3];
-
-  if (strcmp(option,"-s")){
-    int compteur = 0;
-    game new = game_copy(input);
-    game_solver(input, 0, 0, new, &compteur);
-    printf("%d\n", compteur); 
-  }
-  else if (strcmp(option,"-c")){
-    int compteur = 0;
-    game new = game_copy(input);
-    game_solver(input, 0, 0, new, &compteur);
-    printf("%d\n", compteur); 
+    char* option = argv[2];
+    char* input = argv[3];
+    char* output = argv[4];
   }
 
+  char* option = argv[2];
+  char* input = argv[3];
+  // char* output = "stdout";
 
-  game new = game_copy(g);
-  int compteur = 0;
-  game_solver(g, 0, 0, new, &compteur);
-  printf("%d\n", compteur); 
+  if (strcmp(option, "-s")) {
+    game g = game_load(input);
+    bool b = game_solve(g);
+    game_save(g, output);
+    // je pense qu'il y a un pb entre pointeur et pas pointeur, je sais pas si g est modifié ou pas
+    // faire le cas sur stdout
+  }
+  else if (strcmp(option, "-c")) {
+    game g = game_load(input);
+    uint nb = game_nb_solutions(g);
+    FILE* f = fopen(input, "w");
+    if (f == NULL) {
+      printf("Error");
+      return 1;
+    }
+    fprintf(f, "%d", nb);
 
-  return EXIT_SUCCESS;
+    fclose(f);
+    return 0;
+  }
 }

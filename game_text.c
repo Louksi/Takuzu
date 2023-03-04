@@ -30,7 +30,7 @@ void display_help(void)
   printf("- press \'q\' to quit\n");
 }
 
-void game_solver(game g, int i, int j, game newGame, int * compteur)
+/*void game_solver(game g, int i, int j, game newGame, int* compteur)
 {
   // game_print(newGame);
   // printf("hello%d %d\n", i, j);
@@ -65,7 +65,7 @@ void game_solver(game g, int i, int j, game newGame, int * compteur)
       game_solver(g, i + 1, j, game_copy(newGame), compteur);
     }
   }
-}
+}*/
 
 // Main loop
 int main(int argc, char* argv[])
@@ -79,13 +79,17 @@ int main(int argc, char* argv[])
     g = game_load(argv[1]);
   }
   else {
-    g = game_new_empty_ext(4,4,false,true);
-     // By default, the game is loaded with the default grid, seen as an exemple
+    g = game_new_empty_ext(4, 4, false, true);
+    // By default, the game is loaded with the default grid, seen as an exemple
   }
   game new = game_copy(g);
   int compteur = 0;
-  game_solver(g, 0, 0, new, &compteur);
-  printf("%d\n", compteur); 
+  bool b = game_solve(g);
+  printf("solve %d\n", b);
+
+  uint n = game_nb_solutions(g);
+
+  printf("compteur %d\n", n);
   char commandName;
   uint i, j;
   square toPlace;
@@ -162,3 +166,8 @@ int main(int argc, char* argv[])
   game_delete(g);
   return EXIT_SUCCESS;
 }
+char commandName;
+uint i, j;
+square toPlace;
+bool isCommandValid = false;
+char filename[256];
