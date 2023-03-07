@@ -19,18 +19,6 @@ void display_errors(cgame g)
   }
 }
 
-void display_help(void)
-{
-  printf("> action: help\n");
-  printf("- press \'w <i> <j>\' to put a zero/white at square (i,j)\n");
-  printf("- press \'b <i> <j>\' to put a one/black at square (i,j)\n");
-  printf("- press \'e <i> <j>\' to empty square (i,j)\n");
-  printf("- press \'z\' to undo\n");
-  printf("- press \'y\' to redo\n");
-  printf("- press \'r\' to restart\n");
-  printf("- press \'q\' to quit\n");
-}
-
 void usage(char* argv[])
 {
   fprintf(stderr, "Usage: %s <option> <input> [<output>].\n", argv[0]);
