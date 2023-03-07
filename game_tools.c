@@ -128,13 +128,9 @@ void game_solver(game g, int i, int j, game newGame, int* compteur, bool* stopSe
 bool game_solve(game g)
 {
   game new = game_copy(g);
-  printf("new:\n");
-  game_print(new);
   int compteur = 0;
   bool stopSearch = false;
   game_solver(g, 0, 0, new, &compteur, &stopSearch, false);
-  printf("uiuzgig\n");
-  game_print(g);
   if (game_is_over(g)) {  // if no sol, g unchanged
     return true;
   }

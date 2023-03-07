@@ -31,15 +31,26 @@ void display_help(void)
   printf("- press \'q\' to quit\n");
 }
 
+void usage(int argc, char* argv[])
+{
+  fprintf(stderr, "Usage: %s <option> <input> [<output>].\n", argv[0]);
+  fprintf(stderr, "The first parameter <option> allows to choose the functionality of the program.\n");
+  fprintf(stderr,
+          "The second parameter <input> corresponds to the name of the input file containing the problem instance to be solved "
+          "(in the specified format).\n");
+  fprintf(
+      stderr,
+      "The third parameter <output> corresponds to the name of the output file containing the result of the program. This last "
+      "parameter is optional, and if it is omitted, the program will simply display the result on the standard output.\n");
+
+  exit(EXIT_FAILURE);
+}
+
 // Main loop
 int main(int argc, char* argv[])
 {
-  //|**********************************************************************|
-  //|******** game definition section, feel free to change it :)   ********|
-  //|******** just keep in mind that the g is called by "g" bellow ********|
-  //|**********************************************************************|
-  game g;
   if (argc < 3) {
+    usage(argc, argv);
     return EXIT_FAILURE;
   }
   char* output;
@@ -51,14 +62,11 @@ int main(int argc, char* argv[])
   }
 
   char* option = argv[1];
-  printf("%s\n", option);
   char* input = argv[2];
 
   if (strcmp(option, "-s") == 0) {
-    printf("hiiii\n");
     game g = game_load(input);
     bool b = game_solve(g);
-    game_print(g);
     if (!b) {
       return EXIT_FAILURE;
     }
@@ -68,7 +76,7 @@ int main(int argc, char* argv[])
   else if (strcmp(option, "-c") == 0) {
     game g = game_load(input);
     uint nb = game_nb_solutions(g);
-    FILE* f = fopen(input, "w");
+    FILE* f = fopen(output, "w");
     if (f == NULL) {
       printf("Error");
       return 1;
