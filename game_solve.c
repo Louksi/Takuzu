@@ -31,7 +31,7 @@ void display_help(void)
   printf("- press \'q\' to quit\n");
 }
 
-void usage(int argc, char* argv[])
+void usage(char* argv[])
 {
   fprintf(stderr, "Usage: %s <option> <input> [<output>].\n", argv[0]);
   fprintf(stderr, "The first parameter <option> allows to choose the functionality of the program.\n");
@@ -50,7 +50,7 @@ void usage(int argc, char* argv[])
 int main(int argc, char* argv[])
 {
   if (argc < 3) {
-    usage(argc, argv);
+    usage(argv);
     return EXIT_FAILURE;
   }
   char* output;

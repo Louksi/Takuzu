@@ -30,43 +30,6 @@ void display_help(void)
   printf("- press \'q\' to quit\n");
 }
 
-/*void game_solver(game g, int i, int j, game newGame, int* compteur)
-{
-  // game_print(newGame);
-  // printf("hello%d %d\n", i, j);
-  // if (i == game_nb_rows(g) && j == game_nb_cols(g)) {
-  if (game_is_over(newGame)) {
-    (*compteur)++;
-    game_print(newGame);
-    return;
-  }
-  //}
-  else {
-    if (i >= game_nb_rows(g)) {
-      game_solver(g, 0, j + 1, game_copy(newGame), compteur);  // gets to the start of the next line
-    }
-
-    // if j >=nb_cols, we stop the program (we reached the end of the grid and the game is not a solution)
-    else if (j >= game_nb_cols(g)) {
-      return;
-    }
-
-    else if (game_is_immutable(g, i, j)) {
-      game_solver(g, i + 1, j, game_copy(newGame), compteur);  // if immutable go to the next square
-    }
-
-    else {
-      // sets the square to zero
-      game_set_square(newGame, i, j, S_ZERO);
-      game_solver(g, i + 1, j, game_copy(newGame), compteur);
-
-      // sets the square to one
-      game_set_square(newGame, i, j, S_ONE);
-      game_solver(g, i + 1, j, game_copy(newGame), compteur);
-    }
-  }
-}*/
-
 // Main loop
 int main(int argc, char* argv[])
 {
@@ -74,25 +37,15 @@ int main(int argc, char* argv[])
   //|******** game definition section, feel free to change it :)   ********|
   //|******** just keep in mind that the g is called by "g" bellow ********|
   //|**********************************************************************|
-  cgame g;
+  game g;
   if (argc > 1) {
     g = game_load(argv[1]);
   }
   else {
-    g = game_new_empty_ext(4, 4, false, true);
-    // game_set_square(g,0,0,S_IMMUTABLE_ZERO);
-    /*game_set_square(g,0,0,S_IMMUTABLE_ZERO);
-    game_set_square(g,0,1,S_IMMUTABLE_ZERO);
-    game_set_square(g,0,3,S_IMMUTABLE_ZERO);*/
+    g = game_default();
     // By default, the game is loaded with the default grid, seen as an exemple
   }
 
-  bool b = game_solve(g);
-  printf("solve %d\n", b);
-  // game_print(g);
-  // uint n = game_nb_solutions(g);
-
-  // printf("compteur %d\n", n);
   char commandName;
   uint i, j;
   square toPlace;
