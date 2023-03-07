@@ -85,16 +85,16 @@ void game_solver(game g, int i, int j, game newGame, int* compteur, bool* stopSe
   }
   else if (game_is_over(newGame)) {
     (*compteur)++;
-    if (!allSolutions) {       // case where we want only 1 sol
-      //pb avec la ligne en dessous, mettre dans un fichier ou * ou autre fonction copy
+    if (!allSolutions) {  // case where we want only 1 sol
+      // pb avec la ligne en dessous, mettre dans un fichier ou * ou autre fonction copy
       // copier le tab à la main ici sinon
       for (int k = 0; k < newGame->height; k++) {
         for (int l = 0; l < newGame->width; l++) {
           g->tab[k][l] = newGame->tab[k][l];
         }
       }
-      //g = newGame;  // we update the game g with the solution stored in newGame
-      *stopSearch = true;      // we update the bool to stop the function
+      // g = newGame;  // we update the game g with the solution stored in newGame
+      *stopSearch = true;  // we update the bool to stop the function
       return;
     }
     return;

@@ -31,7 +31,6 @@ void display_help(void)
   printf("- press \'q\' to quit\n");
 }
 
-
 // Main loop
 int main(int argc, char* argv[])
 {
@@ -46,7 +45,8 @@ int main(int argc, char* argv[])
   char* output;
   if (argc >= 4) {
     output = argv[3];
-  } else {
+  }
+  else {
     output = "stdout";
   }
 
@@ -54,18 +54,18 @@ int main(int argc, char* argv[])
   printf("%s\n", option);
   char* input = argv[2];
 
-  if (strcmp(option, "-s")==0) {
+  if (strcmp(option, "-s") == 0) {
     printf("hiiii\n");
     game g = game_load(input);
     bool b = game_solve(g);
     game_print(g);
-    if (!b){
+    if (!b) {
       return EXIT_FAILURE;
     }
     game_save(g, output);
   }
 
-  else if (strcmp(option, "-c")==0) {
+  else if (strcmp(option, "-c") == 0) {
     game g = game_load(input);
     uint nb = game_nb_solutions(g);
     FILE* f = fopen(input, "w");

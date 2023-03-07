@@ -80,7 +80,7 @@ int main(int argc, char* argv[])
   }
   else {
     g = game_new_empty_ext(4, 4, false, true);
-    //game_set_square(g,0,0,S_IMMUTABLE_ZERO);
+    // game_set_square(g,0,0,S_IMMUTABLE_ZERO);
     /*game_set_square(g,0,0,S_IMMUTABLE_ZERO);
     game_set_square(g,0,1,S_IMMUTABLE_ZERO);
     game_set_square(g,0,3,S_IMMUTABLE_ZERO);*/
@@ -89,10 +89,10 @@ int main(int argc, char* argv[])
 
   bool b = game_solve(g);
   printf("solve %d\n", b);
-  //game_print(g);
-  //uint n = game_nb_solutions(g);
+  // game_print(g);
+  // uint n = game_nb_solutions(g);
 
-  //printf("compteur %d\n", n);
+  // printf("compteur %d\n", n);
   char commandName;
   uint i, j;
   square toPlace;

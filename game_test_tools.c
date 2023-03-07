@@ -75,28 +75,38 @@ bool test_game_save()
   return true;
 }
 
-
-
-
 // TODO
 
-void test_game_solver(game* g, int i, int j, game* newGame, int* compteur, bool* stopSearch, bool allSolutions);
+// Pas sûr qu'on ait besoin de faire le test sur cette fonction parce qu'en soit c'est pas dans le .h masi pour le coverage...
+bool test_game_solver(){
+  return true;
+  
+}
 
+bool test_game_solve(){
+  return true;
 
+  // faire un game (default ou un avec un tableau fait à la main)
+  // en faire un autre qui peut pas être résolu
 
-bool test_game_solve(game g);
+  // check si la solution donée par game_solve avec le game OK est bien une solution (is over = true)
+  // du coup on check aussi si le game a bien été updated
+  
+  // check si on ne trouve pas de soklutions pour le game NOTOK 
+  // et là on check si le game n'a pas été updated
 
+}
 
+bool test_game_nb_solutions(){
+  return true;
 
+  // faire un game (default ou un avec un tableau fait à la main)
+  // en faire un autre qui peut pas être résolu
 
-uint test_game_nb_solutions(cgame g);
+  // check si le nb de solutions avec OK est correct (avec ET sans les extensions)
+  // check si le game NOTOK n'a bel et bien aucune solution
 
-
-
-
-
-
-
+}
 
 /* ********** USAGE ******** */
 
