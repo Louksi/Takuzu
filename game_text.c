@@ -74,22 +74,25 @@ int main(int argc, char* argv[])
   //|******** game definition section, feel free to change it :)   ********|
   //|******** just keep in mind that the g is called by "g" bellow ********|
   //|**********************************************************************|
-  game g;
+  cgame g;
   if (argc > 1) {
     g = game_load(argv[1]);
   }
   else {
     g = game_new_empty_ext(4, 4, false, true);
+    //game_set_square(g,0,0,S_IMMUTABLE_ZERO);
+    /*game_set_square(g,0,0,S_IMMUTABLE_ZERO);
+    game_set_square(g,0,1,S_IMMUTABLE_ZERO);
+    game_set_square(g,0,3,S_IMMUTABLE_ZERO);*/
     // By default, the game is loaded with the default grid, seen as an exemple
   }
-  game new = game_copy(g);
-  int compteur = 0;
+
   bool b = game_solve(g);
   printf("solve %d\n", b);
+  //game_print(g);
+  //uint n = game_nb_solutions(g);
 
-  uint n = game_nb_solutions(g);
-
-  printf("compteur %d\n", n);
+  //printf("compteur %d\n", n);
   char commandName;
   uint i, j;
   square toPlace;

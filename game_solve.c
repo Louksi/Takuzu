@@ -31,45 +31,7 @@ void display_help(void)
   printf("- press \'q\' to quit\n");
 }
 
-/*void game_solver(game g, int i, int j, game newGame, int * compteur)
-{
-  // game_print(newGame);
-  // printf("hello%d %d\n", i, j);
-  // if (i == game_nb_rows(g) && j == game_nb_cols(g)) {
-  if (game_is_over(newGame)) {
-    (*compteur)++;
-    game_print(newGame);
-    game_save(g,"solution");
-    return EXIT_SUCCESS;
-    //return;
-  }
-  //}
-  else {
-    if (i >= game_nb_rows(g)) {
-      game_solver(g, 0, j + 1, game_copy(newGame), compteur);  // gets to the start of the next line
-    }
 
-    // if j >=nb_cols, we stop the program (we reached the end of the grid and the game is not a solution)
-    else if (j >= game_nb_cols(g)) {
-      return;
-    }
-
-    else if (game_is_immutable(g, i, j)) {
-      game_solver(g, i + 1, j, game_copy(newGame), compteur);  // if immutable go to the next square
-    }
-
-    else {
-      // sets the square to zero
-      game_set_square(newGame, i, j, S_ZERO);
-      game_solver(g, i + 1, j, game_copy(newGame), compteur);
-
-      // sets the square to one
-      game_set_square(newGame, i, j, S_ONE);
-      game_solver(g, i + 1, j, game_copy(newGame), compteur);
-    }
-  }
-}
-*/
 // Main loop
 int main(int argc, char* argv[])
 {
@@ -81,24 +43,29 @@ int main(int argc, char* argv[])
   if (argc < 3) {
     return EXIT_FAILURE;
   }
+  char* output;
   if (argc >= 4) {
-    char* option = argv[2];
-    char* input = argv[3];
-    char* output = argv[4];
+    output = argv[3];
+  } else {
+    output = "stdout";
   }
 
-  char* option = argv[2];
-  char* input = argv[3];
-  // char* output = "stdout";
+  char* option = argv[1];
+  printf("%s\n", option);
+  char* input = argv[2];
 
-  if (strcmp(option, "-s")) {
+  if (strcmp(option, "-s")==0) {
+    printf("hiiii\n");
     game g = game_load(input);
     bool b = game_solve(g);
+    game_print(g);
+    if (!b){
+      return EXIT_FAILURE;
+    }
     game_save(g, output);
-    // je pense qu'il y a un pb entre pointeur et pas pointeur, je sais pas si g est modifié ou pas
-    // faire le cas sur stdout
   }
-  else if (strcmp(option, "-c")) {
+
+  else if (strcmp(option, "-c")==0) {
     game g = game_load(input);
     uint nb = game_nb_solutions(g);
     FILE* f = fopen(input, "w");
@@ -106,8 +73,7 @@ int main(int argc, char* argv[])
       printf("Error");
       return 1;
     }
-    fprintf(f, "%d", nb);
-
+    fprintf(f, "%d\n", nb);
     fclose(f);
     return 0;
   }
