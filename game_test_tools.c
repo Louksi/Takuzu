@@ -75,6 +75,29 @@ bool test_game_save()
   return true;
 }
 
+
+
+
+// TODO
+
+void test_game_solver(game* g, int i, int j, game* newGame, int* compteur, bool* stopSearch, bool allSolutions);
+
+
+
+bool test_game_solve(game g);
+
+
+
+
+uint test_game_nb_solutions(cgame g);
+
+
+
+
+
+
+
+
 /* ********** USAGE ******** */
 
 void usage(int argc, char* argv[])
@@ -99,6 +122,18 @@ int main(int argc, char* argv[])
   }
 
   else if (strcmp("game_save", argv[1]) == 0) {
+    ok = test_game_save();
+  }
+
+  else if (strcmp("game_solver", argv[1]) == 0) {
+    ok = test_game_save();
+  }
+
+  else if (strcmp("game_solve", argv[1]) == 0) {
+    ok = test_game_save();
+  }
+
+  else if (strcmp("game_nb_solutions", argv[1]) == 0) {
     ok = test_game_save();
   }
 
