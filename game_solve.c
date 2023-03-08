@@ -46,7 +46,7 @@ int main(int argc, char* argv[])
     output = argv[3];
   }
   else {
-    output = "stdout";
+    output = "none";
   }
 
   char* option = argv[1];
@@ -58,19 +58,24 @@ int main(int argc, char* argv[])
     if (!b) {
       return EXIT_FAILURE;
     }
-    game_save(g, output);
+    if(strcmp(output, "none") == 0) game_print(g);
+    else game_save(g, output);
   }
 
   else if (strcmp(option, "-c") == 0) {
     game g = game_load(input);
     uint nb = game_nb_solutions(g);
-    FILE* f = fopen(output, "w");
-    if (f == NULL) {
-      printf("Error");
-      return 1;
+
+    if(strcmp(output, "none") != 0){
+        FILE* f = fopen(output, "w");
+        if (f == NULL) {
+        printf("Error");
+        return 1;
+        }
+        fprintf(f, "%d\n", nb);
+        fclose(f);
     }
-    fprintf(f, "%d\n", nb);
-    fclose(f);
+    else printf("%d\n",nb);
     return 0;
   }
 }
