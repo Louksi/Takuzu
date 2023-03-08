@@ -22,13 +22,14 @@ void display_errors(cgame g)
 void usage(char* argv[])
 {
   fprintf(stderr, "Usage: %s <option> <input> [<output>].\n", argv[0]);
-  fprintf(stderr, "The first parameter <option> allows to choose the functionality of the program.\n");
+  fprintf(stderr, "<option>: -c -> count mode : the solver will ouput the number of solutions of your game\n"
+                  "          -s -> solve mode : the solver will output the first solution for your game\n");
   fprintf(stderr,
-          "The second parameter <input> corresponds to the name of the input file containing the problem instance to be solved "
+          "<input>: corresponds to the name of the input file containing the problem instance to be solved "
           "(in the specified format).\n");
   fprintf(
       stderr,
-      "The third parameter <output> corresponds to the name of the output file containing the result of the program. This last "
+      "<output> [OPTIONAL]: corresponds to the name of the output file containing the result of the program. This last "
       "parameter is optional, and if it is omitted, the program will simply display the result on the standard output.\n");
 
   exit(EXIT_FAILURE);
