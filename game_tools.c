@@ -151,6 +151,7 @@ bool game_solve(game g)
   int compteur = 0;
   bool stopSearch = false;
   game_solver(g, 0, 0, new, &compteur, &stopSearch, false);
+  game_delete(new);
   if (game_is_over(g)) {  // if no sol, g unchanged
     return true;
   }
@@ -163,5 +164,6 @@ uint game_nb_solutions(cgame g)
   int compteur = 0;
   bool stopSearch = false;
   game_solver(new, 0, 0, new, &compteur, &stopSearch, true);
+  game_delete(new);
   return compteur;
 }
