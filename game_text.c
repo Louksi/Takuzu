@@ -88,6 +88,7 @@ int main(int argc, char* argv[])
       printf("> action: saved\n");
     }
     else {
+        square toPlace = S_EMPTY;
       if (commandName == 'w') {
         toPlace = S_ZERO;
         isCommandValid = true;

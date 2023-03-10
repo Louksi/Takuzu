@@ -8,6 +8,8 @@
 #include "game_ext.h"
 #include "game_struct.h"
 
+#define ERROR_CODE -8000
+
 static square FindIndex(const char a[], int size, char value)
 {
   square index = 0;
@@ -41,14 +43,6 @@ game game_load(char* filename)
     }
     fgetc(fileStream);  // get rid of the \n
   }
-  /*
-  // Gabbz lil comments, delete after reading :)
-  // Dont' wanna pressure you during the Jam so I'm writing this shit here   > v <
-  // I wrote my tests assuming you will upgrade this function so that the actual game is loaded instead of an empty
-  // I know you did this in order that the function works even if you haven't completed it entierly yet.
-  // Just want you to know that my test failing is NORMAL haha
-  // Anyway, don't hesitate to ask for help if ya need. Have fun mate! :)
-  */
 
   fclose(fileStream);
   return loadedGame;
@@ -116,11 +110,27 @@ void game_solver(game g, int i, int j, game newGame, int* compteur, bool* stopSe
     else {
       // sets the square to zero
       game_set_square(newGame, i, j, S_ZERO);
-      game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);
-
+      game_print(newGame);
+      if(game_has_error(newGame,i,j)!=ERROR_CODE)//if the move that has just been played is illegal, skip to the other one
+      {
+        printf("----- checked white----\n");
+        game_print(newGame);
+        printf("-----------------------\n");
+        game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);
+      }
+      
       // sets the square to one
+
       game_set_square(newGame, i, j, S_ONE);
-      game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);
+      if(game_has_error(newGame,i,j)!=ERROR_CODE)
+      {
+        printf("----- checked black ----\n");
+        game_print(newGame);
+        printf("------------------------\n"); 
+        game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);
+      }
+
+      return;
     }
   }
 }
