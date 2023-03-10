@@ -74,14 +74,19 @@ void game_save(cgame g, char* filename)
 
 void game_solver(game g, int i, int j, game newGame, int* compteur, bool* stopSearch, bool allSolutions)
 {
+  /*if (i > 0) {
+    if (game_has_error(newGame, i - 1, j)) {
+      return;
+    }
+  }*/
+  // game_print(newGame);
   if (*stopSearch) {  // case where we put the bool stopSearch at true to stop all recursive calls
     return;
   }
   else if (game_is_over(newGame)) {
+    // printf("%d %d\n", i, j);
     (*compteur)++;
     if (!allSolutions) {  // case where we want only 1 sol
-      // pb avec la ligne en dessous, mettre dans un fichier ou * ou autre fonction copy
-      // copier le tab à la main ici sinon
       for (int k = 0; k < newGame->height; k++) {
         for (int l = 0; l < newGame->width; l++) {
           g->tab[k][l] = newGame->tab[k][l];
@@ -95,41 +100,46 @@ void game_solver(game g, int i, int j, game newGame, int* compteur, bool* stopSe
   }
   else {
     if (i >= game_nb_rows(g)) {
+      // printf("hi1\n");
       game_solver(g, 0, j + 1, newGame, compteur, stopSearch, allSolutions);  // gets to the start of the next line
     }
 
     // if j >=nb_cols, we stop the program (we reached the end of the grid and the game is not a solution)
     else if (j >= game_nb_cols(g)) {
+      // printf("hi2\n");
       return;
     }
 
     else if (game_is_immutable(g, i, j)) {
+      // printf("hi3\n");
       game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);  // if immutable go to the next square
     }
 
     else {
       // sets the square to zero
       game_set_square(newGame, i, j, S_ZERO);
-      game_print(newGame);
-      if(game_has_error(newGame,i,j)!=ERROR_CODE)//if the move that has just been played is illegal, skip to the other one
+      /*if (game_has_error(newGame, i, j) !=
+          ERROR_CODE)  // if the move that has just been played is illegal, skip to the other one
       {
         printf("----- checked white----\n");
         game_print(newGame);
         printf("-----------------------\n");
         game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);
-      }
-      
+      }*/
+      game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);
+
       // sets the square to one
 
       game_set_square(newGame, i, j, S_ONE);
-      if(game_has_error(newGame,i,j)!=ERROR_CODE)
-      {
+      /*if (game_has_error(newGame, i, j) != ERROR_CODE) {
         printf("----- checked black ----\n");
         game_print(newGame);
-        printf("------------------------\n"); 
+        printf("------------------------\n");
         game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);
-      }
-
+      }*/
+      game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);
+      // game_print(newGame);
+      // printf("hi4\n");
       return;
     }
   }

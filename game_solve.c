@@ -22,15 +22,15 @@ void display_errors(cgame g)
 void usage(char* argv[])
 {
   fprintf(stderr, "Usage: %s <option> <input> [<output>].\n", argv[0]);
-  fprintf(stderr, "<option>: -c -> count mode : the solver will ouput the number of solutions of your game\n"
-                  "          -s -> solve mode : the solver will output the first solution for your game\n");
+  fprintf(stderr,
+          "<option>: -c -> count mode : the solver will ouput the number of solutions of your game\n"
+          "          -s -> solve mode : the solver will output the first solution for your game\n");
   fprintf(stderr,
           "<input>: corresponds to the name of the input file containing the problem instance to be solved "
           "(in the specified format).\n");
-  fprintf(
-      stderr,
-      "<output> [OPTIONAL]: corresponds to the name of the output file containing the result of the program. This last "
-      "parameter is optional, and if it is omitted, the program will simply display the result on the standard output.\n");
+  fprintf(stderr,
+          "<output> [OPTIONAL]: corresponds to the name of the output file containing the result of the program. This last "
+          "parameter is optional, and if it is omitted, the program will simply display the result on the standard output.\n");
 
   exit(EXIT_FAILURE);
 }
@@ -59,24 +59,27 @@ int main(int argc, char* argv[])
     if (!b) {
       return EXIT_FAILURE;
     }
-    if(strcmp(output, "none") == 0) game_print(g);
-    else game_save(g, output);
+    if (strcmp(output, "none") == 0)
+      game_print(g);
+    else
+      game_save(g, output);
   }
 
   else if (strcmp(option, "-c") == 0) {
     game g = game_load(input);
     uint nb = game_nb_solutions(g);
 
-    if(strcmp(output, "none") != 0){
-        FILE* f = fopen(output, "w");
-        if (f == NULL) {
+    if (strcmp(output, "none") != 0) {
+      FILE* f = fopen(output, "w");
+      if (f == NULL) {
         printf("Error");
         return 1;
-        }
-        fprintf(f, "%d\n", nb);
-        fclose(f);
+      }
+      fprintf(f, "%d\n", nb);
+      fclose(f);
     }
-    else printf("%d\n",nb);
+    else
+      printf("%d\n", nb);
     return 0;
   }
 }
