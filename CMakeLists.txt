@@ -88,8 +88,7 @@ add_test(test_game_redo ./game_test_ext redo)
 
 # ************* Tools tests *************
 
-add_test(test_game_load ./game_test_tools game_load)
-add_test(test_game_save ./game_test_tools game_save)
-add_test(test_game_solver ./game_test_tools game_solver)
-add_test(test_game_solve ./game_test_tools game_solve)
-add_test(test_game_nb_solutions ./game_test_tools game_nb_solutions)
+add_test(test_game_load ./game_test_tools load)
+add_test(test_game_save ./game_test_tools save)
+add_test(test_game_solve ./game_test_tools solve)
+add_test(test_game_nb_solutions ./game_test_tools nb_solutions)

@@ -8,6 +8,17 @@
 #include "game_ext.h"
 #include "game_tools.h"
 
+
+/* ********** ASSERT ******** */
+
+#define ASSERT(expr)                                                                  \
+  do {                                                                                \
+    if ((expr) == 0) {                                                                \
+      fprintf(stderr, "[%s:%d] Assertion '%s' failed!\n", __FILE__, __LINE__, #expr); \
+      abort();                                                                        \
+    }                                                                                 \
+  } while (0)
+
 /* ********** GAME_LOAD ******** */
 bool test_game_load()
 {
@@ -40,6 +51,7 @@ bool test_game_load()
 /* ********** GAME_SAVE ******** */
 bool test_game_save()
 {
+  printf("thisisgamesave\n");
   // Creates a game and saves it into 'tmpsave.txt' file
   square arrayTest[16] = { S_EMPTY, S_IMMUTABLE_ONE,  S_IMMUTABLE_ZERO, S_EMPTY,          S_EMPTY, S_EMPTY,
                            S_EMPTY, S_EMPTY,          S_EMPTY,          S_IMMUTABLE_ZERO, S_EMPTY, S_EMPTY,
@@ -77,33 +89,158 @@ bool test_game_save()
 
 // TODO
 
-// Pas sûr qu'on ait besoin de faire le test sur cette fonction parce qu'en soit c'est pas dans le .h masi pour le coverage...
-bool test_game_solver() { return true; }
 
+
+/* ********** GAME_SOLVE ******** */
 bool test_game_solve()
 {
+  // creates a basic default game
+  game gtestdefault = game_default();
+  ASSERT(gtestdefault);
+  printf("--------- game test default --------\n");
+  game_print(gtestdefault);
+
+  // creates a basic empty game
+  game gtestempty = game_new_empty();
+  ASSERT(gtestempty);
+  printf("--------- game test empty --------\n");
+  game_print(gtestempty);
+
+  // creates an extended game 4x4
+  square array[16] = { S_ZERO,  S_ONE,   S_ZERO, S_ZERO,  S_EMPTY, S_ONE, S_ZERO, S_EMPTY,
+                       S_EMPTY, S_EMPTY, S_ZERO, S_EMPTY, S_ONE,   S_ONE, S_ONE,  S_EMPTY };
+  game gtestext1 = game_new_ext(4, 4, array, true, true);
+  ASSERT(gtestext1);
+  printf("--------- game test ext1 --------\n");
+  game_print(gtestext1);
+
+  // creates an empty extended game 6x6
+  game gtestext2 = game_new_empty_ext(6, 6, false, false);
+  ASSERT(gtestext2);
+  printf("--------- game test ext2 --------\n");
+  game_print(gtestext2);
+
+  // creates a non solvable game
+  game gtestnotok = game_new_empty_ext(4, 4, false, false);
+  ASSERT(gtestnotok);
+  game_set_square(gtestnotok, 0, 0, S_IMMUTABLE_ZERO);
+  game_set_square(gtestnotok, 0, 1, S_IMMUTABLE_ZERO);
+  game_set_square(gtestnotok, 0, 3, S_IMMUTABLE_ZERO);
+  printf("--------- game test notok --------\n");
+  game_print(gtestnotok);
+
+
+  // checks if the output of the function 'game_solve()' is correct according to the game we gave (all of them should be true except gametestnotok)
+  if ((!game_solve(gtestdefault)) || (!game_solve(gtestempty)) || (!game_solve(gtestext1)) || (!game_solve(gtestext2)) || (game_solve(gtestnotok))){
+    game_delete(gtestdefault);
+    game_delete(gtestempty);
+    game_delete(gtestext1);
+    game_delete(gtestext2);
+    game_delete(gtestnotok);
+    return false;
+  }
+
+  // checks if the game (pointer) has been updated for the games that are solvable and not updated for the one that can't be solved (gametestnotok)
+  bool answr1 = ((game_is_over(gtestdefault)) && (game_is_over(gtestempty)) && (game_is_over(gtestext1)) && (game_is_over(gtestext2)));
+  bool answr2 = (game_is_over(gtestnotok));
+
+  if ((!answr1) || (answr2)){
+    game_delete(gtestdefault);
+    game_delete(gtestempty);
+    game_delete(gtestext1);
+    game_delete(gtestext2);
+    game_delete(gtestnotok);
+    return false;
+  }
+
+  printf("\n--------- THE GAMES ARE NOW SOLVED (except notok) ------------\n");
+  printf("--------- game test default --------\n");
+  game_print(gtestdefault);
+  printf("--------- game test empty --------\n");
+  game_print(gtestempty);
+  printf("--------- game test ext1 --------\n");
+  game_print(gtestext1);
+  printf("--------- game test ext2 --------\n");
+  game_print(gtestext2);
+  printf("--------- game test notok --------\n");
+  game_print(gtestnotok);
+
+  game_delete(gtestdefault);
+  game_delete(gtestempty);
+  game_delete(gtestext1);
+  game_delete(gtestext2);
+  game_delete(gtestnotok);
   return true;
 
-  // faire un game (default ou un avec un tableau fait à la main)
-  // en faire un autre qui peut pas être résolu
-
-  // check si la solution donée par game_solve avec le game OK est bien une solution (is over = true)
-  // du coup on check aussi si le game a bien été updated
-
-  // check si on ne trouve pas de soklutions pour le game NOTOK
-  // et là on check si le game n'a pas été updated
 }
+
+
+/* ********** GAME_NB_SOLUTIONS ******** */
 
 bool test_game_nb_solutions()
 {
+  // creates an empty extended game 4x4 with the unique contidion enabled
+  game gtestext1 = game_new_empty_ext(4, 4, true, true);
+  ASSERT(gtestext1);
+
+  // creates a basic empty extended game 4x4 (no condition enabled)
+  game gtestext2 = game_new_empty_ext(4, 4, false, false);
+  ASSERT(gtestext2);
+
+  // creates a basic default game
+  game gtestdefault = game_default();
+  ASSERT(gtestdefault);
+
+  // creates a non solvable game
+  game gtestnotok = game_new_empty_ext(4, 4, false, false);
+  ASSERT(gtestnotok);
+  game_set_square(gtestnotok, 0, 0, S_IMMUTABLE_ZERO);
+  game_set_square(gtestnotok, 0, 1, S_IMMUTABLE_ZERO);
+  game_set_square(gtestnotok, 0, 3, S_IMMUTABLE_ZERO);
+
+  // we know we should find 90 solutions for an empty 4x4 basic game (gtestext1),
+  //                        72 solutions for an empty 4x4 unique game (gtestext2),
+  //                        1 solution for the default game (gtestdefault),
+  //                        0 solution for a game that can't be solved (gtestnotok).
+  bool answr1 = (game_nb_solutions(gtestext1) == 90);
+  bool answr2 = (game_nb_solutions(gtestext2) == 72);
+  bool answr3 = (game_nb_solutions(gtestext1) == 1);
+  bool answr4 = (game_nb_solutions(gtestext1) == 0);
+
+  if ((!answr1) || (!answr2) || (!answr3) || (!answr4)){
+    game_delete(gtestdefault);
+    game_delete(gtestext1);
+    game_delete(gtestext2);
+    game_delete(gtestnotok);
+    return false;
+  }
+
+  game_delete(gtestdefault);
+  game_delete(gtestext1);
+  game_delete(gtestext2);
+  game_delete(gtestnotok);
   return true;
-
-  // faire un game (default ou un avec un tableau fait à la main)
-  // en faire un autre qui peut pas être résolu
-
-  // check si le nb de solutions avec OK est correct (avec ET sans les extensions)
-  // check si le game NOTOK n'a bel et bien aucune solution
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* ********** USAGE ******** */
 
@@ -124,24 +261,20 @@ int main(int argc, char* argv[])
 
   bool ok = false;
 
-  if (strcmp("game_load", argv[1]) == 0) {
+  if (strcmp("load", argv[1]) == 0) {
     ok = test_game_load();
   }
 
-  else if (strcmp("game_save", argv[1]) == 0) {
+  else if (strcmp("save", argv[1]) == 0) {
     ok = test_game_save();
   }
 
-  else if (strcmp("game_solver", argv[1]) == 0) {
-    ok = test_game_save();
+  else if (strcmp("solve", argv[1]) == 0) {
+    ok = test_game_solve();
   }
 
-  else if (strcmp("game_solve", argv[1]) == 0) {
-    ok = test_game_save();
-  }
-
-  else if (strcmp("game_nb_solutions", argv[1]) == 0) {
-    ok = test_game_save();
+  else if (strcmp("nb_solutions", argv[1]) == 0) {
+    ok = test_game_nb_solutions();
   }
 
   else {
