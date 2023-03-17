@@ -72,78 +72,121 @@ void game_save(cgame g, char* filename)
   fclose(fileStream);
 }
 
-void game_solver(game g, int i, int j, game newGame, int* compteur, bool* stopSearch, bool allSolutions)
-{
-  /*if (i > 0) {
-    if (game_has_error(newGame, i - 1, j)) {
-      return;
-    }
-  }*/
-  // game_print(newGame);
-  if (*stopSearch) {  // case where we put the bool stopSearch at true to stop all recursive calls
+void game_solver(game g, int i, int j, game newGame, int* compteur, bool* stopSearch, bool allSolutions){
+  if (*stopSearch){
+    printf("stopsearch\n");
     return;
   }
-  else if (game_is_over(newGame)) {
-    // printf("%d %d\n", i, j);
-    (*compteur)++;
-    if (!allSolutions) {  // case where we want only 1 sol
-      for (int k = 0; k < newGame->height; k++) {
-        for (int l = 0; l < newGame->width; l++) {
-          g->tab[k][l] = newGame->tab[k][l];
+
+  if (j >= game_nb_cols(g)){
+    printf("we are at the end of the ame (full rows and columns)\n");
+    if (game_is_over(newGame)){
+      printf("the game is over! we have a solution!! \n");
+      (*compteur)++;
+      printf("---\n solution nb: %i \n", *compteur);
+      game_print(newGame);
+      if (!allSolutions) {  // case where we want only 1 sol
+        for (int k = 0; k < newGame->height; k++) {
+          for (int l = 0; l < newGame->width; l++) {
+            g->tab[k][l] = newGame->tab[k][l];
+          }
         }
+        g = newGame;  // we update the game g with the solution stored in newGame
+        *stopSearch = true;  // we update the bool to stop the function
+        return;
       }
-      // g = newGame;  // we update the game g with the solution stored in newGame
-      *stopSearch = true;  // we update the bool to stop the function
       return;
     }
+    printf("the game is not over however, sorry\n");
     return;
   }
-  else {
-    if (i >= game_nb_rows(g)) {
-      // printf("hi1\n");
-      game_solver(g, 0, j + 1, newGame, compteur, stopSearch, allSolutions);  // gets to the start of the next line
-    }
 
-    // if j >=nb_cols, we stop the program (we reached the end of the grid and the game is not a solution)
-    else if (j >= game_nb_cols(g)) {
-      // printf("hi2\n");
-      return;
-    }
-
-    else if (game_is_immutable(g, i, j)) {
-      // printf("hi3\n");
-      game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);  // if immutable go to the next square
-    }
-
-    else {
-      // sets the square to zero
-      game_set_square(newGame, i, j, S_ZERO);
-      /*if (game_has_error(newGame, i, j) !=
-          ERROR_CODE)  // if the move that has just been played is illegal, skip to the other one
-      {
-        printf("----- checked white----\n");
-        game_print(newGame);
-        printf("-----------------------\n");
-        game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);
-      }*/
-      game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);
-
-      // sets the square to one
-
-      game_set_square(newGame, i, j, S_ONE);
-      /*if (game_has_error(newGame, i, j) != ERROR_CODE) {
-        printf("----- checked black ----\n");
-        game_print(newGame);
-        printf("------------------------\n");
-        game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);
-      }*/
-      game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);
-      // game_print(newGame);
-      // printf("hi4\n");
-      return;
-    }
+  else if (i >= game_nb_rows(g)) {
+    printf("increment j because we have done the full column\n");
+    game_solver(g, 0, j + 1, newGame, compteur, stopSearch, allSolutions);  // gets to the start of the next line
   }
+
+  else if (game_is_immutable(g, i, j)) {
+    printf("this is an immutable square, we should not do anything there\n");
+    game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);  // if immutable go to the next square
+  }
+
+  else{
+    game_set_square(newGame, i, j, S_ZERO); // sets a white to (i,j)
+    game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);
+
+    game_set_square(newGame, i, j, S_ONE); // sets a white to (i,j)
+    game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);
+
+    return;
+  }
+
 }
+
+// void game_solver(game g, int i, int j, game newGame, int* compteur, bool* stopSearch, bool allSolutions)
+// {
+//   if (*stopSearch) {  // case where we put the bool stopSearch at true to stop all recursive calls
+//     return;
+//   }
+//   else if (game_is_over(newGame)) {
+//     (*compteur)++;
+//     printf("---\n solution nb: %i \n", *compteur);
+//     game_print(newGame);
+//     if (!allSolutions) {  // case where we want only 1 sol
+//       for (int k = 0; k < newGame->height; k++) {
+//         for (int l = 0; l < newGame->width; l++) {
+//           g->tab[k][l] = newGame->tab[k][l];
+//         }
+//       }
+//       g = newGame;  // we update the game g with the solution stored in newGame
+//       *stopSearch = true;  // we update the bool to stop the function
+//       return;
+//     }
+//     return;
+//   }
+
+//   else {
+//     if (i >= game_nb_rows(g)) {
+//       game_solver(g, 0, j + 1, newGame, compteur, stopSearch, allSolutions);  // gets to the start of the next line
+//     }
+
+//     // if j >=nb_cols, we stop the program (we reached the end of the grid and the game is not a solution)
+//     else if (j >= game_nb_cols(g)) {
+//       return;
+//     }
+
+//     else if (game_is_immutable(g, i, j)) {
+//       game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);  // if immutable go to the next square
+//     }
+
+//     else {
+
+//       printf("--------------------\n current sol:\n");
+//       game_print(newGame);
+
+//       game_set_square(newGame, i, j, S_ZERO);
+
+//       printf("test white on i: %d, j: %d\n", i, j);
+//       game_print(newGame);
+//       if (game_has_error(newGame, i, j) != ERROR_CODE){
+//         game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);
+//       }
+
+//       game_set_square(newGame, i, j, S_ONE);
+
+//       printf("test black on i: %d, j: %d\n", i, j);
+//       game_print(newGame);
+//       if (game_has_error(newGame, i, j) != ERROR_CODE){
+//         game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);
+//       }
+
+
+//       printf("end of solution with this game\n");
+//       game_print(newGame);
+//       return;
+//     }
+//   }
+// }
 
 bool game_solve(game g)
 {
@@ -167,3 +210,85 @@ uint game_nb_solutions(cgame g)
   game_delete(new);
   return compteur;
 }
+
+
+
+
+
+
+
+// void game_solver(game g, int i, int j, game newGame, int* compteur, bool* stopSearch, bool allSolutions)
+// {
+//   /*if (i > 0) {
+//     if (game_has_error(newGame, i - 1, j)) {
+//       return;
+//     }
+//   }*/
+//   // game_print(newGame);
+//   if (*stopSearch) {  // case where we put the bool stopSearch at true to stop all recursive calls
+//     return;
+//   }
+//   else if (game_is_over(newGame)) {
+//     // printf("%d %d\n", i, j);
+//     (*compteur)++;
+//     if (!allSolutions) {  // case where we want only 1 sol
+//       for (int k = 0; k < newGame->height; k++) {
+//         for (int l = 0; l < newGame->width; l++) {
+//           g->tab[k][l] = newGame->tab[k][l];
+//         }
+//       }
+//       // g = newGame;  // we update the game g with the solution stored in newGame
+//       *stopSearch = true;  // we update the bool to stop the function
+//       return;
+//     }
+//     return;
+//   }
+//   else {
+//     if (i >= game_nb_rows(g)) {
+//       // printf("hi1\n");
+//       game_solver(g, 0, j + 1, newGame, compteur, stopSearch, allSolutions);  // gets to the start of the next line
+//     }
+
+//     // if j >=nb_cols, we stop the program (we reached the end of the grid and the game is not a solution)
+//     else if (j >= game_nb_cols(g)) {
+//       // printf("hi2\n");
+//       return;
+//     }
+
+//     else if (game_is_immutable(g, i, j)) {
+//       // printf("hi3\n");
+//       game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);  // if immutable go to the next square
+//     }
+
+//     else {
+//       // sets the square to zero
+//       game_set_square(newGame, i, j, S_ZERO);
+//       /*if (game_has_error(newGame, i, j) !=
+//           ERROR_CODE)  // if the move that has just been played is illegal, skip to the other one
+//       {
+//         printf("----- checked white----\n");
+//         game_print(newGame);
+//         printf("-----------------------\n");
+//         game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);
+//       }*/
+//       game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);
+
+//       // sets the square to one
+
+//       game_set_square(newGame, i, j, S_ONE);
+//       /*if (game_has_error(newGame, i, j) != ERROR_CODE) {
+//         printf("----- checked black ----\n");
+//         game_print(newGame);
+//         printf("------------------------\n");
+//         game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);
+//       }*/
+//       game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);
+//       // game_print(newGame);
+//       // printf("hi4\n");
+//       return;
+//     }
+//   }
+// }
+
+
+
