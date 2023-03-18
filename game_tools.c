@@ -73,18 +73,15 @@ void game_save(cgame g, char* filename)
 }
 
 void game_solver(game g, int i, int j, game newGame, int* compteur, bool* stopSearch, bool allSolutions){
+
   if (*stopSearch){
     printf("stopsearch\n");
     return;
   }
 
   if (j >= game_nb_cols(g)){
-    printf("we are at the end of the ame (full rows and columns)\n");
     if (game_is_over(newGame)){
-      printf("the game is over! we have a solution!! \n");
       (*compteur)++;
-      printf("---\n solution nb: %i \n", *compteur);
-      game_print(newGame);
       if (!allSolutions) {  // case where we want only 1 sol
         for (int k = 0; k < newGame->height; k++) {
           for (int l = 0; l < newGame->width; l++) {
@@ -97,33 +94,34 @@ void game_solver(game g, int i, int j, game newGame, int* compteur, bool* stopSe
       }
       return;
     }
-    printf("the game is not over however, sorry\n");
     return;
   }
 
   else if (i >= game_nb_rows(g)) {
-    printf("increment j because we have done the full column\n");
     game_solver(g, 0, j + 1, newGame, compteur, stopSearch, allSolutions);  // gets to the start of the next line
   }
 
   else if (game_is_immutable(g, i, j)) {
-    printf("this is an immutable square, we should not do anything there\n");
     game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);  // if immutable go to the next square
   }
 
   else{
     game_set_square(newGame, i, j, S_ZERO); // sets a white to (i,j)
-    game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);
+
+    if(game_has_error(newGame, i, j)==0)
+      game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);
 
     game_set_square(newGame, i, j, S_ONE); // sets a white to (i,j)
-    game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);
 
-    return;
+    if(game_has_error(newGame, i, j)==0)
+      game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);
+
+    game_set_square(newGame, i, j, S_EMPTY);
   }
 
 }
 
-// void game_solver(game g, int i, int j, game newGame, int* compteur, bool* stopSearch, bool allSolutions)
+// void game_solver(ame g, int i, int j, game newGame, int* compteur, bool* stopSearch, bool allSolutions)
 // {
 //   if (*stopSearch) {  // case where we put the bool stopSearch at true to stop all recursive calls
 //     return;
