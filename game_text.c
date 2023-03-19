@@ -27,6 +27,7 @@ void display_help(void)
   printf("- press \'z\' to undo\n");
   printf("- press \'y\' to redo\n");
   printf("- press \'r\' to restart\n");
+  printf("- press \'s <filename>\' to save the game into a file\n");
   printf("- press \'q\' to quit\n");
 }
 

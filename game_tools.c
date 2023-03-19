@@ -37,7 +37,7 @@ game game_load(char* filename)
     for (int j = 0; j < width; j++) {
       if (!feof(fileStream)) {
         char c;
-        if (fscanf(fileStream, "%c", &c) != 2) return;
+        if (fscanf(fileStream, "%c", &c) != 1) return;
         game_set_square(loadedGame, i, j, FindIndex(letterList, 5, c));
       }
     }
