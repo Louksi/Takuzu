@@ -59,7 +59,7 @@ int main(int argc, char* argv[])
     display_errors(g);
 
     printf("> ? [h for help]\n");
-    (void)scanf(" %c", &commandName);
+    if (scanf(" %c", &commandName) != 1) return;
 
     if (commandName == 'h')
       display_help();

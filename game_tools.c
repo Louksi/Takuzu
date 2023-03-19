@@ -29,7 +29,7 @@ game game_load(char* filename)
   int height, width, wrapping, unique;
   const char letterList[5] = { 'e', 'w', 'b', 'W', 'B' };
 
-  (void)fscanf(fileStream, "%d %d %d %d", &height, &width, &wrapping, &unique);
+  if (fscanf(fileStream, "%d %d %d %d", &height, &width, &wrapping, &unique) != 4) return;
 
   game loadedGame = game_new_empty_ext(height, width, (bool)wrapping, (bool)unique);
   fgetc(fileStream);  // get rid of the \n
@@ -37,7 +37,7 @@ game game_load(char* filename)
     for (int j = 0; j < width; j++) {
       if (!feof(fileStream)) {
         char c;
-        (void)fscanf(fileStream, "%c", &c);  // see for spaces???
+        if (fscanf(fileStream, "%c", &c) != 2) return;
         game_set_square(loadedGame, i, j, FindIndex(letterList, 5, c));
       }
     }
