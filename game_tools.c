@@ -74,13 +74,12 @@ void game_save(cgame g, char* filename)
 
 void game_solver(game g, int i, int j, game newGame, int* compteur, bool* stopSearch, bool allSolutions)
 {
-  if (*stopSearch) {
-    printf("stopsearch\n");
+  if (*stopSearch) {  // stops the function if we want to return one unique solution
     return;
   }
 
-  if (j >= game_nb_cols(g)) {
-    if (game_is_over(newGame)) {
+  if (j >= game_nb_cols(g)) {     // this runs only when the game has been gone through
+    if (game_is_over(newGame)) {  // if the game we computed is a solution, we want to save it and/or increment the count
       (*compteur)++;
       if (!allSolutions) {  // case where we want only 1 sol
         for (int k = 0; k < newGame->height; k++) {
@@ -97,7 +96,7 @@ void game_solver(game g, int i, int j, game newGame, int* compteur, bool* stopSe
     return;
   }
 
-  else if (i >= game_nb_rows(g)) {
+  else if (i >= game_nb_rows(g)) {                                          // when we are at the bottom of a column
     game_solver(g, 0, j + 1, newGame, compteur, stopSearch, allSolutions);  // gets to the start of the next line
   }
 
@@ -114,7 +113,7 @@ void game_solver(game g, int i, int j, game newGame, int* compteur, bool* stopSe
 
     if (game_has_error(newGame, i, j) == 0) game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);
 
-    game_set_square(newGame, i, j, S_EMPTY);
+    game_set_square(newGame, i, j, S_EMPTY);  // sets an empty to (i,j)
   }
 }
 
