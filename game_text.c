@@ -60,7 +60,7 @@ int main(int argc, char* argv[])
     display_errors(g);
 
     printf("> ? [h for help]\n");
-    if (scanf(" %c", &commandName) != 1) return;
+    if (scanf(" %c", &commandName) != 1) exit(EXIT_FAILURE);;
 
     if (commandName == 'h')
       display_help();
