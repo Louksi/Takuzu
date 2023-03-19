@@ -15,8 +15,8 @@ include(CTest)
 enable_testing()
 
 set(CMAKE_C_FLAGS "-Wall -O3 -std=c99")            # options de compilation génériques
-#set(CMAKE_C_FLAGS_DEBUG "-g -O0 --coverage")   # options de compilation en mode Debug
-#set(CMAKE_C_FLAGS_RELEASE "-O3")               # options de compilation en mode Release
+set(CMAKE_C_FLAGS_DEBUG "-g -O0 --coverage")   # options de compilation en mode Debug
+set(CMAKE_C_FLAGS_RELEASE "-O3")               # options de compilation en mode Release
 link_directories(${CMAKE_SOURCE_DIR})
 
 # *********** Game Executables ************
