@@ -48,7 +48,7 @@ int main(int argc, char* argv[])
 
   char commandName;
   uint i, j;
-  square toPlace;
+
   bool isCommandValid = false;
   char filename[256];
   // g = game_default();  // By default, the game is loaded with the default grid, seen as an exemple
@@ -59,7 +59,7 @@ int main(int argc, char* argv[])
     display_errors(g);
 
     printf("> ? [h for help]\n");
-    scanf(" %c", &commandName);
+    (void)scanf(" %c", &commandName);
 
     if (commandName == 'h')
       display_help();
@@ -88,6 +88,7 @@ int main(int argc, char* argv[])
       printf("> action: saved\n");
     }
     else {
+      // square toPlace;
       square toPlace = S_EMPTY;
       if (commandName == 'w') {
         toPlace = S_ZERO;

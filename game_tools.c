@@ -29,7 +29,7 @@ game game_load(char* filename)
   int height, width, wrapping, unique;
   const char letterList[5] = { 'e', 'w', 'b', 'W', 'B' };
 
-  fscanf(fileStream, "%d %d %d %d", &height, &width, &wrapping, &unique);
+  (void)fscanf(fileStream, "%d %d %d %d", &height, &width, &wrapping, &unique);
 
   game loadedGame = game_new_empty_ext(height, width, (bool)wrapping, (bool)unique);
   fgetc(fileStream);  // get rid of the \n
@@ -37,7 +37,7 @@ game game_load(char* filename)
     for (int j = 0; j < width; j++) {
       if (!feof(fileStream)) {
         char c;
-        fscanf(fileStream, "%c", &c);  // see for spaces???
+        (void)fscanf(fileStream, "%c", &c);  // see for spaces???
         game_set_square(loadedGame, i, j, FindIndex(letterList, 5, c));
       }
     }
@@ -72,15 +72,15 @@ void game_save(cgame g, char* filename)
   fclose(fileStream);
 }
 
-void game_solver(game g, int i, int j, game newGame, int* compteur, bool* stopSearch, bool allSolutions){
-
-  if (*stopSearch){
+void game_solver(game g, int i, int j, game newGame, int* compteur, bool* stopSearch, bool allSolutions)
+{
+  if (*stopSearch) {
     printf("stopsearch\n");
     return;
   }
 
-  if (j >= game_nb_cols(g)){
-    if (game_is_over(newGame)){
+  if (j >= game_nb_cols(g)) {
+    if (game_is_over(newGame)) {
       (*compteur)++;
       if (!allSolutions) {  // case where we want only 1 sol
         for (int k = 0; k < newGame->height; k++) {
@@ -88,7 +88,7 @@ void game_solver(game g, int i, int j, game newGame, int* compteur, bool* stopSe
             g->tab[k][l] = newGame->tab[k][l];
           }
         }
-        g = newGame;  // we update the game g with the solution stored in newGame
+        g = newGame;         // we update the game g with the solution stored in newGame
         *stopSearch = true;  // we update the bool to stop the function
         return;
       }
@@ -105,20 +105,17 @@ void game_solver(game g, int i, int j, game newGame, int* compteur, bool* stopSe
     game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);  // if immutable go to the next square
   }
 
-  else{
-    game_set_square(newGame, i, j, S_ZERO); // sets a white to (i,j)
+  else {
+    game_set_square(newGame, i, j, S_ZERO);  // sets a white to (i,j)
 
-    if(game_has_error(newGame, i, j)==0)
-      game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);
+    if (game_has_error(newGame, i, j) == 0) game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);
 
-    game_set_square(newGame, i, j, S_ONE); // sets a white to (i,j)
+    game_set_square(newGame, i, j, S_ONE);  // sets a white to (i,j)
 
-    if(game_has_error(newGame, i, j)==0)
-      game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);
+    if (game_has_error(newGame, i, j) == 0) game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);
 
     game_set_square(newGame, i, j, S_EMPTY);
   }
-
 }
 
 bool game_solve(game g)
