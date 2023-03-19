@@ -43,10 +43,18 @@ int main(int argc, char* argv[])
     g = game_load(argv[1]);
   }
   else {
-    g = game_default();
+    square array[16] = { S_ZERO,  S_ONE,   S_ZERO, S_EMPTY, S_EMPTY, S_ONE,   S_ONE, S_EMPTY,
+                         S_EMPTY, S_EMPTY, S_ZERO, S_EMPTY, S_EMPTY, S_EMPTY, S_ONE, S_EMPTY };
+    g = game_new_ext(4, 4, array, true, true);
     // By default, the game is loaded with the default grid, seen as an exemple
   }
+  /*game_print(g);
+  game_solve(g);
+  game_print(g);
 
+  game_print(gtestext1);
+  game_solve(gtestext1);
+  game_print(gtestext1);*/
   char commandName;
   uint i, j;
 
@@ -60,7 +68,8 @@ int main(int argc, char* argv[])
     display_errors(g);
 
     printf("> ? [h for help]\n");
-    if (scanf(" %c", &commandName) != 1) exit(EXIT_FAILURE);;
+    if (scanf(" %c", &commandName) != 1) exit(EXIT_FAILURE);
+    ;
 
     if (commandName == 'h')
       display_help();

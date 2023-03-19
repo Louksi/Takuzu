@@ -94,79 +94,59 @@ bool test_game_solve()
   // creates a basic default game
   game gtestdefault = game_default();
   ASSERT(gtestdefault);
-  // printf("--------- game test default --------\n");
-  // game_print(gtestdefault);
+
   // creates a basic empty game
   game gtestempty = game_new_empty_ext(4, 4, false, false);
   ASSERT(gtestempty);
-  // printf("--------- game test empty --------\n");
-  // game_print(gtestempty);
+
   // creates an extended game 4x4
-  square array[16] = { S_ZERO,  S_ONE,   S_ZERO, S_ZERO,  S_EMPTY, S_ONE, S_ZERO, S_EMPTY,
-                       S_EMPTY, S_EMPTY, S_ZERO, S_EMPTY, S_ONE,   S_ONE, S_ONE,  S_EMPTY };
+  square array[16] = { S_ZERO,  S_ONE,   S_ZERO, S_EMPTY, S_EMPTY, S_ONE,   S_ONE, S_EMPTY,
+                       S_EMPTY, S_EMPTY, S_ZERO, S_EMPTY, S_EMPTY, S_EMPTY, S_ONE, S_EMPTY };
   game gtestext1 = game_new_ext(4, 4, array, true, true);
   ASSERT(gtestext1);
-  // printf("--------- game test ext1 --------\n");
-  // game_print(gtestext1);
 
   // creates an empty extended game 6x6
-  /* game gtestext2 = game_new_empty_ext(6, 6, false, false);
+  game gtestext2 = game_new_empty_ext(6, 6, false, false);
   ASSERT(gtestext2);
-  printf("--------- game test ext2 --------\n");
-  game_print(gtestext2);
- */
+
   // creates a non solvable game
   game gtestnotok = game_new_empty_ext(4, 4, false, false);
   ASSERT(gtestnotok);
   game_set_square(gtestnotok, 0, 0, S_IMMUTABLE_ZERO);
   game_set_square(gtestnotok, 0, 1, S_IMMUTABLE_ZERO);
   game_set_square(gtestnotok, 0, 3, S_IMMUTABLE_ZERO);
-  // printf("--------- game test notok --------\n");
-  // game_print(gtestnotok);
 
   // checks if the output of the function 'game_solve()' is correct according to the game we gave (all of them should be true
   // except gametestnotok)
-  if ((!game_solve(gtestdefault)) || (!game_solve(gtestempty)) || (!game_solve(gtestext1)) || /* (!game_solve(gtestext2)) ||*/
+  if ((!game_solve(gtestdefault)) || (!game_solve(gtestempty)) || (!game_solve(gtestext1)) || (!game_solve(gtestext2)) ||
       (game_solve(gtestnotok))) {
     game_delete(gtestdefault);
     game_delete(gtestempty);
     game_delete(gtestext1);
-    // game_delete(gtestext2);
+    game_delete(gtestext2);
     game_delete(gtestnotok);
     return false;
   }
 
   // checks if the game (pointer) has been updated for the games that are solvable and not updated for the one that can't be
   // solved (gametestnotok)
-  bool answr1 = ((game_is_over(gtestdefault)) && (game_is_over(gtestempty)) &&
-                 (game_is_over(gtestext1)) /*&& (game_is_over(gtestext2))*/);
+  bool answr1 =
+      ((game_is_over(gtestdefault)) && (game_is_over(gtestempty)) && (game_is_over(gtestext1)) && (game_is_over(gtestext2)));
   bool answr2 = (game_is_over(gtestnotok));
 
   if ((!answr1) || (answr2)) {
     game_delete(gtestdefault);
     game_delete(gtestempty);
     game_delete(gtestext1);
-    // game_delete(gtestext2);
+    game_delete(gtestext2);
     game_delete(gtestnotok);
     return false;
   }
 
-  /* printf("\n--------- THE GAMES ARE NOW SOLVED (except notok) ------------\n");
-  printf("--------- game test default --------\n");
-  game_print(gtestdefault);
-  printf("--------- game test empty --------\n");
-  game_print(gtestempty);
-  printf("--------- game test ext1 --------\n");
-  game_print(gtestext1);
-  printf("--------- game test ext2 --------\n");
-  game_print(gtestext2);
-  printf("--------- game test notok --------\n");
-  game_print(gtestnotok); */
-
   game_delete(gtestdefault);
   game_delete(gtestempty);
   game_delete(gtestext1);
-  // game_delete(gtestext2);
+  game_delete(gtestext2);
   game_delete(gtestnotok);
   return true;
 }
@@ -184,8 +164,8 @@ bool test_game_nb_solutions()
   ASSERT(gtestext2);
 
   // creates a basic default game
-  // game gtestdefault = game_default();
-  // ASSERT(gtestdefault);
+  game gtestdefault = game_default();
+  ASSERT(gtestdefault);
 
   // creates a non solvable game
   game gtestnotok = game_new_empty_ext(4, 4, false, false);
@@ -200,18 +180,18 @@ bool test_game_nb_solutions()
   //                        0 solution for a game that can't be solved (gtestnotok).
   bool answr1 = (game_nb_solutions(gtestext1) == 90);
   bool answr2 = (game_nb_solutions(gtestext2) == 72);
-  // bool answr3 = (game_nb_solutions(gtestext1) == 1);
+  bool answr3 = (game_nb_solutions(gtestdefault) == 1);
   bool answr4 = (game_nb_solutions(gtestnotok) == 0);
 
-  if ((!answr1) || (!answr2) /*|| (!answr3)*/ || (!answr4)) {
-    // game_delete(gtestdefault);
+  if ((!answr1) || (!answr2) || (!answr3) || (!answr4)) {
+    game_delete(gtestdefault);
     game_delete(gtestext1);
     game_delete(gtestext2);
     game_delete(gtestnotok);
     return false;
   }
 
-  // game_delete(gtestdefault);
+  game_delete(gtestdefault);
   game_delete(gtestext1);
   game_delete(gtestext2);
   game_delete(gtestnotok);
