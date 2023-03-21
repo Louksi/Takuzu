@@ -29,7 +29,7 @@ game game_load(char* filename)
   int height, width, wrapping, unique;
   const char letterList[5] = { 'e', 'w', 'b', 'W', 'B' };
 
-  fscanf(fileStream, "%d %d %d %d", &height, &width, &wrapping, &unique);
+  if (fscanf(fileStream, "%d %d %d %d", &height, &width, &wrapping, &unique) != 4) exit(EXIT_FAILURE);
 
   game loadedGame = game_new_empty_ext(height, width, (bool)wrapping, (bool)unique);
   fgetc(fileStream);  // get rid of the \n
@@ -37,7 +37,7 @@ game game_load(char* filename)
     for (int j = 0; j < width; j++) {
       if (!feof(fileStream)) {
         char c;
-        fscanf(fileStream, "%c", &c);  // see for spaces???
+        if (fscanf(fileStream, "%c", &c) != 1) exit(EXIT_FAILURE);
         game_set_square(loadedGame, i, j, FindIndex(letterList, 5, c));
       }
     }
@@ -74,53 +74,46 @@ void game_save(cgame g, char* filename)
 
 void game_solver(game g, int i, int j, game newGame, int* compteur, bool* stopSearch, bool allSolutions)
 {
-  if (*stopSearch) {  // case where we put the bool stopSearch at true to stop all recursive calls
+  if (*stopSearch) {  // stops the function if we want to return one unique solution
     return;
   }
-  else if (game_is_over(newGame)) {
-    (*compteur)++;
-    if (!allSolutions) {  // case where we want only 1 sol
-      // pb avec la ligne en dessous, mettre dans un fichier ou * ou autre fonction copy
-      // copier le tab à la main ici sinon
-      for (int k = 0; k < newGame->height; k++) {
-        for (int l = 0; l < newGame->width; l++) {
-          g->tab[k][l] = newGame->tab[k][l];
+
+  if (j >= game_nb_cols(g)) {     // this runs only when the game has been gone through
+    if (game_is_over(newGame)) {  // if the game we computed is a solution, we want to save it and/or increment the count
+      (*compteur)++;
+      if (!allSolutions) {  // case where we want only 1 sol
+        for (int k = 0; k < newGame->height; k++) {
+          for (int l = 0; l < newGame->width; l++) {
+            g->tab[k][l] = newGame->tab[k][l];
+          }
         }
+        g = newGame;         // we update the game g with the solution stored in newGame
+        *stopSearch = true;  // we update the bool to stop the function
+        return;
       }
-      // g = newGame;  // we update the game g with the solution stored in newGame
-      *stopSearch = true;  // we update the bool to stop the function
       return;
     }
     return;
   }
+
+  else if (i >= game_nb_rows(g)) {                                          // when we are at the bottom of a column
+    game_solver(g, 0, j + 1, newGame, compteur, stopSearch, allSolutions);  // gets to the start of the next line
+  }
+
+  else if (game_is_immutable(g, i, j)) {
+    game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);  // if immutable go to the next square
+  }
+
   else {
-    if (i >= game_nb_rows(g)) {
-      game_solver(g, 0, j + 1, newGame, compteur, stopSearch, allSolutions);  // gets to the start of the next line
-    }
+    game_set_square(newGame, i, j, S_ZERO);  // sets a white to (i,j)
 
-    // if j >=nb_cols, we stop the program (we reached the end of the grid and the game is not a solution)
-    else if (j >= game_nb_cols(g)) {
-      return;
-    }
+    if (game_has_error(newGame, i, j) == 0) game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);
 
-    else if (game_is_immutable(g, i, j)) {
-      game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);  // if immutable go to the next square
-    }
+    game_set_square(newGame, i, j, S_ONE);  // sets a white to (i,j)
 
-    else {
-      // sets the square to zero
-      game_set_square(newGame, i, j, S_ZERO);
-      if(game_has_error(newGame,i,j)!=ERROR_CODE)//if the move that has just been played is illegal, skip to the other one
-        game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);
-      
-      // sets the square to one
+    if (game_has_error(newGame, i, j) == 0) game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);
 
-      game_set_square(newGame, i, j, S_ONE);
-      if(game_has_error(newGame,i,j)!=ERROR_CODE)
-        game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);
-
-      else return;
-    }
+    game_set_square(newGame, i, j, S_EMPTY);  // sets an empty to (i,j)
   }
 }
 
@@ -130,6 +123,7 @@ bool game_solve(game g)
   int compteur = 0;
   bool stopSearch = false;
   game_solver(g, 0, 0, new, &compteur, &stopSearch, false);
+  game_delete(new);
   if (game_is_over(g)) {  // if no sol, g unchanged
     return true;
   }
@@ -142,5 +136,6 @@ uint game_nb_solutions(cgame g)
   int compteur = 0;
   bool stopSearch = false;
   game_solver(new, 0, 0, new, &compteur, &stopSearch, true);
+  game_delete(new);
   return compteur;
 }
