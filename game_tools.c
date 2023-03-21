@@ -110,27 +110,16 @@ void game_solver(game g, int i, int j, game newGame, int* compteur, bool* stopSe
     else {
       // sets the square to zero
       game_set_square(newGame, i, j, S_ZERO);
-      game_print(newGame);
       if(game_has_error(newGame,i,j)!=ERROR_CODE)//if the move that has just been played is illegal, skip to the other one
-      {
-        printf("----- checked white----\n");
-        game_print(newGame);
-        printf("-----------------------\n");
         game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);
-      }
       
       // sets the square to one
 
       game_set_square(newGame, i, j, S_ONE);
       if(game_has_error(newGame,i,j)!=ERROR_CODE)
-      {
-        printf("----- checked black ----\n");
-        game_print(newGame);
-        printf("------------------------\n"); 
         game_solver(g, i + 1, j, newGame, compteur, stopSearch, allSolutions);
-      }
 
-      return;
+      else return;
     }
   }
 }

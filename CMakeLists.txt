@@ -24,6 +24,23 @@ link_directories(${CMAKE_SOURCE_DIR})
 add_executable(game_text game_text.c)
 add_executable(game_solve game_solve.c) #a changeeeeer
 
+# *********** Graphic Interface Dependencies & Executables ************
+
+## find SDL2
+include(SDL2.cmake)
+message(STATUS "SDL2 include dir: ${SDL2_ALL_INC}")
+message(STATUS "SDL2 all libraries: ${SDL2_ALL_LIBS}")
+
+## compilation rules
+include_directories(${SDL2_ALL_INC})
+add_executable(game_sdl game_sdl.c model.c)
+target_link_libraries(game_sdl ${SDL2_ALL_LIBS} m)
+
+## copy useful data files in build dir
+##foreach(file "background.png" "bomb.png" "mario.png" "arial.ttf") #this will need to be changed quick, as we do not want/have those textures nor fonts for the moment
+##  file(COPY ${file} DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
+##endforeach(file)
+
 # *********** tests Executables ***********
 
 add_executable(game_test_pgodbert game_test_pgodbert.c)
