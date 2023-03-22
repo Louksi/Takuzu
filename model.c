@@ -10,6 +10,7 @@
 #include "game.h"
 #include "game_ext.h"
 #include "game_tools.h"
+
 /* **************************************************************** */
 
 struct Env_t {
@@ -24,17 +25,17 @@ struct Env_t {
 };
 
 /* **************************************************************** */
-void drawGridLines(SDL_Renderer* ren, int height, int width, int spacing_width, int spacing_height)
+void drawGridLines(SDL_Renderer* ren, int height, int width, int spacing)
 {
   int x, y;
 
   SDL_SetRenderDrawColor(ren, 0, 0, 0, 255);
 
-  for (x = 0; x < width; x += spacing_width) {
+  for (x = 0; x < width; x += spacing) {
     SDL_RenderDrawLine(ren, x, 0, x, height);
   }
 
-  for (y = 0; y < width; y += spacing_height) {
+  for (y = 0; y < width; y += spacing) {
     SDL_RenderDrawLine(ren, 0, y, width, y);
   }
 }
@@ -56,25 +57,17 @@ Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[])
 
   // TO DO : init the immutable squares
 
-  // TO DO : init background, see below
-
-  /* init background texture from PNG image */
-  // env->background = IMG_LoadTexture(ren, BACKGROUND);
-  // if (!env->background) ERROR("IMG_LoadTexture: %s\n", BACKGROUND);
-
   // this doesn't work idk why
-  /*if (argc > 1) {
+  if (argc > 1) {
     game g = game_load(argv[1]);
     env->nb_cols = game_nb_cols(g);
     env->nb_rows = game_nb_rows(g);
   }
   else {
+    game g = game_default();
     env->nb_cols = 6;
     env->nb_rows = 6;
-  }*/
-
-  env->nb_cols = 6;
-  env->nb_rows = 6;
+  }
   return env;
 }
 
@@ -104,10 +97,8 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
 
   // init the grid
   // we should define somewhere the size of the grid max that we want so that it does not take all the screen
-  int spacing_width = w / env->nb_cols;
 
-  int spacing_height = h / env->nb_rows;
-  drawGridLines(ren, w, h, spacing_width, spacing_height);
+  drawGridLines(ren, w, h, spacing);
 }
 
 /* **************************************************************** */
