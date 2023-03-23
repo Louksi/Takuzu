@@ -46,7 +46,7 @@ Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[])
 
   /* PUT YOUR CODE HERE TO INIT TEXTURES, ... */
 
-  PRINT("Move the bomb with keyboard arrows and move Mario with mouse.\n");
+  PRINT("Click on a tile to change it's value, use the side buttons to your liking\n");
   PRINT("Press ESC to quit. Enjoy this SDL2 sample!\n");
 
   /* get current window size */
@@ -77,6 +77,7 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
 {
   /* PUT YOUR CODE HERE TO RENDER TEXTURES, ... */
   /* get current window size */
+  int spacing = 10;
   int w, h;
   SDL_GetWindowSize(win, &w, &h);
 

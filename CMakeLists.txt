@@ -59,6 +59,7 @@ target_link_libraries(game_test_gtardiou game -L.)
 target_link_libraries(game_test_ksenichault game -L.)
 target_link_libraries(game_test_ext game -L.)
 target_link_libraries(game_test_tools game -L.)
+target_link_libraries(game_sdl game -L.)
 
 # ************* Pol tests *************
 
