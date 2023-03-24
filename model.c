@@ -26,21 +26,21 @@ struct Env_t {
 };
 
 /* **************************************************************** */
-void drawGridLines(SDL_Renderer* ren, int height, int width, int spacing)
+void drawGridLines(SDL_Renderer* ren, Env* env, int height, int width, int spacing)
 {
   int OriginX, OriginY;
 
-  OriginX = (width / 2) - (Env_t->game.game_nb_cols() / 2);
-  OriginY = (height / 2) - (Env_t->game.game_nb_rows() / 2);
+  OriginX = (width / 2) - (env->nb_cols / 2)*spacing;
+  OriginY = (height / 2) - (env->nb_rows / 2)*spacing;
 
   SDL_SetRenderDrawColor(ren, 0, 0, 0, 255);
 
-  for (x = 0; x < width; x += spacing) {
-    SDL_RenderDrawLine(ren, x, 0, x, height);
+  for (int x = 0; x < env->nb_cols*spacing+1; x += spacing) {
+    SDL_RenderDrawLine(ren, OriginX + x, OriginY, OriginX+x, OriginY+(env->nb_rows)*spacing);
   }
 
-  for (y = 0; y < width; y += spacing) {
-    SDL_RenderDrawLine(ren, 0, y, width, y);
+  for (int y = 0; y < env->nb_rows*spacing+1; y += spacing) {
+    SDL_RenderDrawLine(ren, OriginX, OriginY+y, OriginX+(env->nb_cols)*spacing, OriginY+y);
   }
 }
 
@@ -69,8 +69,8 @@ Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[])
   }
   else {
     game g = game_default();
-    env->nb_cols = 6;
-    env->nb_rows = 6;
+    env->nb_cols = 4;
+    env->nb_rows = 2;
   }
   return env;
 }
@@ -81,7 +81,7 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
 {
   /* PUT YOUR CODE HERE TO RENDER TEXTURES, ... */
   /* get current window size */
-  int spacing = 10;
+  int spacing = 60;
   int w, h;
   SDL_GetWindowSize(win, &w, &h);
 
@@ -103,7 +103,7 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
   // init the grid
   // we should define somewhere the size of the grid max that we want so that it does not take all the screen
 
-  drawGridLines(ren, w, h, spacing);
+  drawGridLines(ren, env, w, h, spacing);
 }
 
 /* **************************************************************** */
