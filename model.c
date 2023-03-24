@@ -21,13 +21,17 @@ struct Env_t {
   SDL_Texture* immutable_white;
   SDL_Texture* immutable_black;
   int x, y;
+  game g;
   int nb_cols, nb_rows;
 };
 
 /* **************************************************************** */
 void drawGridLines(SDL_Renderer* ren, int height, int width, int spacing)
 {
-  int x, y;
+  int OriginX, OriginY;
+
+  OriginX = (width / 2) - (Env_t->game.game_nb_cols() / 2);
+  OriginY = (height / 2) - (Env_t->game.game_nb_rows() / 2);
 
   SDL_SetRenderDrawColor(ren, 0, 0, 0, 255);
 
