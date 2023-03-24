@@ -7,6 +7,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#include "SDL2/SDL_image.h"  // je l'ai rajouté pour pouvoir mettre des .jpg et autres (pas que bmp)
 #include "game.h"
 #include "game_ext.h"
 #include "game_tools.h"
@@ -20,6 +21,8 @@ struct Env_t {
   SDL_Texture* black;
   SDL_Texture* immutable_white;
   SDL_Texture* immutable_black;
+  SDL_Texture* solve;
+
   int x, y;
   game g;
   int nb_cols, nb_rows;
@@ -30,17 +33,17 @@ void drawGridLines(SDL_Renderer* ren, Env* env, int height, int width, int spaci
 {
   int OriginX, OriginY;
 
-  OriginX = (width / 2) - (env->nb_cols / 2)*spacing;
-  OriginY = (height / 2) - (env->nb_rows / 2)*spacing;
+  OriginX = (width / 2) - (env->nb_cols / 2) * spacing;
+  OriginY = (height / 2) - (env->nb_rows / 2) * spacing;
 
   SDL_SetRenderDrawColor(ren, 0, 0, 0, 255);
 
-  for (int x = 0; x < env->nb_cols*spacing+1; x += spacing) {
-    SDL_RenderDrawLine(ren, OriginX + x, OriginY, OriginX+x, OriginY+(env->nb_rows)*spacing);
+  for (int x = 0; x < env->nb_cols * spacing + 1; x += spacing) {
+    SDL_RenderDrawLine(ren, OriginX + x, OriginY, OriginX + x, OriginY + (env->nb_rows) * spacing);
   }
 
-  for (int y = 0; y < env->nb_rows*spacing+1; y += spacing) {
-    SDL_RenderDrawLine(ren, OriginX, OriginY+y, OriginX+(env->nb_cols)*spacing, OriginY+y);
+  for (int y = 0; y < env->nb_rows * spacing + 1; y += spacing) {
+    SDL_RenderDrawLine(ren, OriginX, OriginY + y, OriginX + (env->nb_cols) * spacing, OriginY + y);
   }
 }
 
@@ -104,23 +107,94 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
   // we should define somewhere the size of the grid max that we want so that it does not take all the screen
 
   drawGridLines(ren, env, w, h, spacing);
+
+  SDL_Surface* restartButton = IMG_Load("button_restart.png");
+  SDL_Surface* quitButton = IMG_Load("button_quit.png");
+  SDL_Surface* solveButton = IMG_Load("button_solve.png");
+
+
+  /*if (!restartbutton) {
+    printf("Erreur de chargement de l'image ici : %s", SDL_GetError());
+    return;
+  }*/
+
+  int buttonWidth1 = restartButton->w /10;
+  int buttonHeight1 = restartButton->h /10;
+  int buttonWidth2 = quitButton->w /10;
+  int buttonHeight2 = quitButton->h /10;
+  int buttonWidth3 = solveButton->w/10;
+  int buttonHeight3 = solveButton->h /10;
+
+  
+  int buttonX = w - 50; 
+  int buttonY1 = 100;
+  int buttonY2 = buttonY1 + buttonHeight1 + 50; 
+  int buttonY3 = buttonY2 + buttonHeight2 + 50; 
+
+  SDL_Texture* restartButtonTexture = SDL_CreateTextureFromSurface(ren, restartButton);
+  SDL_Texture* quitButtonTexture = SDL_CreateTextureFromSurface(ren, quitButton);
+  SDL_Texture* solveButtonTexture = SDL_CreateTextureFromSurface(ren, solveButton);
+
+  env->solve=solveButtontexture;
+
+  SDL_FreeSurface(restartButton);
+  SDL_FreeSurface(quitButton);
+  SDL_FreeSurface(solveButton);
+
+  SDL_Rect buttonRect1 = { buttonX - buttonWidth1, buttonY1, buttonWidth1, buttonHeight1 };
+  SDL_Rect buttonRect2 = { buttonX - buttonWidth2, buttonY2, buttonWidth2, buttonHeight2 };
+  SDL_Rect buttonRect3 = { buttonX - buttonWidth3, buttonY3, buttonWidth3, buttonHeight3 };
+
+
+  //SDL_Rect restartButtonRect = { OriginX, OriginY, restartButton->w/5 , restartButton->h /5};
+  SDL_RenderCopy(ren, restartButtonTexture, NULL, &buttonRect1);  // Affiche ma texture sur touts l'écran
+
+  SDL_Rect quiButtonRect = { 550, 20, 80, 40 };
+  SDL_RenderCopy(ren, quitButtonTexture, NULL, &buttonRect2);  // Affiche ma texture sur touts l'écran
+
+  
+  SDL_Rect solveButtonRect = { 550, 20, 80, 40 };
+  SDL_RenderCopy(ren, solveButtonTexture, NULL, &buttonRect3);  // Affiche ma texture sur touts l'écran
+
+  SDL_RenderPresent(ren);
 }
 
 /* **************************************************************** */
 
-bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
-{
-  /* PUT YOUR CODE HERE TO PROCESS EVENTS */
+bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e) {
   int w, h;
   SDL_GetWindowSize(win, &w, &h);
 
+  /* generic events */
   if (e->type == SDL_QUIT) {
     return true;
   }
+  /* Android events */
+#ifdef __ANDROID__
+  else if (e->type == SDL_FINGERDOWN) {
+    env->mario_x = e->tfinger.x * w; /* tfinger.x, normalized in [0..1] */
+    env->mario_y = e->tfinger.y * h; /* tfinger.y, normalized in [0..1] */
+  }
+  /* other events */
+#else
+  else if (e->type == SDL_MOUSEBUTTONDOWN) {
+      int textureWidth, textureHeight;
+  SDL_QueryTexture(env->solve, NULL, NULL, &textureWidth, &textureHeight);
+    printf("%d %d\n", textureWidth, textureHeight);
+  SDL_Rect buttonRect1 = {0, 0, textureWidth, textureHeight};
+    if (true) {
+        printf("Button clicked!\n");
+    }
 
-  /* other events here */
+  } else if (e->type == SDL_KEYDOWN) {
+    switch (e->key.keysym.sym) {
+    
+  }
+#endif
+  }
+  return false; /* don't quit */
 
-  return false;
+
 }
 
 /* **************************************************************** */
