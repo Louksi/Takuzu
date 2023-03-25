@@ -112,30 +112,28 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
   SDL_Surface* quitButton = IMG_Load("button_quit.png");
   SDL_Surface* solveButton = IMG_Load("button_solve.png");
 
-
-  /*if (!restartbutton) {
+  if (!restartbutton) {
     printf("Erreur de chargement de l'image ici : %s", SDL_GetError());
     return;
-  }*/
+  }
 
-  int buttonWidth1 = restartButton->w /10;
-  int buttonHeight1 = restartButton->h /10;
-  int buttonWidth2 = quitButton->w /10;
-  int buttonHeight2 = quitButton->h /10;
-  int buttonWidth3 = solveButton->w/10;
-  int buttonHeight3 = solveButton->h /10;
+  int buttonWidth1 = restartButton->w / 10;
+  int buttonHeight1 = restartButton->h / 10;
+  int buttonWidth2 = quitButton->w / 10;
+  int buttonHeight2 = quitButton->h / 10;
+  int buttonWidth3 = solveButton->w / 10;
+  int buttonHeight3 = solveButton->h / 10;
 
-  
-  int buttonX = w - 50; 
+  int buttonX = w - 50;
   int buttonY1 = 100;
-  int buttonY2 = buttonY1 + buttonHeight1 + 50; 
-  int buttonY3 = buttonY2 + buttonHeight2 + 50; 
+  int buttonY2 = buttonY1 + buttonHeight1 + 50;
+  int buttonY3 = buttonY2 + buttonHeight2 + 50;
 
   SDL_Texture* restartButtonTexture = SDL_CreateTextureFromSurface(ren, restartButton);
   SDL_Texture* quitButtonTexture = SDL_CreateTextureFromSurface(ren, quitButton);
   SDL_Texture* solveButtonTexture = SDL_CreateTextureFromSurface(ren, solveButton);
 
-  env->solve=solveButtontexture;
+  env->solve = solveButtontexture;
 
   SDL_FreeSurface(restartButton);
   SDL_FreeSurface(quitButton);
@@ -145,14 +143,12 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
   SDL_Rect buttonRect2 = { buttonX - buttonWidth2, buttonY2, buttonWidth2, buttonHeight2 };
   SDL_Rect buttonRect3 = { buttonX - buttonWidth3, buttonY3, buttonWidth3, buttonHeight3 };
 
-
-  //SDL_Rect restartButtonRect = { OriginX, OriginY, restartButton->w/5 , restartButton->h /5};
+  // SDL_Rect restartButtonRect = { OriginX, OriginY, restartButton->w/5 , restartButton->h /5};
   SDL_RenderCopy(ren, restartButtonTexture, NULL, &buttonRect1);  // Affiche ma texture sur touts l'écran
 
   SDL_Rect quiButtonRect = { 550, 20, 80, 40 };
   SDL_RenderCopy(ren, quitButtonTexture, NULL, &buttonRect2);  // Affiche ma texture sur touts l'écran
 
-  
   SDL_Rect solveButtonRect = { 550, 20, 80, 40 };
   SDL_RenderCopy(ren, solveButtonTexture, NULL, &buttonRect3);  // Affiche ma texture sur touts l'écran
 
@@ -161,7 +157,8 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
 
 /* **************************************************************** */
 
-bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e) {
+bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
+{
   int w, h;
   SDL_GetWindowSize(win, &w, &h);
 
@@ -178,23 +175,20 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e) {
   /* other events */
 #else
   else if (e->type == SDL_MOUSEBUTTONDOWN) {
-      int textureWidth, textureHeight;
-  SDL_QueryTexture(env->solve, NULL, NULL, &textureWidth, &textureHeight);
+    int textureWidth, textureHeight;
+    SDL_QueryTexture(env->solve, NULL, NULL, &textureWidth, &textureHeight);
     printf("%d %d\n", textureWidth, textureHeight);
-  SDL_Rect buttonRect1 = {0, 0, textureWidth, textureHeight};
+    SDL_Rect buttonRect1 = { 0, 0, textureWidth, textureHeight };
     if (true) {
-        printf("Button clicked!\n");
+      printf("Button clicked!\n");
     }
-
-  } else if (e->type == SDL_KEYDOWN) {
+  }
+  else if (e->type == SDL_KEYDOWN) {
     switch (e->key.keysym.sym) {
-    
-  }
+    }
 #endif
-  }
-  return false; /* don't quit */
-
-
+}
+return false; /* don't quit */
 }
 
 /* **************************************************************** */
@@ -204,6 +198,13 @@ void clean(SDL_Window* win, SDL_Renderer* ren, Env* env)
   /* PUT YOUR CODE HERE TO CLEAN MEMORY */
   SDL_DestroyTexture(env->background);
   // SDL_DestroyTexture(env->...); destroy every SDL_Texture in Env
+  SDL_DestroyTexture(env->white);
+  SDL_DestroyTexture(env->black);
+  SDL_DestroyTexture(env->immutable_white);
+  SDL_DestroyTexture(env->immutable_black);
+  SDL_DestroyTexture(env->solve);
+
+  game_delete(env->g);
 
   free(env);
 }
