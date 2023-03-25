@@ -9,6 +9,7 @@
 
 #include "SDL2/SDL_image.h"  // je l'ai rajouté pour pouvoir mettre des .jpg et autres (pas que bmp)
 #include "game.h"
+#include "game_aux.h"
 #include "game_ext.h"
 #include "game_tools.h"
 
@@ -33,8 +34,8 @@ void drawGridLines(SDL_Renderer* ren, Env* env, int height, int width, int spaci
 {
   int OriginX, OriginY;
 
-  OriginX = (width / 2) - (env->nb_cols / 2) * spacing - GridThickness / 2;
-  OriginY = (height / 2) - (env->nb_rows / 2) * spacing - GridThickness / 2;
+  OriginX = (height / 2) - (env->nb_cols / 2) * spacing - GridThickness / 2;
+  OriginY = (width / 2) - (env->nb_rows / 2) * spacing - GridThickness / 2;
 
   SDL_SetRenderDrawColor(ren, 246, 243, 228, 255);
 
@@ -67,7 +68,7 @@ Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[])
 
   PRINT("Click on a tile to change it's value, use the side buttons to your liking\n");
   PRINT("Press ESC to quit. Enjoy this SDL2 sample!\n");
-
+  SDL_SetWindowSize(win, 960, 940);
   /* get current window size */
   int w, h;
   SDL_GetWindowSize(win, &w, &h);
@@ -77,14 +78,14 @@ Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[])
   // TO DO : init the immutable squares
 
   if (argc > 1) {
-    game g = game_load(argv[1]);
-    env->nb_cols = game_nb_cols(g);
-    env->nb_rows = game_nb_rows(g);
+    env->g = game_load(argv[1]);
+    env->nb_cols = game_nb_cols(env->g);
+    env->nb_rows = game_nb_rows(env->g);
   }
   else {
-    game g = game_default();
-    env->nb_cols = 4;
-    env->nb_rows = 2;
+    env->g = game_default();
+    env->nb_cols = 10;  // game_nb_cols(env->g);
+    env->nb_rows = 10;  // game_nb_rows(env->g);
   }
   return env;
 }
@@ -125,13 +126,13 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
   int buttonWidth = restartButton->w / 15;
   int buttonHeight = restartButton->h / 15;
 
-  int buttonY1 = 150;
-  int buttonY2 = buttonY1 + buttonHeight + 50;
-  int buttonY3 = buttonY2 + buttonHeight + 50;
+  int buttonY1 = 200;  // calculer en fonction de la fenêtre
+  int buttonY2 = buttonY1 + buttonHeight + 25;
+  int buttonY3 = buttonY2 + buttonHeight + 25;
 
-  int buttonY4 = 150;
-  int buttonY5 = buttonY4 + buttonHeight + 50;
-  int buttonY6 = buttonY5 + buttonHeight + 50;
+  /*int buttonY4 = 200;
+  int buttonY5 = buttonY4 + buttonHeight + 25;
+  int buttonY6 = buttonY5 + buttonHeight + 25;*/
 
   SDL_Texture* restartButtonTexture = SDL_CreateTextureFromSurface(ren, restartButton);
   SDL_Texture* solveButtonTexture = SDL_CreateTextureFromSurface(ren, solveButton);
@@ -167,12 +168,12 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
 
   env->buttonsRect = buttonsRect;
 
-  SDL_RenderCopy(ren, restartButtonTexture, NULL, &buttonRect1);
-  SDL_RenderCopy(ren, solveButtonTexture, NULL, &buttonRect2);
-  SDL_RenderCopy(ren, quitButtonTexture, NULL, &buttonRect3);
-  SDL_RenderCopy(ren, undoButtonTexture, NULL, &buttonRect4);
-  SDL_RenderCopy(ren, redoButtonTexture, NULL, &buttonRect5);
-  SDL_RenderCopy(ren, helpButtonTexture, NULL, &buttonRect6);
+  SDL_RenderCopy(ren, restartButtonTexture, NULL, &env->buttonsRect[0]);
+  SDL_RenderCopy(ren, solveButtonTexture, NULL, &env->buttonsRect[1]);
+  SDL_RenderCopy(ren, quitButtonTexture, NULL, &env->buttonsRect[2]);
+  SDL_RenderCopy(ren, undoButtonTexture, NULL, &env->buttonsRect[3]);
+  SDL_RenderCopy(ren, redoButtonTexture, NULL, &env->buttonsRect[4]);
+  SDL_RenderCopy(ren, helpButtonTexture, NULL, &env->buttonsRect[5]);
 
   SDL_RenderPresent(ren);
 }
@@ -208,28 +209,25 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
         // create a function that displays the help message
         break;
 
-        /*       case SDLK_r:
-                // displays we are restarting the game
-                game_restart(env->g);
-                break;
-        */
-        /*       case SDLK_z:
-                // displays undo
-                game_undo(env->g);
-                break;
-        */
-        /*       case SDLK_y:
-                // displays redo
-                game_redo(env->g);
-                break;
-        */
-        /*
-              case SDLK_s:
-                // je sais pas si on la fait mais même merde
-                // displays saving...
-                game_save(env->g, 'takuzu_game_save.txt');
-                break;
-        */
+      case SDLK_r:
+        // displays we are restarting the game
+        game_restart(env->g);
+        break;
+      case SDLK_z:
+        // displays undo
+        game_undo(env->g);
+        break;
+
+      case SDLK_y:
+        // displays redo
+        game_redo(env->g);
+        break;
+
+      case SDLK_s:
+        // je sais pas si on la fait mais même merde
+        // displays saving...
+        game_save(env->g, "takuzu_game_save.txt");
+        break;
     }
   }
 
@@ -238,58 +236,45 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
   // il me faut des coordonnées pour les box des boutons et des cases (omg comment on va faire ça si la grille est muable en fx
   // des hauteurs largeurs !!!) donc ça sera du decoy pour le moment j'ai créé une fonction 'is_inside' qui prend x, y et les 4
   // boundaries
-  else if (e->type == SDL_MOUSEBUTTONDOWN) {
+  else if (e->type == SDL_MOUSEBUTTONDOWN && e->button.button == SDL_BUTTON_LEFT) {
     for (int i = 0; i < 6; i++) {
       int mouseX = e->button.x;
       int mouseY = e->button.y;
       if (mouseX >= env->buttonsRect[i].x && mouseX < env->buttonsRect[i].x + env->buttonsRect[i].w &&
           mouseY >= env->buttonsRect[i].y && mouseY < env->buttonsRect[i].y + env->buttonsRect[i].h) {
-        if (i == 0)
+        if (i == 0) {
           printf("restart!\n");
-        else if (i == 1)
-          printf("solve!\n");
-        else if (i == 2)
-          printf("quit!\n");
-        else if (i == 3)
-          printf("undo!\n");
-        else if (i == 4)
-          printf("redo!\n");
-        else if (i == 5)
-          printf("help!\n");
-      }
-    }
-  }
-  // else if (e->type == SDL_MOUSEBUTTONUP && e->button.button == SDL_BUTTON_LEFT) {
-  /*       if (is_inside(e->button.x, e->button.y, decoyRestartX1, decoyRestartX2, decoyRestartY1, decoyRestartY2)){
-          // displays we are restarting the game
           game_restart(env->g);
         }
-  */
-  /*       else if (is_inside(e->button.x, e->button.y, decoySolveX1, decoySolveX2, decoySolveY1, decoySolveY2)){
+        else if (i == 1) {
+          printf("solve!\n");
           // displays solution (if no solution, the game is unchanged)
           game_solve(env->g);
         }
-  */
-  /*       else if (is_inside(e->button.x, e->button.y, decoyQuitX1, decoyQuitX2, decoyQuitY1, decoyQuitY2)){
+        else if (i == 2) {
+          printf("quit!\n");
           // create a function that tells 'shame' and blocks the current game (can't place nor change anything)
           // wait some time then quits
-          return true;
+          // clean??
+          // return true;
         }
-  */
-  /*       else if (is_inside(e->button.x, e->button.y, decoyUndoX1, decoyUndoX2, decoyUndoY1, decoyUndoY2)){
+        else if (i == 3) {
+          printf("undo!\n");
           // displays undo
           game_undo(env->g);
         }
-  */
-  /*       else if (is_inside(e->button.x, e->button.y, decoyRedoX1, decoyRedoX2, decoyRedoY1, decoyRedoY2)){
+        else if (i == 4) {
+          printf("redo!\n");
           // displays redo
           game_redo(env->g);
         }
-  */
-  /*       else if (is_inside(e->button.x, e->button.y, decoyHelpX1, decoyHelpX2, decoyHelpY1, decoyHelpY2)){
+        else if (i == 5) {
+          printf("help!\n");
           // create a function that displays the help message
         }
-  */
+      }
+    }
+  }
 
   /*
         else if (is_inside(e->button.x, e->button.y, decoyGridX1, decoyGridX2, decoyGridY1, decoyGridY2)){
