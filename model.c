@@ -169,6 +169,12 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
 
 /* **************************************************************** */
 
+// helper process: IS_INSIDE
+bool is_inside(int x, int y, int bound_left, int bound_right, int bound_up, int bound_down)
+{
+  return ((x <= bound_right && x >= bound_left) && (y <= bound_up && y >= bound_down));
+}
+
 bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
 {
   int w, h;
@@ -178,29 +184,173 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
   if (e->type == SDL_QUIT) {
     return true;
   }
-  /* Android events */
-#ifdef __ANDROID__
-  else if (e->type == SDL_FINGERDOWN) {
-    env->mario_x = e->tfinger.x * w; /* tfinger.x, normalized in [0..1] */
-    env->mario_y = e->tfinger.y * h; /* tfinger.y, normalized in [0..1] */
-  }
-  /* other events */
-#else
-  else if (e->type == SDL_MOUSEBUTTONDOWN) {
-    int textureWidth, textureHeight;
-    SDL_QueryTexture(env->solve, NULL, NULL, &textureWidth, &textureHeight);
-    printf("%d %d\n", textureWidth, textureHeight);
-    SDL_Rect buttonRect1 = { 0, 0, textureWidth, textureHeight };
-    if (true) {
-      printf("Button clicked!\n");
-    }
-  }
-  else if (e->type == SDL_KEYDOWN) {
+  // keyboard events //
+  else if (e->type == SDL_KEYUP) {
     switch (e->key.keysym.sym) {
+      case SDLK_q:
+        printf("Q was pressed\n");
+        // create a function that tells 'shame' and blocks the current game (can't place nor change anything)
+        // wait some time then quits
+        return true;
+      case SDLK_h:
+        printf("H was pressed\n");
+        // create a function that displays the help message
+        break;
+
+        /*       case SDLK_r:
+                // displays we are restarting the game
+                game_restart(env->g);
+                break;
+        */
+        /*       case SDLK_z:
+                // displays undo
+                game_undo(env->g);
+                break;
+        */
+        /*       case SDLK_y:
+                // displays redo
+                game_redo(env->g);
+                break;
+        */
+        /*
+              case SDLK_s:
+                // je sais pas si on la fait mais même merde
+                // displays saving...
+                game_save(env->g, 'takuzu_game_save.txt');
+                break;
+        */
     }
-#endif
-}
-return false; /* don't quit */
+  }
+
+  // mouse events //
+  // on prend que les clics du left button ici //
+  // il me faut des coordonnées pour les box des boutons et des cases (omg comment on va faire ça si la grille est muable en fx
+  // des hauteurs largeurs !!!) donc ça sera du decoy pour le moment j'ai créé une fonction 'is_inside' qui prend x, y et les 4
+  // boundaries
+  else if (e->type == SDL_MOUSEBUTTONUP && e->button.button == SDL_BUTTON_LEFT) {
+    /*       if (is_inside(e->button.x, e->button.y, decoyRestartX1, decoyRestartX2, decoyRestartY1, decoyRestartY2)){
+            // displays we are restarting the game
+            game_restart(env->g);
+          }
+    */
+    /*       else if (is_inside(e->button.x, e->button.y, decoySolveX1, decoySolveX2, decoySolveY1, decoySolveY2)){
+            // displays solution (if no solution, the game is unchanged)
+            game_solve(env->g);
+          }
+    */
+    /*       else if (is_inside(e->button.x, e->button.y, decoyQuitX1, decoyQuitX2, decoyQuitY1, decoyQuitY2)){
+            // create a function that tells 'shame' and blocks the current game (can't place nor change anything)
+            // wait some time then quits
+            return true;
+          }
+    */
+    /*       else if (is_inside(e->button.x, e->button.y, decoyUndoX1, decoyUndoX2, decoyUndoY1, decoyUndoY2)){
+            // displays undo
+            game_undo(env->g);
+          }
+    */
+    /*       else if (is_inside(e->button.x, e->button.y, decoyRedoX1, decoyRedoX2, decoyRedoY1, decoyRedoY2)){
+            // displays redo
+            game_redo(env->g);
+          }
+    */
+    /*       else if (is_inside(e->button.x, e->button.y, decoyHelpX1, decoyHelpX2, decoyHelpY1, decoyHelpY2)){
+            // create a function that displays the help message
+          }
+    */
+
+    /*
+          else if (is_inside(e->button.x, e->button.y, decoyGridX1, decoyGridX2, decoyGridY1, decoyGridY2)){
+            // bon les problèmes arrivent ici:
+            // si on est dans la grille, on veut pouvoir ajouter la texture au bon endroit,
+            // on veut que si on clique à n'importe quel endroit de la grille, on puisse ajouter le square correspondant au clic
+       (clic 1 = white, clic 2 = black, clic 3 = empty)
+            // à la bonne place (genre si on clique pas au milieu de la case, que ça mette quand même le carré correct et au bon
+       endroit)
+
+            // changement des textures en fx du clic
+            // bon soit je récup la valeur actuelle de la texture qui est posée au carré qu'on veut changer, et en fonction, je
+       lui dis d'afficher celle que je veux ensuite
+            // c'est faisable mais je sais pas comment récup le carré précédent (et mettre le prochain non plus accessoirement)
+            // donc pour l'instant je vais juste faire en sorte que chaque carré ait un nb de clics différents
+
+            if (e->button.clicks == 1){   // un seul clic sur left button
+              // là le souci si on play sur un immutable ça abort... again faut que je capte comment récup le i,j
+              // bon on imagine qu'on a les cases i, j
+              if (game_is_immutable(e->g, decoyCaseI, decoyCaseJ)){
+                // displays can't play on immutable
+              }
+              else{
+                // displays playing a White
+                game_play_move(e->g, decoyCaseI, decoyCaseJ, S_ONE);
+              }
+            }
+            else if (e->button.clicks == 2){   // deux clics sur left button
+              if (game_is_immutable(e->g, decoyCaseI, decoyCaseJ)){
+                // displays can't play on immutable
+              }
+              else{
+                // displays playing a Black
+                game_play_move(e->g, decoyCaseI, decoyCaseJ, S_ZERO);
+              }
+            }
+            else if (e->button.clicks == 3){   // trois clics sur left button
+              if (game_is_immutable(e->g, decoyCaseI, decoyCaseJ)){
+                // displays can't play on immutable
+              }
+              else{
+                // displays playing an Empty
+                game_play_move(e->g, decoyCaseI, decoyCaseJ, S_EMPTY);
+              }
+            }
+
+            // check les erreurs
+            if (game_has_error(e->g, decoyCaseI, decoyCaseJ) == ERROR_CODE){
+              // un seul square pour montrer l'erreur pour le moment
+              // display error at square i, j
+            }
+
+            // check si le jeu est fini
+            if (game_is_over(e->g)){
+              // display 'congratulation'
+              // freeze le game
+              // NE PAS SUPPR LE GAME?
+            }
+
+          }
+        }
+    */
+  }
+
+  // Je crois pas qu'on ait besoin de ça non? c'était les trucs de la démo je crois
+  //
+  //
+  //   /* Android events */
+  // #ifdef __ANDROID__
+  //   else if (e->type == SDL_FINGERDOWN) {
+  //     env->mario_x = e->tfinger.x * w; /* tfinger.x, normalized in [0..1] */
+  //     env->mario_y = e->tfinger.y * h; /* tfinger.y, normalized in [0..1] */
+  //   }
+  //   /* other events */
+  // #else
+  //   else if (e->type == SDL_MOUSEBUTTONDOWN) {
+  //     int textureWidth, textureHeight;
+  //     SDL_QueryTexture(env->solve, NULL, NULL, &textureWidth, &textureHeight);
+  //     printf("%d %d\n", textureWidth, textureHeight);
+  //     SDL_Rect buttonRect1 = { 0, 0, textureWidth, textureHeight };
+  //     if (true) {
+  //       printf("Button clicked!\n");
+  //     }
+  //   }
+  //   else if (e->type == SDL_KEYDOWN) {
+  //     switch (e->key.keysym.sym) {
+  //     }
+  // #endif
+  // }
+  //
+  //
+
+  return false; /* don't quit */
 }
 
 /* **************************************************************** */
@@ -215,6 +365,8 @@ void clean(SDL_Window* win, SDL_Renderer* ren, Env* env)
   SDL_DestroyTexture(env->immutable_white);
   SDL_DestroyTexture(env->immutable_black);
   SDL_DestroyTexture(env->solve);
+
+  // tous les SDL_FreeSurface() sont dans render
 
   game_delete(env->g);
 
