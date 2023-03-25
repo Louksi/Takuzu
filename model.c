@@ -6,12 +6,15 @@
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <math.h>
 
 #include "SDL2/SDL_image.h"  // je l'ai rajouté pour pouvoir mettre des .jpg et autres (pas que bmp)
 #include "game.h"
 #include "game_aux.h"
 #include "game_ext.h"
 #include "game_tools.h"
+
+#define PI 3.14159265358979323846
 
 /* **************************************************************** */
 
@@ -22,20 +25,28 @@ struct Env_t {
   SDL_Texture* black;
   SDL_Texture* immutable_white;
   SDL_Texture* immutable_black;
+  SDL_Texture* title;
   SDL_Rect* buttonsRect;
   SDL_Rect* squares;
   int x, y;
+  double deltaTime;
   game g;
   int nb_cols, nb_rows;
 };
 
 /* **************************************************************** */
+float c_lerp(float a, float b, float t)
+{
+    return a + t * (b - a);
+}
+ 
+
 void drawGridLines(SDL_Renderer* ren, Env* env, int height, int width, int spacing, int GridThickness)
 {
   int OriginX, OriginY;
 
-  OriginX = (height / 2) - (env->nb_cols / 2) * spacing - GridThickness / 2;
-  OriginY = (width / 2) - (env->nb_rows / 2) * spacing - GridThickness / 2;
+  OriginX = (width / 2) - (env->nb_cols / 2) * spacing - GridThickness / 2;
+  OriginY = (height / 2) - (env->nb_rows / 2) * spacing - GridThickness / 2;
 
   SDL_SetRenderDrawColor(ren, 246, 243, 228, 255);
 
@@ -60,11 +71,37 @@ void drawGridLines(SDL_Renderer* ren, Env* env, int height, int width, int spaci
   }
 }
 
+void drawTitle(SDL_Renderer* ren, Env* env, int h, int w, int spacing, int GridThickness)
+{ 
+  int titleWidth;
+  int titleHeight;
+
+  SDL_QueryTexture(env->title, NULL, NULL, &titleWidth, &titleHeight);
+  
+  env->deltaTime = c_lerp(env->deltaTime, PI, 0.1);
+  env->deltaTime = fmod(env->deltaTime,2*PI);
+
+  titleHeight = titleHeight/5;
+  titleWidth = titleWidth/5;
+
+  int xOffset = titleWidth/2;
+  int yOffset = titleHeight/2+20+(sin(env->deltaTime)*5);
+
+
+  SDL_Rect titlePlacement = {w/2-xOffset,h/2-((env->nb_rows/2+1)*spacing+yOffset),titleWidth,titleHeight};
+  SDL_RenderCopy(ren, env->title, NULL, &titlePlacement);
+ 
+}
+
 Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[])
 {
   Env* env = malloc(sizeof(struct Env_t));
 
-  /* PUT YOUR CODE HERE TO INIT TEXTURES, ... */
+  SDL_Surface* titleSurface = IMG_Load("takuzuLogo.png");
+  env->title = SDL_CreateTextureFromSurface(ren, titleSurface);
+  SDL_FreeSurface(titleSurface);
+
+  env->deltaTime = 0;
 
   PRINT("Click on a tile to change it's value, use the side buttons to your liking\n");
   PRINT("Press ESC to quit. Enjoy this SDL2 sample!\n");
@@ -97,6 +134,7 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
   /* PUT YOUR CODE HERE TO RENDER TEXTURES, ... */
   /* get current window size */
   int spacing = 60;
+  int GridThickness = 5;
   int w, h;
   SDL_GetWindowSize(win, &w, &h);
 
@@ -107,7 +145,8 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
   // init the grid
   // we should define somewhere the size of the grid max that we want so that it does not take all the screen
 
-  drawGridLines(ren, env, w, h, spacing, 5);
+  drawGridLines(ren, env, h, w, spacing, GridThickness);
+  drawTitle(ren, env, h, w, spacing, GridThickness);
 
   SDL_Surface* restartButton = IMG_Load("restartButton.png");
   SDL_Surface* solveButton = IMG_Load("solveButton.png");
@@ -174,6 +213,7 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
   SDL_RenderCopy(ren, undoButtonTexture, NULL, &env->buttonsRect[3]);
   SDL_RenderCopy(ren, redoButtonTexture, NULL, &env->buttonsRect[4]);
   SDL_RenderCopy(ren, helpButtonTexture, NULL, &env->buttonsRect[5]);
+
 
   SDL_RenderPresent(ren);
 }
