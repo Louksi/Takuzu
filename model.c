@@ -28,6 +28,7 @@ struct Env_t {
   SDL_Texture* title;
   SDL_Rect* buttonsRect;
   SDL_Rect* squares;
+  int originX, originY;
   int x, y;
   double deltaTime;
   game g;
@@ -40,6 +41,23 @@ float c_lerp(float a, float b, float t)
     return a + t * (b - a);
 }
  
+void squares(SDL_Renderer* ren, Env* env, int height, int width, int spacing, int GridThickness)
+{
+  int OriginX, OriginY;
+
+  OriginX = (height / 2) - (env->nb_cols / 2) * spacing - GridThickness / 2;
+  OriginY = (width / 2) - (env->nb_rows / 2) * spacing - GridThickness / 2;
+
+  for (int i = 0; i < env->nb_rows; i++) {
+    for (int j = 0; j < env->nb_cols; j++) {
+      int x, y;
+      x = OriginX + i * spacing + GridThickness;
+      y = OriginY + j * spacing + GridThickness;
+      SDL_Rect buttonRect3 = { x, y, spacing - GridThickness, spacing - GridThickness };
+      env->squares[i + j * env->nb_cols] = buttonRect3;
+    }
+  }
+} 
 
 void drawGridLines(SDL_Renderer* ren, Env* env, int height, int width, int spacing, int GridThickness)
 {
@@ -47,7 +65,8 @@ void drawGridLines(SDL_Renderer* ren, Env* env, int height, int width, int spaci
 
   OriginX = (width / 2) - (env->nb_cols / 2) * spacing - GridThickness / 2;
   OriginY = (height / 2) - (env->nb_rows / 2) * spacing - GridThickness / 2;
-
+  env->originX = OriginX;
+  env->originY = OriginY;
   SDL_SetRenderDrawColor(ren, 246, 243, 228, 255);
 
   SDL_Rect currentLine;  // we will use rectangles to draw thick lines as SDL does not provide an other way
@@ -121,9 +140,11 @@ Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[])
   }
   else {
     env->g = game_default();
-    env->nb_cols = 10;  // game_nb_cols(env->g);
-    env->nb_rows = 10;  // game_nb_rows(env->g);
+    env->nb_cols = 6;  // game_nb_cols(env->g);
+    env->nb_rows = 6;  // game_nb_rows(env->g);
   }
+  env->squares = (SDL_Rect*)malloc(game_nb_cols(env->g) * game_nb_rows(env->g) * sizeof(SDL_Rect));
+
   return env;
 }
 
@@ -148,6 +169,17 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
   drawGridLines(ren, env, h, w, spacing, GridThickness);
   drawTitle(ren, env, h, w, spacing, GridThickness);
 
+  squares(ren, env, w, h, spacing, GridThickness);
+
+  // fill the squares !!
+  SDL_Surface* restartButton1 = IMG_Load("restartButton.png");
+  SDL_Texture* restartButtonTexture1 = SDL_CreateTextureFromSurface(ren, restartButton1);
+  SDL_Rect buttonRect = { 0, 0, 100, 100 };
+  for (int i = 0; i < (game_nb_cols(env->g) * game_nb_rows(env->g)); i++) {
+    SDL_RenderCopy(ren, restartButtonTexture1, NULL, &env->squares[i]);
+  }
+  // end 
+
   SDL_Surface* restartButton = IMG_Load("restartButton.png");
   SDL_Surface* solveButton = IMG_Load("solveButton.png");
   SDL_Surface* quitButton = IMG_Load("quitButton.png");
@@ -165,7 +197,7 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
   int buttonWidth = restartButton->w / 15;
   int buttonHeight = restartButton->h / 15;
 
-  int buttonY1 = 200;  // calculer en fonction de la fenêtre
+  int buttonY1 = (h - buttonHeight*3 - 25 * 2) / 2;
   int buttonY2 = buttonY1 + buttonHeight + 25;
   int buttonY3 = buttonY2 + buttonHeight + 25;
 
@@ -187,14 +219,15 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
   SDL_FreeSurface(redoButton);
   SDL_FreeSurface(helpButton);
 
-  SDL_Rect buttonRect1 = { w - 25 - buttonWidth, buttonY1, buttonWidth, buttonHeight };
-  SDL_Rect buttonRect2 = { w - 25 - buttonWidth, buttonY2, buttonWidth, buttonHeight };
-  SDL_Rect buttonRect3 = { w - 25 - buttonWidth, buttonY3, buttonWidth, buttonHeight };
+  int endGrid;
+  endGrid = env->originX + env->nb_cols * spacing;  
+  SDL_Rect buttonRect1 = { endGrid + (w - endGrid - buttonWidth) / 2, buttonY1, buttonWidth, buttonHeight };
+  SDL_Rect buttonRect2 = { endGrid + (w - endGrid - buttonWidth) / 2, buttonY2, buttonWidth, buttonHeight };
+  SDL_Rect buttonRect3 = { endGrid + (w - endGrid - buttonWidth) / 2, buttonY3, buttonWidth, buttonHeight };
 
-  // faire les 3 autres
-  SDL_Rect buttonRect4 = { 25, buttonY1, buttonWidth, buttonHeight };
-  SDL_Rect buttonRect5 = { 25, buttonY2, buttonWidth, buttonHeight };
-  SDL_Rect buttonRect6 = { 25, buttonY3, buttonWidth, buttonHeight };
+  SDL_Rect buttonRect4 = { (env->originX - buttonWidth) / 2, buttonY1, buttonWidth, buttonHeight };
+  SDL_Rect buttonRect5 = { (env->originX - buttonWidth) / 2, buttonY2, buttonWidth, buttonHeight };
+  SDL_Rect buttonRect6 = { (env->originX - buttonWidth) / 2, buttonY3, buttonWidth, buttonHeight };
 
   SDL_Rect* buttonsRect = (SDL_Rect*)malloc(6 * sizeof(SDL_Rect));
 
