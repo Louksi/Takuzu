@@ -100,7 +100,7 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
   SDL_RenderCopy(ren, env->..., NULL, &rect);*/
 
   // init the color of the background
-  SDL_SetRenderDrawColor(ren, 255, 255, 255, 255);
+  SDL_SetRenderDrawColor(ren, 253, 217, 189, 255);
   SDL_RenderClear(ren);
 
   // init the grid
