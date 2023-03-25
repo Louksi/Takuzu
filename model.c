@@ -112,7 +112,7 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
   SDL_Surface* quitButton = IMG_Load("button_quit.png");
   SDL_Surface* solveButton = IMG_Load("button_solve.png");
 
-  if (!restartbutton) {
+  if (!restartButton) {
     printf("Erreur de chargement de l'image ici : %s", SDL_GetError());
     return;
   }
@@ -133,7 +133,7 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
   SDL_Texture* quitButtonTexture = SDL_CreateTextureFromSurface(ren, quitButton);
   SDL_Texture* solveButtonTexture = SDL_CreateTextureFromSurface(ren, solveButton);
 
-  env->solve = solveButtontexture;
+  env->solve = solveButtonTexture;
 
   SDL_FreeSurface(restartButton);
   SDL_FreeSurface(quitButton);
