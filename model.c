@@ -29,7 +29,7 @@ struct Env_t {
 };
 
 /* **************************************************************** */
-void drawGridLines(SDL_Renderer* ren, Env* env, int height, int width, int spacing)
+void drawGridLines(SDL_Renderer* ren, Env* env, int height, int width, int spacing, int GridThickness)
 {
   int OriginX, OriginY;
 
@@ -38,12 +38,26 @@ void drawGridLines(SDL_Renderer* ren, Env* env, int height, int width, int spaci
 
   SDL_SetRenderDrawColor(ren, 0, 0, 0, 255);
 
+  SDL_Rect* currentLine;
+
   for (int x = 0; x < env->nb_cols * spacing + 1; x += spacing) {
-    SDL_RenderDrawLine(ren, OriginX + x, OriginY, OriginX + x, OriginY + (env->nb_rows) * spacing);
+    currentLine->x = OriginX + x;
+    currentLine->y = OriginY;
+    currentLine->w = GridThickness;
+    currentLine->h = (env->nb_rows) * spacing;
+
+    SDL_RenderDrawRect(ren, currentLine);
+    // SDL_RenderDrawLine(ren, OriginX + x, OriginY, OriginX + x, OriginY + (env->nb_rows) * spacing);
   }
 
   for (int y = 0; y < env->nb_rows * spacing + 1; y += spacing) {
-    SDL_RenderDrawLine(ren, OriginX, OriginY + y, OriginX + (env->nb_cols) * spacing, OriginY + y);
+    currentLine->x = OriginX;
+    currentLine->y = OriginY + y;
+    currentLine->w = (env->nb_cols) * spacing;
+    currentLine->h = GridThickness;
+
+    SDL_RenderDrawRect(ren, currentLine);
+    // SDL_RenderDrawLine(ren, OriginX, OriginY + y, OriginX + (env->nb_cols) * spacing, OriginY + y);
   }
 }
 
