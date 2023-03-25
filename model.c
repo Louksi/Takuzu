@@ -41,14 +41,22 @@ void drawGridLines(SDL_Renderer* ren, Env* env, int height, int width, int spaci
   SDL_Rect currentLine;
 
   for (int x = 0; x < env->nb_cols * spacing + 1; x += spacing) {
-    currentLine = { OriginX + x, OriginY, GridThickness, (env->nb_rows) * spacing };
+    currentLine.x = OriginX + x;
+    currentLine.y = OriginY;
+    currentLine.w = GridThickness;
+    currentLine.h = (env->nb_rows) * spacing+GridThickness;
     SDL_RenderDrawRect(ren, &currentLine);
+    SDL_RenderFillRect(ren, &currentLine);
     // SDL_RenderDrawLine(ren, OriginX + x, OriginY, OriginX + x, OriginY + (env->nb_rows) * spacing);
   }
 
   for (int y = 0; y < env->nb_rows * spacing + 1; y += spacing) {
-    currentLine = { OriginX, OriginY + y, (env->nb_cols) * spacing, GridThickness };
+    currentLine.x = OriginX;
+    currentLine.y = OriginY + y;
+    currentLine.w = (env->nb_cols) * spacing+GridThickness;
+    currentLine.h = GridThickness;
     SDL_RenderDrawRect(ren, &currentLine);
+    SDL_RenderFillRect(ren, &currentLine);
     // SDL_RenderDrawLine(ren, OriginX, OriginY + y, OriginX + (env->nb_cols) * spacing, OriginY + y);
   }
 }
@@ -112,7 +120,7 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
   // init the grid
   // we should define somewhere the size of the grid max that we want so that it does not take all the screen
 
-  drawGridLines(ren, env, w, h, spacing);
+  drawGridLines(ren, env, w, h, spacing, 5);
 
   SDL_Surface* restartButton = IMG_Load("button_restart.png");
   SDL_Surface* quitButton = IMG_Load("button_quit.png");
