@@ -3,10 +3,10 @@
 #include <SDL.h>
 #include <SDL_image.h>  // required to load transparent texture from PNG
 #include <SDL_ttf.h>    // required to use TTF fonts
+#include <math.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <math.h>
 
 #include "SDL2/SDL_image.h"  // je l'ai rajouté pour pouvoir mettre des .jpg et autres (pas que bmp)
 #include "game.h"
@@ -20,27 +20,35 @@
 
 struct Env_t {
   /* PUT YOUR VARIABLES HERE */
+  // game textures //
   SDL_Texture* background;
   SDL_Texture* white;
   SDL_Texture* black;
   SDL_Texture* immutable_white;
   SDL_Texture* immutable_black;
+  // button textures //
   SDL_Texture* title;
+  SDL_Texture* restartButtonTexture;
+  SDL_Texture* solveButtonTexture;
+  SDL_Texture* quitButtonTexture;
+  SDL_Texture* undoButtonTexture;
+  SDL_Texture* redoButtonTexture;
+  SDL_Texture* helpButtonTexture;
+  // arrays //
   SDL_Rect* buttonsRect;
   SDL_Rect* squares;
+  // grid info //
   int originX, originY;
   int x, y;
   double deltaTime;
+  // game info //
   game g;
   int nb_cols, nb_rows;
 };
 
 /* **************************************************************** */
-float c_lerp(float a, float b, float t)
-{
-    return a + t * (b - a);
-}
- 
+float c_lerp(float a, float b, float t) { return a + t * (b - a); }
+
 void squares(SDL_Renderer* ren, Env* env, int height, int width, int spacing, int GridThickness)
 {
   int OriginX, OriginY;
@@ -57,7 +65,7 @@ void squares(SDL_Renderer* ren, Env* env, int height, int width, int spacing, in
       env->squares[i + j * env->nb_cols] = buttonRect3;
     }
   }
-} 
+}
 
 void drawGridLines(SDL_Renderer* ren, Env* env, int height, int width, int spacing, int GridThickness)
 {
@@ -91,25 +99,23 @@ void drawGridLines(SDL_Renderer* ren, Env* env, int height, int width, int spaci
 }
 
 void drawTitle(SDL_Renderer* ren, Env* env, int h, int w, int spacing, int GridThickness)
-{ 
+{
   int titleWidth;
   int titleHeight;
 
   SDL_QueryTexture(env->title, NULL, NULL, &titleWidth, &titleHeight);
-  
+
   env->deltaTime = c_lerp(env->deltaTime, PI, 0.1);
-  env->deltaTime = fmod(env->deltaTime,2*PI);
+  env->deltaTime = fmod(env->deltaTime, 2 * PI);
 
-  titleHeight = titleHeight/5;
-  titleWidth = titleWidth/5;
+  titleHeight = titleHeight / 5;
+  titleWidth = titleWidth / 5;
 
-  int xOffset = titleWidth/2;
-  int yOffset = titleHeight/2+20+(sin(env->deltaTime)*5);
+  int xOffset = titleWidth / 2;
+  int yOffset = titleHeight / 2 + 20 + (sin(env->deltaTime) * 5);
 
-
-  SDL_Rect titlePlacement = {w/2-xOffset,h/2-((env->nb_rows/2+1)*spacing+yOffset),titleWidth,titleHeight};
+  SDL_Rect titlePlacement = { w / 2 - xOffset, h / 2 - ((env->nb_rows / 2 + 1) * spacing + yOffset), titleWidth, titleHeight };
   SDL_RenderCopy(ren, env->title, NULL, &titlePlacement);
- 
 }
 
 Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[])
@@ -125,14 +131,15 @@ Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[])
   PRINT("Click on a tile to change it's value, use the side buttons to your liking\n");
   PRINT("Press ESC to quit. Enjoy this SDL2 sample!\n");
   SDL_SetWindowSize(win, 960, 940);
+
   /* get current window size */
+  // int spacing = 60; // DECOMMENTER SI ON REMET LE TABLEAU DE BOUTONS DANS INIT
   int w, h;
   SDL_GetWindowSize(win, &w, &h);
 
   /* init positions */
 
-  // TO DO : init the immutable squares
-
+  // init game info
   if (argc > 1) {
     env->g = game_load(argv[1]);
     env->nb_cols = game_nb_cols(env->g);
@@ -143,7 +150,62 @@ Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[])
     env->nb_cols = 6;  // game_nb_cols(env->g);
     env->nb_rows = 6;  // game_nb_rows(env->g);
   }
+
+  // init array storing squares
   env->squares = (SDL_Rect*)malloc(game_nb_cols(env->g) * game_nb_rows(env->g) * sizeof(SDL_Rect));
+
+  // init game state textures
+  SDL_Surface* whiteSquare = IMG_Load("squareWhite.png");
+  SDL_Surface* whiteImmutSquare = IMG_Load("squareImmutWhite.png");
+  SDL_Surface* blackSquare = IMG_Load("squareBlack.png");
+  SDL_Surface* blackImmutSquare = IMG_Load("squareImmutBlack.png");
+
+  if (!whiteSquare || !whiteImmutSquare || !blackSquare || !blackImmutSquare) {
+    printf("Erreur de chargement de l'image ici : %s", SDL_GetError());
+    return env;
+  }
+
+  // load game states in environment variables
+  env->white = SDL_CreateTextureFromSurface(ren, whiteSquare);
+  env->immutable_white = SDL_CreateTextureFromSurface(ren, whiteImmutSquare);
+  env->black = SDL_CreateTextureFromSurface(ren, blackSquare);
+  env->immutable_black = SDL_CreateTextureFromSurface(ren, blackImmutSquare);
+
+  // free game state surfaces
+  SDL_FreeSurface(whiteSquare);
+  SDL_FreeSurface(whiteImmutSquare);
+  SDL_FreeSurface(blackSquare);
+  SDL_FreeSurface(blackImmutSquare);
+
+  // init button textures
+  SDL_Surface* restartButton = IMG_Load("restartButton.png");
+  SDL_Surface* solveButton = IMG_Load("solveButton.png");
+  SDL_Surface* quitButton = IMG_Load("quitButton.png");
+
+  SDL_Surface* undoButton = IMG_Load("undoButton.png");
+  SDL_Surface* redoButton = IMG_Load("redoButton.png");
+  SDL_Surface* helpButton = IMG_Load("helpButton.png");
+
+  if (!restartButton || !solveButton || !quitButton || !undoButton || !redoButton || !helpButton) {
+    printf("Erreur de chargement de l'image ici : %s", SDL_GetError());
+    return env;
+  }
+
+  // loads buttons in environment variables
+  env->restartButtonTexture = SDL_CreateTextureFromSurface(ren, restartButton);
+  env->solveButtonTexture = SDL_CreateTextureFromSurface(ren, solveButton);
+  env->quitButtonTexture = SDL_CreateTextureFromSurface(ren, quitButton);
+  env->undoButtonTexture = SDL_CreateTextureFromSurface(ren, undoButton);
+  env->redoButtonTexture = SDL_CreateTextureFromSurface(ren, redoButton);
+  env->helpButtonTexture = SDL_CreateTextureFromSurface(ren, helpButton);
+
+  // free button surfaces
+  SDL_FreeSurface(restartButton);
+  SDL_FreeSurface(solveButton);
+  SDL_FreeSurface(quitButton);
+  SDL_FreeSurface(undoButton);
+  SDL_FreeSurface(redoButton);
+  SDL_FreeSurface(helpButton);
 
   return env;
 }
@@ -171,56 +233,25 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
 
   squares(ren, env, w, h, spacing, GridThickness);
 
-  // fill the squares !!
-  SDL_Surface* restartButton1 = IMG_Load("restartButton.png");
-  SDL_Texture* restartButtonTexture1 = SDL_CreateTextureFromSurface(ren, restartButton1);
-  SDL_Rect buttonRect = { 0, 0, 100, 100 };
-  for (int i = 0; i < (game_nb_cols(env->g) * game_nb_rows(env->g)); i++) {
-    SDL_RenderCopy(ren, restartButtonTexture1, NULL, &env->squares[i]);
-  }
-  // end 
+  /*int buttonY4 = 200;
+  int buttonY5 = buttonY4 + buttonHeight + 25;
+  int buttonY6 = buttonY5 + buttonHeight + 25;*/
 
+  /// bouger ça dans init sans que ça pose souci ///
+  // init button textures
   SDL_Surface* restartButton = IMG_Load("restartButton.png");
-  SDL_Surface* solveButton = IMG_Load("solveButton.png");
-  SDL_Surface* quitButton = IMG_Load("quitButton.png");
-
-  SDL_Surface* undoButton = IMG_Load("undoButton.png");
-  SDL_Surface* redoButton = IMG_Load("redoButton.png");
-  SDL_Surface* helpButton = IMG_Load("helpButton.png");
-
-  if (!restartButton || !solveButton || !quitButton || !undoButton || !redoButton || !helpButton) {
-    printf("Erreur de chargement de l'image ici : %s", SDL_GetError());
-    return;
-  }
 
   // every button has the same width and height
   int buttonWidth = restartButton->w / 15;
   int buttonHeight = restartButton->h / 15;
 
-  int buttonY1 = (h - buttonHeight*3 - 25 * 2) / 2;
+  int buttonY1 = (h - buttonHeight * 3 - 25 * 2) / 2;
   int buttonY2 = buttonY1 + buttonHeight + 25;
   int buttonY3 = buttonY2 + buttonHeight + 25;
 
-  /*int buttonY4 = 200;
-  int buttonY5 = buttonY4 + buttonHeight + 25;
-  int buttonY6 = buttonY5 + buttonHeight + 25;*/
-
-  SDL_Texture* restartButtonTexture = SDL_CreateTextureFromSurface(ren, restartButton);
-  SDL_Texture* solveButtonTexture = SDL_CreateTextureFromSurface(ren, solveButton);
-  SDL_Texture* quitButtonTexture = SDL_CreateTextureFromSurface(ren, quitButton);
-  SDL_Texture* undoButtonTexture = SDL_CreateTextureFromSurface(ren, undoButton);
-  SDL_Texture* redoButtonTexture = SDL_CreateTextureFromSurface(ren, redoButton);
-  SDL_Texture* helpButtonTexture = SDL_CreateTextureFromSurface(ren, helpButton);
-
-  SDL_FreeSurface(restartButton);
-  SDL_FreeSurface(solveButton);
-  SDL_FreeSurface(quitButton);
-  SDL_FreeSurface(undoButton);
-  SDL_FreeSurface(redoButton);
-  SDL_FreeSurface(helpButton);
-
+  // init array storing buttons
   int endGrid;
-  endGrid = env->originX + env->nb_cols * spacing;  
+  endGrid = env->originX + env->nb_cols * spacing;
   SDL_Rect buttonRect1 = { endGrid + (w - endGrid - buttonWidth) / 2, buttonY1, buttonWidth, buttonHeight };
   SDL_Rect buttonRect2 = { endGrid + (w - endGrid - buttonWidth) / 2, buttonY2, buttonWidth, buttonHeight };
   SDL_Rect buttonRect3 = { endGrid + (w - endGrid - buttonWidth) / 2, buttonY3, buttonWidth, buttonHeight };
@@ -240,13 +271,50 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
 
   env->buttonsRect = buttonsRect;
 
-  SDL_RenderCopy(ren, restartButtonTexture, NULL, &env->buttonsRect[0]);
-  SDL_RenderCopy(ren, solveButtonTexture, NULL, &env->buttonsRect[1]);
-  SDL_RenderCopy(ren, quitButtonTexture, NULL, &env->buttonsRect[2]);
-  SDL_RenderCopy(ren, undoButtonTexture, NULL, &env->buttonsRect[3]);
-  SDL_RenderCopy(ren, redoButtonTexture, NULL, &env->buttonsRect[4]);
-  SDL_RenderCopy(ren, helpButtonTexture, NULL, &env->buttonsRect[5]);
+  // free button surfaces
+  SDL_FreeSurface(restartButton);
+  /// fin du bloc à bouger ///
 
+  // printf("rendering buttons\n");
+  SDL_RenderCopy(ren, env->restartButtonTexture, NULL, &env->buttonsRect[0]);
+  SDL_RenderCopy(ren, env->solveButtonTexture, NULL, &env->buttonsRect[1]);
+  SDL_RenderCopy(ren, env->quitButtonTexture, NULL, &env->buttonsRect[2]);
+  SDL_RenderCopy(ren, env->undoButtonTexture, NULL, &env->buttonsRect[3]);
+  SDL_RenderCopy(ren, env->redoButtonTexture, NULL, &env->buttonsRect[4]);
+  SDL_RenderCopy(ren, env->helpButtonTexture, NULL, &env->buttonsRect[5]);
+
+  // fill the squares !!
+
+  // SDL_Rect buttonRect = { 0, 0, 100, 100 }; // variable inutilisée
+  // for (int i = 0; i < (game_nb_cols(env->g) * game_nb_rows(env->g)); i++) {
+  //   SDL_RenderCopy(ren, texture, NULL, &env->squares[i]);
+  // }
+  // printf("rendering squares\n");
+
+  for (int j = 0; j < env->nb_cols; j++) {
+    for (int i = 0; i < env->nb_rows; i++) {
+      int k = j + i * env->nb_cols;
+      switch (game_get_square(env->g, i, j)) {
+        case S_EMPTY:
+          SDL_RenderCopy(ren, NULL, NULL, &env->squares[k]);
+          break;
+        case S_ONE:
+          SDL_RenderCopy(ren, env->white, NULL, &env->squares[k]);
+          break;
+        case S_IMMUTABLE_ONE:
+          SDL_RenderCopy(ren, env->immutable_white, NULL, &env->squares[k]);
+          break;
+        case S_ZERO:
+          SDL_RenderCopy(ren, env->black, NULL, &env->squares[k]);
+          break;
+        case S_IMMUTABLE_ZERO:
+          SDL_RenderCopy(ren, env->immutable_black, NULL, &env->squares[k]);
+          break;
+      }
+    }
+  }
+
+  // end
 
   SDL_RenderPresent(ren);
 }
