@@ -37,9 +37,16 @@ add_executable(game_sdl game_sdl.c model.c)
 target_link_libraries(game_sdl ${SDL2_ALL_LIBS} m)
 
 ## copy useful data files in build dir
-foreach(file ${assets})
-  file(COPY ${file} DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
-endforeach(file)
+set(src_dir "${CMAKE_CURRENT_SOURCE_DIR}/assets")
+set(dst_dir "${CMAKE_CURRENT_BINARY_DIR}")
+
+# Get a list of all files in the source directory
+file(GLOB assets_files "${src_dir}/*.png")
+
+# Copy each file to the destination directory
+foreach(file ${assets_files})
+    file(COPY "${file}" DESTINATION "${dst_dir}")
+endforeach()
 
 # *********** tests Executables ***********
 
