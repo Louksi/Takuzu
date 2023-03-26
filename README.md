@@ -55,6 +55,21 @@ this V2 adds a lot of features to the existing like :
 - The ability to make the grid wrap around it-self (in a torus fashion)
 - The ability to take in account the rule stating that each and every lines and columns must be different from one-another
 
+##### SAVES SUPPORT : 
+
+- The ability to save your game in a file
+- The ability to load a specific game form a previous save file
+
+##### SOLVER :
+
+- The ability to solve the games using a custom made solver with two option :
+    - Compute the number of available solution for a given game
+    - solve a given game and either display the result in the terminal or save it in a file
+
+##### GUI :
+
+the version 2 also implements a GUI which make the game a lot more fun to play !
+
 ## HOW TO USE IT
 ---
 
@@ -84,7 +99,17 @@ to do so, execture the file game_text like so:
 
 ``$./game_text``
 
-you should have full access to the game, ENJOY~ !!
+you should have full access to the textual mode of the game, ENJOY~ !!
+
+otherwise, you can also open the GUI, like so:
+
+``$./game_sdl``
+
+you should have full access to the graphic interface for the game, ENJOY~ !!
+
+### we also included a super cool functionality for you to solve your takuzu games !
+
+all you have to do is to execute 
 
 ## TESTING:
 ---
