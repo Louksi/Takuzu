@@ -77,7 +77,7 @@ the version 2 also implements a GUI which make the game a lot more fun to play !
 
 First, clone the project and switch on the version your heart desires ( V1 or V2 ) by using the following command:
 
-```$ git switch V1```
+```$ git switch [V1/V2]```
 
 once that's done, you're ready for step 2 :
 
