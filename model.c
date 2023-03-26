@@ -36,7 +36,7 @@ struct Env_t {
   SDL_Texture* helpButtonTexture;
   // arrays //
   SDL_Rect* buttonsRect;
-  SDL_Rect* squares;
+  SDL_Rect** squares;
   // grid info //
   int originX, originY;
   int x, y;
@@ -59,10 +59,10 @@ void squares(SDL_Renderer* ren, Env* env, int height, int width, int spacing, in
   for (int i = 0; i < env->nb_rows; i++) {
     for (int j = 0; j < env->nb_cols; j++) {
       int x, y;
-      x = OriginX + i * spacing + GridThickness;
-      y = OriginY + j * spacing + GridThickness;
+      x = OriginX + j * spacing + GridThickness;
+      y = OriginY + i * spacing + GridThickness;
       SDL_Rect buttonRect3 = { x, y, spacing - GridThickness, spacing - GridThickness };
-      env->squares[i + j * env->nb_cols] = buttonRect3;
+      env->squares[i][j] = buttonRect3;
     }
   }
 }
@@ -105,7 +105,7 @@ void drawTitle(SDL_Renderer* ren, Env* env, int h, int w, int spacing, int GridT
 
   SDL_QueryTexture(env->title, NULL, NULL, &titleWidth, &titleHeight);
 
-  env->deltaTime += 0.2; 
+  env->deltaTime += 0.2;
   env->deltaTime = fmod(env->deltaTime, 2 * PI);
 
   titleHeight = titleHeight / 5;
@@ -152,30 +152,35 @@ Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[])
   }
 
   // init array storing squares
-  env->squares = (SDL_Rect*)malloc(game_nb_cols(env->g) * game_nb_rows(env->g) * sizeof(SDL_Rect));
+  env->squares = (SDL_Rect**)malloc(game_nb_rows(env->g) * sizeof(SDL_Rect*));
+  // to do : check pointer
+  for (int i = 0; i < game_nb_rows(env->g); i++) {
+    env->squares[i] = (SDL_Rect*)malloc(game_nb_cols(env->g) * sizeof(SDL_Rect));
+    // to do : check pointer
+  }
 
   // init game state textures
-  SDL_Surface* whiteSquare = IMG_Load("squareWhite.png");
-  SDL_Surface* whiteImmutSquare = IMG_Load("squareImmutWhite.png");
-  SDL_Surface* blackSquare = IMG_Load("squareBlack.png");
-  SDL_Surface* blackImmutSquare = IMG_Load("squareImmutBlack.png");
+  SDL_Surface* blackSquare = IMG_Load("black.png");
+  SDL_Surface* immutableBlackSquare = IMG_Load("immutableBlack.png");
+  SDL_Surface* whiteSquare = IMG_Load("white.png");
+  SDL_Surface* immutableWhiteSquare = IMG_Load("immutableWhite.png");
 
-  if (!whiteSquare || !whiteImmutSquare || !blackSquare || !blackImmutSquare) {
+  if (!whiteSquare || !immutableWhiteSquare || !blackSquare || !immutableBlackSquare) {
     printf("Erreur de chargement de l'image ici : %s", SDL_GetError());
     return env;
   }
 
   // load game states in environment variables
   env->white = SDL_CreateTextureFromSurface(ren, whiteSquare);
-  env->immutable_white = SDL_CreateTextureFromSurface(ren, whiteImmutSquare);
+  env->immutable_white = SDL_CreateTextureFromSurface(ren, immutableWhiteSquare);
   env->black = SDL_CreateTextureFromSurface(ren, blackSquare);
-  env->immutable_black = SDL_CreateTextureFromSurface(ren, blackImmutSquare);
+  env->immutable_black = SDL_CreateTextureFromSurface(ren, immutableBlackSquare);
 
   // free game state surfaces
   SDL_FreeSurface(whiteSquare);
-  SDL_FreeSurface(whiteImmutSquare);
+  SDL_FreeSurface(immutableWhiteSquare);
   SDL_FreeSurface(blackSquare);
-  SDL_FreeSurface(blackImmutSquare);
+  SDL_FreeSurface(immutableBlackSquare);
 
   // init button textures
   SDL_Surface* restartButton = IMG_Load("restartButton.png");
@@ -283,45 +288,45 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
   SDL_RenderCopy(ren, env->redoButtonTexture, NULL, &env->buttonsRect[4]);
   SDL_RenderCopy(ren, env->helpButtonTexture, NULL, &env->buttonsRect[5]);
 
-  // fill the squares !!
-
-  // SDL_Rect buttonRect = { 0, 0, 100, 100 }; // variable inutilisée
-  // for (int i = 0; i < (game_nb_cols(env->g) * game_nb_rows(env->g)); i++) {
-  //   SDL_RenderCopy(ren, texture, NULL, &env->squares[i]);
-  // }
-  // printf("rendering squares\n");
-
   for (int j = 0; j < env->nb_cols; j++) {
     for (int i = 0; i < env->nb_rows; i++) {
-      int k = j + i * env->nb_cols;
       switch (game_get_square(env->g, i, j)) {
         case S_EMPTY:
-          SDL_RenderCopy(ren, NULL, NULL, &env->squares[k]);
+          SDL_RenderCopy(ren, NULL, NULL, &env->squares[i][j]);
           break;
         case S_ONE:
-          SDL_RenderCopy(ren, env->white, NULL, &env->squares[k]);
+          SDL_RenderCopy(ren, env->white, NULL, &env->squares[i][j]);
           break;
         case S_IMMUTABLE_ONE:
-          SDL_RenderCopy(ren, env->immutable_white, NULL, &env->squares[k]);
+          SDL_RenderCopy(ren, env->immutable_white, NULL, &env->squares[i][j]);
           break;
         case S_ZERO:
-          SDL_RenderCopy(ren, env->black, NULL, &env->squares[k]);
+          SDL_RenderCopy(ren, env->black, NULL, &env->squares[i][j]);
           break;
         case S_IMMUTABLE_ZERO:
-          SDL_RenderCopy(ren, env->immutable_black, NULL, &env->squares[k]);
+          SDL_RenderCopy(ren, env->immutable_black, NULL, &env->squares[i][j]);
           break;
       }
     }
   }
 
-  // end
+  /*for (int i = 0; i < game_nb_rows(env->g); i++) {
+    for (int j = 0; j < game_nb_cols(env->g); j++) {
+      square s = game_get_square(env->g, i, j);
+      if (s == S_EMPTY) SDL_RenderCopy(ren, NULL, NULL, &env->squares[i][j]);
+      if (s == S_ZERO) SDL_RenderCopy(ren, blackSquareTexture, NULL, &env->squares[i][j]);
+      if (s == S_ONE) SDL_RenderCopy(ren, whiteSquareTexture, NULL, &env->squares[i][j]);
+      if (s == S_IMMUTABLE_ZERO) SDL_RenderCopy(ren, immutableBlackSquareTexture, NULL, &env->squares[i][j]);
+      if (s == S_IMMUTABLE_ONE) SDL_RenderCopy(ren, immutableWhiteSquareTexture, NULL, &env->squares[i][j]);
+    }
+  }*/
 
   SDL_RenderPresent(ren);
 }
 
 /* **************************************************************** */
 
-// helper process: IS_INSIDE
+// helper process: IS_INSIDE ; i think we don't use it so we can delete it maybe
 bool is_inside(int x, int y, int bound_left, int bound_right, int bound_up, int bound_down)
 {
   return ((x <= bound_right && x >= bound_left) && (y <= bound_up && y >= bound_down));
@@ -374,9 +379,7 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
 
   // mouse events //
   // on prend que les clics du left button ici //
-  // il me faut des coordonnées pour les box des boutons et des cases (omg comment on va faire ça si la grille est muable en fx
-  // des hauteurs largeurs !!!) donc ça sera du decoy pour le moment j'ai créé une fonction 'is_inside' qui prend x, y et les 4
-  // boundaries
+
   else if (e->type == SDL_MOUSEBUTTONDOWN && e->button.button == SDL_BUTTON_LEFT) {
     for (int i = 0; i < 6; i++) {
       int mouseX = e->button.x;
@@ -415,70 +418,55 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
         }
       }
     }
-  }
 
-  /*
-        else if (is_inside(e->button.x, e->button.y, decoyGridX1, decoyGridX2, decoyGridY1, decoyGridY2)){
-          // bon les problèmes arrivent ici:
-          // si on est dans la grille, on veut pouvoir ajouter la texture au bon endroit,
-          // on veut que si on clique à n'importe quel endroit de la grille, on puisse ajouter le square correspondant au clic
-     (clic 1 = white, clic 2 = black, clic 3 = empty)
-          // à la bonne place (genre si on clique pas au milieu de la case, que ça mette quand même le carré correct et au bon
-     endroit)
-
-          // changement des textures en fx du clic
-          // bon soit je récup la valeur actuelle de la texture qui est posée au carré qu'on veut changer, et en fonction, je
-     lui dis d'afficher celle que je veux ensuite
-          // c'est faisable mais je sais pas comment récup le carré précédent (et mettre le prochain non plus accessoirement)
-          // donc pour l'instant je vais juste faire en sorte que chaque carré ait un nb de clics différents
-
-          if (e->button.clicks == 1){   // un seul clic sur left button
+    int mouseX = e->button.x;
+    int mouseY = e->button.y;
+    for (int i = 0; i < env->nb_rows; i++) {
+      for (int j = 0; j < env->nb_cols; j++) {
+        if (mouseX >= env->squares[i][j].x && mouseX < env->squares[i][j].x + env->squares[i][j].w &&
+            mouseY >= env->squares[i][j].y && mouseY < env->squares[i][j].y + env->squares[i][j].h) {
+          if (e->button.clicks == 1) {  // un seul clic sur left button
             // là le souci si on play sur un immutable ça abort... again faut que je capte comment récup le i,j
-            // bon on imagine qu'on a les cases i, j
-            if (game_is_immutable(e->g, decoyCaseI, decoyCaseJ)){
-              // displays can't play on immutable
-            }
-            else{
-              // displays playing a White
-              game_play_move(e->g, decoyCaseI, decoyCaseJ, S_ONE);
-            }
-          }
-          else if (e->button.clicks == 2){   // deux clics sur left button
-            if (game_is_immutable(e->g, decoyCaseI, decoyCaseJ)){
-              // displays can't play on immutable
-            }
-            else{
-              // displays playing a Black
-              game_play_move(e->g, decoyCaseI, decoyCaseJ, S_ZERO);
-            }
-          }
-          else if (e->button.clicks == 3){   // trois clics sur left button
-            if (game_is_immutable(e->g, decoyCaseI, decoyCaseJ)){
-              // displays can't play on immutable
-            }
-            else{
-              // displays playing an Empty
-              game_play_move(e->g, decoyCaseI, decoyCaseJ, S_EMPTY);
-            }
-          }
 
-          // check les erreurs
-          if (game_has_error(e->g, decoyCaseI, decoyCaseJ) == ERROR_CODE){
-            // un seul square pour montrer l'erreur pour le moment
-            // display error at square i, j
+            if (game_is_immutable(env->g, i, j)) {
+              // displays can't play on immutable
+              printf("hi\n");
+            }
+            else {
+              if (game_get_square(env->g, i, j) == S_EMPTY) {
+                game_play_move(env->g, i, j, S_ZERO);
+                return false;
+              }
+              if (game_get_square(env->g, i, j) == S_ZERO) {
+                game_play_move(env->g, i, j, S_ONE);
+                return false;
+              }
+              if (game_get_square(env->g, i, j) == S_ONE) {
+                game_play_move(env->g, i, j, S_EMPTY);
+                return false;
+              }
+            }
           }
-
-          // check si le jeu est fini
-          if (game_is_over(e->g)){
-            // display 'congratulation'
-            // freeze le game
-            // NE PAS SUPPR LE GAME?
-          }
-
         }
       }
-  */
-  //}
+    }
+  }
+  // à voir où on met ça
+  /*
+   // check les erreurs
+   if (game_has_error(e->g, decoyCaseI, decoyCaseJ) == ERROR_CODE){
+     // un seul square pour montrer l'erreur pour le moment
+     // display error at square i, j
+   }
+
+   // check si le jeu est fini
+   if (game_is_over(e->g)){
+     // display 'congratulation'
+     // freeze le game
+     // NE PAS SUPPR LE GAME?
+   }
+   */
+
   return false; /* don't quit */
 }
 
