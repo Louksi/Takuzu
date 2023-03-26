@@ -28,12 +28,7 @@ struct Env_t {
   SDL_Texture* immutable_black;
   // button textures //
   SDL_Texture* title;
-  SDL_Texture* restartButtonTexture;
-  SDL_Texture* solveButtonTexture;
-  SDL_Texture* quitButtonTexture;
-  SDL_Texture* undoButtonTexture;
-  SDL_Texture* redoButtonTexture;
-  SDL_Texture* helpButtonTexture;
+  SDL_Texture** buttonTexture;
   // arrays //
   SDL_Rect* buttonsRect;
   SDL_Rect** squares;
@@ -196,13 +191,15 @@ Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[])
     return env;
   }
 
+  env->buttonTexture = (SDL_Texture**)malloc(6 * sizeof(SDL_Texture*));
+
   // loads buttons in environment variables
-  env->restartButtonTexture = SDL_CreateTextureFromSurface(ren, restartButton);
-  env->solveButtonTexture = SDL_CreateTextureFromSurface(ren, solveButton);
-  env->quitButtonTexture = SDL_CreateTextureFromSurface(ren, quitButton);
-  env->undoButtonTexture = SDL_CreateTextureFromSurface(ren, undoButton);
-  env->redoButtonTexture = SDL_CreateTextureFromSurface(ren, redoButton);
-  env->helpButtonTexture = SDL_CreateTextureFromSurface(ren, helpButton);
+  env->buttonTexture[0] = SDL_CreateTextureFromSurface(ren, restartButton);
+  env->buttonTexture[1] = SDL_CreateTextureFromSurface(ren, solveButton);
+  env->buttonTexture[2] = SDL_CreateTextureFromSurface(ren, quitButton);
+  env->buttonTexture[3] = SDL_CreateTextureFromSurface(ren, undoButton);
+  env->buttonTexture[4] = SDL_CreateTextureFromSurface(ren, redoButton);
+  env->buttonTexture[5] = SDL_CreateTextureFromSurface(ren, helpButton);
 
   // free button surfaces
   SDL_FreeSurface(restartButton);
@@ -213,6 +210,37 @@ Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[])
   SDL_FreeSurface(helpButton);
 
   return env;
+}
+
+void displaySquares(SDL_Renderer* ren, Env* env)
+{
+  for (int j = 0; j < env->nb_cols; j++) {
+    for (int i = 0; i < env->nb_rows; i++) {
+      switch (game_get_square(env->g, i, j)) {
+        case S_EMPTY:
+          SDL_RenderCopy(ren, NULL, NULL, &env->squares[i][j]);
+          break;
+        case S_ONE:
+          SDL_RenderCopy(ren, env->white, NULL, &env->squares[i][j]);
+          break;
+        case S_IMMUTABLE_ONE:
+          SDL_RenderCopy(ren, env->immutable_white, NULL, &env->squares[i][j]);
+          break;
+        case S_ZERO:
+          SDL_RenderCopy(ren, env->black, NULL, &env->squares[i][j]);
+          break;
+        case S_IMMUTABLE_ZERO:
+          SDL_RenderCopy(ren, env->immutable_black, NULL, &env->squares[i][j]);
+          break;
+      }
+      if (game_has_error(env->g, i, j)) {
+        SDL_Surface* error = IMG_Load("error.png");
+        SDL_Texture* errorTexture = SDL_CreateTextureFromSurface(ren, error);
+        SDL_FreeSurface(error);
+        SDL_RenderCopy(ren, errorTexture, NULL, &env->squares[i][j]);
+      }
+    }
+  }
 }
 
 /* **************************************************************** */
@@ -281,34 +309,14 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
   /// fin du bloc à bouger ///
 
   // printf("rendering buttons\n");
-  SDL_RenderCopy(ren, env->restartButtonTexture, NULL, &env->buttonsRect[0]);
-  SDL_RenderCopy(ren, env->solveButtonTexture, NULL, &env->buttonsRect[1]);
-  SDL_RenderCopy(ren, env->quitButtonTexture, NULL, &env->buttonsRect[2]);
-  SDL_RenderCopy(ren, env->undoButtonTexture, NULL, &env->buttonsRect[3]);
-  SDL_RenderCopy(ren, env->redoButtonTexture, NULL, &env->buttonsRect[4]);
-  SDL_RenderCopy(ren, env->helpButtonTexture, NULL, &env->buttonsRect[5]);
+  SDL_RenderCopy(ren, env->buttonTexture[0], NULL, &env->buttonsRect[0]);
+  SDL_RenderCopy(ren, env->buttonTexture[1], NULL, &env->buttonsRect[1]);
+  SDL_RenderCopy(ren, env->buttonTexture[2], NULL, &env->buttonsRect[2]);
+  SDL_RenderCopy(ren, env->buttonTexture[3], NULL, &env->buttonsRect[3]);
+  SDL_RenderCopy(ren, env->buttonTexture[4], NULL, &env->buttonsRect[4]);
+  SDL_RenderCopy(ren, env->buttonTexture[5], NULL, &env->buttonsRect[5]);
 
-  for (int j = 0; j < env->nb_cols; j++) {
-    for (int i = 0; i < env->nb_rows; i++) {
-      switch (game_get_square(env->g, i, j)) {
-        case S_EMPTY:
-          SDL_RenderCopy(ren, NULL, NULL, &env->squares[i][j]);
-          break;
-        case S_ONE:
-          SDL_RenderCopy(ren, env->white, NULL, &env->squares[i][j]);
-          break;
-        case S_IMMUTABLE_ONE:
-          SDL_RenderCopy(ren, env->immutable_white, NULL, &env->squares[i][j]);
-          break;
-        case S_ZERO:
-          SDL_RenderCopy(ren, env->black, NULL, &env->squares[i][j]);
-          break;
-        case S_IMMUTABLE_ZERO:
-          SDL_RenderCopy(ren, env->immutable_black, NULL, &env->squares[i][j]);
-          break;
-      }
-    }
-  }
+  displaySquares(ren, env);
 
   /*for (int i = 0; i < game_nb_rows(env->g); i++) {
     for (int j = 0; j < game_nb_cols(env->g); j++) {
@@ -400,7 +408,7 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
           // create a function that tells 'shame' and blocks the current game (can't place nor change anything)
           // wait some time then quits
           // clean??
-          // return true;
+          return true;
         }
         else if (i == 3) {
           printf("undo!\n");
