@@ -37,9 +37,9 @@ add_executable(game_sdl game_sdl.c model.c)
 target_link_libraries(game_sdl ${SDL2_ALL_LIBS} m)
 
 ## copy useful data files in build dir
-##foreach(file "background.png" "bomb.png" "mario.png" "arial.ttf") #this will need to be changed quick, as we do not want/have those textures nor fonts for the moment
-##  file(COPY ${file} DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
-##endforeach(file)
+foreach(file ${assets})
+  file(COPY ${file} DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
+endforeach(file)
 
 # *********** tests Executables ***********
 
