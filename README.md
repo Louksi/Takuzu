@@ -111,6 +111,12 @@ otherwise, you can also open the GUI, like so:
 
 ``$./game_sdl``
 
+this will create a new instance of the default game
+
+if you want to play a custom game, you can alway specify it like so :
+
+``$./game_sdl [path to the game save file]``
+
 you should have full access to the graphic interface for the game, ENJOY~ !!
 
 ## TESTING:
