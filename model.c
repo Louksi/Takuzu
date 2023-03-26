@@ -256,8 +256,7 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
 
   // init the color of the background
   SDL_SetRenderDrawColor(ren, 253, 217, 189, 255);
-  SDL_RenderClear(ren);
-
+  SDL_RenderClear(ren);;
   // init the grid
   // we should define somewhere the size of the grid max that we want so that it does not take all the screen
 
@@ -378,6 +377,7 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
         break;
 
       case SDLK_s:
+        printf("saving...\n");
         // je sais pas si on la fait mais même merde
         // displays saving...
         game_save(env->g, "takuzu_game_save.txt");
