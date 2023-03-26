@@ -99,6 +99,12 @@ to do so, execture the file game_text like so:
 
 ``$./game_text``
 
+this will create a new instance of the default game
+
+if you want to play a custom game, you can alway specify it like so :
+
+``$./game_text [path to the game save file]``
+
 you should have full access to the textual mode of the game, ENJOY~ !!
 
 otherwise, you can also open the GUI, like so:
@@ -106,10 +112,6 @@ otherwise, you can also open the GUI, like so:
 ``$./game_sdl``
 
 you should have full access to the graphic interface for the game, ENJOY~ !!
-
-### we also included a super cool functionality for you to solve your takuzu games !
-
-all you have to do is to execute 
 
 ## TESTING:
 ---
