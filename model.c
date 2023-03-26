@@ -105,7 +105,7 @@ void drawTitle(SDL_Renderer* ren, Env* env, int h, int w, int spacing, int GridT
 
   SDL_QueryTexture(env->title, NULL, NULL, &titleWidth, &titleHeight);
 
-  env->deltaTime = c_lerp(env->deltaTime, PI, 0.1);
+  env->deltaTime += 0.2; 
   env->deltaTime = fmod(env->deltaTime, 2 * PI);
 
   titleHeight = titleHeight / 5;
@@ -498,7 +498,6 @@ void clean(SDL_Window* win, SDL_Renderer* ren, Env* env)
 
   game_delete(env->g);
 
-  free(env->buttonsRect);
   free(env->buttonsRect);
 
   free(env);
