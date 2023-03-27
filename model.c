@@ -16,10 +16,15 @@
 
 #define PI 3.14159265358979323846
 
+#define FONT "BukhariScript.ttf"
+#define FONTSIZE 20
+
 /* **************************************************************** */
 
 struct Env_t {
   /* PUT YOUR VARIABLES HERE */
+  // text displayed //
+  SDL_Texture* text;
   // game textures //
   SDL_Texture* background;
   SDL_Texture* white;
@@ -107,10 +112,20 @@ void drawTitle(SDL_Renderer* ren, Env* env, int h, int w, int spacing, int GridT
   titleWidth = titleWidth / 5;
 
   int xOffset = titleWidth / 2;
-  int yOffset = titleHeight / 2 + 20 + (sin(env->deltaTime) * 5);
+  int yOffset = titleHeight / 2 + 30 + (sin(env->deltaTime) * 5);
 
   SDL_Rect titlePlacement = { w / 2 - xOffset, h / 2 - ((env->nb_rows / 2 + 1) * spacing + yOffset), titleWidth, titleHeight };
   SDL_RenderCopy(ren, env->title, NULL, &titlePlacement);
+}
+
+void drawText(SDL_Renderer* ren, Env* env, int h, int w, int spacing)
+{
+  int textWidth;
+  int textHeight;
+  SDL_QueryTexture(env->text, NULL, NULL, &textWidth, &textHeight);
+  SDL_Rect displayPlacement = { (w / 2 - textWidth / 2), (h / 2 - textHeight / 2 + ((env->nb_rows / 2 + 1) * spacing)),
+                                textWidth, textHeight };
+  SDL_RenderCopy(ren, env->text, NULL, &displayPlacement);
 }
 
 Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[])
@@ -141,9 +156,9 @@ Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[])
     env->nb_rows = game_nb_rows(env->g);
   }
   else {
-    env->g = game_default();
-    env->nb_cols = 6;  // game_nb_cols(env->g);
-    env->nb_rows = 6;  // game_nb_rows(env->g);
+    env->g = game_new_empty_ext(10, 10, false, false);
+    env->nb_cols = game_nb_cols(env->g);  // game_nb_cols(env->g);
+    env->nb_rows = game_nb_rows(env->g);  // game_nb_rows(env->g);
   }
 
   // init array storing squares
@@ -209,6 +224,20 @@ Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[])
   SDL_FreeSurface(redoButton);
   SDL_FreeSurface(helpButton);
 
+  // init text texture using Arial font
+  SDL_Color color = { 0xEF, 0x63, 0x51, 0xFF };  // blue color in RGBA
+  TTF_Font* font = TTF_OpenFont(FONT, FONTSIZE);
+  if (!font) {
+    printf("erreur de chargement de la police TTF_OpenFont: %s\n", FONT);
+    return env;
+  }
+  TTF_SetFontStyle(font, TTF_STYLE_NORMAL);  // TTF_STYLE_ITALIC | TTF_STYLE_NORMAL | TTF_STYLE_BOLD
+  SDL_Surface* textSurface =
+      TTF_RenderText_Blended(font, "Good morning World !", color);  // blended rendering for ultra nice text
+  env->text = SDL_CreateTextureFromSurface(ren, textSurface);
+  SDL_FreeSurface(textSurface);
+  TTF_CloseFont(font);
+
   return env;
 }
 
@@ -256,7 +285,8 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
 
   // init the color of the background
   SDL_SetRenderDrawColor(ren, 253, 217, 189, 255);
-  SDL_RenderClear(ren);;
+  SDL_RenderClear(ren);
+  ;
   // init the grid
   // we should define somewhere the size of the grid max that we want so that it does not take all the screen
 
@@ -328,6 +358,9 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
     }
   }*/
 
+  // render text texture
+  drawText(ren, env, h, w, spacing);
+
   SDL_RenderPresent(ren);
 }
 
@@ -337,6 +370,45 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
 bool is_inside(int x, int y, int bound_left, int bound_right, int bound_up, int bound_down)
 {
   return ((x <= bound_right && x >= bound_left) && (y <= bound_up && y >= bound_down));
+}
+
+// helper process: DISPLAY
+/*
+// DANS INIT
+
+  // init text texture using Arial font
+  SDL_Color color = {0, 0, 255, 255}; // blue color in RGBA
+  TTF_Font* font = TTF_OpenFont(FONT, FONTSIZE);
+  if (!font) ERROR("TTF_OpenFont: %s\n", FONT);
+  TTF_SetFontStyle(font, TTF_STYLE_BOLD);                                   // TTF_STYLE_ITALIC | TTF_STYLE_NORMAL
+  SDL_Surface* surf = TTF_RenderText_Blended(font, "Hello World!", color);  // blended rendering for ultra nice text
+  env->text = SDL_CreateTextureFromSurface(ren, surf);
+  SDL_FreeSurface(surf);
+  TTF_CloseFont(font);
+
+// DANS RENDER
+
+  // render text texture
+  SDL_Rect rect;
+  SDL_QueryTexture(env->text, NULL, NULL, &rect.w, &rect.h);
+  rect.x = w / 2 - rect.w / 2;
+  rect.y = h / 2 - rect.h / 2;
+  SDL_RenderCopy(ren, env->text, NULL, &rect);
+
+*/
+void display(SDL_Renderer* ren, Env* env, char* toDisplay)
+{
+  SDL_Color color = { 0xEF, 0x63, 0x51, 0xFF };  // blue color in RGBA
+  TTF_Font* font = TTF_OpenFont(FONT, FONTSIZE);
+  if (!font) {
+    printf("erreur de chargement de la police TTF_OpenFont: %s\n", FONT);
+    return;
+  }
+  TTF_SetFontStyle(font, TTF_STYLE_NORMAL);
+  SDL_Surface* newTextSurface = TTF_RenderText_Blended(font, toDisplay, color);  // blended rendering for ultra nice text
+  env->text = SDL_CreateTextureFromSurface(ren, newTextSurface);
+  SDL_FreeSurface(newTextSurface);
+  TTF_CloseFont(font);
 }
 
 bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
@@ -354,25 +426,30 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
     switch (e->key.keysym.sym) {
       case SDLK_q:
         printf("Q was pressed\n");
+        display(ren, env, "You quitting? what a shame !");
         // create a function that tells 'shame' and blocks the current game (can't place nor change anything)
         // wait some time then quits
         return true;
       case SDLK_h:
         printf("H was pressed\n");
+        display(ren, env, "Pop-up opened to let you know the rules.");
         // create a function that displays the help message
         break;
 
       case SDLK_r:
         // displays we are restarting the game
+        display(ren, env, "We are now restarting the game");
         game_restart(env->g);
         break;
       case SDLK_z:
         // displays undo
+        display(ren, env, "undo");
         game_undo(env->g);
         break;
 
       case SDLK_y:
         // displays redo
+        display(ren, env, "redo");
         game_redo(env->g);
         break;
 
@@ -380,6 +457,7 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
         printf("saving...\n");
         // je sais pas si on la fait mais même merde
         // displays saving...
+        display(ren, env, "Saving . . .");
         game_save(env->g, "takuzu_game_save.txt");
         break;
     }
@@ -396,16 +474,19 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
           mouseY >= env->buttonsRect[i].y && mouseY < env->buttonsRect[i].y + env->buttonsRect[i].h) {
         if (i == 0) {
           printf("restart!\n");
+          display(ren, env, "We are now restarting the game");
           game_restart(env->g);
         }
         else if (i == 1) {
           printf("solve!\n");
           // displays solution (if no solution, the game is unchanged)
+          display(ren, env, "Here is the solution !");
           game_solve(env->g);
         }
         else if (i == 2) {
           printf("quit!\n");
           // create a function that tells 'shame' and blocks the current game (can't place nor change anything)
+          display(ren, env, "You quitting? what a shame !");
           // wait some time then quits
           // clean??
           return true;
@@ -413,15 +494,18 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
         else if (i == 3) {
           printf("undo!\n");
           // displays undo
+          display(ren, env, "undo");
           game_undo(env->g);
         }
         else if (i == 4) {
           printf("redo!\n");
           // displays redo
+          display(ren, env, "redo");
           game_redo(env->g);
         }
         else if (i == 5) {
           printf("help!\n");
+          display(ren, env, "Pop-up opened to let you know the rules.");
           // create a function that displays the help message
         }
       }
@@ -438,18 +522,22 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
 
             if (game_is_immutable(env->g, i, j)) {
               // displays can't play on immutable
+              display(ren, env, "Can't play on immutable square. Press 'help' button or H-key to show the helper.");
               printf("hi\n");
             }
             else {
               if (game_get_square(env->g, i, j) == S_EMPTY) {
+                display(ren, env, "Playing a white square.");
                 game_play_move(env->g, i, j, S_ZERO);
                 return false;
               }
               if (game_get_square(env->g, i, j) == S_ZERO) {
+                display(ren, env, "Playing a black square.");
                 game_play_move(env->g, i, j, S_ONE);
                 return false;
               }
               if (game_get_square(env->g, i, j) == S_ONE) {
+                display(ren, env, "Playing an empty square.");
                 game_play_move(env->g, i, j, S_EMPTY);
                 return false;
               }
@@ -489,6 +577,8 @@ void clean(SDL_Window* win, SDL_Renderer* ren, Env* env)
   SDL_DestroyTexture(env->black);
   SDL_DestroyTexture(env->immutable_white);
   SDL_DestroyTexture(env->immutable_black);
+
+  SDL_DestroyTexture(env->text);
 
   // tous les SDL_FreeSurface() sont dans render
 
