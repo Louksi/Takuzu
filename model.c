@@ -233,7 +233,7 @@ Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[])
   }
   TTF_SetFontStyle(font, TTF_STYLE_NORMAL);  // TTF_STYLE_ITALIC | TTF_STYLE_NORMAL | TTF_STYLE_BOLD
   SDL_Surface* textSurface =
-      TTF_RenderText_Blended(font, "Good morning World !", color);  // blended rendering for ultra nice text
+      TTF_RenderText_Blended_Wrapped(font, "Good morning World !", color, 600);  // blended rendering for ultra nice text
   env->text = SDL_CreateTextureFromSurface(ren, textSurface);
   SDL_FreeSurface(textSurface);
   TTF_CloseFont(font);
@@ -405,7 +405,8 @@ void display(SDL_Renderer* ren, Env* env, char* toDisplay)
     return;
   }
   TTF_SetFontStyle(font, TTF_STYLE_NORMAL);
-  SDL_Surface* newTextSurface = TTF_RenderText_Blended(font, toDisplay, color);  // blended rendering for ultra nice text
+  SDL_Surface* newTextSurface =
+      TTF_RenderText_Blended_Wrapped(font, toDisplay, color, 600);  // blended rendering for ultra nice text
   env->text = SDL_CreateTextureFromSurface(ren, newTextSurface);
   SDL_FreeSurface(newTextSurface);
   TTF_CloseFont(font);
@@ -425,20 +426,18 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
   else if (e->type == SDL_KEYUP) {
     switch (e->key.keysym.sym) {
       case SDLK_q:
-        printf("Q was pressed\n");
         display(ren, env, "You quitting? what a shame !");
         // create a function that tells 'shame' and blocks the current game (can't place nor change anything)
         // wait some time then quits
         return true;
       case SDLK_h:
-        printf("H was pressed\n");
-        display(ren, env, "Pop-up opened to let you know the rules.");
+        display(ren, env, "Pop-up opened to let you know the rules ");
         // create a function that displays the help message
         break;
 
       case SDLK_r:
         // displays we are restarting the game
-        display(ren, env, "We are now restarting the game");
+        display(ren, env, "We are now restarting the game ");
         game_restart(env->g);
         break;
       case SDLK_z:
@@ -454,10 +453,9 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
         break;
 
       case SDLK_s:
-        printf("saving...\n");
         // je sais pas si on la fait mais même merde
         // displays saving...
-        display(ren, env, "Saving . . .");
+        display(ren, env, "Saving . . .  You will find the save in the build folder");
         game_save(env->g, "takuzu_game_save.txt");
         break;
     }
@@ -473,18 +471,15 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
       if (mouseX >= env->buttonsRect[i].x && mouseX < env->buttonsRect[i].x + env->buttonsRect[i].w &&
           mouseY >= env->buttonsRect[i].y && mouseY < env->buttonsRect[i].y + env->buttonsRect[i].h) {
         if (i == 0) {
-          printf("restart!\n");
           display(ren, env, "We are now restarting the game");
           game_restart(env->g);
         }
         else if (i == 1) {
-          printf("solve!\n");
           // displays solution (if no solution, the game is unchanged)
           display(ren, env, "Here is the solution !");
           game_solve(env->g);
         }
         else if (i == 2) {
-          printf("quit!\n");
           // create a function that tells 'shame' and blocks the current game (can't place nor change anything)
           display(ren, env, "You quitting? what a shame !");
           // wait some time then quits
@@ -492,20 +487,17 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
           return true;
         }
         else if (i == 3) {
-          printf("undo!\n");
           // displays undo
           display(ren, env, "undo");
           game_undo(env->g);
         }
         else if (i == 4) {
-          printf("redo!\n");
           // displays redo
           display(ren, env, "redo");
           game_redo(env->g);
         }
         else if (i == 5) {
-          printf("help!\n");
-          display(ren, env, "Pop-up opened to let you know the rules.");
+          display(ren, env, "Pop-up opened to let you know the rules");
           // create a function that displays the help message
         }
       }
@@ -522,22 +514,21 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
 
             if (game_is_immutable(env->g, i, j)) {
               // displays can't play on immutable
-              display(ren, env, "Can't play on immutable square. Press 'help' button or H-key to show the helper.");
-              printf("hi\n");
+              display(ren, env, "Can't play on immutable square . Press 'help' button or H-key to show the helper ");
             }
             else {
               if (game_get_square(env->g, i, j) == S_EMPTY) {
-                display(ren, env, "Playing a white square.");
+                display(ren, env, "Playing a white square");
                 game_play_move(env->g, i, j, S_ZERO);
                 return false;
               }
               if (game_get_square(env->g, i, j) == S_ZERO) {
-                display(ren, env, "Playing a black square.");
+                display(ren, env, "Playing a black square");
                 game_play_move(env->g, i, j, S_ONE);
                 return false;
               }
               if (game_get_square(env->g, i, j) == S_ONE) {
-                display(ren, env, "Playing an empty square.");
+                display(ren, env, "Playing an empty square");
                 game_play_move(env->g, i, j, S_EMPTY);
                 return false;
               }
