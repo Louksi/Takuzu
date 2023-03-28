@@ -206,7 +206,8 @@ Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[])
     env->nb_rows = game_nb_rows(env->g);
   }
   else {
-    env->g = game_new_empty_ext(10, 10, false, false);
+    //env->g = game_new_empty_ext(6, 6, true, true);
+    env->g = game_default();
     env->nb_cols = game_nb_cols(env->g);
     env->nb_rows = game_nb_rows(env->g);
   }
