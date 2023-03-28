@@ -353,14 +353,20 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
   int buttonY3 = buttonY2 + buttonHeight + 25;
 
   // compute the rectangles holding the buttons and putting it in the array
-  int endGrid = env->originX + env->nb_cols * spacing;
-  env->buttonsRect[0] = { endGrid + (w - endGrid - buttonWidth) / 2, buttonY1, buttonWidth, buttonHeight };
-  env->buttonsRect[1] = { endGrid + (w - endGrid - buttonWidth) / 2, buttonY2, buttonWidth, buttonHeight };
-  env->buttonsRect[2] = { endGrid + (w - endGrid - buttonWidth) / 2, buttonY3, buttonWidth, buttonHeight };
-  env->buttonsRect[3] = { (env->originX - buttonWidth) / 2, buttonY1, buttonWidth, buttonHeight };
-  env->buttonsRect[4] = { (env->originX - buttonWidth) / 2, buttonY2, buttonWidth, buttonHeight };
-  env->buttonsRect[5] = { (env->originX - buttonWidth) / 2, buttonY3, buttonWidth, buttonHeight };
-
+  int endGrid;
+  endGrid = env->originX + env->nb_cols * spacing;
+  SDL_Rect buttonsRect1 = { endGrid + (w - endGrid - buttonWidth) / 2, buttonY1, buttonWidth, buttonHeight };
+  SDL_Rect buttonsRect2 = { endGrid + (w - endGrid - buttonWidth) / 2, buttonY2, buttonWidth, buttonHeight };
+  SDL_Rect buttonsRect3 = { endGrid + (w - endGrid - buttonWidth) / 2, buttonY3, buttonWidth, buttonHeight };
+  SDL_Rect buttonsRect4 = { (env->originX - buttonWidth) / 2, buttonY1, buttonWidth, buttonHeight };
+  SDL_Rect buttonsRect5 = { (env->originX - buttonWidth) / 2, buttonY2, buttonWidth, buttonHeight };
+  SDL_Rect buttonsRect6 = { (env->originX - buttonWidth) / 2, buttonY3, buttonWidth, buttonHeight };
+  env->buttonsRect[0] = buttonsRect1;
+  env->buttonsRect[1] = buttonsRect2;
+  env->buttonsRect[2] = buttonsRect3;
+  env->buttonsRect[3] = buttonsRect4;
+  env->buttonsRect[4] = buttonsRect5;
+  env->buttonsRect[5] = buttonsRect6;
   // free button surface
   SDL_FreeSurface(restartButton);
 
