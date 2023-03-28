@@ -3,6 +3,7 @@
 #include <SDL_ttf.h>    // required to use TTF fonts
 #include <stdbool.h>
 #include <stdio.h>
+#include <unistd.h>
 
 #include "model.h"
 
@@ -46,6 +47,9 @@ int main(int argc, char* argv[])
     SDL_RenderPresent(ren);
     SDL_Delay(DELAY);
   }
+
+  // wait some time then quits
+  sleep(2);
 
   /* clean your environment */
   clean(win, ren, env);

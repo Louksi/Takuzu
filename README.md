@@ -9,7 +9,7 @@
 
 ### This project is an implementation of the board game Takuzu :
 
-<sub> RULES : Given a grid of squares, you must fill it with zeros and ones. Some squares are initially provided as clues and are immutable. You must complete the remaining empty squares, according to the following rules.
+<sub> RULES: Given a grid of squares, you must fill it with zeros and ones. Some squares are initially provided as clues and are immutable. You must complete the remaining empty squares, according to the following rules.
 
 - Each row and column must contain the same number of zeros and ones.
 - No row or column may contain three consecutive squares of the same number.
@@ -44,31 +44,31 @@ Note that immutable squares are represented with an uppercase character.</sub>
 
 #### V1 :
 
-contains all the basis of the game, 6x6 grid and fully playable text version as described above
+Contains all the basis of the game, 6x6 grid and fully playable text version as described above.
 
 #### V2 :
 
-this V2 adds a lot of features to the existing like :
+This V2 adds a lot of features to the existing like:
 
 - The ability to chose the precise size of the grid
 - The ability to undo & redo moves
 - The ability to make the grid wrap around it-self (in a torus fashion)
 - The ability to take in account the rule stating that each and every lines and columns must be different from one-another
 
-##### SAVES SUPPORT : 
+##### SAVES SUPPORT :
 
 - The ability to save your game in a file
 - The ability to load a specific game form a previous save file
 
 ##### SOLVER :
 
-- The ability to solve the games using a custom made solver with two option :
+- The ability to solve the games using a custom made solver with two option:
     - Compute the number of available solution for a given game
-    - solve a given game and either display the result in the terminal or save it in a file
+    - Solve a given game and either display the result in the terminal or save it in a file
 
 ##### GUI :
 
-the version 2 also implements a GUI which make the game a lot more fun to play !
+The version 2 also implements a GUI which make the game a lot more fun to play!
 
 ## HOW TO USE IT
 ---
@@ -79,7 +79,7 @@ First, clone the project and switch on the version your heart desires ( V1 or V2
 
 ```$ git switch [V1/V2]```
 
-once that's done, you're ready for step 2 :
+Once that's done, you're ready for step 2:
 
 ### Step 2 : compile your version of the project
 
@@ -87,49 +87,48 @@ First, navigate to the build directory
 
 ```$ cd build```
 
-Then using cmake, compile your freshly acquired version of the project :
+Then using cmake, compile your freshly acquired version of the project:
 
 ``$ cmake .. ; make``
 
 ### Step 3 : PLAY !
 
-Now that the game is compiled and ready to use, you should go ahead and try it !
+Now that the game is compiled and ready to use, you should go ahead and try it!
 
-to do so, execture the file game_text like so:
+To do so, execture the file game_text like so:
 
 ``$./game_text``
 
-this will create a new instance of the default game
+This will create a new instance of the default game.
 
-if you want to play a custom game, you can alway specify it like so :
+If you want to play a custom game, you can alway specify it like so:
 
 ``$./game_text [path to the game save file]``
 
-you should have full access to the textual mode of the game, ENJOY~ !!
+You should have full access to the textual mode of the game, ENJOY~ !!
 
-otherwise, you can also open the GUI, like so:
-
+Otherwise, you can also open the GUI, like so:
 ``$./game_sdl``
 
-this will create a new instance of the default game
+This will create a new instance of the default game.
 
-if you want to play a custom game, you can alway specify it like so :
+If you want to play a custom game, you can alway specify it like so:
 
 ``$./game_sdl [path to the game save file]``
 
-you should have full access to the graphic interface for the game, ENJOY~ !!
+You should have full access to the graphic interface for the game, ENJOY~ !!
 
 ## TESTING:
 ---
 
 ### for those wanting to tinker a litle bit, this project comes with mutiples test unit
 
-after compilation, you'll be able exectute those tests using the following command :
+After compilation, you'll be able exectute those tests using the following command :
 
 ``$make test``
 
-this will provide you a complete feedback for all function tested, a success rate and the time spent running those tests
-please feel free to add your own tests, either in a separate file or inside one of the many files already defined :
+This will provide you a complete feedback for all function tested, a success rate and the time spent running those tests.
+Please feel free to add your own tests, either in a separate file or inside one of the many files already defined:
 
 - game_test_gtardiou.c
 - game_test_ksenichault.c
