@@ -195,8 +195,7 @@ Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[])
   PRINT("Press ESC to quit. Enjoy this SDL2 sample!\n");
   SDL_SetWindowSize(win, 960, 940);
 
-  /* get current window size */
-  // int spacing = 60; // DECOMMENTER SI ON REMET LE TABLEAU DE BOUTONS DANS INIT
+  // get current window size
   int w, h;
   SDL_GetWindowSize(win, &w, &h);
 
@@ -320,7 +319,6 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
 
   squares(ren, env, w, h, spacing, GridThickness);
 
-  /// bouger ça dans init sans que ça pose souci ///
   // init button textures
   SDL_Surface* restartButton = IMG_Load("restartButton.png");
 
@@ -338,7 +336,6 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
   SDL_Rect buttonRect1 = { endGrid + (w - endGrid - buttonWidth) / 2, buttonY1, buttonWidth, buttonHeight };
   SDL_Rect buttonRect2 = { endGrid + (w - endGrid - buttonWidth) / 2, buttonY2, buttonWidth, buttonHeight };
   SDL_Rect buttonRect3 = { endGrid + (w - endGrid - buttonWidth) / 2, buttonY3, buttonWidth, buttonHeight };
-
   SDL_Rect buttonRect4 = { (env->originX - buttonWidth) / 2, buttonY1, buttonWidth, buttonHeight };
   SDL_Rect buttonRect5 = { (env->originX - buttonWidth) / 2, buttonY2, buttonWidth, buttonHeight };
   SDL_Rect buttonRect6 = { (env->originX - buttonWidth) / 2, buttonY3, buttonWidth, buttonHeight };
@@ -356,8 +353,8 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
 
   // free button surfaces
   SDL_FreeSurface(restartButton);
-  /// fin du bloc à bouger ///
 
+  // render buttons
   SDL_RenderCopy(ren, env->buttonTexture[0], NULL, &env->buttonsRect[0]);
   SDL_RenderCopy(ren, env->buttonTexture[1], NULL, &env->buttonsRect[1]);
   SDL_RenderCopy(ren, env->buttonTexture[2], NULL, &env->buttonsRect[2]);
