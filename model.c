@@ -156,7 +156,7 @@ Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[])
     env->nb_rows = game_nb_rows(env->g);
   }
   else {
-    env->g = game_new_empty_ext(10, 10, false, false);
+    env->g = game_default();
     env->nb_cols = game_nb_cols(env->g);  // game_nb_cols(env->g);
     env->nb_rows = game_nb_rows(env->g);  // game_nb_rows(env->g);
   }
@@ -497,7 +497,7 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
           game_redo(env->g);
         }
         else if (i == 5) {
-          display(ren, env, "Pop-up opened to let you know the rules");
+          display(ren, env, "To change the state of a tile, click on it :)\n-Q : quit        -H : display help\n-R : restart    -Z : Undo\n-Y : Redo      -S : Save the game");
           // create a function that displays the help message
         }
       }
