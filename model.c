@@ -42,6 +42,7 @@ struct Env_t {
   double deltaTime;
   // game info //
   game g;
+  game initialGame;
   int nb_cols, nb_rows;
 };
 
@@ -54,10 +55,11 @@ float c_lerp(float a, float b, float t) { return a + t * (b - a); }
 void squares(SDL_Renderer* ren, Env* env, int height, int width, int spacing, int GridThickness)
 {
   int OriginX, OriginY;
-
+  // define the coordinates of the top left corner of the grid
   OriginX = (height / 2) - (env->nb_cols / 2) * spacing - GridThickness / 2;
   OriginY = (width / 2) - (env->nb_rows / 2) * spacing - GridThickness / 2;
 
+  // finds the rectangles corresponding to each case and put it in the array of rectangles (env->squares)
   for (int i = 0; i < env->nb_rows; i++) {
     for (int j = 0; j < env->nb_cols; j++) {
       int x, y;
@@ -132,6 +134,7 @@ void drawText(SDL_Renderer* ren, Env* env, int h, int w, int spacing)
 
 void displaySquares(SDL_Renderer* ren, Env* env)
 {
+  // goes through each square of the game and display it depending on its value
   for (int j = 0; j < env->nb_cols; j++) {
     for (int i = 0; i < env->nb_rows; i++) {
       switch (game_get_square(env->g, i, j)) {
@@ -139,18 +142,19 @@ void displaySquares(SDL_Renderer* ren, Env* env)
           SDL_RenderCopy(ren, NULL, NULL, &env->squares[i][j]);
           break;
         case S_ONE:
-          SDL_RenderCopy(ren, env->white, NULL, &env->squares[i][j]);
-          break;
-        case S_IMMUTABLE_ONE:
-          SDL_RenderCopy(ren, env->immutable_white, NULL, &env->squares[i][j]);
-          break;
-        case S_ZERO:
           SDL_RenderCopy(ren, env->black, NULL, &env->squares[i][j]);
           break;
-        case S_IMMUTABLE_ZERO:
+        case S_IMMUTABLE_ONE:
           SDL_RenderCopy(ren, env->immutable_black, NULL, &env->squares[i][j]);
           break;
+        case S_ZERO:
+          SDL_RenderCopy(ren, env->white, NULL, &env->squares[i][j]);
+          break;
+        case S_IMMUTABLE_ZERO:
+          SDL_RenderCopy(ren, env->immutable_white, NULL, &env->squares[i][j]);
+          break;
       }
+      // check if the square has an error, if yes then we put another texture on top ( a !)
       if (game_has_error(env->g, i, j)) {
         SDL_Surface* error = IMG_Load("error.png");
         SDL_Texture* errorTexture = SDL_CreateTextureFromSurface(ren, error);
@@ -183,8 +187,10 @@ void display(SDL_Renderer* ren, Env* env, char* toDisplay)
 
 Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[])
 {
+  // initialisation of the structure
   Env* env = malloc(sizeof(struct Env_t));
 
+  // initialisation of the title
   SDL_Surface* titleSurface = IMG_Load("takuzuLogo.png");
   env->title = SDL_CreateTextureFromSurface(ren, titleSurface);
   SDL_FreeSurface(titleSurface);
@@ -193,26 +199,29 @@ Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[])
 
   PRINT("Click on a tile to change it's value, use the side buttons to your liking\n");
   PRINT("Press ESC to quit. Enjoy this SDL2 sample!\n");
-  SDL_SetWindowSize(win, 960, 940);
 
+  // set the initial window size
+  SDL_SetWindowSize(win, 960, 940);
   // get current window size
   int w, h;
   SDL_GetWindowSize(win, &w, &h);
 
-  // init game info
-  if (argc > 1) {
+  // initialisation of the game infos
+  if (argc > 1) {  // if a file of a game is passed as an argument, we load it
     env->g = game_load(argv[1]);
     env->nb_cols = game_nb_cols(env->g);
     env->nb_rows = game_nb_rows(env->g);
   }
-  else {
-    //env->g = game_new_empty_ext(6, 6, true, true);
+  else {  // if not, we use a default game
+    // env->g = game_new_empty_ext(6, 6, true, true);
     env->g = game_default();
     env->nb_cols = game_nb_cols(env->g);
     env->nb_rows = game_nb_rows(env->g);
   }
+  // we put a copy of the game at its initial stage (to use it later when we want to solve it)
+  env->initialGame = game_copy(env->g);
 
-  // init array storing squares
+  // initialisation of the array storing the squares
   env->squares = (SDL_Rect**)malloc(game_nb_rows(env->g) * sizeof(SDL_Rect*));
   if (env->squares == NULL) {
     printf("Erreur : %s", SDL_GetError());
@@ -226,7 +235,7 @@ Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[])
     }
   }
 
-  // init game state textures
+  // initalisation of the game state textures
   SDL_Surface* blackSquare = IMG_Load("black.png");
   SDL_Surface* immutableBlackSquare = IMG_Load("immutableBlack.png");
   SDL_Surface* whiteSquare = IMG_Load("white.png");
@@ -262,6 +271,10 @@ Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[])
     return env;
   }
 
+  // initialisation of the array storing the rectangles that hold the buttons
+  env->buttonsRect = (SDL_Rect*)malloc(6 * sizeof(SDL_Rect));
+
+  // initalisation of the buttonTexture array
   env->buttonTexture = (SDL_Texture**)malloc(6 * sizeof(SDL_Texture*));
   if (env->buttonTexture == NULL) {
     printf("Erreur : %s", SDL_GetError());
@@ -284,18 +297,25 @@ Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[])
   SDL_FreeSurface(redoButton);
   SDL_FreeSurface(helpButton);
 
-  // init text texture using Arial font
+  // initialisation of the text texture using our font
   SDL_Color color = { 0xEF, 0x63, 0x51, 0xFF };
   TTF_Font* font = TTF_OpenFont(FONT, FONTSIZE);
   if (!font) {
-    printf("erreur de chargement de la police TTF_OpenFont: %s\n", FONT);
+    printf("Erreur de chargement de la police TTF_OpenFont: %s\n", FONT);
     return env;
   }
-  TTF_SetFontStyle(font, TTF_STYLE_NORMAL);  // TTF_STYLE_ITALIC | TTF_STYLE_NORMAL | TTF_STYLE_BOLD
-  SDL_Surface* textSurface = TTF_RenderText_Blended_Wrapped(font, "Good morning World !", color, 600);
+
+  // display the inital text (will be changed after)
+  TTF_Font* font2 = TTF_OpenFont("Starborn.ttf", FONTSIZE);
+  if (!font2) {
+    printf("erreur de chargement de la police TTF_OpenFont: Starborn.ttf\n");
+    return env;
+  }
+  TTF_SetFontStyle(font2, TTF_STYLE_NORMAL);  // TTF_STYLE_ITALIC | TTF_STYLE_NORMAL | TTF_STYLE_BOLD
+  SDL_Surface* textSurface = TTF_RenderText_Blended_Wrapped(font2, "^._.^= ^._.^= ^._.^= ^._.^= ", color, 600);
   env->text = SDL_CreateTextureFromSurface(ren, textSurface);
   SDL_FreeSurface(textSurface);
-  TTF_CloseFont(font);
+  TTF_CloseFont(font2);
 
   return env;
 }
@@ -310,49 +330,38 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
   int w, h;
   SDL_GetWindowSize(win, &w, &h);
 
-  // init the color of the background
+  // initialisation of the color background
   SDL_SetRenderDrawColor(ren, 253, 217, 189, 255);
   SDL_RenderClear(ren);
 
-  // init the grid
+  // initialisation of the grid
   drawGridLines(ren, env, h, w, spacing, GridThickness);
   drawTitle(ren, env, h, w, spacing, GridThickness);
 
   squares(ren, env, w, h, spacing, GridThickness);
 
-  // init button textures
+  // initialisation of button textures
   SDL_Surface* restartButton = IMG_Load("restartButton.png");
 
-  // every button has the same width and height
+  // resizing the button surfaces (every button has the same width and height)
   int buttonWidth = restartButton->w / 15;
   int buttonHeight = restartButton->h / 15;
 
+  // compute the coordinates of the buttons depending on height of the window
   int buttonY1 = (h - buttonHeight * 3 - 25 * 2) / 2;
   int buttonY2 = buttonY1 + buttonHeight + 25;
   int buttonY3 = buttonY2 + buttonHeight + 25;
 
-  // init array storing buttons
-  int endGrid;
-  endGrid = env->originX + env->nb_cols * spacing;
-  SDL_Rect buttonRect1 = { endGrid + (w - endGrid - buttonWidth) / 2, buttonY1, buttonWidth, buttonHeight };
-  SDL_Rect buttonRect2 = { endGrid + (w - endGrid - buttonWidth) / 2, buttonY2, buttonWidth, buttonHeight };
-  SDL_Rect buttonRect3 = { endGrid + (w - endGrid - buttonWidth) / 2, buttonY3, buttonWidth, buttonHeight };
-  SDL_Rect buttonRect4 = { (env->originX - buttonWidth) / 2, buttonY1, buttonWidth, buttonHeight };
-  SDL_Rect buttonRect5 = { (env->originX - buttonWidth) / 2, buttonY2, buttonWidth, buttonHeight };
-  SDL_Rect buttonRect6 = { (env->originX - buttonWidth) / 2, buttonY3, buttonWidth, buttonHeight };
+  // compute the rectangles holding the buttons and putting it in the array
+  int endGrid = env->originX + env->nb_cols * spacing;
+  env->buttonsRect[0] = { endGrid + (w - endGrid - buttonWidth) / 2, buttonY1, buttonWidth, buttonHeight };
+  env->buttonsRect[1] = { endGrid + (w - endGrid - buttonWidth) / 2, buttonY2, buttonWidth, buttonHeight };
+  env->buttonsRect[2] = { endGrid + (w - endGrid - buttonWidth) / 2, buttonY3, buttonWidth, buttonHeight };
+  env->buttonsRect[3] = { (env->originX - buttonWidth) / 2, buttonY1, buttonWidth, buttonHeight };
+  env->buttonsRect[4] = { (env->originX - buttonWidth) / 2, buttonY2, buttonWidth, buttonHeight };
+  env->buttonsRect[5] = { (env->originX - buttonWidth) / 2, buttonY3, buttonWidth, buttonHeight };
 
-  SDL_Rect* buttonsRect = (SDL_Rect*)malloc(6 * sizeof(SDL_Rect));
-
-  buttonsRect[0] = buttonRect1;
-  buttonsRect[1] = buttonRect2;
-  buttonsRect[2] = buttonRect3;
-  buttonsRect[3] = buttonRect4;
-  buttonsRect[4] = buttonRect5;
-  buttonsRect[5] = buttonRect6;
-
-  env->buttonsRect = buttonsRect;
-
-  // free button surfaces
+  // free button surface
   SDL_FreeSurface(restartButton);
 
   // render buttons
@@ -363,6 +372,7 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
   SDL_RenderCopy(ren, env->buttonTexture[4], NULL, &env->buttonsRect[4]);
   SDL_RenderCopy(ren, env->buttonTexture[5], NULL, &env->buttonsRect[5]);
 
+  // display the squares
   displaySquares(ren, env);
 
   // render text texture
@@ -375,6 +385,7 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
 
 bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
 {
+  // get window size
   int w, h;
   SDL_GetWindowSize(win, &w, &h);
 
@@ -386,26 +397,33 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
   // keyboard events
   else if (e->type == SDL_KEYUP) {
     switch (e->key.keysym.sym) {
+      // quit
       case SDLK_q:
         display(ren, env, "You quitting? What a shame !");
         return true;
+      // help
       case SDLK_h:
         display(ren, env,
                 "To change the state of a tile , click on it :)\n- Q : Quit        - H : Display help\n- R : Restart    - Z : "
                 "Undo\n- Y : Redo      - S : Save the game");
         break;
+      // restart
       case SDLK_r:
         display(ren, env, "We are now restarting the game ");
         game_restart(env->g);
+        env->initialGame = game_copy(env->g);
         break;
+      // undo
       case SDLK_z:
         display(ren, env, "Undo");
         game_undo(env->g);
         break;
+      // redo
       case SDLK_y:
         display(ren, env, "Redo");
         game_redo(env->g);
         break;
+      // save
       case SDLK_s:
         display(ren, env, "Saving . . .  You will find the save in the build folder under the name ' takuzu_game_save.txt '");
         game_save(env->g, "takuzu_game_save.txt");
@@ -413,35 +431,42 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
     }
   }
 
-  // mouse events
-  // on prend que les clics du left button ici
-
+  // mouse events (we only take into consideration left clic here)
   else if (e->type == SDL_MOUSEBUTTONDOWN && e->button.button == SDL_BUTTON_LEFT) {
     for (int i = 0; i < 6; i++) {
       int mouseX = e->button.x;
       int mouseY = e->button.y;
+      // check if and which button is clicked on
       if (mouseX >= env->buttonsRect[i].x && mouseX < env->buttonsRect[i].x + env->buttonsRect[i].w &&
           mouseY >= env->buttonsRect[i].y && mouseY < env->buttonsRect[i].y + env->buttonsRect[i].h) {
+        // restart
         if (i == 0) {
           display(ren, env, "We are now restarting the game");
           game_restart(env->g);
+          env->initialGame = game_copy(env->g);
         }
+        // solve
         else if (i == 1) {
           display(ren, env, "Here is the solution !");
-          game_solve(env->g);
+          game_solve(env->initialGame);
+          env->g = game_copy(env->initialGame);
         }
+        // quit
         else if (i == 2) {
           display(ren, env, "You quitting? What a shame !");
           return true;
         }
+        // undo
         else if (i == 3) {
           display(ren, env, "Undo");
           game_undo(env->g);
         }
+        // redo
         else if (i == 4) {
           display(ren, env, "Redo");
           game_redo(env->g);
         }
+        // help
         else if (i == 5) {
           display(
               ren, env,
@@ -455,24 +480,28 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
     int mouseY = e->button.y;
     for (int i = 0; i < env->nb_rows; i++) {
       for (int j = 0; j < env->nb_cols; j++) {
+        // check which case of the square is clicked on
         if (mouseX >= env->squares[i][j].x && mouseX < env->squares[i][j].x + env->squares[i][j].w &&
             mouseY >= env->squares[i][j].y && mouseY < env->squares[i][j].y + env->squares[i][j].h) {
-          if (e->button.clicks == 1) {  // un seul clic sur left button
+          if (e->button.clicks == 1) {  // one click only
 
             if (game_is_immutable(env->g, i, j)) {
               display(ren, env, "Can't play on immutable square . Press 'help' button or H-key to show the helper ");
             }
             else {
+              // if the square that was clicked on is empty, then we put a white square
               if (game_get_square(env->g, i, j) == S_EMPTY) {
                 display(ren, env, "Playing a white square");
                 game_play_move(env->g, i, j, S_ZERO);
                 return false;
               }
+              // if the square that was clicked on is white, then we put a black square
               if (game_get_square(env->g, i, j) == S_ZERO) {
                 display(ren, env, "Playing a black square");
                 game_play_move(env->g, i, j, S_ONE);
                 return false;
               }
+              // if the square that was clicked on is black, then we put an empty square
               if (game_get_square(env->g, i, j) == S_ONE) {
                 display(ren, env, "Playing an empty square");
                 game_play_move(env->g, i, j, S_EMPTY);
@@ -494,6 +523,7 @@ void clean(SDL_Window* win, SDL_Renderer* ren, Env* env)
 {
   // text displayed //
   SDL_DestroyTexture(env->text);
+
   // game textures //
   SDL_DestroyTexture(env->title);
   SDL_DestroyTexture(env->background);
@@ -501,26 +531,27 @@ void clean(SDL_Window* win, SDL_Renderer* ren, Env* env)
   SDL_DestroyTexture(env->black);
   SDL_DestroyTexture(env->immutable_white);
   SDL_DestroyTexture(env->immutable_black);
+
   // button textures //
-  if (env->buttonsRect != NULL) {
+  if (env->buttonTexture != NULL) {
     for (int i = 0; i < 6; i++) {
       SDL_DestroyTexture(env->buttonTexture[i]);
-      free(&env->buttonsRect[i]);
     }
   }
-  free(env->buttonsRect);
+  free(env->buttonTexture);
+
   // arrays //
   if (env->squares != NULL) {
-    for (int j = 0; j < env->nb_cols; j++) {
-      for (int i = 0; i < env->nb_rows; i++) {
-        free(&env->squares[j][i]);
-      }
+    for (int i = 0; i < env->nb_rows; i++) {
+      free(env->squares[i]);
     }
   }
   free(env->squares);
+
   // game info //
   game_delete(env->g);
-  // game_delete(env->initialGame);
+  game_delete(env->initialGame);
+
   // structure //
   free(env);
 }
