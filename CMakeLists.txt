@@ -41,7 +41,7 @@ set(src_dir "${CMAKE_CURRENT_SOURCE_DIR}/assets")
 set(dst_dir "${CMAKE_CURRENT_BINARY_DIR}")
 
 # Get a list of all files in the source directory
-file(GLOB assets_files "${src_dir}/*.png")
+file(GLOB assets_files "${src_dir}/*")
 
 # Copy each file to the destination directory
 foreach(file ${assets_files})
