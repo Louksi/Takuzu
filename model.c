@@ -122,13 +122,19 @@ void drawTitle(SDL_Renderer* ren, Env* env, int h, int w, int spacing, int GridT
   SDL_RenderCopy(ren, env->title, NULL, &titlePlacement);
 }
 
-void drawText(SDL_Renderer* ren, Env* env, int h, int w, int spacing)
+void drawText(SDL_Renderer* ren, Env* env, int h, int w, int spacing) // draws specific text under the grid
 {
   int textWidth;
   int textHeight;
-  SDL_QueryTexture(env->text, NULL, NULL, &textWidth, &textHeight);
+  int textisok = SDL_QueryTexture(env->text, NULL, NULL, &textWidth, &textHeight);
+  if (textisok == -1) {
+    printf("erreur de chargement de la texture \n");
+    return;
+  }
+  // positions the rectangle containing the text we want to display
   SDL_Rect displayPlacement = { (w / 2 - textWidth / 2), (h / 2 - textHeight / 2 + 15 + ((env->nb_rows / 2 + 1) * spacing)),
                                 textWidth, textHeight };
+  // renders the text
   SDL_RenderCopy(ren, env->text, NULL, &displayPlacement);
 }
 
@@ -165,9 +171,10 @@ void displaySquares(SDL_Renderer* ren, Env* env)
   }
 }
 
-void display(SDL_Renderer* ren, Env* env, char* toDisplay)
+void display(SDL_Renderer* ren, Env* env, char* toDisplay) // changes the text texture in the environment so that we can render specific text when we need it
 {
-  SDL_Color color = { 0xEF, 0x63, 0x51, 0xFF };  // blue color in RGBA
+  // sets text attributes : color, size, font
+  SDL_Color color = { 0xEF, 0x63, 0x51, 0xFF };
   TTF_Font* font = TTF_OpenFont(FONT, FONTSIZE);
   if (!font) {
     printf("erreur de chargement de la police TTF_OpenFont: %s\n", FONT);
@@ -175,7 +182,8 @@ void display(SDL_Renderer* ren, Env* env, char* toDisplay)
   }
   TTF_SetFontStyle(font, TTF_STYLE_NORMAL);
   SDL_Surface* newTextSurface =
-      TTF_RenderText_Blended_Wrapped(font, toDisplay, color, 600);  // blended rendering for ultra nice text
+      TTF_RenderText_Blended_Wrapped(font, toDisplay, color, 600);
+  // sets the new text texture into the environment
   env->text = SDL_CreateTextureFromSurface(ren, newTextSurface);
   SDL_FreeSurface(newTextSurface);
   TTF_CloseFont(font);
@@ -197,6 +205,7 @@ Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[])
 
   env->deltaTime = 0;
 
+  // info displayed in the terminal
   PRINT("Click on a tile to change it's value, use the side buttons to your liking\n");
   PRINT("Press ESC to quit. Enjoy this SDL2 sample!\n");
 
@@ -298,14 +307,14 @@ Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[])
   SDL_FreeSurface(helpButton);
 
   // initialisation of the text texture using our font
+  // sets text attributes : color, size, font
+  // this inital text (will appear at the beginning of the game, and replaced after any interaction)
   SDL_Color color = { 0xEF, 0x63, 0x51, 0xFF };
   TTF_Font* font = TTF_OpenFont(FONT, FONTSIZE);
   if (!font) {
     printf("Erreur de chargement de la police TTF_OpenFont: %s\n", FONT);
     return env;
   }
-
-  // display the inital text (will be changed after)
   TTF_Font* font2 = TTF_OpenFont("Starborn.ttf", FONTSIZE);
   if (!font2) {
     printf("erreur de chargement de la police TTF_OpenFont: Starborn.ttf\n");
@@ -317,6 +326,7 @@ Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[])
   SDL_FreeSurface(textSurface);
   TTF_CloseFont(font2);
 
+  // our environnement is fully initialized
   return env;
 }
 
@@ -431,7 +441,7 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
         break;
       // save
       case SDLK_s:
-        display(ren, env, "Saving . . .  You will find the save in the build folder under the name ' takuzu_game_save.txt '");
+        display(ren, env, "Saving . . .  You will find the save in the build folder under the name ' takuzu _ game _ save . txt '");
         game_save(env->g, "takuzu_game_save.txt");
         break;
     }
