@@ -18,13 +18,15 @@
 #define PI 3.14159265358979323846
 
 #define FONT "BukhariScript.ttf"
-#define FONTSIZE 22
+#define FONTSIZETEXT 22
+#define FONTSIZECAT 17
 
 /****************************************************************************************/
 
 struct Env_t {
   // text displayed //
   SDL_Texture* text;
+  SDL_Texture* cat;
   // game textures //
   SDL_Texture* background;
   SDL_Texture* white;
@@ -86,6 +88,7 @@ void drawGridLines(SDL_Renderer* ren, Env* env, int height, int width, int spaci
   for (int x = 0; x < env->nb_cols * spacing + 1; x += spacing) {
     currentLine.x = OriginX + x;
     currentLine.y = OriginY;
+
     currentLine.w = GridThickness;
     currentLine.h = (env->nb_rows) * spacing + GridThickness;
     SDL_RenderDrawRect(ren, &currentLine);
@@ -122,12 +125,12 @@ void drawTitle(SDL_Renderer* ren, Env* env, int h, int w, int spacing, int GridT
   SDL_RenderCopy(ren, env->title, NULL, &titlePlacement);
 }
 
-void drawText(SDL_Renderer* ren, Env* env, int h, int w, int spacing) // draws specific text under the grid
+void drawText(SDL_Renderer* ren, Env* env, int h, int w, int spacing)  // draws specific text under the grid
 {
   int textWidth;
   int textHeight;
   int textisok = SDL_QueryTexture(env->text, NULL, NULL, &textWidth, &textHeight);
-  if (textisok == -1) {
+  if (textisok == -1) {  // check it the text texture has been loaded
     printf("erreur de chargement de la texture \n");
     return;
   }
@@ -136,6 +139,22 @@ void drawText(SDL_Renderer* ren, Env* env, int h, int w, int spacing) // draws s
                                 textWidth, textHeight };
   // renders the text
   SDL_RenderCopy(ren, env->text, NULL, &displayPlacement);
+}
+
+void drawCat(SDL_Renderer* ren, Env* env, int h, int w, int spacing)  // renders the cute cat on top of the grid    ̳ ៱˳_˳៱ ̳ ∫
+{
+  int textWidth;
+  int textHeight;
+  int textisok = SDL_QueryTexture(env->cat, NULL, NULL, &textWidth, &textHeight);
+  if (textisok == -1) {  // check it the text texture has been loaded
+    printf("erreur de chargement de la texture \n");
+    return;
+  }
+  // positions the rectangle containing the cute cat we want to display    /ᐠ_ ꞈ _ᐟ\*ᵖᵘʳʳ*
+  SDL_Rect displayPlacement = { (w / 2 - textWidth / 2), (h / 2 - textHeight / 2 + 48 - ((env->nb_rows / 2 + 1) * spacing)),
+                                textWidth, textHeight };
+  // renders the cat
+  SDL_RenderCopy(ren, env->cat, NULL, &displayPlacement);
 }
 
 void displaySquares(SDL_Renderer* ren, Env* env)
@@ -171,22 +190,40 @@ void displaySquares(SDL_Renderer* ren, Env* env)
   }
 }
 
-void display(SDL_Renderer* ren, Env* env, char* toDisplay) // changes the text texture in the environment so that we can render specific text when we need it
+void display(
+    SDL_Renderer* ren, Env* env,
+    char* toDisplay)  // changes the text texture in the environment so that we can render specific text when we need it
 {
   // sets text attributes : color, size, font
   SDL_Color color = { 0xEF, 0x63, 0x51, 0xFF };
-  TTF_Font* font = TTF_OpenFont(FONT, FONTSIZE);
+  TTF_Font* font = TTF_OpenFont(FONT, FONTSIZETEXT);
   if (!font) {
     printf("erreur de chargement de la police TTF_OpenFont: %s\n", FONT);
     return;
   }
   TTF_SetFontStyle(font, TTF_STYLE_NORMAL);
-  SDL_Surface* newTextSurface =
-      TTF_RenderText_Blended_Wrapped(font, toDisplay, color, 600);
+  SDL_Surface* newTextSurface = TTF_RenderText_Blended_Wrapped(font, toDisplay, color, 600);
   // sets the new text texture into the environment
   env->text = SDL_CreateTextureFromSurface(ren, newTextSurface);
   SDL_FreeSurface(newTextSurface);
   TTF_CloseFont(font);
+}
+
+void displayCat(SDL_Renderer* ren, Env* env, char* newcat)  // changes the cat texture so that youcan see different cuties
+{
+  // sets text attributes : color, size, font
+  SDL_Color color = { 0xEF, 0x63, 0x51, 0xFF };
+  TTF_Font* font2 = TTF_OpenFont("Starborn.ttf", FONTSIZECAT);
+  if (!font2) {
+    printf("erreur de chargement de la police TTF_OpenFont: Starborn.ttf\n");
+    return;
+  }
+  TTF_SetFontStyle(font2, TTF_STYLE_NORMAL);  // TTF_STYLE_ITALIC | TTF_STYLE_NORMAL | TTF_STYLE_BOLD
+  SDL_Surface* catSurface = TTF_RenderText_Blended_Wrapped(font2, newcat, color, 600);
+  // sets the new text texture into the environment
+  env->cat = SDL_CreateTextureFromSurface(ren, catSurface);
+  SDL_FreeSurface(catSurface);
+  TTF_CloseFont(font2);
 }
 
 /****************************************************************************************/
@@ -310,19 +347,28 @@ Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[])
   // sets text attributes : color, size, font
   // this inital text (will appear at the beginning of the game, and replaced after any interaction)
   SDL_Color color = { 0xEF, 0x63, 0x51, 0xFF };
-  TTF_Font* font = TTF_OpenFont(FONT, FONTSIZE);
+  TTF_Font* font = TTF_OpenFont(FONT, FONTSIZETEXT);
   if (!font) {
-    printf("Erreur de chargement de la police TTF_OpenFont: %s\n", FONT);
+    printf("erreur de chargement de la police TTF_OpenFont: %s\n", FONT);
     return env;
   }
-  TTF_Font* font2 = TTF_OpenFont("Starborn.ttf", FONTSIZE);
+  TTF_SetFontStyle(font, TTF_STYLE_NORMAL);
+  SDL_Surface* newTextSurface =
+      TTF_RenderText_Blended_Wrapped(font, "Welcome player , hope you enjoy this Takuzu game !", color, 600);
+  // sets the new text texture into the environment
+  env->text = SDL_CreateTextureFromSurface(ren, newTextSurface);
+  SDL_FreeSurface(newTextSurface);
+  TTF_CloseFont(font);
+
+  // this is the cute cat you will see lying on top of the grid
+  TTF_Font* font2 = TTF_OpenFont("Starborn.ttf", FONTSIZECAT);
   if (!font2) {
     printf("erreur de chargement de la police TTF_OpenFont: Starborn.ttf\n");
     return env;
   }
   TTF_SetFontStyle(font2, TTF_STYLE_NORMAL);  // TTF_STYLE_ITALIC | TTF_STYLE_NORMAL | TTF_STYLE_BOLD
-  SDL_Surface* textSurface = TTF_RenderText_Blended_Wrapped(font2, "^._.^= ^._.^= ^._.^= ^._.^= ", color, 600);
-  env->text = SDL_CreateTextureFromSurface(ren, textSurface);
+  SDL_Surface* textSurface = TTF_RenderText_Blended_Wrapped(font2, "^._.^=", color, 600);
+  env->cat = SDL_CreateTextureFromSurface(ren, textSurface);
   SDL_FreeSurface(textSurface);
   TTF_CloseFont(font2);
 
@@ -393,6 +439,8 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
 
   // render text texture
   drawText(ren, env, h, w, spacing);
+  // render cat texture
+  drawCat(ren, env, h, w, spacing);
 
   SDL_RenderPresent(ren);
 }
@@ -416,32 +464,39 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
       // quit
       case SDLK_q:
         display(ren, env, "You quitting? What a shame !");
+        displayCat(ren, env, "/\'. .\'\\");
         return true;
       // help
       case SDLK_h:
         display(ren, env,
                 "To change the state of a tile , click on it :)\n- Q : Quit        - H : Display help\n- R : Restart    - Z : "
                 "Undo\n- Y : Redo      - S : Save the game");
+        displayCat(ren, env, "(=^-.-^=)");
         break;
       // restart
       case SDLK_r:
         display(ren, env, "We are now restarting the game ");
+        displayCat(ren, env, "<(-X-)>");
         game_restart(env->g);
         env->initialGame = game_copy(env->g);
         break;
       // undo
       case SDLK_z:
         display(ren, env, "Undo");
+        displayCat(ren, env, "~=<(-.-)>");
         game_undo(env->g);
         break;
       // redo
       case SDLK_y:
         display(ren, env, "Redo");
+        displayCat(ren, env, "\\(^..^=)~");
         game_redo(env->g);
         break;
       // save
       case SDLK_s:
-        display(ren, env, "Saving . . .  You will find the save in the build folder under the name ' takuzu _ game _ save . txt '");
+        display(ren, env,
+                "Saving . . .  You will find the save in the build folder under the name ' takuzu _ game _ save . txt '");
+        displayCat(ren, env, "^._.^=");
         game_save(env->g, "takuzu_game_save.txt");
         break;
     }
@@ -458,28 +513,33 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
         // restart
         if (i == 0) {
           display(ren, env, "We are now restarting the game");
+          displayCat(ren, env, "<(-X-)>");
           game_restart(env->g);
           env->initialGame = game_copy(env->g);
         }
         // solve
         else if (i == 1) {
           display(ren, env, "Here is the solution !");
+          displayCat(ren, env, "^._.^=");
           game_solve(env->initialGame);
           env->g = game_copy(env->initialGame);
         }
         // quit
         else if (i == 2) {
           display(ren, env, "You quitting? What a shame !");
+          displayCat(ren, env, "/\'. .\'\\");
           return true;
         }
         // undo
         else if (i == 3) {
           display(ren, env, "Undo");
+          displayCat(ren, env, "~=<(-.-)>");
           game_undo(env->g);
         }
         // redo
         else if (i == 4) {
           display(ren, env, "Redo");
+          displayCat(ren, env, "\\(^..^=)~");
           game_redo(env->g);
         }
         // help
@@ -488,6 +548,7 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
               ren, env,
               "To change the state of a tile , click on it :)\n- Q : Quit        - H : Display help\n- R : Restart    - Z : "
               "Undo\n- Y : Redo      - S : Save the game");
+          displayCat(ren, env, "(=^-.-^=)");
         }
       }
     }
@@ -503,23 +564,27 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
 
             if (game_is_immutable(env->g, i, j)) {
               display(ren, env, "Can't play on immutable square . Press 'help' button or H-key to show the helper ");
+              displayCat(ren, env, "/\'. .\'\\");
             }
             else {
               // if the square that was clicked on is empty, then we put a white square
               if (game_get_square(env->g, i, j) == S_EMPTY) {
                 display(ren, env, "Playing a white square");
+                displayCat(ren, env, "~(=^..^)_o");
                 game_play_move(env->g, i, j, S_ZERO);
                 return false;
               }
               // if the square that was clicked on is white, then we put a black square
               if (game_get_square(env->g, i, j) == S_ZERO) {
                 display(ren, env, "Playing a black square");
+                displayCat(ren, env, "~(=^..^)_o");
                 game_play_move(env->g, i, j, S_ONE);
                 return false;
               }
               // if the square that was clicked on is black, then we put an empty square
               if (game_get_square(env->g, i, j) == S_ONE) {
                 display(ren, env, "Playing an empty square");
+                displayCat(ren, env, "~(=^..^)_o");
                 game_play_move(env->g, i, j, S_EMPTY);
                 return false;
               }
@@ -539,6 +604,7 @@ void clean(SDL_Window* win, SDL_Renderer* ren, Env* env)
 {
   // text displayed //
   SDL_DestroyTexture(env->text);
+  SDL_DestroyTexture(env->cat);
 
   // game textures //
   SDL_DestroyTexture(env->title);
