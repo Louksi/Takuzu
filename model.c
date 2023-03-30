@@ -9,20 +9,20 @@
 #include <stdlib.h>
 #include <unistd.h>
 
-#include "SDL2/SDL_image.h"  // je l'ai rajouté pour pouvoir mettre des .jpg et autres (pas que bmp)
+//#include "SDL2/SDL_image.h"  // je l'ai rajouté pour pouvoir mettre des .jpg et autres (pas que bmp)
 #include "game.h"
 #include "game_aux.h"
 #include "game_ext.h"
 #include "game_tools.h"
 
 #define PI 3.14159265358979323846
+#define SPRINKELSNB 30
 
 #define FONT "BukhariScript.ttf"
 #define FONTSIZETEXT 22
 #define FONTSIZECAT 17
 
 /****************************************************************************************/
-
 struct Env_t {
   // text displayed //
   SDL_Texture* text;
@@ -46,6 +46,12 @@ struct Env_t {
   game g;
   game initialGame;
   int nb_cols, nb_rows;
+
+  // End Game //
+  SDL_Texture** sprinkleTexture;
+  SDL_Rect* sprinkleRect;
+  int* Fallspeed;
+  bool wasSolved;
 };
 
 /****************************************************************************************/
@@ -110,7 +116,11 @@ void drawTitle(SDL_Renderer* ren, Env* env, int h, int w, int spacing, int GridT
   int titleWidth;
   int titleHeight;
 
-  SDL_QueryTexture(env->title, NULL, NULL, &titleWidth, &titleHeight);
+  int titleIsOk = SDL_QueryTexture(env->title, NULL, NULL, &titleWidth, &titleHeight);
+  if(titleIsOk==-1){  // check it the text texture has been loaded
+    printf("erreur de chargement de la texture \n");
+    return;
+  }
 
   env->deltaTime += 0.2;
   env->deltaTime = fmod(env->deltaTime, 2 * PI);
@@ -232,8 +242,48 @@ void displaySquares(SDL_Renderer* ren, Env* env)
   }
 }
 
+void initSprinkles(SDL_Renderer* ren, Env* env, int h, int w)
+{
+    env->sprinkleTexture = (SDL_Texture**)malloc(sizeof(SDL_Texture*)*SPRINKELSNB);
+    env->sprinkleRect = (SDL_Rect*)malloc(sizeof(SDL_Rect)*SPRINKELSNB);
+    env->Fallspeed = (int*)malloc(sizeof(int)*SPRINKELSNB);
 
+    for(int i=0; i<SPRINKELSNB; i++)
+    {
+        SDL_Surface* newSprinkleSurface =rand()%2 ? IMG_Load("white.png") : IMG_Load("black.png");
+        SDL_Texture* newSprinkleSpr = SDL_CreateTextureFromSurface(ren, newSprinkleSurface);
+        SDL_FreeSurface(newSprinkleSurface);
+        SDL_Rect sprinklePlacement = {rand()%w,0,5,5};
 
+        env->sprinkleTexture[i] = newSprinkleSpr;
+        env->sprinkleRect[i] = sprinklePlacement;
+        env->Fallspeed[i] = rand()%10+1;
+    }
+}
+
+void DrawSprinkles(SDL_Renderer* ren, Env* env, int h, int w)
+{
+    for(int i=0; i<SPRINKELSNB; i++)
+    {
+        env->sprinkleRect[i].y += env->Fallspeed[i];
+        env->Fallspeed[i]+=0.5;
+        SDL_RenderCopy(ren, env->sprinkleTexture[i], NULL, &env->sprinkleRect[i]);
+    }
+}
+
+void freeSprinkles(Env* env)
+{
+  if (env->sprinkleTexture != NULL) {
+    for (int i = 0; i < SPRINKELSNB; i++) {
+      SDL_DestroyTexture(env->sprinkleTexture[i]);
+    }
+  }
+  free(env->sprinkleTexture);
+
+  free(env->sprinkleRect);
+
+  free(env->Fallspeed);
+}
 
 /****************************************************************************************/
 /************************************ MAIN FUNCTIONS ************************************/
@@ -326,6 +376,10 @@ Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[])
     return env;
   }
 
+  //initialisation of the sprinkle list
+  initSprinkles(ren,env,h,w);
+  env->wasSolved = false;
+
   // initialisation of the array storing the rectangles that hold the buttons
   env->buttonsRect = (SDL_Rect*)malloc(6 * sizeof(SDL_Rect));
 
@@ -380,7 +434,6 @@ Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[])
   env->cat = SDL_CreateTextureFromSurface(ren, textSurface);
   SDL_FreeSurface(textSurface);
   TTF_CloseFont(font2);
-
   // our environnement is fully initialized
   return env;
 }
@@ -451,7 +504,17 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
   // render cat texture
   drawCat(ren, env, h, w, spacing);
 
-  SDL_RenderPresent(ren);
+  //rendering sprinkles
+  if(game_is_over(env->g))
+  {
+    DrawSprinkles(ren,env,h,w);
+    env->wasSolved = true;
+  }
+  else if(env->wasSolved)
+  {
+    freeSprinkles(env);
+    initSprinkles(ren, env, h, w);
+  }
 }
 
 /****************************************************************************************/
@@ -488,6 +551,8 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
         displayCat(ren, env, "<(-X-)>");
         game_restart(env->g);
         env->initialGame = game_copy(env->g);
+        freeSprinkles(env);
+        initSprinkles(ren, env, h, w);
         break;
       // undo
       case SDLK_z:
@@ -525,6 +590,8 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
           displayCat(ren, env, "<(-X-)>");
           game_restart(env->g);
           env->initialGame = game_copy(env->g);
+          freeSprinkles(env);
+          initSprinkles(ren, env, h, w);
         }
         // solve
         else if (i == 1) {
@@ -645,6 +712,9 @@ void clean(SDL_Window* win, SDL_Renderer* ren, Env* env)
 
   // structure //
   free(env);
+
+  // sprinkles //
+  freeSprinkles(env);
 }
 
 /****************************************************************************************/
