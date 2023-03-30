@@ -43,9 +43,7 @@ int main(int argc, char* argv[])
     g = game_load(argv[1]);
   }
   else {
-    square array[16] = { S_ZERO,  S_ONE,   S_ZERO, S_EMPTY, S_EMPTY, S_ONE,   S_ONE, S_EMPTY,
-                         S_EMPTY, S_EMPTY, S_ZERO, S_EMPTY, S_EMPTY, S_EMPTY, S_ONE, S_EMPTY };
-    g = game_new_ext(4, 4, array, true, true);
+    g = game_default();
     // By default, the game is loaded with the default grid, seen as an exemple
   }
   /*game_print(g);

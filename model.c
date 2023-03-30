@@ -203,7 +203,6 @@ void display(
   TTF_CloseFont(font);
 }
 
-
 void displaySquares(SDL_Renderer* ren, Env* env)
 {
   // goes through each square of the game and display it depending on its value
@@ -234,7 +233,7 @@ void displaySquares(SDL_Renderer* ren, Env* env)
         SDL_RenderCopy(ren, errorTexture, NULL, &env->squares[i][j]);
         displayCat(ren, env, "/\'. .\'\\");
       }
-      if (game_is_over(env->g)){
+      if (game_is_over(env->g)) {
         displayCat(ren, env, "^._.^=");
         display(ren, env, "You won! Congratulations!");
       }
