@@ -157,6 +157,43 @@ void drawCat(SDL_Renderer* ren, Env* env, int h, int w, int spacing)  // renders
   SDL_RenderCopy(ren, env->cat, NULL, &displayPlacement);
 }
 
+void displayCat(SDL_Renderer* ren, Env* env, char* newcat)  // changes the cat texture so that youcan see different cuties
+{
+  // sets text attributes : color, size, font
+  SDL_Color color = { 0xEF, 0x63, 0x51, 0xFF };
+  TTF_Font* font2 = TTF_OpenFont("Starborn.ttf", FONTSIZECAT);
+  if (!font2) {
+    printf("erreur de chargement de la police TTF_OpenFont: Starborn.ttf\n");
+    return;
+  }
+  TTF_SetFontStyle(font2, TTF_STYLE_NORMAL);  // TTF_STYLE_ITALIC | TTF_STYLE_NORMAL | TTF_STYLE_BOLD
+  SDL_Surface* catSurface = TTF_RenderText_Blended_Wrapped(font2, newcat, color, 600);
+  // sets the new text texture into the environment
+  env->cat = SDL_CreateTextureFromSurface(ren, catSurface);
+  SDL_FreeSurface(catSurface);
+  TTF_CloseFont(font2);
+}
+
+void display(
+    SDL_Renderer* ren, Env* env,
+    char* toDisplay)  // changes the text texture in the environment so that we can render specific text when we need it
+{
+  // sets text attributes : color, size, font
+  SDL_Color color = { 0xEF, 0x63, 0x51, 0xFF };
+  TTF_Font* font = TTF_OpenFont(FONT, FONTSIZETEXT);
+  if (!font) {
+    printf("erreur de chargement de la police TTF_OpenFont: %s\n", FONT);
+    return;
+  }
+  TTF_SetFontStyle(font, TTF_STYLE_NORMAL);
+  SDL_Surface* newTextSurface = TTF_RenderText_Blended_Wrapped(font, toDisplay, color, 600);
+  // sets the new text texture into the environment
+  env->text = SDL_CreateTextureFromSurface(ren, newTextSurface);
+  SDL_FreeSurface(newTextSurface);
+  TTF_CloseFont(font);
+}
+
+
 void displaySquares(SDL_Renderer* ren, Env* env)
 {
   // goes through each square of the game and display it depending on its value
@@ -185,46 +222,18 @@ void displaySquares(SDL_Renderer* ren, Env* env)
         SDL_Texture* errorTexture = SDL_CreateTextureFromSurface(ren, error);
         SDL_FreeSurface(error);
         SDL_RenderCopy(ren, errorTexture, NULL, &env->squares[i][j]);
+        displayCat(ren, env, "/\'. .\'\\");
+      }
+      if (game_is_over(env->g)){
+        displayCat(ren, env, "^._.^=");
+        display(ren, env, "You won! Congratulations!");
       }
     }
   }
 }
 
-void display(
-    SDL_Renderer* ren, Env* env,
-    char* toDisplay)  // changes the text texture in the environment so that we can render specific text when we need it
-{
-  // sets text attributes : color, size, font
-  SDL_Color color = { 0xEF, 0x63, 0x51, 0xFF };
-  TTF_Font* font = TTF_OpenFont(FONT, FONTSIZETEXT);
-  if (!font) {
-    printf("erreur de chargement de la police TTF_OpenFont: %s\n", FONT);
-    return;
-  }
-  TTF_SetFontStyle(font, TTF_STYLE_NORMAL);
-  SDL_Surface* newTextSurface = TTF_RenderText_Blended_Wrapped(font, toDisplay, color, 600);
-  // sets the new text texture into the environment
-  env->text = SDL_CreateTextureFromSurface(ren, newTextSurface);
-  SDL_FreeSurface(newTextSurface);
-  TTF_CloseFont(font);
-}
 
-void displayCat(SDL_Renderer* ren, Env* env, char* newcat)  // changes the cat texture so that youcan see different cuties
-{
-  // sets text attributes : color, size, font
-  SDL_Color color = { 0xEF, 0x63, 0x51, 0xFF };
-  TTF_Font* font2 = TTF_OpenFont("Starborn.ttf", FONTSIZECAT);
-  if (!font2) {
-    printf("erreur de chargement de la police TTF_OpenFont: Starborn.ttf\n");
-    return;
-  }
-  TTF_SetFontStyle(font2, TTF_STYLE_NORMAL);  // TTF_STYLE_ITALIC | TTF_STYLE_NORMAL | TTF_STYLE_BOLD
-  SDL_Surface* catSurface = TTF_RenderText_Blended_Wrapped(font2, newcat, color, 600);
-  // sets the new text texture into the environment
-  env->cat = SDL_CreateTextureFromSurface(ren, catSurface);
-  SDL_FreeSurface(catSurface);
-  TTF_CloseFont(font2);
-}
+
 
 /****************************************************************************************/
 /************************************ MAIN FUNCTIONS ************************************/
