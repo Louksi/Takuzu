@@ -117,7 +117,7 @@ void drawTitle(SDL_Renderer* ren, Env* env, int h, int w, int spacing, int GridT
   int titleHeight;
 
   int titleIsOk = SDL_QueryTexture(env->title, NULL, NULL, &titleWidth, &titleHeight);
-  if(titleIsOk==-1){  // check it the text texture has been loaded
+  if (titleIsOk == -1) {  // check it the text texture has been loaded
     printf("erreur de chargement de la texture \n");
     return;
   }
@@ -243,31 +243,29 @@ void displaySquares(SDL_Renderer* ren, Env* env)
 
 void initSprinkles(SDL_Renderer* ren, Env* env, int h, int w)
 {
-    env->sprinkleTexture = (SDL_Texture**)malloc(sizeof(SDL_Texture*)*SPRINKELSNB);
-    env->sprinkleRect = (SDL_Rect*)malloc(sizeof(SDL_Rect)*SPRINKELSNB);
-    env->Fallspeed = (int*)malloc(sizeof(int)*SPRINKELSNB);
+  env->sprinkleTexture = (SDL_Texture**)malloc(sizeof(SDL_Texture*) * SPRINKELSNB);
+  env->sprinkleRect = (SDL_Rect*)malloc(sizeof(SDL_Rect) * SPRINKELSNB);
+  env->Fallspeed = (int*)malloc(sizeof(int) * SPRINKELSNB);
 
-    for(int i=0; i<SPRINKELSNB; i++)
-    {
-        SDL_Surface* newSprinkleSurface =rand()%2 ? IMG_Load("white.png") : IMG_Load("black.png");
-        SDL_Texture* newSprinkleSpr = SDL_CreateTextureFromSurface(ren, newSprinkleSurface);
-        SDL_FreeSurface(newSprinkleSurface);
-        SDL_Rect sprinklePlacement = {rand()%w,0,5,5};
+  for (int i = 0; i < SPRINKELSNB; i++) {
+    SDL_Surface* newSprinkleSurface = rand() % 2 ? IMG_Load("white.png") : IMG_Load("black.png");
+    SDL_Texture* newSprinkleSpr = SDL_CreateTextureFromSurface(ren, newSprinkleSurface);
+    SDL_FreeSurface(newSprinkleSurface);
+    SDL_Rect sprinklePlacement = { rand() % w, 0, 5, 5 };
 
-        env->sprinkleTexture[i] = newSprinkleSpr;
-        env->sprinkleRect[i] = sprinklePlacement;
-        env->Fallspeed[i] = rand()%10+1;
-    }
+    env->sprinkleTexture[i] = newSprinkleSpr;
+    env->sprinkleRect[i] = sprinklePlacement;
+    env->Fallspeed[i] = rand() % 10 + 1;
+  }
 }
 
 void DrawSprinkles(SDL_Renderer* ren, Env* env, int h, int w)
 {
-    for(int i=0; i<SPRINKELSNB; i++)
-    {
-        env->sprinkleRect[i].y += env->Fallspeed[i];
-        env->Fallspeed[i]+=0.5;
-        SDL_RenderCopy(ren, env->sprinkleTexture[i], NULL, &env->sprinkleRect[i]);
-    }
+  for (int i = 0; i < SPRINKELSNB; i++) {
+    env->sprinkleRect[i].y += env->Fallspeed[i];
+    env->Fallspeed[i] += 0.5;
+    SDL_RenderCopy(ren, env->sprinkleTexture[i], NULL, &env->sprinkleRect[i]);
+  }
 }
 
 void freeSprinkles(Env* env)
@@ -375,8 +373,8 @@ Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[])
     return env;
   }
 
-  //initialisation of the sprinkle list
-  initSprinkles(ren,env,h,w);
+  // initialisation of the sprinkle list
+  initSprinkles(ren, env, h, w);
   env->wasSolved = false;
 
   // initialisation of the array storing the rectangles that hold the buttons
@@ -503,14 +501,12 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
   // render cat texture
   drawCat(ren, env, h, w, spacing);
 
-  //rendering sprinkles
-  if(game_is_over(env->g))
-  {
-    DrawSprinkles(ren,env,h,w);
+  // rendering sprinkles
+  if (game_is_over(env->g)) {
+    DrawSprinkles(ren, env, h, w);
     env->wasSolved = true;
   }
-  else if(env->wasSolved)
-  {
+  else if (env->wasSolved) {
     freeSprinkles(env);
     initSprinkles(ren, env, h, w);
   }
