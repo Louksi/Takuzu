@@ -1,7 +1,7 @@
 Module.onRuntimeInitialized = () => { start(); }
 
 function printGame(g) {
-    var text = "";
+    var text = "hello lol";
     var nb_rows = Module._nb_rows(g);
     var nb_cols = Module._nb_cols(g);
     for (var row = 0; row < nb_rows; row++) {
@@ -9,7 +9,7 @@ function printGame(g) {
             var number = Module._get_number(g, row, col);
             var immutable = Module._is_immutable(g, row, col);
             var empty = Module._is_empty(g, row, col);
-            // var error = Module._has_error(g, row, col);
+            var error = Module._has_error(g, row, col);
             if (empty)
                 text += " ";
             else if (immutable && number == 0)
@@ -18,7 +18,7 @@ function printGame(g) {
                 text += "B";
             else if (number == 0)
                 text += "w";
-            else if (nummber == 1)
+            else if (number == 1)
                 text += "b";
             else text += "?";
         }
