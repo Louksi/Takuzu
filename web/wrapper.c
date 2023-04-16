@@ -17,6 +17,7 @@
 
 /* ******************** Game V1 & V2 API ******************** */
 
+
 EMSCRIPTEN_KEEPALIVE
 game new_default(void) { return game_default(); }
 
