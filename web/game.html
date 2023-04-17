@@ -3,29 +3,39 @@
 
 <head>
     <meta charset="utf-8">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
     <!-- ********************* html ********************* -->
 
-    <h1>Demo Game Web</h1>
+    <!-- <h1>Takuzu Web</h1> -->
 
-    <p>This demo shows you the basics to call our game routines using a
-        JavaScript module based on Wasm technology... Here, the default game is
-        created at startup and then it is printed as text within a <em>pre</em>
-        element.</p>
+    <img id="logo" src="takuzuLogo.png">
 
+
+
+    <div class="buttons-container">
+
+        <div class="left-buttons">
+            <input class="buttons" type="button" value="Restart" onclick="callRestart()">
+            <input class="buttons" type="button" value="Undo" onclick="callUndo()">
+            <input class="buttons" type="button" value="Redo" onclick="callRedo()">
+        </div>
+
+        <div id="canvas-container">
+            <canvas id='mycanvas' width="400px" height="400px"></canvas>
+        </div>
+        <div class="right-buttons">
+            <input class="buttons" type="button" value="Random" onclick="callRandom()">
+            <input class="buttons" type="button" value="Help" onclick="callHelp()">
+            <input class="buttons" type="button" value="Solve" onclick="callSolve()">
+        </div>
+    </div>
     <pre id="result"></pre>
-    <canvas id='mycanvas' width="400px" height="400px"></canvas>
-
-    <input type="button" value="Restart" onclick="callRestart()">
-    <input type="button" value="Undo" onclick="callUndo()">
-    <input type="button" value="Redo" onclick="callRedo()">
-    <input type="button" value="Random" onclick="callRandom()">
-    <input type="button" value="Help" onclick="callHelp()">
     <hr>
-    <p><em>aurelien.esnard@u-bordeaux.fr, 2023.</em></p>
+    <!-- <p><em>aurelien.esnard@u-bordeaux.fr, 2023.</em></p> -->
 
     <!-- ********************* script ********************* -->
 
