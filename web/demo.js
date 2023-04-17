@@ -10,7 +10,7 @@ function printGame(g) {
             var immutable = Module._is_immutable(g, row, col);
             var empty = Module._is_empty(g, row, col);
             var error = Module._has_error(g, row, col);
-            if (empty)
+            if (number == -1) //changed this
                 text += " ";
             else if (immutable && number == 0)
                 text += "W";
@@ -20,7 +20,10 @@ function printGame(g) {
                 text += "w";
             else if (number == 1)
                 text += "b";
-            else text += "?";
+            else {
+                console.log("what is that:", number);
+                text += "?";
+            }
         }
         text += "\n";
     }
@@ -35,8 +38,24 @@ function printGame(g) {
 var canvas = document.getElementById('mycanvas');
 var ctx = canvas.getContext('2d');
 ctx.save();
-var g;
 var size;
+var played = false;
+
+var g;
+function start() {
+    console.log("call start routine");
+    g = Module._new_default();
+    console.log(g);
+    size = 400 / Module._nb_rows(g);
+    const LIGHTBULB = 1;
+    Module._play_move(g, 0, 0, LIGHTBULB);
+    console.log("g:", typeof g);
+    printGame(g);
+    //loadImages(g);
+    drawCanvas(g);
+    canvas.addEventListener('click', canvasLeftClick);
+    Module._delete(g);
+}
 
 // function loadImages(g) {
 //     // load mario image
@@ -69,6 +88,30 @@ var size;
 //     black.src = "black.png";
 // }
 
+function playGameMove(g, row, col) {
+    var number = Module._get_number(g, row, col);
+    console.log(row, col);
+
+    //console.log(Module._check_move(g, 0, 4, Module._get_square_ZERO()));
+    // Module._play_move(g, 0, 4, Module._get_square_ZERO());
+    console.log(g);
+    if (number == -1) {
+        var square = Module._get_square_ZERO();
+        Module._play_move(g, 0, 4, 1);
+    }
+    // if the square that was clicked on is white, then we put a black square
+    if (number == 0) {
+        Module._play_move(g, row, col, Module._get_square_ONE());
+    }
+    // if the square that was clicked on is black, then we put an empty square
+    if (number == 1) {
+        Module._play_move(g, row, col, Module._get_square_EMPTY());
+    }
+
+    drawCanvas(g);
+    printGame(g);
+}
+
 /* ******************** event callback ******************** */
 function canvasLeftClick(event) {
     // get the rectangle where the canvas is 
@@ -80,30 +123,16 @@ function canvasLeftClick(event) {
     // Calculate the row and column indices of the clicked square
     var col = Math.floor(x / size);
     var row = Math.floor(y / size);
-    var number = Module._get_number(g, row, col);
-    if (number == -1) {
-        console.log(Module._get_S_ZERO);
-        Module._play_move(g, row, col, 0);
-    }
-    // if the square that was clicked on is white, then we put a black square
-    if (number == 0) {
-        Module._play_move(g, row, col, Module.S_ONE);
-    }
-    // if the square that was clicked on is black, then we put an empty square
-    if (number == 1) {
-        Module._play_move(g, row, col, Module.S_EMPTY);
-    }
+    //var number = Module._get_number(g, row, col);
+    playGameMove(g, row, col);
 
-    drawCanvas(g);
-    printGame(g);
 }
 
 function drawCanvas(g) {
-
+    console.log(g);
     let size = 400 / Module._nb_rows(g);
     var nb_rows = Module._nb_rows(g);
     var nb_cols = Module._nb_cols(g);
-
     for (var row = 0; row < nb_rows; row++) {
         for (var col = 0; col < nb_cols; col++) {
             ctx.fillStyle = '#FFD8BB';
@@ -141,20 +170,20 @@ function drawCanvas(g) {
 }
 
 
-canvas.addEventListener('click', canvasLeftClick);        // left click event
-
-function start() {
-    console.log("call start routine");
-    g = Module._new_default();
-
-    size = 400 / Module._nb_rows(g);
-    const LIGHTBULB = 1;
-    Module._play_move(g, 0, 0, LIGHTBULB);
-    printGame(g);
-    //loadImages(g);
-
+function callRestart() {
+    printGame(g)
+    Module._restart(g);
     drawCanvas(g);
-
-
-    Module._delete(g);
 }
+
+function callUndo() {
+    Module._undo(g);
+    drawCanvas(g);
+}
+function callRedo() {
+    Module._redo(g);
+    drawCanvas(g);
+}
+//function callRandom() {
+//    Module._random(g);
+//}

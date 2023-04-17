@@ -4666,6 +4666,18 @@ var asm = createWasm();
 var ___wasm_call_ctors = Module["___wasm_call_ctors"] = createExportWrapper("__wasm_call_ctors");
 
 /** @type {function(...*):?} */
+var _get_square_EMPTY = Module["_get_square_EMPTY"] = createExportWrapper("get_square_EMPTY");
+
+/** @type {function(...*):?} */
+var _get_square_ZERO = Module["_get_square_ZERO"] = createExportWrapper("get_square_ZERO");
+
+/** @type {function(...*):?} */
+var _get_square_ONE = Module["_get_square_ONE"] = createExportWrapper("get_square_ONE");
+
+/** @type {function(...*):?} */
+var _get_square_value = Module["_get_square_value"] = createExportWrapper("get_square_value");
+
+/** @type {function(...*):?} */
 var _new_default = Module["_new_default"] = createExportWrapper("new_default");
 
 /** @type {function(...*):?} */

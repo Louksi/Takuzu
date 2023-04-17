@@ -17,7 +17,14 @@
 
 /* ******************** Game V1 & V2 API ******************** */
 
-
+EMSCRIPTEN_KEEPALIVE
+square get_square_EMPTY() { return S_EMPTY; }
+EMSCRIPTEN_KEEPALIVE
+square get_square_ZERO() { return S_ZERO; }
+EMSCRIPTEN_KEEPALIVE
+square get_square_ONE() { return S_ONE; }
+EMSCRIPTEN_KEEPALIVE
+square get_square_value() { return S_EMPTY; }
 EMSCRIPTEN_KEEPALIVE
 game new_default(void) { return game_default(); }
 
