@@ -26,11 +26,15 @@ var error1 = new Image();
 error1.src = "error.png";
 
 function drawCanvas(g) {
-    let size = 400 / Module._nb_rows(g);
+
+    //size = 400 / Module._nb_rows(game);
+    //if (size < 66) size = 66;
     var nb_rows = Module._nb_rows(g);
     var nb_cols = Module._nb_cols(g);
     ctx.lineWidth = 8;
     ctx.strokeStyle = '#F6F3E4';
+    OriginX = (canvas.width / 2) - (nb_cols / 2) * size; //- GridThickness / 2;
+    OriginY = (canvas.height / 2) - (nb_rows / 2) * size; ///- GridThickness / 2;
 
     for (var row = 0; row < nb_rows; row++) {
         for (var col = 0; col < nb_cols; col++) {
@@ -39,7 +43,7 @@ function drawCanvas(g) {
 
             ctx.strokeStyle = '#F6F3E4';
             ctx.lineWidth = 4;
-            ctx.strokeRect(col * size, row * size, size, size);
+            ctx.strokeRect(OriginX + col * size, OriginY + row * size, size, size);
             var number = Module._get_number(g, row, col);
             var immutable = Module._is_immutable(g, row, col);
             var empty = Module._is_empty(g, row, col);
@@ -50,31 +54,31 @@ function drawCanvas(g) {
             if (immutable && number == 0) {
                 //ctx.fillStyle = '#F7A399';
                 //ctx.fillRect(col * size, row * size, size, size);
-                ctx.drawImage(immutableWhite, col * size + ctx.lineWidth / 2, row * size + ctx.lineWidth / 2, size - ctx.lineWidth, size - ctx.lineWidth);
+                ctx.drawImage(immutableWhite, OriginX + col * size + ctx.lineWidth / 2, OriginY + row * size + ctx.lineWidth / 2, size - ctx.lineWidth, size - ctx.lineWidth);
             } else if (immutable && number == 1) {
                 //ctx.fillStyle = '#EF6351';
                 //ctx.fillRect(col * size, row * size, size, size);
-                ctx.drawImage(immutableBlack, col * size + ctx.lineWidth / 2, row * size + ctx.lineWidth / 2, size - ctx.lineWidth, size - ctx.lineWidth);
+                ctx.drawImage(immutableBlack, OriginX + col * size + ctx.lineWidth / 2, OriginY + row * size + ctx.lineWidth / 2, size - ctx.lineWidth, size - ctx.lineWidth);
             } else if (number == 0) {
                 //ctx.fillStyle = '#F7A399';
                 //ctx.fillRect(col * size, row * size, size, size);
-                ctx.drawImage(white, col * size + ctx.lineWidth / 2, row * size + ctx.lineWidth / 2, size - ctx.lineWidth, size - ctx.lineWidth);
+                ctx.drawImage(white, OriginX + col * size + ctx.lineWidth / 2, OriginY + row * size + ctx.lineWidth / 2, size - ctx.lineWidth, size - ctx.lineWidth);
             } else if (number == 1) {
                 //ctx.fillStyle = '#EF6351';
                 //ctx.fillRect(col * size, row * size, size, size);
-                ctx.drawImage(black, col * size + ctx.lineWidth / 2, row * size + ctx.lineWidth / 2, size - ctx.lineWidth, size - ctx.lineWidth);
+                ctx.drawImage(black, OriginX + col * size + ctx.lineWidth / 2, OriginY + row * size + ctx.lineWidth / 2, size - ctx.lineWidth, size - ctx.lineWidth);
             } else {
-                ctx.fillRect(col * size + ctx.lineWidth / 2, row * size + ctx.lineWidth / 2, size - ctx.lineWidth, size - ctx.lineWidth);
+                ctx.fillRect(OriginX + col * size + ctx.lineWidth / 2, OriginY + row * size + ctx.lineWidth / 2, size - ctx.lineWidth, size - ctx.lineWidth);
             }
 
             if (error) {
-                ctx.drawImage(error1, col * size + ctx.lineWidth / 2, row * size + ctx.lineWidth / 2, size - ctx.lineWidth, size - ctx.lineWidth);
+                ctx.drawImage(error1, OriginX + col * size + ctx.lineWidth / 2, OriginY + row * size + ctx.lineWidth / 2, size - ctx.lineWidth, size - ctx.lineWidth);
 
             }
         }
     }
-    ctx.lineWidth = 8;
-    ctx.strokeRect(0, 0, nb_rows * size, nb_cols * size);
+    ctx.lineWidth = 4;
+    ctx.strokeRect(OriginX, OriginY, nb_cols * size, nb_rows * size);
     ctx.restore();
 }
 
@@ -83,13 +87,13 @@ function canvasLeftClick(event) {
     // get the rectangle where the canvas is
     var rect = canvas.getBoundingClientRect();
     // get the coordiates of the clic in the canvas
-    var x = event.clientX - rect.left;
-    var y = event.clientY - rect.top;
+    var x = event.clientX - OriginX - rect.left;
+    var y = event.clientY - OriginY - rect.top;
 
     // Calculate the row and column indices of the clicked square
     var col = Math.floor(x / size);
-    var row = Math.floor(y / size);
-
+    var row = Math.floor(y / size);// + 1;//why tho??
+    console.log(col, row);
     playGameMove(game, row, col);
 
 }
@@ -146,10 +150,17 @@ function callRedo() {
 }
 
 function callRandom() {
-   Module._new_random();
+    game = Module._new_random();
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    drawCanvas(game);
+    text = "Random";
+    var elm = document.getElementById('result');
+    elm.innerHTML = text;
+
 }
 
 function callSolve() {
+    Module._restart(game);
     Module._solve(game);
     drawCanvas(game);
     text = "Here is the solution !";
@@ -170,7 +181,8 @@ function start() {
     console.log("call start routine");
     game = Module._new_default();
 
-    size = 400 / Module._nb_rows(game);
+    size = (400 - 2) / Module._nb_rows(game);
+    if (size < 66) size = 66;
     drawCanvas(game);
     //Module._delete(game);
 }

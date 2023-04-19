@@ -136,52 +136,73 @@ game game_random()
 {
   // rdm nb rows and cols
   // formula: number = (rand() % (upper - lower + 1)) + lower
-  int rows = ((2 / 2) + rand() % ((10 - 2 + 2) / 2)) *
-             2;  // get an even nb between 1 and 10 (included)   in the range [m,n], use ((m/2) + rand() % ((n-m+2)/2))*2
-  printf("rows = %d\n", rows);
-  int cols = ((2 / 2) + rand() % ((10 - 2 + 2) / 2)) * 2;
-  printf("cols = %d\n", cols);
+  int rows;  // get an even nb between 1 and 10 (included)   in the range [m,n], use ((m/2) + rand() % ((n-m+2)/2))*2
+  int cols;
 
   // rdm nb to determine Wrapping and/or Unique
-  bool wrapping = false;
-  bool unique = false;
-  int wrap = (rand() % (12 - 0 + 1));
-  int uniq = (rand() % (12 - 0 + 1));
-  if (wrap == 6) {
-    wrapping = true;
-  }
-  if (uniq == 11) {
-    unique = true;
-  }
+  bool wrapping;
+  bool unique;
+  int wrap;
+  int uniq;
 
-  // create empty game with random computed parameters
-  game grdm = game_new_empty_ext(rows, cols, wrapping, unique);
-  printf("\n empty:");
-  game_print(grdm);
+  bool solvable = false;
+  game grdm;
 
-  // get the first solution for this game
-  game_solve(grdm);
+  while (!solvable) {
+    rows = ((2 / 2) + rand() % ((10 - 2 + 2) / 2)) *
+           2;  // get an even nb between 1 and 10 (included)   in the range [m,n], use ((m/2) + rand() % ((n-m+2)/2))*2
+    printf("rows = %d\n", rows);
+    cols = ((2 / 2) + rand() % ((10 - 2 + 2) / 2)) * 2;
+    printf("cols = %d\n", cols);
+
+    // rdm nb to determine Wrapping and/or Unique
+    wrapping = false;
+    unique = false;
+    wrap = (rand() % (12 - 0 + 1));
+    uniq = (rand() % (12 - 0 + 1));
+    if (wrap == 6) {
+      wrapping = true;
+    }
+    if (uniq == 11) {
+      unique = true;
+    }
+
+    // create empty game with random computed parameters
+    grdm = game_new_empty_ext(rows, cols, wrapping, unique);
+    printf("\n empty:");
+    game_print(grdm);
+    solvable = game_solve(grdm);
+  }
   printf("\n solution:");
   game_print(grdm);
 
   // get the random positions for the immutable squares
-  int nbmax = 1 / 4 * (rows * cols);
-
+  int nbmax = (rows * cols) / 4;
+  if (nbmax == 0) {
+    nbmax = 1;
+  }
   for (int i = 0; i < nbmax; i++) {
-    int rdmR = (rand() % (rows - 0 + 1)) + 0;
-    int rdmC = (rand() % (cols - 0 + 1)) + 0;
-
+    int rdmR = (rand() % (rows)) + 0;
+    int rdmC = (rand() % (cols)) + 0;
+    printf("%d %d\n", rdmR, rdmC);
     // set rdm positions at IMMUTABLE
     square s = game_get_square(grdm, rdmR, rdmC);
-
+    printf("square %d\n", s);
     if (s == S_ONE) {
+      printf("ici\n");
       game_set_square(grdm, rdmR, rdmC, S_IMMUTABLE_ONE);
     }
-    else {
+    else if (s == S_ZERO) {
+      printf("non ici\n");
       game_set_square(grdm, rdmR, rdmC, S_IMMUTABLE_ZERO);
     }
+    else {
+      game_set_square(grdm, rdmR, rdmC, S_EMPTY);
+    }
+    printf("square get %d\n", game_get_square(grdm, rdmR, rdmC));
   }
 
+  game_print(grdm);
   // then restart game so that all others are EMPTY
   game_restart(grdm);
 
