@@ -6,15 +6,20 @@
     display: block;
 }
 
+@font-face {
+    font-family: "myFirstFont";
+    src: url(BukhariScript.ttf);
+}
+
 #result {
-    font-family: "Bukhari Script", cursive;
+    font-family: "myFirstFont";
     font-size: 15px;
     text-align: center;
     color: #EF6351;
 }
 
 .buttons {
-    font-family: "Bukhari Script", cursive;
+    font-family: "myFirstFont";
     font-size: 27px;
     color: #F6F3E4;
     background-color: #F7A399;
