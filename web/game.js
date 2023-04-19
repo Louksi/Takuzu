@@ -4729,6 +4729,9 @@ var _undo = Module["_undo"] = createExportWrapper("undo");
 var _redo = Module["_redo"] = createExportWrapper("redo");
 
 /** @type {function(...*):?} */
+var _new_random = Module["_new_random"] = createExportWrapper("new_random");
+
+/** @type {function(...*):?} */
 var _main = Module["_main"] = createExportWrapper("main");
 
 /** @type {function(...*):?} */

@@ -54,5 +54,6 @@ uint game_nb_solutions(cgame g);
 /**
  * @}
  */
+game game_random();
 
 #endif  // __GAME_TOOLS_H__

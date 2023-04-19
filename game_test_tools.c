@@ -50,7 +50,6 @@ bool test_game_load()
 /* ********** GAME_SAVE ******** */
 bool test_game_save()
 {
-  printf("thisisgamesave\n");
   // Creates a game and saves it into 'tmpsave.txt' file
   square arrayTest[16] = { S_EMPTY, S_IMMUTABLE_ONE,  S_IMMUTABLE_ZERO, S_EMPTY,          S_EMPTY, S_EMPTY,
                            S_EMPTY, S_EMPTY,          S_EMPTY,          S_IMMUTABLE_ZERO, S_EMPTY, S_EMPTY,

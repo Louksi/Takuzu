@@ -80,7 +80,7 @@ function drawCanvas(g) {
 
 /* ******************** event callback ******************** */
 function canvasLeftClick(event) {
-    // get the rectangle where the canvas is 
+    // get the rectangle where the canvas is
     var rect = canvas.getBoundingClientRect();
     // get the coordiates of the clic in the canvas
     var x = event.clientX - rect.left;
@@ -144,9 +144,11 @@ function callRedo() {
     var elm = document.getElementById('result');
     elm.innerHTML = text;
 }
-//function callRandom() {
-//    Module._random(g);
-//}
+
+function callRandom() {
+   Module._new_random();
+}
+
 function callSolve() {
     Module._solve(game);
     drawCanvas(game);

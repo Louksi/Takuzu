@@ -130,6 +130,69 @@ bool game_solve(game g)
   return false;
 }
 
+////////
+
+game game_random()
+{
+  // rdm nb rows and cols
+  // formula: number = (rand() % (upper - lower + 1)) + lower
+  int rows = ((2 / 2) + rand() % ((10 - 2 + 2) / 2)) *
+             2;  // get an even nb between 1 and 10 (included)   in the range [m,n], use ((m/2) + rand() % ((n-m+2)/2))*2
+  printf("rows = %d\n", rows);
+  int cols = ((2 / 2) + rand() % ((10 - 2 + 2) / 2)) * 2;
+  printf("cols = %d\n", cols);
+
+  // rdm nb to determine Wrapping and/or Unique
+  bool wrapping = false;
+  bool unique = false;
+  int wrap = (rand() % (12 - 0 + 1));
+  int uniq = (rand() % (12 - 0 + 1));
+  if (wrap == 6) {
+    wrapping = true;
+  }
+  if (uniq == 11) {
+    unique = true;
+  }
+
+  // create empty game with random computed parameters
+  game grdm = game_new_empty_ext(rows, cols, wrapping, unique);
+  printf("\n empty:");
+  game_print(grdm);
+
+  // get the first solution for this game
+  game_solve(grdm);
+  printf("\n solution:");
+  game_print(grdm);
+
+  // get the random positions for the immutable squares
+  int nbmax = 1 / 4 * (rows * cols);
+
+  for (int i = 0; i < nbmax; i++) {
+    int rdmR = (rand() % (rows - 0 + 1)) + 0;
+    int rdmC = (rand() % (cols - 0 + 1)) + 0;
+
+    // set rdm positions at IMMUTABLE
+    square s = game_get_square(grdm, rdmR, rdmC);
+
+    if (s == S_ONE) {
+      game_set_square(grdm, rdmR, rdmC, S_IMMUTABLE_ONE);
+    }
+    else {
+      game_set_square(grdm, rdmR, rdmC, S_IMMUTABLE_ZERO);
+    }
+  }
+
+  // then restart game so that all others are EMPTY
+  game_restart(grdm);
+
+  printf("\n random game computed:");
+  game_print(grdm);
+
+  return grdm;
+}
+
+//////
+
 uint game_nb_solutions(cgame g)
 {
   game new = game_copy(g);
@@ -137,5 +200,8 @@ uint game_nb_solutions(cgame g)
   bool stopSearch = false;
   game_solver(new, 0, 0, new, &compteur, &stopSearch, true);
   game_delete(new);
+
+  printf("\nhere is a random game\n");
+
   return compteur;
 }
