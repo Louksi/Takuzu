@@ -1,0 +1,61 @@
+#mycanvas {
+    padding-left: 0;
+    padding-right: 0;
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+}
+
+#result {
+    font-family: "Bukhari Script", cursive;
+    font-size: 15px;
+    text-align: center;
+    color: #EF6351;
+}
+
+.buttons {
+    font-family: "Bukhari Script", cursive;
+    font-size: 27px;
+    color: #F6F3E4;
+    background-color: #F7A399;
+    text-shadow: 0 0 3px #EF6351, 0 0 3px #EF6351, 0 0 3px #EF6351, 0 0 3px #EF6351;
+    border-radius: 30px;
+    padding: 10px 20px;
+    cursor: pointer;
+    margin: 20px;
+    outline: none;
+    border: none;
+}
+
+
+.buttons-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.left-buttons,
+.right-buttons {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.left-buttons button,
+.right-buttons button {
+    margin: 10px;
+}
+
+body {
+    background-color: #FFD8BB;
+}
+
+#logo {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    height: 100px;
+    padding-bottom: 10px;
+}
