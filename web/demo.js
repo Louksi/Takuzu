@@ -8,7 +8,9 @@ ctx.save();
 var size;
 var game;
 
+
 canvas.addEventListener('click', canvasLeftClick);
+
 
 var immutableWhite = new Image();
 immutableWhite.src = "immutableWhite.png";
@@ -24,6 +26,7 @@ black.src = "black.png";
 
 var error1 = new Image();
 error1.src = "error.png";
+
 
 function drawCanvas(g) {
 
@@ -48,6 +51,9 @@ function drawCanvas(g) {
             var immutable = Module._is_immutable(g, row, col);
             var empty = Module._is_empty(g, row, col);
             var error = Module._has_error(g, row, col);
+            //added this too
+            var nbSol = callNbSol();
+
             //if (empty)
             //    ctx.drawImage(immutableWhite, col * size, row * size, size, size);
             //ctx.drawImage(immutableWhite, col * size, row * size, size, size);
@@ -73,8 +79,13 @@ function drawCanvas(g) {
 
             if (error) {
                 ctx.drawImage(error1, OriginX + col * size + ctx.lineWidth / 2, OriginY + row * size + ctx.lineWidth / 2, size - ctx.lineWidth, size - ctx.lineWidth);
-
             }
+            // added this : checks when there is no error, if the game can or cannot be solved anymore
+            else if (nbSol <= 0){
+                    text = "Sorry, there is no solution to the actual game. You lost!";
+                    var elm = document.getElementById('result');
+                    elm.innerHTML = text;
+                }
         }
     }
     ctx.lineWidth = 4;
@@ -82,7 +93,9 @@ function drawCanvas(g) {
     ctx.restore();
 }
 
+
 /* ******************** event callback ******************** */
+
 function canvasLeftClick(event) {
     // get the rectangle where the canvas is
     var rect = canvas.getBoundingClientRect();
@@ -96,7 +109,17 @@ function canvasLeftClick(event) {
     console.log(col, row);
     playGameMove(game, row, col);
 
+    // after played, check game is over
+    // DK if we write it here or in playmove, AOK here but is it the right place?
+    // callIsOver()
+    if (callIsOver()) {
+        text = "You Won! Congratulations!";
+        var elm = document.getElementById('result');
+        elm.innerHTML = text;
+    }
 }
+
+
 function playGameMove(g, i, j) {
     var immutable = Module._is_immutable(g, i, j);
     if (!immutable) {
@@ -134,6 +157,7 @@ function callRestart() {
     elm.innerHTML = text;
 }
 
+
 function callUndo() {
     Module._undo(game);
     drawCanvas(game);
@@ -141,6 +165,8 @@ function callUndo() {
     var elm = document.getElementById('result');
     elm.innerHTML = text;
 }
+
+
 function callRedo() {
     Module._redo(game);
     drawCanvas(game);
@@ -148,6 +174,7 @@ function callRedo() {
     var elm = document.getElementById('result');
     elm.innerHTML = text;
 }
+
 
 function callRandom() {
     game = Module._new_random();
@@ -159,6 +186,7 @@ function callRandom() {
 
 }
 
+
 function callSolve() {
     Module._restart(game);
     Module._solve(game);
@@ -167,6 +195,7 @@ function callSolve() {
     var elm = document.getElementById('result');
     elm.innerHTML = text;
 }
+
 
 function callHelp() {
     text = "To change the state of a tile , click on it :)\n" +
@@ -177,6 +206,7 @@ function callHelp() {
     elm.innerHTML = text;
 }
 
+
 function start() {
     console.log("call start routine");
     game = Module._new_default();
@@ -186,3 +216,34 @@ function start() {
     drawCanvas(game);
     //Module._delete(game);
 }
+
+
+// added these functions
+function callIsOver() {
+    return Module._is_over(game);
+}
+
+
+
+
+function callNbSol() {
+    return Module._nb_solutions(game);
+}
+
+
+
+// ***** Get Game Parameters ***** //
+/*
+function getParams() {
+    return {
+      nb_rows: Module._nb_rows(g),
+      nb_cols: Module._nb_cols(g),
+      wrapped: Module._is_wrapping(g),
+      unique: Module._is_unique(g)
+    };
+}
+
+const params = document.getElementById('gameparams');
+const ret = getParams();
+params.innerHTML = "Here are the current game parameters:\n  Nb rows: "+ret.nb_rows+"\n  Nb columns: "+ret.nb_cols+"\n  wrapping: "+ret.wrapped+"\n  unique: "+ret.unique+"\n";
+*/

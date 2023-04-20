@@ -29,7 +29,7 @@ EMSCRIPTEN_KEEPALIVE
 game new_default(void) { return game_default(); }
 
 EMSCRIPTEN_KEEPALIVE
-void delete(game g) { game_delete(g); }
+void delete (game g) { game_delete(g); }
 
 EMSCRIPTEN_KEEPALIVE
 square get_square(cgame g, uint i, uint j) { return game_get_square(g, i, j); }
@@ -64,6 +64,12 @@ bool is_immutable(cgame g, uint i, uint j) { return game_is_immutable(g, i, j); 
 EMSCRIPTEN_KEEPALIVE
 int has_error(cgame g, uint i, uint j) { return game_has_error(g, i, j); }
 
+EMSCRIPTEN_KEEPALIVE
+int is_wrapping(cgame g, uint i, uint j) { return game_is_wrapping(g); }
+
+EMSCRIPTEN_KEEPALIVE
+int is_unique(cgame g, uint i, uint j) { return game_is_unique(g); }
+
 /* ******************** Game Tools API ******************** */
 
 EMSCRIPTEN_KEEPALIVE
@@ -79,11 +85,11 @@ EMSCRIPTEN_KEEPALIVE
 void redo(game g) { game_redo(g); }
 
 EMSCRIPTEN_KEEPALIVE
- game new_random() //uint nb_rows, uint nb_cols, bool wrapping, bool uniq
+game new_random()  // uint nb_rows, uint nb_cols, bool wrapping, bool uniq
 {
   return game_random();
-   //srand(time(NULL));  // random seed
-   //return game_random(nb_rows, nb_cols, wrapping, uniq, false);
+  // srand(time(NULL));  // random seed
+  // return game_random(nb_rows, nb_cols, wrapping, uniq, false);
 }
 
 // EOF
