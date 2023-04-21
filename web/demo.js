@@ -81,11 +81,11 @@ function drawCanvas(g) {
                 ctx.drawImage(error1, OriginX + col * size + ctx.lineWidth / 2, OriginY + row * size + ctx.lineWidth / 2, size - ctx.lineWidth, size - ctx.lineWidth);
             }
             // added this : checks when there is no error, if the game can or cannot be solved anymore
-            else if (nbSol <= 0){
-                    text = "Sorry, there is no solution to the actual game. You lost!";
-                    var elm = document.getElementById('result');
-                    elm.innerHTML = text;
-                }
+            else if (nbSol <= 0) {
+                text = "Sorry, there is no solution to the actual game. You lost!";
+                var elm = document.getElementById('result');
+                elm.innerHTML = text;
+            }
         }
     }
     ctx.lineWidth = 4;
@@ -148,6 +148,23 @@ function playGameMove(g, i, j) {
 }
 
 
+function text1() {
+    const wrapping = document.getElementById("top-right").querySelectorAll("p")[0];
+    wrapping.innerHTML = "Wrapping : "
+    if (getWrapping() == 0) {
+        wrapping.innerHTML += "false";
+    } else {
+        wrapping.innerHTML += "true";
+    }
+
+    const unique = document.getElementById("top-right").querySelectorAll("p")[1];
+    unique.innerHTML = "Unique  : "
+    if (getUnique() == 0) {
+        unique.innerHTML += "false";
+    } else {
+        unique.innerHTML += "true";
+    }
+}
 
 function callRestart() {
     Module._restart(game);
@@ -183,9 +200,19 @@ function callRandom() {
     text = "Random";
     var elm = document.getElementById('result');
     elm.innerHTML = text;
+    text1();
 
 }
 
+function getWrapping() {
+    // Your code to get the wrapping text goes here
+    return Module._get_wrapping(game);
+}
+
+function getUnique() {
+    // Your code to get the wrapping text goes here
+    return Module._get_unique(game);
+}
 
 function callSolve() {
     Module._restart(game);
@@ -210,12 +237,13 @@ function callHelp() {
 function start() {
     console.log("call start routine");
     game = Module._new_default();
-
+    text1();
     size = (400 - 2) / Module._nb_rows(game);
     if (size < 66) size = 66;
     drawCanvas(game);
     //Module._delete(game);
 }
+
 
 
 // added these functions

@@ -4717,6 +4717,18 @@ var _is_immutable = Module["_is_immutable"] = createExportWrapper("is_immutable"
 var _has_error = Module["_has_error"] = createExportWrapper("has_error");
 
 /** @type {function(...*):?} */
+var _is_wrapping = Module["_is_wrapping"] = createExportWrapper("is_wrapping");
+
+/** @type {function(...*):?} */
+var _is_unique = Module["_is_unique"] = createExportWrapper("is_unique");
+
+/** @type {function(...*):?} */
+var _get_wrapping = Module["_get_wrapping"] = createExportWrapper("get_wrapping");
+
+/** @type {function(...*):?} */
+var _get_unique = Module["_get_unique"] = createExportWrapper("get_unique");
+
+/** @type {function(...*):?} */
 var _solve = Module["_solve"] = createExportWrapper("solve");
 
 /** @type {function(...*):?} */
