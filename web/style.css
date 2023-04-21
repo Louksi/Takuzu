@@ -4,6 +4,8 @@
     margin-left: auto;
     margin-right: auto;
     display: block;
+    margin: auto;
+    display: block;
 }
 
 @font-face {
@@ -20,14 +22,17 @@
 
 .buttons {
     font-family: "myFirstFont";
-    font-size: 27px;
+    font-size: 2.5vw;
     color: #F6F3E4;
     background-color: #F7A399;
     text-shadow: 0 0 3px #EF6351, 0 0 3px #EF6351, 0 0 3px #EF6351, 0 0 3px #EF6351;
-    border-radius: 30px;
-    padding: 10px 20px;
+    border-radius: 3vw;
+    /* Use viewport width as a unit */
+    padding: 1vw 2vw;
+    /* Use viewport width as a unit */
     cursor: pointer;
-    margin: 20px;
+    margin: 2vw;
+    /* Use viewport width as a unit */
     outline: none;
     border: none;
 }
@@ -50,7 +55,7 @@
 
 .left-buttons button,
 .right-buttons button {
-    margin: 10px;
+    margin: 2vw;
 }
 
 body {
@@ -61,26 +66,32 @@ body {
     display: block;
     margin-left: auto;
     margin-right: auto;
-    height: 100px;
+    height: 8vw;
     padding-bottom: 10px;
 }
 
 
 #top-right {
     position: absolute;
-    top: 20px;
-    right: 20px;
-    width: 150px;
-    height: 80px;
+    top: 2%;
+    right: 2%;
+    width: 15%;
+    height: 15%;
     background-color: #F7A399;
     text-align: center;
     line-height: 100px;
     font-family: "myFirstFont";
-    font-size: 20px;
+    font-size: 2vw;
     color: #F6F3E4;
     text-shadow: 0 0 3px #EF6351, 0 0 3px #EF6351, 0 0 3px #EF6351, 0 0 3px #EF6351;
 
     line-height: 10px;
     padding: 20px;
     border-radius: 40px;
+}
+
+#footer {
+    font-family: "myFirstFont";
+    font-size: 1.25vw;
+    color: #EF6351;
 }

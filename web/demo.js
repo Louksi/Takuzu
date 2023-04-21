@@ -8,6 +8,8 @@ ctx.save();
 var size;
 var game;
 
+let min = Math.min(window.innerWidth, window.innerHeight);
+var rapport = 400 / min;
 
 canvas.addEventListener('click', canvasLeftClick);
 document.addEventListener('keydown', canvasKeyPress);
@@ -121,30 +123,30 @@ function canvasLeftClick(event) {
 }
 
 function canvasKeyPress(event) {
-    switch(event.key) {
+    switch (event.key) {
         case 'h':
-          callHelp();
-          break;
+            callHelp();
+            break;
         case 'z':
-          callUndo();
-          break;
+            callUndo();
+            break;
         case 'y':
-          callRedo();
-          break;
+            callRedo();
+            break;
         case 'r':
-          callRestart();
-          break;
+            callRestart();
+            break;
         case 'R':
-          callRandom();
-          break;  
+            callRandom();
+            break;
         case 's':
-          callSolve();
-          break;
+            callSolve();
+            break;
         default:
-          // do something if none of the above cases match
-          break;
+            // do something if none of the above cases match
+            break;
     }
-  }
+}
 
 
 function playGameMove(g, i, j) {
@@ -260,10 +262,28 @@ function callHelp() {
     elm.innerHTML = text;
 }
 
+window.addEventListener('resize', resizeCanvas, false);
+
+function resizeCanvas() {
+    // Set the canvas size to the new window size
+    let min = Math.min(window.innerWidth, window.innerHeight);
+    console.log(min);
+    canvas.width = min * rapport;
+    canvas.height = min * rapport;
+    console.log(canvas.width);
+    size = (canvas.width - 2) / Module._nb_rows(game);
+
+    // Redraw any content that you want to resize
+    drawCanvas(game);
+
+
+}
+
 
 function start() {
     console.log("call start routine");
     game = Module._new_default();
+
     text1();
     size = (400 - 2) / Module._nb_rows(game);
     if (size < 66) size = 66;
