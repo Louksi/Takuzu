@@ -10,6 +10,7 @@ var game;
 
 
 canvas.addEventListener('click', canvasLeftClick);
+document.addEventListener('keydown', canvasKeyPress);
 
 
 var immutableWhite = new Image();
@@ -119,6 +120,32 @@ function canvasLeftClick(event) {
     }
 }
 
+function canvasKeyPress(event) {
+    switch(event.key) {
+        case 'h':
+          callHelp();
+          break;
+        case 'z':
+          callUndo();
+          break;
+        case 'y':
+          callRedo();
+          break;
+        case 'r':
+          callRestart();
+          break;
+        case 'R':
+          callRandom();
+          break;  
+        case 's':
+          callSolve();
+          break;
+        default:
+          // do something if none of the above cases match
+          break;
+    }
+  }
+
 
 function playGameMove(g, i, j) {
     var immutable = Module._is_immutable(g, i, j);
@@ -226,9 +253,9 @@ function callSolve() {
 
 function callHelp() {
     text = "To change the state of a tile , click on it :)\n" +
-        "- Q : Quit         - H : Display help\n" +
-        "- R : Restart             - Z : Undo\n" +
-        "- Y : Redo     - S : Save the game";
+        "- R : Restart         - H : Display help\n" +
+        "- Shift+R : Random            - Z : Undo\n" +
+        "- Y : Redo           - S : Solve the game";
     var elm = document.getElementById('result');
     elm.innerHTML = text;
 }
