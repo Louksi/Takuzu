@@ -7,10 +7,11 @@ var ctx = canvas.getContext('2d');
 ctx.save();
 var size;
 var game;
+var min = Math.min(window.innerWidth, window.innerHeight);
 
-let min = Math.min(window.innerWidth, window.innerHeight);
-var rapport = 400 / min;
-
+console.log(min);
+canvas.height = 0.7 * min;
+canvas.width = 0.7 * min;
 canvas.addEventListener('click', canvasLeftClick);
 document.addEventListener('keydown', canvasKeyPress);
 
@@ -40,6 +41,7 @@ function drawCanvas(g) {
     ctx.lineWidth = 8;
     ctx.strokeStyle = '#F6F3E4';
     OriginX = (canvas.width / 2) - (nb_cols / 2) * size; //- GridThickness / 2;
+
     OriginY = (canvas.height / 2) - (nb_rows / 2) * size; ///- GridThickness / 2;
 
     for (var row = 0; row < nb_rows; row++) {
@@ -268,8 +270,8 @@ function resizeCanvas() {
     // Set the canvas size to the new window size
     let min = Math.min(window.innerWidth, window.innerHeight);
     console.log(min);
-    canvas.width = min * rapport;
-    canvas.height = min * rapport;
+    canvas.width = 0.7 * min;
+    canvas.height = 0.7 * min;
     console.log(canvas.width);
     size = (canvas.width - 2) / Module._nb_rows(game);
 
@@ -285,9 +287,10 @@ function start() {
     game = Module._new_default();
 
     text1();
-    size = (400 - 2) / Module._nb_rows(game);
+    size = (canvas.width - 2) / Module._nb_rows(game);
     if (size < 66) size = 66;
     drawCanvas(game);
+
     //Module._delete(game);
 }
 
