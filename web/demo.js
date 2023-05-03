@@ -37,6 +37,12 @@ function drawCanvas(g) {
     //if (size < 66) size = 66;
     var nb_rows = Module._nb_rows(g);
     var nb_cols = Module._nb_cols(g);
+    console.log(nb_rows, nb_cols);
+    console.log(nb_rows, nb_cols);
+    console.log(nb_rows, nb_cols);
+    console.log(nb_rows, nb_cols);
+    console.log(nb_rows, nb_cols);
+
     ctx.lineWidth = 8;
     ctx.strokeStyle = '#F6F3E4';
     OriginX = (canvas.width / 2) - (nb_cols / 2) * size; //- GridThickness / 2;
@@ -203,6 +209,7 @@ function text1() {
     } else {
         unique.innerHTML += "true";
     }
+    console.log(wrapping, unique);
 }
 
 
