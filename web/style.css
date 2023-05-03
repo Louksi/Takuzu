@@ -32,10 +32,11 @@
 
 #result {
     font-family: "myFirstFont";
-    font-size: 15px;
+    font-size: 1vw;
     text-align: center;
     color: #EF6351;
 }
+
 
 .left-buttons,
 .right-buttons {
@@ -77,24 +78,31 @@ body {
     padding-bottom: 10px;
 }
 
+p{
+    margin:10;
+}
 
 #top-right {
+    
     position: absolute;
     top: 2%;
     right: 2%;
-    width: 15%;
-    height: 15%;
     background-color: #F7A399;
     text-align: center;
-    line-height: 100px;
     font-family: "myFirstFont";
-    font-size: 2vw;
+    font-size: 1.5vw;
     color: #F6F3E4;
     text-shadow: 0 0 3px #EF6351, 0 0 3px #EF6351, 0 0 3px #EF6351, 0 0 3px #EF6351;
+    margin:0;
+    flex-direction: column;
+    align-items:center;
+    justify-content:center;
 
+    
     line-height: 10px;
-    padding: 20px;
-    border-radius: 40px;
+    padding-left: 15px;
+    padding-right: 15px;
+    border-radius: 50px;
 }
 
 #footer {
@@ -108,7 +116,7 @@ body {
 @media screen and (max-width: 990px) {
     #logo {
         display: block;
-        margin-left: 30px;
+        margin-left: 1vw;
         margin-right: auto;
         height: 20vw;
         padding-bottom: 10px;
@@ -140,7 +148,6 @@ body {
         margin: auto;
         flex-direction: row;
 
-
     }
 
     #mycanvas {
@@ -163,14 +170,8 @@ body {
         position: absolute;
         top: 2%;
         right: 2%;
-        width: 28%;
-        height: 5%;
         text-align: center;
-        line-height: 100px;
         font-size: 3.5vw;
-
-        line-height: 10px;
-        padding: 40px;
         border-radius: 40px;
     }
 
@@ -195,17 +196,21 @@ body {
 
 
     #result {
+        order: 4;
         position: absolute;
-        bottom: 0;
         /* add this */
         width: 100%;
         font-size: 4vw;
+        margin-top: 10vw;
         /* add this */
     }
 
 
     #footer {
+        order: 5;
+        position: absolute;
         bottom: 0;
+        font-size: 2vw;
     }
 
 

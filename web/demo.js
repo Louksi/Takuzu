@@ -87,7 +87,7 @@ function drawCanvas(g) {
             }
             // added this : checks when there is no error, if the game can or cannot be solved anymore
             else if (nbSol <= 0) {
-                text = "Sorry, there is no solution to the actual game. You lost!";
+                text = "Sorry, there is no solution to the actual game.\n You lost!";
                 var elm = document.getElementById('result');
                 elm.innerHTML = text;
             }
@@ -171,7 +171,7 @@ function playGameMove(g, i, j) {
         }
         drawCanvas(g);
     } else {
-        text = "Can't play on immutable square . Press 'help' button to show the helper";
+        text = "Can't play on immutable square . \nPress 'help' button to show the helper";
         // put this text in <div> element with ID 'result'
     }
     var elm = document.getElementById('result');
