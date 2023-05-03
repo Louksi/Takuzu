@@ -56,8 +56,6 @@ function drawCanvas(g) {
             var immutable = Module._is_immutable(g, row, col);
             var empty = Module._is_empty(g, row, col);
             var error = Module._has_error(g, row, col);
-            //added this too
-            var nbSol = callNbSol();
 
             //if (empty)
             //    ctx.drawImage(immutableWhite, col * size, row * size, size, size);
@@ -84,12 +82,6 @@ function drawCanvas(g) {
 
             if (error) {
                 ctx.drawImage(error1, OriginX + col * size + ctx.lineWidth / 2, OriginY + row * size + ctx.lineWidth / 2, size - ctx.lineWidth, size - ctx.lineWidth);
-            }
-            // added this : checks when there is no error, if the game can or cannot be solved anymore
-            else if (nbSol <= 0) {
-                text = "Sorry, there is no solution to the actual game.\n You lost!";
-                var elm = document.getElementById('result');
-                elm.innerHTML = text;
             }
         }
     }
@@ -121,6 +113,21 @@ function canvasLeftClick(event) {
         text = "You Won! Congratulations!";
         var elm = document.getElementById('result');
         elm.innerHTML = text;
+    }
+    else{
+        var empty = false;
+        for (var row = 0; row < nb_rows; row++) {
+            for (var col = 0; col < nb_cols; col++) {
+                if (callIsEmpty){
+                    empty = true;
+                }
+            }
+        }
+        if (!empty){
+            text = "Sorry,\nthere is no solution to the actual game.\nYou lost!";
+            var elm = document.getElementById('result');
+            elm.innerHTML = text;
+        }
     }
 }
 
@@ -196,6 +203,7 @@ function text1() {
         unique.innerHTML += "true";
     }
 }
+
 
 function callRestart() {
     Module._restart(game);
@@ -277,8 +285,6 @@ function resizeCanvas() {
 
     // Redraw any content that you want to resize
     drawCanvas(game);
-
-
 }
 
 
