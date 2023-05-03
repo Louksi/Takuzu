@@ -46,13 +46,6 @@ int main(int argc, char* argv[])
     g = game_default();
     // By default, the game is loaded with the default grid, seen as an exemple
   }
-  /*game_print(g);
-  game_solve(g);
-  game_print(g);
-
-  game_print(gtestext1);
-  game_solve(gtestext1);
-  game_print(gtestext1);*/
   char commandName;
   uint i, j;
 

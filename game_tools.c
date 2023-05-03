@@ -164,10 +164,10 @@ game game_random()
     unique = false;
     wrap = generateRdmBool(0, 12);
     uniq = generateRdmBool(0, 12);
-    if (wrap == 6) {
+    if (wrap == 6 || wrap == 8 || wrap == 11) {
       wrapping = true;
     }
-    if (uniq == 11) {
+    if (uniq == 2 || uniq == 7 || uniq == 10) {
       unique = true;
     }
 
@@ -213,8 +213,5 @@ uint game_nb_solutions(cgame g)
   bool stopSearch = false;
   game_solver(new, 0, 0, new, &compteur, &stopSearch, true);
   game_delete(new);
-
-  printf("\nhere is a random game\n");
-
   return compteur;
 }

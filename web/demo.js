@@ -9,7 +9,6 @@ var size;
 var game;
 var min = Math.min(window.innerWidth, window.innerHeight);
 
-console.log(min);
 canvas.height = 0.7 * min;
 canvas.width = 0.7 * min;
 canvas.addEventListener('click', canvasLeftClick);
@@ -100,10 +99,12 @@ function canvasLeftClick(event) {
     var x = event.clientX - OriginX - rect.left;
     var y = event.clientY - OriginY - rect.top;
 
+    // Get game rows and columns
+    var nb_rows = Module._nb_rows(game);
+    var nb_cols = Module._nb_cols(game);
     // Calculate the row and column indices of the clicked square
     var col = Math.floor(x / size);
-    var row = Math.floor(y / size);// + 1;//why tho??
-    console.log(col, row);
+    var row = Math.floor(y / size);
     playGameMove(game, row, col);
 
     // after played, check game is over
@@ -118,7 +119,7 @@ function canvasLeftClick(event) {
         var empty = false;
         for (var row = 0; row < nb_rows; row++) {
             for (var col = 0; col < nb_cols; col++) {
-                if (callIsEmpty){
+                if (Module._is_empty(game, row, col)){
                     empty = true;
                 }
             }
@@ -265,9 +266,9 @@ function callSolve() {
 
 function callHelp() {
     text = "To change the state of a tile , click on it :)\n" +
-        "- R : Restart         - H : Display help\n" +
-        "- Shift+R : Random            - Z : Undo\n" +
-        "- Y : Redo           - S : Solve the game";
+        "- R : Restart             - H : Display help\n" +
+        "- Shift+R : Random     - Z : Undo           \n" +
+        "- Y : Redo                - S : Solve the game";
     var elm = document.getElementById('result');
     elm.innerHTML = text;
 }
@@ -277,10 +278,8 @@ window.addEventListener('resize', resizeCanvas, false);
 function resizeCanvas() {
     // Set the canvas size to the new window size
     let min = Math.min(window.innerWidth, window.innerHeight);
-    console.log(min);
     canvas.width = 0.7 * min;
     canvas.height = 0.7 * min;
-    console.log(canvas.width);
     size = (canvas.width - 2) / Module._nb_rows(game);
 
     // Redraw any content that you want to resize
@@ -289,7 +288,6 @@ function resizeCanvas() {
 
 
 function start() {
-    console.log("call start routine");
     game = Module._new_default();
 
     text1();
