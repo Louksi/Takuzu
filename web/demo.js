@@ -7,10 +7,7 @@ var ctx = canvas.getContext('2d');
 ctx.save();
 var size;
 var game;
-var min = Math.min(window.innerWidth, window.innerHeight);
 
-canvas.height = 0.7 * min;
-canvas.width = 0.7 * min;
 canvas.addEventListener('click', canvasLeftClick);
 document.addEventListener('keydown', canvasKeyPress);
 
@@ -33,8 +30,14 @@ error1.src = "error.png";
 
 function drawCanvas(g) {
 
-    //size = 400 / Module._nb_rows(game);
-    //if (size < 66) size = 66;
+
+    canvas.width = 0.6 * window.innerWidth;
+    canvas.height = 0.6 * window.innerHeight;
+    let max = Math.max(Module._nb_rows(game), Module._nb_cols(game));
+    size = Math.floor(Math.min(canvas.width, canvas.height) / max);
+
+    if (size > 100) size = 100; //avoid huge square size
+
     var nb_rows = Module._nb_rows(g);
     var nb_cols = Module._nb_cols(g);
     ctx.lineWidth = 8;
@@ -115,16 +118,16 @@ function canvasLeftClick(event) {
         var elm = document.getElementById('result');
         elm.innerHTML = text;
     }
-    else{
+    else {
         var empty = false;
         for (var row = 0; row < nb_rows; row++) {
             for (var col = 0; col < nb_cols; col++) {
-                if (Module._is_empty(game, row, col)){
+                if (Module._is_empty(game, row, col)) {
                     empty = true;
                 }
             }
         }
-        if (!empty){
+        if (!empty) {
             text = "Sorry,\nthere is no solution to the actual game.\nYou lost!";
             var elm = document.getElementById('result');
             elm.innerHTML = text;
@@ -276,13 +279,6 @@ function callHelp() {
 window.addEventListener('resize', resizeCanvas, false);
 
 function resizeCanvas() {
-    // Set the canvas size to the new window size
-    let min = Math.min(window.innerWidth, window.innerHeight);
-    canvas.width = 0.7 * min;
-    canvas.height = 0.7 * min;
-    size = (canvas.width - 2) / Module._nb_rows(game);
-
-    // Redraw any content that you want to resize
     drawCanvas(game);
 }
 
@@ -291,8 +287,12 @@ function start() {
     game = Module._new_default();
 
     text1();
-    size = (canvas.width - 2) / Module._nb_rows(game);
-    if (size < 66) size = 66;
+    let max = Math.max(Module._nb_rows(game), Module._nb_cols(game));
+    //size = square_size - 2;
+    size = Math.floor(Math.min(canvas.width, canvas.height) / max);
+
+
+    //if (size < 66) size = 66;
     drawCanvas(game);
 
     //Module._delete(game);

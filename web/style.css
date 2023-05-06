@@ -12,6 +12,8 @@
 
 #canvas-container {
     position: relative;
+    width: 100%;
+    height: 100%;
 }
 
 #main {
@@ -22,7 +24,7 @@
 
 #main div {
     align-items: center;
-    margin: 1vw;
+    /* margin: 1vw; */
 }
 
 @font-face {
@@ -32,7 +34,7 @@
 
 #result {
     font-family: "myFirstFont";
-    font-size: 1vw;
+    font-size: 4vh;
     text-align: center;
     color: #EF6351;
 }
@@ -43,14 +45,15 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin: 1px;
+    justify-content: center;
+    margin: 1vw;
 }
 
 
 .buttons {
     margin: 2vw;
     font-family: "myFirstFont";
-    font-size: 2.5vw;
+    font-size: 4vh;
     color: #F6F3E4;
     background-color: #F7A399;
     text-shadow: 0 0 3px #EF6351, 0 0 3px #EF6351, 0 0 3px #EF6351, 0 0 3px #EF6351;
@@ -59,7 +62,6 @@
     padding: 1vw 2vw;
     /* Use viewport width as a unit */
     cursor: pointer;
-    margin: 2vw;
     /* Use viewport width as a unit */
     outline: none;
     border: none;
@@ -74,16 +76,16 @@ body {
     display: block;
     margin-left: auto;
     margin-right: auto;
-    height: 8vw;
-    padding-bottom: 10px;
+    height: 7vw;
+    padding-bottom: 1vh;
 }
 
-p{
-    margin:10;
+p {
+    margin: 10;
 }
 
 #top-right {
-    
+
     position: absolute;
     top: 2%;
     right: 2%;
@@ -93,12 +95,12 @@ p{
     font-size: 1.5vw;
     color: #F6F3E4;
     text-shadow: 0 0 3px #EF6351, 0 0 3px #EF6351, 0 0 3px #EF6351, 0 0 3px #EF6351;
-    margin:0;
+    margin: 0;
     flex-direction: column;
-    align-items:center;
-    justify-content:center;
+    align-items: center;
+    justify-content: center;
 
-    
+
     line-height: 10px;
     padding-left: 15px;
     padding-right: 15px;
@@ -109,18 +111,19 @@ p{
     font-family: "myFirstFont";
     font-size: 1.25vw;
     color: #EF6351;
+    position: absolute;
+    bottom: 0;
 }
 
 
 
-@media screen and (max-width: 990px) {
+@media only screen and (max-width: 990px) and (min-height: 700px) {
     #logo {
         display: block;
         margin-left: 1vw;
         margin-right: auto;
-        height: 20vw;
-        padding-bottom: 10px;
-
+        height: 10vh;
+        padding-bottom: 2vh;
     }
 
     #main {
@@ -133,21 +136,24 @@ p{
     .right-buttons {
         display: flex;
         flex-direction: row;
-        align-items: center;
         justify-content: center;
-        margin: 1px;
-
-        font-size: 20px;
+        margin: 0vw;
+        margin-top: 1vw;
     }
 
+    .buttons {
+        font-size: 3vh;
+        margin-right: 1vw;
+        margin-bottom: 0vw;
+        margin-top: 0;
+    }
 
     #canvas-container {
         order: 1;
         display: flex;
-        height: 50vh;
+        /* height: 50vh; */
         margin: auto;
         flex-direction: row;
-
     }
 
     #mycanvas {
@@ -157,12 +163,10 @@ p{
 
     .left-buttons {
         order: 2;
-
     }
 
     .right-buttons {
         order: 3;
-
     }
 
 
@@ -171,40 +175,19 @@ p{
         top: 2%;
         right: 2%;
         text-align: center;
-        font-size: 3.5vw;
-        border-radius: 40px;
+        font-size: 2vh;
+        border-radius: 40vw;
     }
-
-    .buttons {
-        font-family: "myFirstFont";
-        font-size: 6vw;
-        color: #F6F3E4;
-        background-color: #F7A399;
-        text-shadow: 0 0 3px #EF6351, 0 0 3px #EF6351, 0 0 3px #EF6351, 0 0 3px #EF6351;
-        border-radius: 3vw;
-        /* Use viewport width as a unit */
-        padding: 1vw 2vw;
-        /* Use viewport width as a unit */
-        cursor: pointer;
-        margin: 2vw;
-        /* Use viewport width as a unit */
-        outline: none;
-        border: none;
-
-    }
-
 
 
     #result {
         order: 4;
         position: absolute;
-        /* add this */
         width: 100%;
         font-size: 4vw;
-        margin-top: 10vw;
-        /* add this */
+        margin: 0;
+        margin-top: 2%;
     }
-
 
     #footer {
         order: 5;
@@ -212,6 +195,4 @@ p{
         bottom: 0;
         font-size: 2vw;
     }
-
-
 }
