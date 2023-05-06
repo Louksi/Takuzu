@@ -134,10 +134,12 @@ bool game_solve(game g)
 
 // get an even nb between in the range [m,n], use ((m/2) + rand() % ((n-m+2)/2))*2
 int generateRdmEvenNb(int min, int max){
+  max ++;
   return ((min / 2) + rand() % ((max - min + 2) / 2)) * 2;
 }
 
 bool generateRdmBool(int min, int max){
+  max ++;
   return (rand() % (max - min + 1));
 }
 
