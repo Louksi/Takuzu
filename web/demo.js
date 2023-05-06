@@ -262,7 +262,7 @@ function getUnique() {
 }
 
 function callSolve() {
-    Module._restart(game);
+    callRestart();
     Module._solve(game);
     drawCanvas(game);
     text = "Here is the solution !";
