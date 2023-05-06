@@ -1,31 +1,27 @@
 #mycanvas {
-    padding-left: 0;
-    padding-right: 0;
-    margin-left: auto;
-    margin-right: auto;
-    margin: auto;
-
+    padding: 0;
+    /* margin: auto; */
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
 #canvas-container {
+    display: flex;
+    justify-content: center;
     position: relative;
-    width: 100%;
-    height: 100%;
+    /* width: 100%; */
+    /* useless? */
+    /* height: 100%; */
+    /* useless? */
 }
 
 #main {
     display: flex;
-    align-content: center;
     justify-content: center;
 }
 
-#main div {
-    align-items: center;
-    /* margin: 1vw; */
-}
+
 
 @font-face {
     font-family: "myFirstFont";
@@ -44,7 +40,6 @@
 .right-buttons {
     display: flex;
     flex-direction: column;
-    align-items: center;
     justify-content: center;
     margin: 1vw;
 }
@@ -58,14 +53,9 @@
     background-color: #F7A399;
     text-shadow: 0 0 3px #EF6351, 0 0 3px #EF6351, 0 0 3px #EF6351, 0 0 3px #EF6351;
     border-radius: 3vw;
-    /* Use viewport width as a unit */
     padding: 1vw 2vw;
-    /* Use viewport width as a unit */
     cursor: pointer;
-    /* Use viewport width as a unit */
-    outline: none;
     border: none;
-
 }
 
 body {
@@ -74,18 +64,16 @@ body {
 
 #logo {
     display: block;
-    margin-left: auto;
-    margin-right: auto;
+    margin: auto;
     height: 7vw;
     padding-bottom: 1vh;
 }
 
-p {
+/* p {
     margin: 10;
-}
+} */
 
 #top-right {
-
     position: absolute;
     top: 2%;
     right: 2%;
@@ -96,11 +84,6 @@ p {
     color: #F6F3E4;
     text-shadow: 0 0 3px #EF6351, 0 0 3px #EF6351, 0 0 3px #EF6351, 0 0 3px #EF6351;
     margin: 0;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-
     line-height: 10px;
     padding-left: 15px;
     padding-right: 15px;
@@ -114,7 +97,6 @@ p {
     position: absolute;
     bottom: 0;
 }
-
 
 
 @media only screen and (max-width: 990px) and (min-height: 700px) {
@@ -150,15 +132,15 @@ p {
 
     #canvas-container {
         order: 1;
-        display: flex;
+        /* display: flex; */
         /* height: 50vh; */
-        margin: auto;
-        flex-direction: row;
+        /* margin: auto;
+        flex-direction: row; */
     }
 
-    #mycanvas {
+    /* #mycanvas {
         margin: auto;
-    }
+    } */
 
 
     .left-buttons {
@@ -169,30 +151,23 @@ p {
         order: 3;
     }
 
-
     #top-right {
-        position: absolute;
-        top: 2%;
-        right: 2%;
-        text-align: center;
         font-size: 2vh;
         border-radius: 40vw;
     }
 
 
     #result {
-        order: 4;
-        position: absolute;
-        width: 100%;
+        /* order: 4; */
+        /* position: absolute; */
+        /* width: 100%; */
         font-size: 4vw;
-        margin: 0;
+        /* margin: 0; */
         margin-top: 2%;
     }
 
     #footer {
-        order: 5;
-        position: absolute;
-        bottom: 0;
+        /* order: 5; */
         font-size: 2vw;
     }
 }
