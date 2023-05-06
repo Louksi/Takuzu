@@ -31,7 +31,7 @@ error1.src = "error.png";
 function drawCanvas(g) {
 
 
-    canvas.width = 0.4 * window.innerWidth;
+    canvas.width = 0.6 * window.innerWidth;
     canvas.height = 0.6 * window.innerHeight;
     let max = Math.max(Module._nb_rows(game), Module._nb_cols(game));
     size = Math.floor(Math.min(canvas.width, canvas.height) / max);
