@@ -1,16 +1,17 @@
-#mycanvas {
-    padding: 0;
+
+#canvas-container {
     display: flex;
     justify-content: center;
     align-items: center;
-}
-
-
-#canvas-container {
-    justify-content: center;
     position: relative;
-}
-
+  }
+  
+  #mycanvas {
+    padding: 0;
+    max-width: 100%;
+    max-height: 100%;
+  }
+  
 #main {
     display: flex;
     justify-content: center;

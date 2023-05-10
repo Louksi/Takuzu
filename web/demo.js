@@ -30,16 +30,17 @@ error1.src = "assets/error.png";
 
 function drawCanvas(g) {
 
-    let windowSize = Math.min(window.innerWidth,window.innerHeight);
-
-    canvas.width = 0.6 * windowSize
-    canvas.height = 0.6 *windowSize;
-    let max = Math.max(Module._nb_rows(game), Module._nb_cols(game));
-    size = Math.floor(Math.min(canvas.width, canvas.height) / max);
-
-    if (size > 100) size = 100; //avoid huge square size
     var nb_rows = Module._nb_rows(g);
     var nb_cols = Module._nb_cols(g);
+
+    let windowSize = Math.min(window.innerWidth,window.innerHeight)*0.6;
+    let max = Math.max(nb_rows, nb_cols);
+    size = Math.floor(windowSize / max);
+
+    if (size > 100) size = 100; //avoid huge square size
+
+    canvas.width = nb_cols * size;
+    canvas.height = nb_rows * size;
 
     ctx.lineWidth = 8;
     ctx.strokeStyle = '#F6F3E4';
@@ -273,10 +274,7 @@ function start() {
     game = Module._new_default();
 
     text1();
-    let max = Math.max(Module._nb_rows(game), Module._nb_cols(game));
-
-    size = Math.floor(Math.min(canvas.width, canvas.height) / max);
-
+    
     drawCanvas(game);
 
 }
