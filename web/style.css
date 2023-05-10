@@ -4,8 +4,13 @@
     justify-content: center;
     align-items: center;
     position: relative;
+    width:60vmin;
+    height:60vmin;
+    
+    margin-left:8vh;
+    margin-right: 8vh;
   }
-  
+ 
   #mycanvas {
     padding: 0;
     max-width: 100%;
@@ -109,19 +114,18 @@ body {
         margin:0;
     }
 }
-@media only screen and (min-height: 650px)  {
+/* @media only screen and (min-height: 650px)  {
     #canvas-container {
-        margin-left:8vh;
-        margin-right:8vh;
+        margin: 0 auto;
     }
     
     #result {
         overflow:hidden;
     }
-}
+} */
 
 
-@media only screen and (max-width: 990px) and (min-height: 500px)  {
+@media only screen and (max-width: 990px) and (min-height: 700px)  {
     #logo {
         display: block;
         margin-left: 1vw;
@@ -150,11 +154,15 @@ body {
         margin-right: 1vw;
         margin-bottom: 0vw;
         margin-top: 0;
+
     }
 
     #canvas-container {
         display: flex;
         order: 1;
+        margin: 0 auto;
+        padding-bottom: 8vh;
+        padding-top: 2vh;
     }
 
     .left-buttons {
@@ -164,7 +172,10 @@ body {
     .right-buttons {
         order: 3;
     }
-
+    #result {
+       font-size:4vw;
+       padding-top: 2vh;
+    }
     #top-right {
         font-size: 2vh;
         border-radius: 40vw;
