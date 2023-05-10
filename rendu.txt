@@ -23,7 +23,7 @@ Vous trouverez dans ce dossier caché ce fichier 'rendu.txt', ainsi qu'un
 
 Au cas où, voici le lien de notre dernier commit:
 répertoire: https://gitlab.emi.u-bordeaux.fr/pt2/teams/tm04/takuzu-04f.git
-commit:
+commit: c7b177ce986ae0467e45bbdf3edfe0957289a0a4
 
 ********************************************************************************
 
