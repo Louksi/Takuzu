@@ -13,19 +13,19 @@ document.addEventListener('keydown', canvasKeyPress);
 
 
 var immutableWhite = new Image();
-immutableWhite.src = "assets/immutableWhite.png";
+immutableWhite.src = "assets/immutableWhiteImg.png";
 
 var immutableBlack = new Image();
-immutableBlack.src = "assets/immutableBlack.png";
+immutableBlack.src = "assets/immutableBlackImg.png";
 
 var white = new Image();
-white.src = "assets/white.png";
+white.src = "assets/whiteImg.png";
 
 var black = new Image();
-black.src = "assets/black.png";
+black.src = "assets/blackImg.png";
 
 var error1 = new Image();
-error1.src = "assets/error.png";
+error1.src = "assets/errorImg.png";
 
 
 function drawCanvas(g) {
