@@ -44,14 +44,14 @@ function drawCanvas(g) {
 
     ctx.lineWidth = 8;
     ctx.strokeStyle = '#F6F3E4';
-    OriginX = (canvas.width / 2) - (nb_cols / 2) * size; 
+    OriginX = (canvas.width / 2) - (nb_cols / 2) * size;
 
     OriginY = (canvas.height / 2) - (nb_rows / 2) * size;
 
     for (var row = 0; row < nb_rows; row++) {
         for (var col = 0; col < nb_cols; col++) {
             ctx.fillStyle = '#FFD8BB';
-            
+
 
             ctx.strokeStyle = '#F6F3E4';
             ctx.lineWidth = 4;
@@ -88,7 +88,7 @@ function drawCanvas(g) {
 function canvasLeftClick(event) {
     // get the rectangle where the canvas is
     var rect = canvas.getBoundingClientRect();
-    
+
     // get the coordiates of the clic in the canvas
     var x = event.clientX - OriginX - rect.left;
     var y = event.clientY - OriginY - rect.top;
@@ -96,7 +96,7 @@ function canvasLeftClick(event) {
     // Get game rows and columns
     var nb_rows = Module._nb_rows(game);
     var nb_cols = Module._nb_cols(game);
-    
+
     // Calculate the row and column indices of the clicked square
     var col = Math.floor(x / size);
     var row = Math.floor(y / size);
@@ -274,7 +274,7 @@ function start() {
     game = Module._new_default();
 
     text1();
-    
+
     drawCanvas(game);
 
 }

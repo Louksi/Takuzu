@@ -65,3 +65,10 @@ Afin de rendre notre page .html plus attrayante, nous avons ajouté une icône e
   changé le nom de la page web pour 'Takuzu 04F'.
 
 ***
+
+Nous avons créé nous-même notre propre fonction 'game_random()' et l'utilisons
+  dans notre jeu. Il est possible que vous trouviez le jeu difficile à résoudre
+  puisque nous ne prenons que très peu d'immutables (moins de 20%) parmi toutes les
+  cases. Le taux de wrapping dans le jeu est de 45%, et le taux d'unique est de 20%.
+
+********************************************************************************

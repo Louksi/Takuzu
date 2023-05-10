@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 #include "game.h"
 #include "game_aux.h"
@@ -138,11 +139,6 @@ int generateRdmEvenNb(int min, int max){
   return ((min / 2) + rand() % ((max - min + 2) / 2)) * 2;
 }
 
-bool generateRdmBool(int min, int max){
-  max ++;
-  return (rand() % (max - min + 1));
-}
-
 game game_random()
 {
   int rows;
@@ -151,8 +147,8 @@ game game_random()
   // rdm nb to determine Wrapping and/or Unique
   bool wrapping;
   bool unique;
-  int wrap;
-  int uniq;
+  float wrap;
+  float uniq;
 
   bool solvable = false;
   game grdm;
@@ -164,12 +160,15 @@ game game_random()
     // rdm nb to determine Wrapping and/or Unique
     wrapping = false;
     unique = false;
-    wrap = generateRdmBool(0, 12);
-    uniq = generateRdmBool(0, 12);
-    if (wrap == 6 || wrap == 8 || wrap == 11 || wrap == 1 || wrap == 10 || wrap == 2 || wrap == 4) {
+
+    srand(time(NULL));
+    wrap = (float) rand()/ (float)RAND_MAX;
+    if (wrap < 0.45){
       wrapping = true;
     }
-    if (uniq == 2 || uniq == 7 || uniq == 10 || wrap == 5 || wrap == 1) {
+
+    uniq = (float) rand()/ (float)RAND_MAX;
+    if (uniq < 0.20){
       unique = true;
     }
 
