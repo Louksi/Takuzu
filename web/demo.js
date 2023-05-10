@@ -207,7 +207,6 @@ function text1() {
     } else {
         unique.innerHTML += "true";
     }
-    console.log(wrapping, unique);
 }
 
 

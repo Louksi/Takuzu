@@ -91,6 +91,8 @@ EMSCRIPTEN_KEEPALIVE
 void redo(game g) { game_redo(g); }
 
 EMSCRIPTEN_KEEPALIVE
+//game new_random(){return game_random();}
+
 game new_random()  // uint nb_rows, uint nb_cols, bool wrapping, bool uniq
 {
   srand(time(NULL));  // random seed
@@ -98,5 +100,6 @@ game new_random()  // uint nb_rows, uint nb_cols, bool wrapping, bool uniq
 
   // return game_random(nb_rows, nb_cols, wrapping, uniq, false);
 }
+
 
 // EOF
