@@ -19,7 +19,7 @@
 
 @font-face {
     font-family: "myFirstFont";
-    src: url(BukhariScript.ttf);
+    src: url(assets/BukhariScript.ttf);
 }
 
 #result {
