@@ -1,6 +1,5 @@
 #mycanvas {
     padding: 0;
-    /* margin: auto; */
     display: flex;
     justify-content: center;
     align-items: center;
@@ -8,21 +7,14 @@
 
 
 #canvas-container {
-    /* display: flex; */
     justify-content: center;
     position: relative;
-    padding-left: 5vw;
-    padding-right: 5vw;
-    /* width: 100%; */
-    /* useless? */
-    /* height: 100%; */
-    /* useless? */
 }
+
 #main {
     display: flex;
     justify-content: center;
 }
-
 
 
 @font-face {
@@ -32,7 +24,7 @@
 
 #result {
     font-family: "myFirstFont";
-    font-size: 4vh;
+    font-size: 3vh;
     text-align: center;
     color: #EF6351;
 }
@@ -67,13 +59,10 @@ body {
 #logo {
     display: block;
     margin: auto;
-    height: 20vh;
+    height: 15vh;
     padding-bottom: 1vh;
 }
 
-/* p {
-    margin: 10;
-} */
 
 #top-right {
     position: absolute;
@@ -97,11 +86,41 @@ body {
     font-size: 1.25vw;
     color: #EF6351;
     position: absolute;
-    bottom: 0;
+}
+
+@media only screen and (max-width: 580px)  {
+    #canvas-container {
+        padding:0;
+    }
+    .left-buttons,.right-buttons{
+        margin:0;
+    }
+}
+
+@media only screen and (min-height: 500px) and (max-height: 650px)  {
+    #canvas-container {
+        margin:3vh;
+    }
+
+    #result {
+       
+        overflow:hidden;
+        margin:0;
+    }
+}
+@media only screen and (min-height: 650px)  {
+    #canvas-container {
+        margin-left:8vh;
+        margin-right:8vh;
+    }
+    
+    #result {
+        overflow:hidden;
+    }
 }
 
 
-@media only screen and (max-width: 990px) and (min-height: 400px) {
+@media only screen and (max-width: 990px) and (min-height: 500px)  {
     #logo {
         display: block;
         margin-left: 1vw;
@@ -122,7 +141,7 @@ body {
         flex-direction: row;
         justify-content: center;
         margin: 0vw;
-        margin-top: 1vw;
+        margin-top: 3vw;
     }
 
     .buttons {
@@ -135,16 +154,7 @@ body {
     #canvas-container {
         display: flex;
         order: 1;
-        /* display: flex; */
-        /* height: 50vh; */
-        /* margin: auto;
-        flex-direction: row; */
     }
-
-    /* #mycanvas {
-        margin: auto;
-    } */
-
 
     .left-buttons {
         order: 2;
@@ -159,18 +169,8 @@ body {
         border-radius: 40vw;
     }
 
-
-    #result {
-        /* order: 4; */
-        /* position: absolute; */
-        /* width: 100%; */
-        font-size: 4vw;
-        /* margin: 0; */
-        margin-top: 2%;
-    }
-
     #footer {
-        /* order: 5; */
         font-size: 2vw;
     }
+
 }

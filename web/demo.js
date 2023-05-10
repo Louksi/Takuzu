@@ -43,14 +43,14 @@ function drawCanvas(g) {
 
     ctx.lineWidth = 8;
     ctx.strokeStyle = '#F6F3E4';
-    OriginX = (canvas.width / 2) - (nb_cols / 2) * size; //- GridThickness / 2;
+    OriginX = (canvas.width / 2) - (nb_cols / 2) * size; 
 
-    OriginY = (canvas.height / 2) - (nb_rows / 2) * size; ///- GridThickness / 2;
+    OriginY = (canvas.height / 2) - (nb_rows / 2) * size;
 
     for (var row = 0; row < nb_rows; row++) {
         for (var col = 0; col < nb_cols; col++) {
             ctx.fillStyle = '#FFD8BB';
-            //ctx.fillRect(col * size, row * size, size, size);
+            
 
             ctx.strokeStyle = '#F6F3E4';
             ctx.lineWidth = 4;
@@ -60,29 +60,17 @@ function drawCanvas(g) {
             var empty = Module._is_empty(g, row, col);
             var error = Module._has_error(g, row, col);
 
-            //if (empty)
-            //    ctx.drawImage(immutableWhite, col * size, row * size, size, size);
-            //ctx.drawImage(immutableWhite, col * size, row * size, size, size);
             if (immutable && number == 0) {
-                //ctx.fillStyle = '#F7A399';
-                //ctx.fillRect(col * size, row * size, size, size);
                 ctx.drawImage(immutableWhite, OriginX + col * size + ctx.lineWidth / 2, OriginY + row * size + ctx.lineWidth / 2, size - ctx.lineWidth, size - ctx.lineWidth);
             } else if (immutable && number == 1) {
-                //ctx.fillStyle = '#EF6351';
-                //ctx.fillRect(col * size, row * size, size, size);
                 ctx.drawImage(immutableBlack, OriginX + col * size + ctx.lineWidth / 2, OriginY + row * size + ctx.lineWidth / 2, size - ctx.lineWidth, size - ctx.lineWidth);
             } else if (number == 0) {
-                //ctx.fillStyle = '#F7A399';
-                //ctx.fillRect(col * size, row * size, size, size);
                 ctx.drawImage(white, OriginX + col * size + ctx.lineWidth / 2, OriginY + row * size + ctx.lineWidth / 2, size - ctx.lineWidth, size - ctx.lineWidth);
             } else if (number == 1) {
-                //ctx.fillStyle = '#EF6351';
-                //ctx.fillRect(col * size, row * size, size, size);
                 ctx.drawImage(black, OriginX + col * size + ctx.lineWidth / 2, OriginY + row * size + ctx.lineWidth / 2, size - ctx.lineWidth, size - ctx.lineWidth);
             } else {
                 ctx.fillRect(OriginX + col * size + ctx.lineWidth / 2, OriginY + row * size + ctx.lineWidth / 2, size - ctx.lineWidth, size - ctx.lineWidth);
             }
-
             if (error) {
                 ctx.drawImage(error1, OriginX + col * size + ctx.lineWidth / 2, OriginY + row * size + ctx.lineWidth / 2, size - ctx.lineWidth, size - ctx.lineWidth);
             }
@@ -99,6 +87,7 @@ function drawCanvas(g) {
 function canvasLeftClick(event) {
     // get the rectangle where the canvas is
     var rect = canvas.getBoundingClientRect();
+    
     // get the coordiates of the clic in the canvas
     var x = event.clientX - OriginX - rect.left;
     var y = event.clientY - OriginY - rect.top;
@@ -106,14 +95,13 @@ function canvasLeftClick(event) {
     // Get game rows and columns
     var nb_rows = Module._nb_rows(game);
     var nb_cols = Module._nb_cols(game);
+    
     // Calculate the row and column indices of the clicked square
     var col = Math.floor(x / size);
     var row = Math.floor(y / size);
     playGameMove(game, row, col);
 
     // after played, check game is over
-    // DK if we write it here or in playmove, AOK here but is it the right place?
-    // callIsOver()
     if (callIsOver()) {
         text = "You Won! Congratulations!";
         var elm = document.getElementById('result');
@@ -157,7 +145,6 @@ function canvasKeyPress(event) {
             callSolve();
             break;
         default:
-            // do something if none of the above cases match
             break;
     }
 }
@@ -249,12 +236,10 @@ function callRandom() {
 }
 
 function getWrapping() {
-    // Your code to get the wrapping text goes here
     return Module._get_wrapping(game);
 }
 
 function getUnique() {
-    // Your code to get the wrapping text goes here
     return Module._get_unique(game);
 }
 
@@ -289,14 +274,11 @@ function start() {
 
     text1();
     let max = Math.max(Module._nb_rows(game), Module._nb_cols(game));
-    //size = square_size - 2;
+
     size = Math.floor(Math.min(canvas.width, canvas.height) / max);
 
-
-    //if (size < 66) size = 66;
     drawCanvas(game);
 
-    //Module._delete(game);
 }
 
 
@@ -313,20 +295,3 @@ function callNbSol() {
     return Module._nb_solutions(game);
 }
 
-
-
-// ***** Get Game Parameters ***** //
-/*
-function getParams() {
-    return {
-      nb_rows: Module._nb_rows(g),
-      nb_cols: Module._nb_cols(g),
-      wrapped: Module._is_wrapping(g),
-      unique: Module._is_unique(g)
-    };
-}
-
-const params = document.getElementById('gameparams');
-const ret = getParams();
-params.innerHTML = "Here are the current game parameters:\n  Nb rows: "+ret.nb_rows+"\n  Nb columns: "+ret.nb_cols+"\n  wrapping: "+ret.wrapped+"\n  unique: "+ret.unique+"\n";
-*/
