@@ -166,10 +166,10 @@ game game_random()
     unique = false;
     wrap = generateRdmBool(0, 12);
     uniq = generateRdmBool(0, 12);
-    if (wrap == 6 || wrap == 8 || wrap == 11) {
+    if (wrap == 6 || wrap == 8 || wrap == 11 || wrap == 1 || wrap == 10 || wrap == 2 || wrap == 4) {
       wrapping = true;
     }
-    if (uniq == 2 || uniq == 7 || uniq == 10) {
+    if (uniq == 2 || uniq == 7 || uniq == 10 || wrap == 5 || wrap == 1) {
       unique = true;
     }
 
