@@ -30,21 +30,16 @@ error1.src = "error.png";
 
 function drawCanvas(g) {
 
+    let windowSize = Math.min(window.innerWidth,window.innerHeight);
 
-    canvas.width = 0.6 * window.innerWidth;
-    canvas.height = 0.6 * window.innerHeight;
+    canvas.width = 0.6 * windowSize
+    canvas.height = 0.6 *windowSize;
     let max = Math.max(Module._nb_rows(game), Module._nb_cols(game));
     size = Math.floor(Math.min(canvas.width, canvas.height) / max);
 
     if (size > 100) size = 100; //avoid huge square size
-
     var nb_rows = Module._nb_rows(g);
     var nb_cols = Module._nb_cols(g);
-    console.log(nb_rows, nb_cols);
-    console.log(nb_rows, nb_cols);
-    console.log(nb_rows, nb_cols);
-    console.log(nb_rows, nb_cols);
-    console.log(nb_rows, nb_cols);
 
     ctx.lineWidth = 8;
     ctx.strokeStyle = '#F6F3E4';

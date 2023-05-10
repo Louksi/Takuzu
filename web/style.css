@@ -6,16 +6,18 @@
     align-items: center;
 }
 
+
 #canvas-container {
-    display: flex;
+    /* display: flex; */
     justify-content: center;
     position: relative;
+    padding-left: 5vw;
+    padding-right: 5vw;
     /* width: 100%; */
     /* useless? */
     /* height: 100%; */
     /* useless? */
 }
-
 #main {
     display: flex;
     justify-content: center;
@@ -46,9 +48,9 @@
 
 
 .buttons {
-    margin: 2vw;
+    margin: 3vh;
     font-family: "myFirstFont";
-    font-size: 4vh;
+    font-size: 4vmin;
     color: #F6F3E4;
     background-color: #F7A399;
     text-shadow: 0 0 3px #EF6351, 0 0 3px #EF6351, 0 0 3px #EF6351, 0 0 3px #EF6351;
@@ -65,7 +67,7 @@ body {
 #logo {
     display: block;
     margin: auto;
-    height: 7vw;
+    height: 20vh;
     padding-bottom: 1vh;
 }
 
@@ -99,7 +101,7 @@ body {
 }
 
 
-@media only screen and (max-width: 990px) and (min-height: 700px) {
+@media only screen and (max-width: 990px) and (min-height: 400px) {
     #logo {
         display: block;
         margin-left: 1vw;
@@ -131,6 +133,7 @@ body {
     }
 
     #canvas-container {
+        display: flex;
         order: 1;
         /* display: flex; */
         /* height: 50vh; */
