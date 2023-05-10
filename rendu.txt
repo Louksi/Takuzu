@@ -1,0 +1,55 @@
+********************************************************************************
+
+              Takuzu game  --  Interface Web
+
+********************************************************************************
+
+Groupe: A1  --  04-f
+        Kimia Senichault, Paul Godbert, Gabriel Tardiou
+
+********************************************************************************
+
+Lien pour jouer à notre Takuzu:
+
+
+
+********************************************************************************
+
+Commentaires:
+
+Notre Takuzu comprend les implémentation suivantes:
+  ¤ Possibilité de recommencer le jeu courant (Bouton RESTART)
+  ¤ Possibilité d'annuler le coup précédent (Bouton UNDO)
+  ¤ Possibilité de rejouer le dernier coup annulé (si aucun coup n'a été joué
+      entre-temps) (Bouton REDO)
+  ¤ Possibilité de créer un jeu aléatoire (dans la limite de l'aléatoire de
+      rand() ...) avec des tailles variant, pour les lignes et colonnes, de 2 à
+      10 cases (toujours un nombre pair de cases) (Bouton RANDOM)
+  ¤ Affichage d'un texte d'aide pour les contrôles clavier (Bouton HELP)
+  ¤ Possibilité de résoudre le jeu en affichant la première solution donnée par
+      notre fonction solve (Bouton SOLVE)
+
+***
+
+L'implémentation web est entièrement réactive et bien optimisée pour ordinateur
+  comme pour téléphone, ce qui permet une consultation confortable sur des écrans
+  de tailles très différentes. Par ailleurs, il n'y a pas de problème à modifier
+  la taille de la fenêtre.
+
+***
+
+Dans la console (ouverte dans les outils de développeur), un 'Usage'
+  s'affiche en warning. Nous sommes désolés pour ça. Cela est dû à l'import de
+  notre fichier 'game_solve.c' dans les fichiers source du dossier web. En
+  soit, il n'est pas utilisé par notre implémentation web alors nous pourrions le
+  supprimer, seulement nous avons une pop-up demandant d'entrer un texte (pour
+  le nom de sauvegarde du jeu takuzu courant), et cela rend l'expérience de jeu
+  désagréable. Nous serions ravis de recevoir des retours à ce sujet si vous avez
+  une idée de comment régler ce poblème.
+
+***
+
+Afin de rendre notre page .html plus attrayante, nous avons ajouté une icône et
+  changé le nom de la page web pour 'Takuzu 04F'.
+
+***
