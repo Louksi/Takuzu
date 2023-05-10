@@ -9,9 +9,21 @@ Groupe: A1  --  04-f
 
 ********************************************************************************
 
-Lien pour jouer à notre Takuzu:
+Liens pour jouer à notre Takuzu:
 
+https://kimia-senichault.emi.u-bordeaux.fr/secret-takuzu-zyqjkwx/
+https://gabrielle-tardiou.emi.u-bordeaux.fr/secret-takuzu-zyqjkwx/
 
+( Le 3e membre du groupe, Paul, a eu un souci (espace de stockage) et son
+  compte au crémi est momentanément bloqué, c'est pourquoi nous n'avons pas
+  noté sa page web ici. )
+
+Vous trouverez dans ce dossier caché ce fichier 'rendu.txt', ainsi qu'un
+  dossier 'web' contenant la page html de notre jeu: 'game.html'.
+
+Au cas où, voici le lien de notre dernier commit:
+répertoire: https://gitlab.emi.u-bordeaux.fr/pt2/teams/tm04/takuzu-04f.git
+commit:
 
 ********************************************************************************
 
@@ -22,9 +34,9 @@ Notre Takuzu comprend les implémentation suivantes:
   ¤ Possibilité d'annuler le coup précédent (Bouton UNDO)
   ¤ Possibilité de rejouer le dernier coup annulé (si aucun coup n'a été joué
       entre-temps) (Bouton REDO)
-  ¤ Possibilité de créer un jeu aléatoire (dans la limite de l'aléatoire de
-      rand() ...) avec des tailles variant, pour les lignes et colonnes, de 2 à
-      10 cases (toujours un nombre pair de cases) (Bouton RANDOM)
+  ¤ Possibilité de créer un jeu aléatoire avec des tailles variant, pour les
+      lignes et colonnes, de 2 à 10 cases inclus (toujours un nombre pair de
+      cases) (Bouton RANDOM)
   ¤ Affichage d'un texte d'aide pour les contrôles clavier (Bouton HELP)
   ¤ Possibilité de résoudre le jeu en affichant la première solution donnée par
       notre fonction solve (Bouton SOLVE)
@@ -38,11 +50,11 @@ L'implémentation web est entièrement réactive et bien optimisée pour ordinat
 
 ***
 
-Dans la console (ouverte dans les outils de développeur), un 'Usage'
+Dans la console (ouverte dans les outils de développeur), un 'Usage'de 7 lignes
   s'affiche en warning. Nous sommes désolés pour ça. Cela est dû à l'import de
   notre fichier 'game_solve.c' dans les fichiers source du dossier web. En
   soit, il n'est pas utilisé par notre implémentation web alors nous pourrions le
-  supprimer, seulement nous avons une pop-up demandant d'entrer un texte (pour
+  supprimer. Seulement une pop-up demandant d'entrer un texte s'affiche (pour
   le nom de sauvegarde du jeu takuzu courant), et cela rend l'expérience de jeu
   désagréable. Nous serions ravis de recevoir des retours à ce sujet si vous avez
   une idée de comment régler ce poblème.
